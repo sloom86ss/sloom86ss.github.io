@@ -420,7 +420,7 @@ def fetch_feed(item):
                 })
         except Exception as exc:
             errors.append("news: " + str(exc)[:100])
-        if category == "football" and key in DETAILED_FEEDS:
+    if category == "football" and key in DETAILED_FEEDS:
         try:
             result["teams"] = team_rows(get_json(f"{BASE}/{key}/teams"))
         except Exception as exc:
