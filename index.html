@@ -1916,7 +1916,7 @@ function renderStandings(){
  if(!count)root.innerHTML='<div class="empty">جداول الترتيب غير متاحة حالياً من مصدر البيانات.</div>';
 }
 
-// Legacy highlights renderer is intentionally disabled; the dedicated archive screen is hidden.
+// ScoreBat is the only player inside the dedicated video screen.
 function renderSloomAutoHighlights(){ return; }
 
 /* SLOOM KORA 365 — smart single-screen lineup mode */
@@ -2708,8 +2708,6 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
 
 
 <style id="sloom-video-clean-screen">
-/* Keep the legacy container hidden for compatibility; it is no longer part of the page layout. */
-#sloom-video-screen{display:none!important}
 #sloom-video-screen{display:block!important;width:100%!important;max-width:780px!important;margin:8px auto!important;padding:0!important;border:0!important;background:#000!important;box-shadow:none!important}
 #sloom-video-screen .sloom-summary-screen{width:100%!important;min-height:0!important;aspect-ratio:16/9!important;padding:0!important;margin:0!important;overflow:hidden!important;border:1px solid #332814!important;border-radius:12px!important;background:#000!important;display:block!important}
 #sloom-video-screen .sloom-auto-player{position:relative!important;width:100%!important;height:100%!important;aspect-ratio:16/9!important;background:#000!important;overflow:hidden!important}
@@ -3048,7 +3046,9 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
 </style>
 
 
+<link rel="stylesheet" href="./assets/scorebat-archive.css?v=1">
 <link rel="stylesheet" href="./assets/sloom-live-player.css?v=1">
 <script src="./assets/sloom-live-player.js?v=5" defer></script>
+<script src="./assets/scorebat-archive.js?v=3" defer></script>
 </body>
 </html>
