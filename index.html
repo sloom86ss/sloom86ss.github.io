@@ -1901,8 +1901,8 @@ function broadcastLinkMarkup(match){
 }
 function broadcastChannelNames(match){
  const values=[];
- const add=value=>{if(Array.isArray(value)){value.forEach(add);return}if(value&&typeof value==='object'){add(value.names);add(value.name);add(value.shortName);add(value.displayName);return}if(typeof value==='string')value.split(/[;,|]/).forEach(x=>{const name=x.trim();if(name&&!values.includes(name))values.push(name)})};
- add(match?.broadcast);add(match?.broadcasts);add(match?.channels);add(match?.tv);add(match?.networks);
+ const add=value=>{if(Array.isArray(value)){value.forEach(add);return}if(value&&typeof value==='object'){if(value.name&&value.region){const label=String(value.name)+' ('+String(value.region).toUpperCase()+')';if(!values.includes(label))values.push(label);return}add(value.names);add(value.name);add(value.shortName);add(value.displayName);return}if(typeof value==='string')value.split(/[;,|]/).forEach(x=>{const name=x.trim();if(name&&!values.includes(name))values.push(name)})};
+ add(match?.broadcast);add(match?.broadcasts);add(match?.broadcast_regions);add(match?.channels);add(match?.tv);add(match?.networks);
  return values;
 }
 function verifiedBroadcastName(match){
