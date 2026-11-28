@@ -2450,7 +2450,7 @@ async function refreshLiveScores(){
     // using its default scoreboard. A failed fallback leaves the verified scores untouched.
     if(!dateFallbackAttempted&&/HTTP 400|Bad Request/i.test(String(error?.message||error))){
      dateFallbackAttempted=true;
-     const fallbackUrl='https://site.api.espn.com/apis/site/v2/sports/'+key+'/scoreboard?limit=500&_='+Date.now();
+     const fallbackUrl='https://site.api.espn.com/apis/site/v2/sports/'+key+'/scoreboard?limit=500';
      return await fetchEspnJson(fallbackUrl,{ttl:10000,timeout:8000,retries:1});
     }
     throw error;
