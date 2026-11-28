@@ -78,8 +78,9 @@
           if(entry.season){const season=document.createElement('small');season.textContent='فترة الحقوق: '+entry.season;card.appendChild(season);}
           const note=document.createElement('p');note.textContent=entry.accessNote||'';card.appendChild(note);
           const scheduleLinks=Array.isArray(entry.scheduleLinks)?[...entry.scheduleLinks]:[];if(entry.scheduleUrl)scheduleLinks.unshift({url:entry.scheduleUrl,label:entry.scheduleLabel||'تحقق من جدول الناقل الرسمي'});scheduleLinks.forEach(item=>{const scheduleUrl=safeHttps(item.url);if(!scheduleUrl)return;const schedule=document.createElement('a');schedule.href=scheduleUrl;schedule.target='_blank';schedule.rel='noopener noreferrer';schedule.textContent=text(item.label||'افتح جدول الناقل الرسمي')+' ↗';card.appendChild(schedule);});
+          const watchLinks=Array.isArray(entry.watchLinks)?entry.watchLinks:[];const seenWatchUrls=new Set();watchLinks.forEach(item=>{const target=safeHttps(item.url);if(!target||seenWatchUrls.has(target))return;seenWatchUrls.add(target);const link=document.createElement('a');link.href=target;link.target='_blank';link.rel='noopener noreferrer';link.textContent=text(item.label||'افتح منصة الناقل')+' ↗';card.appendChild(link);});
           const watchUrl=safeHttps(entry.watchUrl);
-          if(watchUrl){const link=document.createElement('a');link.href=watchUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='انتقل إلى منصة الناقل ↗';card.appendChild(link);}
+          if(watchUrl&&!seenWatchUrls.has(watchUrl)){const link=document.createElement('a');link.href=watchUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='انتقل إلى منصة الناقل ↗';card.appendChild(link);}
           const guideUrl=safeHttps(entry.watchGuideUrl);
           if(guideUrl){const guide=document.createElement('a');guide.href=guideUrl;guide.target='_blank';guide.rel='noopener noreferrer';guide.textContent='طريقة مشاهدة المباراة ونطاق التغطية ↗';card.appendChild(guide);}
           const url=safeHttps(entry.officialRightsUrl);
