@@ -392,17 +392,33 @@ def fetch_feed(item):
         events_by_id = {}
         successful_days = 0
         day_offsets = (-1, 0, 1) if key in DETAILED_FEEDS else (0,)
+        date_fallback_used = False
         for offset in day_offsets:
             day = (local_today + timedelta(days=offset)).strftime("%Y%m%d")
             try:
                 payload = get_json(f"{BASE}/{key}/scoreboard?dates={day}")
-                successful_days += 1
-                for event in payload.get("events", []):
-                    event_id = str(event.get("id", ""))
-                    if event_id:
-                        events_by_id[event_id] = event
+            except urllib.error.HTTPError as exc:
+                # Some ESPN competition feeds reject the dates parameter with HTTP 400.
+                # Retry that feed once without the optional parameter; never invent fixtures.
+                if exc.code == 400 and not date_fallback_used:
+                    date_fallback_used = True
+                    try:
+                        payload = get_json(f"{BASE}/{key}/scoreboard", attempts=2)
+                        errors.append(f"scoreboard[{day}]: HTTP 400; recovered using provider default scoreboard")
+                    except Exception as fallback_exc:
+                        errors.append(f"scoreboard[{day}]: HTTP 400; fallback failed: " + str(fallback_exc)[:100])
+                        continue
+                else:
+                    errors.append(f"scoreboard[{day}]: " + str(exc)[:120])
+                    continue
             except Exception as exc:
                 errors.append(f"scoreboard[{day}]: " + str(exc)[:120])
+                continue
+            successful_days += 1
+            for event in payload.get("events", []):
+                event_id = str(event.get("id", ""))
+                if event_id:
+                    events_by_id[event_id] = event
         for event in events_by_id.values():
             comp = (event.get("competitions") or [{}])[0]
             competitors = comp.get("competitors", [])
