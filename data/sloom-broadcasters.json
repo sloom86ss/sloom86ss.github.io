@@ -1929,6 +1929,462 @@
           "url": "https://www.spl.com.sa/en/news/where-to-watch"
         }
       ]
+    },
+    {
+      "id": "eredivisie-de",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "Sport Digital"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "Sport Digital — الموقع الرسمي",
+          "url": "https://sportdigital.de/"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27"
+    },
+    {
+      "id": "eredivisie-fr",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "فرنسا",
+      "territoryCode": "FR",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/fr-FR/home"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27"
+    },
+    {
+      "id": "eredivisie-es",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "إسبانيا",
+      "territoryCode": "ES",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/es-ES/home"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27"
+    },
+    {
+      "id": "eredivisie-it",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "إيطاليا",
+      "territoryCode": "IT",
+      "broadcasters": [
+        "Mola TV"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "Mola TV — الموقع الرسمي",
+          "url": "https://mola.tv/"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27"
+    },
+    {
+      "id": "eredivisie-sa",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "السعودية",
+      "territoryCode": "SA",
+      "broadcasters": [
+        "Dubai Sports"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "Dubai Sports — الموقع الرسمي",
+          "url": "https://www.dubaisports.ae/"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27"
+    },
+    {
+      "id": "eredivisie-us",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "الولايات المتحدة",
+      "territoryCode": "US",
+      "broadcasters": [
+        "ESPN"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "ESPN — الموقع الرسمي",
+          "url": "https://www.espn.com/soccer/"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27"
+    },
+    {
+      "id": "eredivisie-in",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "الهند",
+      "territoryCode": "IN",
+      "broadcasters": [
+        "Discovery+"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "Discovery+ — الموقع الرسمي",
+          "url": "https://www.discoveryplus.com/"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27"
+    },
+    {
+      "id": "eredivisie-za",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "جنوب أفريقيا",
+      "territoryCode": "ZA",
+      "broadcasters": [
+        "ESPN Africa"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "ESPN Africa — الموقع الرسمي",
+          "url": "https://www.espn.com/"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27"
+    },
+    {
+      "id": "eredivisie-br",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "البرازيل",
+      "territoryCode": "BR",
+      "broadcasters": [
+        "ESPN"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "ESPN — الموقع الرسمي",
+          "url": "https://www.espn.com.br/futebol/"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27"
+    },
+    {
+      "id": "eredivisie-ca",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "كندا",
+      "territoryCode": "CA",
+      "broadcasters": [
+        "Rogers"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "Rogers — الموقع الرسمي",
+          "url": "https://www.rogers.com/"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27"
+    },
+    {
+      "id": "primeira-it",
+      "competition": "الدوري البرتغالي Primeira Liga",
+      "competitionKey": "por.1",
+      "territory": "إيطاليا",
+      "territoryCode": "IT",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "3 مباريات مختارة في كل جولة — اتفاق دولي 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "اتفاق SPORTFIVE الرسمي يمنح DAZN حقوق بث ثلاث مباريات مختارة في كل جولة بهذه الأسواق، مع تعليق إنجليزي؛ لا يشمل ذلك كل مباريات الجولة.",
+      "officialRightsUrl": "https://sportfive.com/press-media/sportfive-brokers-multi-territory-liga-portugal-rights-agreement-with-dazn",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/"
+        },
+        {
+          "label": "SPORTFIVE — إعلان حقوق Liga Portugal",
+          "url": "https://sportfive.com/press-media/sportfive-brokers-multi-territory-liga-portugal-rights-agreement-with-dazn"
+        }
+      ],
+      "season": "2026/27"
+    },
+    {
+      "id": "primeira-be",
+      "competition": "الدوري البرتغالي Primeira Liga",
+      "competitionKey": "por.1",
+      "territory": "بلجيكا",
+      "territoryCode": "BE",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "3 مباريات مختارة في كل جولة — اتفاق دولي 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "اتفاق SPORTFIVE الرسمي يمنح DAZN حقوق بث ثلاث مباريات مختارة في كل جولة بهذه الأسواق، مع تعليق إنجليزي؛ لا يشمل ذلك كل مباريات الجولة.",
+      "officialRightsUrl": "https://sportfive.com/press-media/sportfive-brokers-multi-territory-liga-portugal-rights-agreement-with-dazn",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/"
+        },
+        {
+          "label": "SPORTFIVE — إعلان حقوق Liga Portugal",
+          "url": "https://sportfive.com/press-media/sportfive-brokers-multi-territory-liga-portugal-rights-agreement-with-dazn"
+        }
+      ],
+      "season": "2026/27"
+    },
+    {
+      "id": "primeira-es",
+      "competition": "الدوري البرتغالي Primeira Liga",
+      "competitionKey": "por.1",
+      "territory": "إسبانيا",
+      "territoryCode": "ES",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "3 مباريات مختارة في كل جولة — اتفاق دولي 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "اتفاق SPORTFIVE الرسمي يمنح DAZN حقوق بث ثلاث مباريات مختارة في كل جولة بهذه الأسواق، مع تعليق إنجليزي؛ لا يشمل ذلك كل مباريات الجولة.",
+      "officialRightsUrl": "https://sportfive.com/press-media/sportfive-brokers-multi-territory-liga-portugal-rights-agreement-with-dazn",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/"
+        },
+        {
+          "label": "SPORTFIVE — إعلان حقوق Liga Portugal",
+          "url": "https://sportfive.com/press-media/sportfive-brokers-multi-territory-liga-portugal-rights-agreement-with-dazn"
+        }
+      ],
+      "season": "2026/27"
+    },
+    {
+      "id": "primeira-jp",
+      "competition": "الدوري البرتغالي Primeira Liga",
+      "competitionKey": "por.1",
+      "territory": "اليابان",
+      "territoryCode": "JP",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "3 مباريات مختارة في كل جولة — اتفاق دولي 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "اتفاق SPORTFIVE الرسمي يمنح DAZN حقوق بث ثلاث مباريات مختارة في كل جولة بهذه الأسواق، مع تعليق إنجليزي؛ لا يشمل ذلك كل مباريات الجولة.",
+      "officialRightsUrl": "https://sportfive.com/press-media/sportfive-brokers-multi-territory-liga-portugal-rights-agreement-with-dazn",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/"
+        },
+        {
+          "label": "SPORTFIVE — إعلان حقوق Liga Portugal",
+          "url": "https://sportfive.com/press-media/sportfive-brokers-multi-territory-liga-portugal-rights-agreement-with-dazn"
+        }
+      ],
+      "season": "2026/27"
+    },
+    {
+      "id": "superlig-tr",
+      "competition": "الدوري التركي الممتاز Süper Lig",
+      "competitionKey": "tur.1",
+      "territory": "تركيا",
+      "territoryCode": "TR",
+      "broadcasters": [
+        "beIN SPORTS"
+      ],
+      "rights": "الحقوق المحلية حتى نهاية موسم 2026/27؛ مناقصة الدورة التالية مقررة 30 نوفمبر 2026",
+      "freeStatus": "unknown",
+      "accessNote": "أكد الاتحاد التركي أن beIN SPORTS هي الناقل المحلي في موسم 2026/27. أعلن TFF أن مناقصة حقوق المواسم الخمسة ابتداءً من 2027/28 ستقام في 30 نوفمبر 2026؛ لا نعمم الحقوق بعد هذا التاريخ قبل إعلان النتيجة.",
+      "officialRightsUrl": "https://www.tff.org/Default.aspx?ftxtId=52055&pageId=285",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS Türkiye",
+          "url": "https://www.beinsports.com.tr/"
+        },
+        {
+          "label": "TFF — إعلان مناقصة الحقوق الجديدة",
+          "url": "https://www.tff.org/default.aspx?ftxtID=52055&pageID=687"
+        }
+      ],
+      "season": "2026/27"
+    },
+    {
+      "id": "jupiler-be",
+      "competition": "الدوري البلجيكي الممتاز Jupiler Pro League",
+      "competitionKey": "bel.1",
+      "territory": "بلجيكا",
+      "territoryCode": "BE",
+      "broadcasters": [
+        "DAZN",
+        "Proximus Pickx",
+        "Orange"
+      ],
+      "rights": "DAZN صاحب الحقوق؛ التوزيع عبر Proximus وOrange في دورة 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "أكدت رابطة الدوري البلجيكي أن DAZN صاحب الحقوق، وأن مباريات الدوري متاحة عبر باقات Proximus وOrange خلال موسم 2026/27. الخدمة ليست مجانية تلقائياً.",
+      "officialRightsUrl": "https://www.proleague.be/nieuws/dazn-volgend-seizoen-beschikbaar-voor-proximus-en-orange-klanten",
+      "watchLinks": [
+        {
+          "label": "DAZN Belgium",
+          "url": "https://www.dazn.com/en-BE/home"
+        },
+        {
+          "label": "Proximus Pickx",
+          "url": "https://www.proximus.be/pickx"
+        },
+        {
+          "label": "إعلان رابطة الدوري البلجيكي",
+          "url": "https://www.proleague.be/nieuws/dazn-volgend-seizoen-beschikbaar-voor-proximus-en-orange-klanten"
+        }
+      ],
+      "season": "2026/27"
+    },
+    {
+      "id": "primera-nacional-lpfplay",
+      "competition": "الدوري الأرجنتيني الدرجة الثانية Primera Nacional",
+      "competitionKey": "arg.2",
+      "territory": "عالمي — حسب توفر المنصة",
+      "territoryCode": "INTL",
+      "broadcasters": [
+        "LPF PLAY"
+      ],
+      "rights": "المنصة الرسمية للاتحاد الأرجنتيني؛ بث جميع المباريات",
+      "freeStatus": "unknown",
+      "accessNote": "أعلنت AFA أن جميع مباريات Primera Nacional وPrimera B تعرض عبر LPF PLAY. البث كان مجانياً في أول جولتين، ثم تطلب التسجيل، وأصبحت المباريات المباشرة تتطلب اشتراكاً شهرياً وفق مراحل الإطلاق؛ لا نصنفه مجانياً حالياً.",
+      "officialRightsUrl": "https://www.afa.com.ar/Futbol/posts/transmision-de-la-primera-nacional-y-la-primera-b",
+      "watchLinks": [
+        {
+          "label": "LPF PLAY — منصة AFA الرسمية",
+          "url": "https://www.lpfplay.com/"
+        },
+        {
+          "label": "AFA — تفاصيل البث",
+          "url": "https://www.afa.com.ar/Futbol/posts/transmision-de-la-primera-nacional-y-la-primera-b"
+        }
+      ],
+      "season": "2026"
+    },
+    {
+      "id": "primera-b-lpfplay",
+      "competition": "الدوري الأرجنتيني Primera B Metropolitana",
+      "competitionKey": "arg.3",
+      "territory": "عالمي — حسب توفر المنصة",
+      "territoryCode": "INTL",
+      "broadcasters": [
+        "LPF PLAY"
+      ],
+      "rights": "المنصة الرسمية للاتحاد الأرجنتيني؛ بث جميع المباريات",
+      "freeStatus": "unknown",
+      "accessNote": "أعلنت AFA أن جميع مباريات Primera B تعرض عبر LPF PLAY. البث كان مجانياً في أول جولتين، ثم تطلب التسجيل، وأصبحت المباريات المباشرة تتطلب اشتراكاً شهرياً وفق مراحل الإطلاق؛ لا نصنفه مجانياً حالياً.",
+      "officialRightsUrl": "https://www.afa.com.ar/Futbol/posts/transmision-de-la-primera-nacional-y-la-primera-b",
+      "watchLinks": [
+        {
+          "label": "LPF PLAY — منصة AFA الرسمية",
+          "url": "https://www.lpfplay.com/"
+        },
+        {
+          "label": "AFA — تفاصيل البث",
+          "url": "https://www.afa.com.ar/Futbol/posts/transmision-de-la-primera-nacional-y-la-primera-b"
+        }
+      ],
+      "season": "2026"
     }
   ],
   "matchOverrides": [
