@@ -92,7 +92,8 @@
         if(territoryOption)country.value=territoryOption.value;
       }
       fillCompetitions();
-      const matchCompetitionKey=text(info?.leagueKey||'').replace(/^soccer\\//,'');
+      const rawCompetitionKey=text(info?.leagueKey||'');
+      const matchCompetitionKey=rawCompetitionKey.startsWith('soccer/')?rawCompetitionKey.slice(7):rawCompetitionKey;
       if(matchCompetitionKey){
         const matchingEntry=entries.find(x=>x.territory===country.value&&text(x.competitionKey||'')===matchCompetitionKey);
         if(matchingEntry)competition.value=matchingEntry.competition;
