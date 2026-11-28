@@ -33,7 +33,7 @@ LEAGUES = {
     "soccer/por.1": "por.1", "soccer/ned.1": "ned.1", "soccer/uefa.champions": "uefa.champions",
     "soccer/uefa.europa": "uefa.europa", "soccer/arg.1": "arg.1", "soccer/bra.1": "bra.1",
     "soccer/fifa.world": "fifa.world", "soccer/usa.1": "usa.1",
-    "soccer/uefa.conference": "uefa.conference", "soccer/tur.1": "tur.1",
+    "soccer/tur.1": "tur.1",
     "soccer/sco.1": "sco.1", "soccer/jpn.1": "jpn.1", "soccer/mex.1": "mex.1",
     "soccer/fifa.wwc": "fifa.wwc",
     "soccer/fifa.world.u20": "fifa.world.u20",
