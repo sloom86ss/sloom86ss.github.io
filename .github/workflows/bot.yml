@@ -45,12 +45,19 @@ jobs:
           node --check /tmp/index.html.js
           node --check /tmp/sloom360.html.js
           node --check /tmp/ai.html.js
+          node --check assets/sloom-live-player.js
           node --check --input-type=module < api/chat.js
           node --check --input-type=module < api/match.js
           python - <<'PY'
           import json, xml.etree.ElementTree as ET
           from pathlib import Path
           json.loads(Path("data.json").read_text(encoding="utf-8"))
+          directory = json.loads(Path("data/sloom-broadcasters.json").read_text(encoding="utf-8"))
+          assert isinstance(directory.get("entries"), list)
+          for entry in directory["entries"]:
+              assert entry.get("competition") and entry.get("territory") and entry.get("broadcasters")
+              assert entry.get("officialRightsUrl", "").startswith("https://")
+              assert entry.get("freeStatus") in {"unknown", "free-highlights", "free-selected"}
           ET.parse("sitemap.xml")
           assert "Sitemap: https://sloom86ss.github.io/sitemap.xml" in Path("robots.txt").read_text(encoding="utf-8")
           print("JSON, sitemap and robots checks passed")
