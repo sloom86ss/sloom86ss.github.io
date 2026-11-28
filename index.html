@@ -2355,6 +2355,11 @@ function startSloomAutoMatch(){
 }
 function closeClubModal(){stopSloomAutoMatch();clubModal.classList.remove('open');document.body.style.overflow=''}
 function openMatchModal(info,fromAuto=false){
+ const liveMatch=info?.match||{};
+ if(!fromAuto&&liveMatch.status==='in'&&typeof window.openSloomLiveMatchPage==='function'){
+  window.openSloomLiveMatchPage(info);
+  return;
+ }
  sloomActiveMatchInfo=info;
  if(!fromAuto){if(sloomAutoMatchTimer){clearInterval(sloomAutoMatchTimer);sloomAutoMatchTimer=null;}}
 
@@ -3059,6 +3064,8 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
 
 
 <link rel="stylesheet" href="./assets/scorebat-archive.css?v=1">
+<link rel="stylesheet" href="./assets/sloom-live-player.css?v=1">
+<script src="./assets/sloom-live-player.js?v=1" defer></script>
 <script src="./assets/scorebat-archive.js?v=3" defer></script>
 </body>
 </html>
