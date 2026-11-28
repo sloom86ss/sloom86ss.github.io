@@ -31,7 +31,6 @@ FEEDS = {
     "soccer/fifa.world": ("كأس العالم", "football"),
     "soccer/usa.1": ("الدوري الأمريكي", "football"),
     "soccer/uefa.europa.conf": ("دوري المؤتمر الأوروبي", "football"),
-    "soccer/uefa.conference": ("دوري المؤتمر الأوروبي", "football"),
     "soccer/tur.1": ("الدوري التركي", "football"),
     "soccer/sco.1": ("الدوري الاسكتلندي", "football"),
     "soccer/jpn.1": ("الدوري الياباني", "football"),
