@@ -2716,7 +2716,7 @@
       "watchLinks": [
         {
           "label": "BG SPORTS — القناة الرسمية",
-          "url": "https://www.youtube.com/@BGSPORTS"
+          "url": "https://www.youtube.com/@bgsports-official"
         }
       ]
     },
@@ -2750,19 +2750,111 @@
       "territory": "البرازيل",
       "territoryCode": "BR",
       "broadcasters": [
-        "Canal GOAT"
+        "Canal Zico 10"
       ],
-      "rights": "مباريات J1 League",
+      "rights": "جميع مباريات كاشيما أنتلرز في J1 League من الجولة 12 حتى نهاية موسم 2026/27",
       "freeStatus": "unknown",
-      "accessNote": "أدرجت رابطة J.League منصة Canal GOAT كناقل رسمي في البرازيل لموسم 2026/27. لا يثبت الإعلان أن كل مباراة متاحة مجاناً؛ تحقق من جدول القناة.",
-      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16008",
+      "accessNote": "تحديث رسمي من J.League بتاريخ 22 أكتوبر 2026: Canal Zico 10 ينقل جميع مباريات كاشيما أنتلرز في J1 League داخل البرازيل فقط. لا يعني ذلك نقل جميع مباريات الدوري. الإعلان لا يثبت مجانية كل مباراة.",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16090",
       "season": "2026/27",
       "scheduleUrl": "https://www.jleague.jp/en/",
       "scheduleLabel": "J.League — الجدول الرسمي",
       "watchLinks": [
         {
-          "label": "Canal GOAT — القناة",
-          "url": "https://www.youtube.com/@canalgoat"
+          "label": "Canal Zico 10 — القناة الرسمية",
+          "url": "https://www.youtube.com/@CanalZico10"
+        }
+      ]
+    },
+    {
+      "id": "jleague-j1-australia-stan-2026",
+      "competition": "الدوري الياباني J1 League",
+      "competitionKey": "jpn.1",
+      "territory": "أستراليا",
+      "territoryCode": "AU",
+      "broadcasters": [
+        "Stan Sport"
+      ],
+      "rights": "مباريات J1 League مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "تدرج رابطة J.League منصة Stan Sport كناقل رسمي في أستراليا لموسم 2026/27. لم يحدد الإعلان المجانية أو نطاق كل مباراة؛ تحقق من جدول Stan Sport.",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16090",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.jleague.jp/en/",
+      "scheduleLabel": "J.League — الجدول الرسمي",
+      "watchLinks": [
+        {
+          "label": "Stan Sport",
+          "url": "https://www.stan.com.au/"
+        }
+      ]
+    },
+    {
+      "id": "jleague-j1-hk-mytvsuper-2026",
+      "competition": "الدوري الياباني J1 League",
+      "competitionKey": "jpn.1",
+      "territory": "هونغ كونغ",
+      "territoryCode": "HK",
+      "broadcasters": [
+        "MyTV SUPER"
+      ],
+      "rights": "مباريات J1 League مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "تدرج رابطة J.League MyTV SUPER كناقل رسمي في هونغ كونغ لموسم 2026/27. تحقق من جدول المنصة وتوفر المباراة؛ لم يثبت أن البث مجاني.",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16090",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.jleague.jp/en/",
+      "scheduleLabel": "J.League — الجدول الرسمي",
+      "watchLinks": [
+        {
+          "label": "MyTV SUPER",
+          "url": "https://www.mytvsuper.com/"
+        }
+      ]
+    },
+    {
+      "id": "jleague-j1-vietnam-vtv-2026",
+      "competition": "الدوري الياباني J1 League",
+      "competitionKey": "jpn.1",
+      "territory": "فيتنام",
+      "territoryCode": "VN",
+      "broadcasters": [
+        "VTV"
+      ],
+      "rights": "مباريات J1 League مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "تدرج رابطة J.League شبكة VTV كناقل رسمي في فيتنام لموسم 2026/27. تحقق من جدول القناة أو منصتها لمعرفة المباراة المحددة؛ لا نفترض المجانية.",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16090",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.jleague.jp/en/",
+      "scheduleLabel": "J.League — الجدول الرسمي",
+      "watchLinks": [
+        {
+          "label": "VTV GO",
+          "url": "https://vtvgo.vn/"
+        }
+      ]
+    },
+    {
+      "id": "jleague-j1-macau-mplus-2026",
+      "competition": "الدوري الياباني J1 League",
+      "competitionKey": "jpn.1",
+      "territory": "ماكاو",
+      "territoryCode": "MO",
+      "broadcasters": [
+        "M Plus"
+      ],
+      "rights": "مباريات J1 League مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "تدرج رابطة J.League منصة M Plus كناقل رسمي في ماكاو لموسم 2026/27. تحقق من جدول المنصة وتوفر المباراة؛ لم يثبت أن البث مجاني.",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16090",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.jleague.jp/en/",
+      "scheduleLabel": "J.League — الجدول الرسمي",
+      "watchLinks": [
+        {
+          "label": "M Plus — الموقع الرسمي",
+          "url": "https://www.mplus.com.mo/"
         }
       ]
     }
