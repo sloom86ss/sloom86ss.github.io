@@ -125,6 +125,35 @@ FEEDS = {
     "soccer/aus.1": ("الدوري الأسترالي", "football"),
     "soccer/club.friendly": ("مباريات ودية للأندية", "football"),
 }
+
+# Keep richer enrichment on established core competitions; all global feeds still poll scoreboards.
+DETAILED_FEEDS = {
+    "soccer/eng.1",
+    "soccer/esp.1",
+    "soccer/ita.1",
+    "soccer/ger.1",
+    "soccer/fra.1",
+    "soccer/ksa.1",
+    "soccer/ksa.kings.cup",
+    "soccer/afc.champions",
+    "soccer/afc.cup",
+    "soccer/caf.champions",
+    "soccer/caf.confed",
+    "soccer/caf.nations",
+    "soccer/por.1",
+    "soccer/ned.1",
+    "soccer/bra.1",
+    "soccer/arg.1",
+    "soccer/uefa.champions",
+    "soccer/uefa.europa",
+    "soccer/fifa.world",
+    "soccer/usa.1",
+    "soccer/uefa.europa.conf",
+    "soccer/tur.1",
+    "soccer/sco.1",
+    "soccer/jpn.1",
+    "soccer/mex.1",
+}
 NOW = lambda: datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 RSS_FEEDS = [
@@ -365,32 +394,33 @@ def fetch_feed(item):
             )
     except Exception as exc:
         errors.append("scoreboard: " + str(exc)[:140])
-    try:
-        payload = get_json(f"{BASE}/{key}/news")
-        for article in payload.get("articles", [])[:20]:
-            published = article.get("published", "")
-            published_dt = parse_published(published)
-            age = (datetime.now(timezone.utc) - published_dt).total_seconds() if published_dt else None
-            link = (article.get("links", {}).get("web") or {}).get("href", "")
-            host = (urlparse(link).hostname or "").lower()
-            # Keep only recent articles from ESPN's official HTTPS domains.
-            if not (published_dt and 0 <= age <= 7 * 86400 and link.startswith("https://")
-                    and (host == "espn.com" or host.endswith(".espn.com") or host == "espn.co.uk" or host.endswith(".espn.co.uk"))):
-                continue
-            images = article.get("images") or []
-            result["news"].append({
-                "headline": article.get("headline") or article.get("description") or "خبر رياضي",
-                "description": article.get("description", ""),
-                "link": link,
-                "image": images[0].get("url", "") if images else "",
-                "source": name,
-                "published": published_dt.isoformat(timespec="seconds").replace("+00:00", "Z"),
-                "fetched_at": NOW(),
-                "category": "transfers" if re.search(r"transfer|signs|signing|deal|loan|gossip|انتقال|صفقة|ضم|تعاقد", (article.get("headline") or "") + " " + (article.get("description") or ""), re.I) else "news"
-            })
-    except Exception as exc:
-        errors.append("news: " + str(exc)[:100])
-    if category == "football":
+    if key in DETAILED_FEEDS:
+        try:
+            payload = get_json(f"{BASE}/{key}/news")
+            for article in payload.get("articles", [])[:20]:
+                published = article.get("published", "")
+                published_dt = parse_published(published)
+                age = (datetime.now(timezone.utc) - published_dt).total_seconds() if published_dt else None
+                link = (article.get("links", {}).get("web") or {}).get("href", "")
+                host = (urlparse(link).hostname or "").lower()
+                # Keep only recent articles from ESPN's official HTTPS domains.
+                if not (published_dt and 0 <= age <= 7 * 86400 and link.startswith("https://")
+                        and (host == "espn.com" or host.endswith(".espn.com") or host == "espn.co.uk" or host.endswith(".espn.co.uk"))):
+                    continue
+                images = article.get("images") or []
+                result["news"].append({
+                    "headline": article.get("headline") or article.get("description") or "خبر رياضي",
+                    "description": article.get("description", ""),
+                    "link": link,
+                    "image": images[0].get("url", "") if images else "",
+                    "source": name,
+                    "published": published_dt.isoformat(timespec="seconds").replace("+00:00", "Z"),
+                    "fetched_at": NOW(),
+                    "category": "transfers" if re.search(r"transfer|signs|signing|deal|loan|gossip|انتقال|صفقة|ضم|تعاقد", (article.get("headline") or "") + " " + (article.get("description") or ""), re.I) else "news"
+                })
+        except Exception as exc:
+            errors.append("news: " + str(exc)[:100])
+        if category == "football" and key in DETAILED_FEEDS:
         try:
             result["teams"] = team_rows(get_json(f"{BASE}/{key}/teams"))
         except Exception as exc:
