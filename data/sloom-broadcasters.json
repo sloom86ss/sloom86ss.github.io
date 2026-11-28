@@ -16,7 +16,8 @@
       "freeStatus": "unknown",
       "accessNote": "صفقة حقوق مباشرة لمواسم 2025/26–2027/28. لم يثبت أن المشاهدة مجانية؛ تحقق من الباقات والتوفر لدى الناقل.",
       "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters",
-      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan"
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "scheduleLabel": "جدول Sky الرسمي لمواعيد مباريات الدوري الإنجليزي والقناة الناقلة"
     },
     {
       "id": "pl-mena",
@@ -47,7 +48,16 @@
       "freeStatus": "unknown",
       "accessNote": "الناقلان الرسميان للمباريات في ألمانيا لموسم 2026/27. لا يعني ذلك أن كل المباريات متاحة ضمن اشتراك واحد أو مجاناً.",
       "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-final-tv-broadcast/",
-      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan"
+      "scheduleLinks": [
+        {
+          "label": "جدول DAZN للأحداث القادمة (حتى 14 يوماً)",
+          "url": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan"
+        },
+        {
+          "label": "جدول مباريات Prime Video المختارة في دوري الأبطال",
+          "url": "https://www.aboutamazon.com/news/entertainment/champions-league-prime-video-how-to-watch-schedule"
+        }
+      ]
     },
     {
       "id": "ucl-de-zdf",
@@ -62,7 +72,8 @@
       "freeStatus": "free-highlights",
       "accessNote": "حقوق الملخصات فقط؛ لا تعرض ZDF كخيار لمشاهدة المباراة كاملة مباشرة.",
       "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-final-tv-broadcast/",
-      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan"
+      "scheduleUrl": "https://www.zdf.de/sport",
+      "scheduleLabel": "برنامج ZDF الرياضي — تحقق من مواعيد الملخصات فقط"
     },
     {
       "id": "ucl-mena",
@@ -94,7 +105,8 @@
       "accessNote": "Sky ينقل مباريات الجمعة والسبت الفردية، وDAZN مؤتمرات السبت ومباريات الأحد. SAT.1 لديه باقة مباريات مختارة مجانية فقط؛ تحقق من المباراة المحددة في الجدول الرسمي.",
       "officialRightsUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
       "season": "2026/27",
-      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan"
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "scheduleLabel": "جدول البوندسليغا الرسمي للقنوات الناقلة"
     },
     {
       "id": "seriea-de",
@@ -109,7 +121,9 @@
       "freeStatus": "unknown",
       "accessNote": "DAZN صاحب الحقوق الحصرية في ألمانيا والنمسا وسويسرا حتى نهاية موسم 2028/29. المشاهدة ضمن باقات DAZN المدفوعة؛ المباريات التحضيرية المجانية لا تعني أن مباريات الدوري مجانية.",
       "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlangert-serie-a-rechte-dach-bis-2029/",
-      "season": "2026/27–2028/29"
+      "season": "2026/27–2028/29",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)"
     },
     {
       "id": "laliga-de",
@@ -124,7 +138,9 @@
       "freeStatus": "unknown",
       "accessNote": "DAZN صاحب الحقوق الحصرية في ألمانيا والنمسا وبلجيكا، ومعها سويسرا ابتداءً من 2026/27، حتى 2031. تحقق من الباقة المطلوبة في بلدك.",
       "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlangert-mit-laliga-fur-die-saisons-2026-bis-2031-in-deutschland-osterreich-und-belgien-sowie-nun-auch-wieder-in-der-schweiz/",
-      "season": "2026/27–2030/31"
+      "season": "2026/27–2030/31",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)"
     },
     {
       "id": "europa-de",
@@ -143,7 +159,16 @@
       "accessNote": "الناقلون الرسميون في ألمانيا؛ القناة أو الخدمة تختلف من مباراة لأخرى. افحص جدول الناقل قبل المباراة ولا تفترض أن جميع المباريات متاحة مجاناً.",
       "officialRightsUrl": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-uefa-europa-league-tv-broadcast-partners-li/",
       "season": "2026/27",
-      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan"
+      "scheduleLinks": [
+        {
+          "label": "جدول Sky لمباريات الدوري الأوروبي المختارة",
+          "url": "https://www.sky.de/sport/fussball/uefa-europa-league-uefa-conference-league/sendeplan"
+        },
+        {
+          "label": "صفحة RTL+ الرسمية لمباريات الدوري الأوروبي ومواعيدها",
+          "url": "https://plus.rtl.de/uefa-europa-league-p_10491"
+        }
+      ]
     },
     {
       "id": "europa-it",
@@ -188,7 +213,9 @@
       "freeStatus": "unknown",
       "accessNote": "DAZN صاحب الحقوق الحصرية في منطقة DACH حتى نهاية موسم 2028/29. تحقق من الباقة المطلوبة في بلدك.",
       "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlaengert-serie-a-rechte-dach-bis-2029/",
-      "season": "2026/27–2028/29"
+      "season": "2026/27–2028/29",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)"
     },
     {
       "id": "seriea-ch",
@@ -203,7 +230,9 @@
       "freeStatus": "unknown",
       "accessNote": "DAZN صاحب الحقوق الحصرية في منطقة DACH حتى نهاية موسم 2028/29. تحقق من الباقة المطلوبة في بلدك.",
       "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlaengert-serie-a-rechte-dach-bis-2029/",
-      "season": "2026/27–2028/29"
+      "season": "2026/27–2028/29",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)"
     },
     {
       "id": "laliga-at",
@@ -218,7 +247,9 @@
       "freeStatus": "unknown",
       "accessNote": "DAZN صاحب الحقوق في النمسا حتى 2031. تحقق من الباقة المطلوبة.",
       "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlangert-mit-laliga-fur-die-saisons-2026-bis-2031-in-deutschland-osterreich-und-belgien-sowie-nun-auch-wieder-in-der-schweiz/",
-      "season": "2026/27–2030/31"
+      "season": "2026/27–2030/31",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)"
     },
     {
       "id": "laliga-ch",
@@ -233,7 +264,9 @@
       "freeStatus": "unknown",
       "accessNote": "DAZN يعود صاحب الحقوق في سويسرا ابتداءً من موسم 2026/27 وحتى 2031. تحقق من الباقة المطلوبة.",
       "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlangert-mit-laliga-fur-die-saisons-2026-bis-2031-in-deutschland-osterreich-und-belgien-sowie-nun-auch-wieder-in-der-schweiz/",
-      "season": "2026/27–2030/31"
+      "season": "2026/27–2030/31",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)"
     },
     {
       "id": "ligue1-de",
@@ -248,7 +281,9 @@
       "freeStatus": "unknown",
       "accessNote": "LFP Media تؤكد DAZN ضمن شركاء بث الدوري الفرنسي في ألمانيا والنمسا وسويسرا لموسم 2026/27. تحقق من الباقة وتوفر المباراة.",
       "officialRightsUrl": "https://www.lfp.fr/article/la-ligue-1-mc-donald-s-accelere-son-developpement-international-avec-de-nouveaux-accords-de-diffusion-strategiques",
-      "season": "2026/27"
+      "season": "2026/27",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)"
     },
     {
       "id": "ligue1-mena",
@@ -281,7 +316,8 @@
       "accessNote": "تتوزع مباريات البث المجاني بين ARD وZDF وRTL. ليس كل لقاء متاحاً مجاناً؛ تحقق من جدول المباراة المحددة.",
       "officialRightsUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/tv-partner",
       "season": "2026/27–2029/30",
-      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan"
+      "scheduleUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/wettbewerbsinformationen",
+      "scheduleLabel": "معلومات DFB الرسمية ومواعيد جولات الكأس؛ راجع المباريات المجانية المختارة"
     },
     {
       "id": "dfbpokal-de-pay",
@@ -297,7 +333,8 @@
       "accessNote": "Sky ينقل المباريات الـ63 كاملة عبر خدمة مدفوعة؛ البث المجاني متاح لمباريات مختارة عبر شركاء البث المجاني.",
       "officialRightsUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/tv-partner",
       "season": "2026/27–2029/30",
-      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan"
+      "scheduleUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/wettbewerbsinformationen",
+      "scheduleLabel": "معلومات DFB الرسمية ومواعيد جولات الكأس؛ راجع المباريات المجانية المختارة"
     },
     {
       "id": "coppaitalia-it",
@@ -511,7 +548,9 @@
       "accessNote": "يوفر DAZN في ألمانيا محتوى مجانياً أسبوعياً يشمل مباريات مباشرة مختارة من LALIGA وSerie A وLigue 1 والدوري السعودي، دون اشتراك مدفوع مع حساب مجاني. المباراة والدوري المتاحان يتغيران حسب البرنامج؛ لا يوجد ضمان لمباراة من كل دوري أسبوعياً.",
       "watchUrl": "https://www.dazn.com/de-DE/home",
       "officialRightsUrl": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot",
-      "season": "2026/27"
+      "season": "2026/27",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)"
     },
     {
       "id": "bundesliga-de-sat1-free",
@@ -545,8 +584,7 @@
       "accessNote": "يبث RTL أو NITRO مباراة القمة مساء السبت مجاناً في ألمانيا. يعلن RTL جدول المباراة والقناة أسبوعياً؛ لا يشمل ذلك بقية مباريات الجولة.",
       "watchUrl": "https://www.rtl.de/",
       "officialRightsUrl": "https://media.rtl.com/pressemappe/Fussball-Wettbewerbe-bei-RTL-Deutschland/",
-      "season": "2026/27–2028/29",
-      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan"
+      "season": "2026/27–2028/29"
     },
     {
       "id": "3liga-de-ard-free",
@@ -579,7 +617,9 @@
       "accessNote": "يوفر DAZN في ألمانيا مباريات مباشرة مختارة أسبوعياً من هذه البطولة ضمن العرض المجاني، دون اشتراك مدفوع. يتطلب الحساب المجاني في بعض الحالات. ليست كل مباريات البطولة مجانية؛ تحقق من علامة المحتوى المجاني في جدول DAZN.",
       "watchUrl": "https://www.dazn.com/de-DE/home",
       "officialRightsUrl": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot",
-      "season": "2026/27"
+      "season": "2026/27",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)"
     },
     {
       "id": "ligue1-de-dazn-free",
@@ -595,7 +635,9 @@
       "accessNote": "يوفر DAZN في ألمانيا مباريات مباشرة مختارة أسبوعياً من هذه البطولة ضمن العرض المجاني، دون اشتراك مدفوع. يتطلب الحساب المجاني في بعض الحالات. ليست كل مباريات البطولة مجانية؛ تحقق من علامة المحتوى المجاني في جدول DAZN.",
       "watchUrl": "https://www.dazn.com/de-DE/home",
       "officialRightsUrl": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot",
-      "season": "2026/27"
+      "season": "2026/27",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)"
     },
     {
       "id": "jleague-j1-international-youtube-2026",
