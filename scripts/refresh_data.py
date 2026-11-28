@@ -22,7 +22,7 @@ DATA_FILE = ROOT / "data.json"
 UTC = dt.timezone.utc
 NOW = dt.datetime.now(UTC)
 NOW_ISO = NOW.isoformat(timespec="seconds").replace("+00:00", "Z")
-DATE_RANGE = f"{(NOW.date()-dt.timedelta(days=1)):%Y%m%d}-{(NOW.date()+dt.timedelta(days=2)):%Y%m%d}"
+DATE_KEYS = [(NOW.date()+dt.timedelta(days=offset)).strftime("%Y%m%d") for offset in (-1, 0, 1, 2)]
 BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 LEAGUES = {
     "soccer/eng.1": "eng.1", "soccer/esp.1": "esp.1", "soccer/ita.1": "ita.1",
@@ -511,9 +511,27 @@ def main():
         league_name = previous.get("name") or LEAGUE_NAMES.get(slug, key)
         base_url = f"{BASE}/{urllib.parse.quote(slug, safe='.')}"
         try:
-            scoreboard = fetch_json(base_url + "/scoreboard?" + urllib.parse.urlencode({"dates": DATE_RANGE, "limit": 100}))
-            events = scoreboard.get("events") or []
+            # Query one calendar day at a time. ESPN rejects some multi-day
+            # date ranges for selected competitions (notably UEFA Conference League).
+            day_events = {}
+            successful_days = []
+            failed_days = []
+            for day in DATE_KEYS:
+                try:
+                    scoreboard = fetch_json(base_url + "/scoreboard?" + urllib.parse.urlencode({"dates": day, "limit": 100}))
+                    successful_days.append(day)
+                    for event in scoreboard.get("events") or []:
+                        if isinstance(event, dict) and event.get("id"):
+                            day_events[str(event["id"])] = event
+                except Exception as day_error:
+                    failed_days.append((day, str(day_error)))
+            if not successful_days:
+                details = "; ".join(f"scoreboard[{day}]: {message}" for day, message in failed_days)
+                raise RuntimeError(f"all {len(DATE_KEYS)} date requests failed: {details}")
+            events = list(day_events.values())
             matches = [m for m in (event_match(e, league_name) for e in events) if m]
+            if failed_days:
+                errors.append(f"{key} scoreboard partial: {len(successful_days)}/{len(DATE_KEYS)} date requests succeeded")
             previous["matches"] = sorted(matches, key=lambda x: x.get("date") or "")
             # Keep the site's Arabic competition label; ESPN's provider label is often English.
             previous["name"] = league_name
