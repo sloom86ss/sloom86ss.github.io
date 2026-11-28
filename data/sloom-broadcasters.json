@@ -680,6 +680,57 @@
       "watchUrl": "https://www.youtube.com/@JLEAGUEInternational/streams",
       "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16008",
       "watchGuideUrl": "https://www.jleague.jp/en/where-to-watch/"
+    },
+    {
+      "competition": "دوري الشباب الأوروبي UEFA Youth League",
+      "competitionKey": "uefa.youth",
+      "broadcasters": [
+        "UEFA.tv"
+      ],
+      "rights": "مباريات مختارة مباشرة مجاناً",
+      "freeStatus": "free-selected",
+      "accessNote": "تؤكد UEFA أن مباريات مختارة من دوري الشباب تُبث مباشرة مجاناً على UEFA.tv في جميع المناطق. ليست كل المباريات متاحة؛ افحص التقويم المباشر وتأكد من توفر اللقاء في منطقتك. قد يتطلب التسجيل المجاني بحساب MyUEFA.",
+      "officialRightsUrl": "https://www.uefa.com/news-media/news/0253-0d0486752771-231f0dccf347-1000--where-to-watch-the-uefa-youth-league/",
+      "watchUrl": "https://www.uefa.tv/",
+      "scheduleUrl": "https://www.uefa.tv/schedule",
+      "scheduleLabel": "تقويم UEFA.tv للمباريات المباشرة المتاحة",
+      "id": "uefa-youth-de",
+      "territory": "ألمانيا",
+      "territoryCode": "DE"
+    },
+    {
+      "competition": "دوري الشباب الأوروبي UEFA Youth League",
+      "competitionKey": "uefa.youth",
+      "broadcasters": [
+        "UEFA.tv"
+      ],
+      "rights": "مباريات مختارة مباشرة مجاناً",
+      "freeStatus": "free-selected",
+      "accessNote": "تؤكد UEFA أن مباريات مختارة من دوري الشباب تُبث مباشرة مجاناً على UEFA.tv في جميع المناطق. ليست كل المباريات متاحة؛ افحص التقويم المباشر وتأكد من توفر اللقاء في منطقتك. قد يتطلب التسجيل المجاني بحساب MyUEFA.",
+      "officialRightsUrl": "https://www.uefa.com/news-media/news/0253-0d0486752771-231f0dccf347-1000--where-to-watch-the-uefa-youth-league/",
+      "watchUrl": "https://www.uefa.tv/",
+      "scheduleUrl": "https://www.uefa.tv/schedule",
+      "scheduleLabel": "تقويم UEFA.tv للمباريات المباشرة المتاحة",
+      "id": "uefa-youth-mena",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA"
+    },
+    {
+      "competition": "دوري الشباب الأوروبي UEFA Youth League",
+      "competitionKey": "uefa.youth",
+      "broadcasters": [
+        "UEFA.tv"
+      ],
+      "rights": "مباريات مختارة مباشرة مجاناً",
+      "freeStatus": "free-selected",
+      "accessNote": "تؤكد UEFA أن مباريات مختارة من دوري الشباب تُبث مباشرة مجاناً على UEFA.tv في جميع المناطق. ليست كل المباريات متاحة؛ افحص التقويم المباشر وتأكد من توفر اللقاء في منطقتك. قد يتطلب التسجيل المجاني بحساب MyUEFA.",
+      "officialRightsUrl": "https://www.uefa.com/news-media/news/0253-0d0486752771-231f0dccf347-1000--where-to-watch-the-uefa-youth-league/",
+      "watchUrl": "https://www.uefa.tv/",
+      "scheduleUrl": "https://www.uefa.tv/schedule",
+      "scheduleLabel": "تقويم UEFA.tv للمباريات المباشرة المتاحة",
+      "id": "uefa-youth-world",
+      "territory": "بقية دول العالم",
+      "territoryCode": "INTL"
     }
   ]
 }
