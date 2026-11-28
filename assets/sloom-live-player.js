@@ -69,6 +69,7 @@
         if(!country.value||!competition.value){const p=document.createElement('p');p.textContent='اختر البلد أو المنطقة ثم البطولة لعرض الناقلين الرسميين.';results.appendChild(p);return;}
         const matches=entries.filter(x=>x.territory===country.value&&x.competition===competition.value);
         if(!matches.length){const p=document.createElement('p');p.textContent='لا تتوفر لدينا بيانات موثقة لهذه المنطقة والبطولة حتى الآن.';results.appendChild(p);return;}
+        const scope=document.createElement('p');scope.className='sloom-live-page__directory-scope';scope.textContent='الجهات التالية ناقلو حقوق البطولة في المنطقة المختارة. ظهور اسم الناقل لا يؤكد أن هذه المباراة تحديداً تُعرض الآن أو مجاناً؛ تحقق من جدول الناقل قبل المشاهدة.';results.appendChild(scope);
         matches.forEach(entry=>{
           const card=document.createElement('article');card.className='sloom-live-page__directory-card';
           const title=document.createElement('b');title.textContent=(entry.broadcasters||[]).join('، ');card.appendChild(title);
@@ -91,6 +92,7 @@
         const territoryOption=[...country.options].find(option=>entries.some(x=>x.territory===option.value&&x.territoryCode===preferredTerritory));
         if(territoryOption)country.value=territoryOption.value;
       }
+      const territoryHint=document.createElement('small');territoryHint.className='sloom-live-page__territory-hint';territoryHint.textContent=country.value?'تم اقتراح المنطقة اعتماداً على المنطقة الزمنية للجهاز؛ غيّرها يدوياً إذا كنت تشاهد من بلد آخر.':'اختر بلد المشاهدة يدوياً لعرض الناقلين المناسبين.';country.parentElement.appendChild(territoryHint);
       fillCompetitions();
       const rawCompetitionKey=text(info?.leagueKey||'');
       const matchCompetitionKey=rawCompetitionKey.startsWith('soccer/')?rawCompetitionKey.slice(7):rawCompetitionKey;
