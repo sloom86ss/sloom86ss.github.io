@@ -69,7 +69,7 @@
         if(!country.value||!competition.value){const p=document.createElement('p');p.textContent='اختر البلد أو المنطقة ثم البطولة لعرض الناقلين الرسميين.';results.appendChild(p);return;}
         const matches=entries.filter(x=>x.territory===country.value&&x.competition===competition.value);
         if(!matches.length){const p=document.createElement('p');p.textContent='لا تتوفر لدينا بيانات موثقة لهذه المنطقة والبطولة حتى الآن.';results.appendChild(p);return;}
-        const scope=document.createElement('p');scope.className='sloom-live-page__directory-scope';scope.textContent='الجهات التالية ناقلو حقوق البطولة في المنطقة المختارة. ظهور اسم الناقل لا يؤكد أن هذه المباراة تحديداً تُعرض الآن أو مجاناً؛ تحقق من جدول الناقل قبل المشاهدة.';results.appendChild(scope);
+        const scope=document.createElement('p');scope.className='sloom-live-page__directory-scope';const match=info?.match||{},home=text(match.home?.name||'الفريق الأول'),away=text(match.away?.name||'الفريق الثاني'),kickoff=match.date||match.time;let when='';if(kickoff){const parsed=new Date(kickoff);if(!Number.isNaN(parsed.getTime()))when=' — الموعد: '+new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(parsed)+' بتوقيت عُمان';}scope.textContent='المباراة المحددة: '+home+' × '+away+when+'. الجهات التالية ناقلو حقوق البطولة في المنطقة المختارة؛ ظهور اسم الناقل لا يؤكد أن هذه المباراة تُعرض الآن أو مجاناً، لذا تحقق من جدول المباراة الرسمي.';results.appendChild(scope);
         matches.forEach(entry=>{
           const card=document.createElement('article');card.className='sloom-live-page__directory-card';
           const title=document.createElement('b');title.textContent=(entry.broadcasters||[]).join('، ');card.appendChild(title);
@@ -77,6 +77,7 @@
           const status=document.createElement('small');status.textContent=entry.freeStatus==='free-highlights'?'مجاني للملخصات فقط — ليس بثاً مباشراً':entry.freeStatus==='free-all'?'جميع مباريات البطولة مجانية رسمياً داخل هذه المنطقة؛ قد تُقيّد المشاهدة خارجها':entry.freeStatus==='free-selected'?'توجد مباريات مختارة مجانية فقط؛ ليست كل مباريات البطولة مجانية':'حالة المجانية غير مؤكدة — تحقق من الناقل';card.appendChild(status);
           if(entry.season){const season=document.createElement('small');season.textContent='فترة الحقوق: '+entry.season;card.appendChild(season);}
           const note=document.createElement('p');note.textContent=entry.accessNote||'';card.appendChild(note);
+          const scheduleUrl=safeHttps(entry.scheduleUrl);if(scheduleUrl){const schedule=document.createElement('a');schedule.href=scheduleUrl;schedule.target='_blank';schedule.rel='noopener noreferrer';schedule.textContent='تحقق من القناة الناقلة لهذه المواجهة في الجدول الرسمي ↗';card.appendChild(schedule);}
           const watchUrl=safeHttps(entry.watchUrl);
           if(watchUrl){const link=document.createElement('a');link.href=watchUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='انتقل إلى منصة الناقل ↗';card.appendChild(link);}
           const guideUrl=safeHttps(entry.watchGuideUrl);
