@@ -1,5 +1,5 @@
 .sloom-live-page[hidden]{display:none!important}
-.sloom-live-page{position:fixed;inset:0;z-index:2147483645;overflow:auto;background:#07040d;color:#faf6ff;font-family:Cairo,Arial,sans-serif;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(env(safe-area-inset-bottom,0px) + 18px)}
+.sloom-live-page{position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#07040d;color:#faf6ff;font-family:Cairo,Arial,sans-serif;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(env(safe-area-inset-bottom,0px) + 18px)}
 .sloom-live-page__inner{width:min(920px,100%);margin:0 auto}
 .sloom-live-page__header{display:flex;align-items:center;gap:12px;padding:8px 0 15px;border-bottom:1px solid #45265f}
 .sloom-live-page__header>div{display:grid;gap:2px;flex:1}.sloom-live-page__header small{font-size:10px;color:#bda8d0}
