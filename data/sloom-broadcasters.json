@@ -556,6 +556,54 @@
       "watchUrl": "https://www.ardmediathek.de/",
       "officialRightsUrl": "https://www.dfb.de/news/waldhof-mannheim-und-fortuna-duesseldorf-eroeffnen-saison-in-der-3-liga",
       "season": "2026/27"
+    },
+    {
+      "id": "seriea-de-dazn-free",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "DAZN Free"
+      ],
+      "rights": "مباريات مباشرة مختارة أسبوعياً ضمن العرض المجاني لـDAZN؛ توفرها حسب جدول DAZN",
+      "freeStatus": "free-selected",
+      "accessNote": "يوفر DAZN في ألمانيا مباريات مباشرة مختارة أسبوعياً من هذه البطولة ضمن العرض المجاني، دون اشتراك مدفوع. يتطلب الحساب المجاني في بعض الحالات. ليست كل مباريات البطولة مجانية؛ تحقق من علامة المحتوى المجاني في جدول DAZN.",
+      "watchUrl": "https://www.dazn.com/de-DE/home",
+      "officialRightsUrl": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot",
+      "season": "2026/27"
+    },
+    {
+      "id": "ligue1-de-dazn-free",
+      "competition": "الدوري الفرنسي",
+      "competitionKey": "fra.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "DAZN Free"
+      ],
+      "rights": "مباريات مباشرة مختارة أسبوعياً ضمن العرض المجاني لـDAZN؛ توفرها حسب جدول DAZN",
+      "freeStatus": "free-selected",
+      "accessNote": "يوفر DAZN في ألمانيا مباريات مباشرة مختارة أسبوعياً من هذه البطولة ضمن العرض المجاني، دون اشتراك مدفوع. يتطلب الحساب المجاني في بعض الحالات. ليست كل مباريات البطولة مجانية؛ تحقق من علامة المحتوى المجاني في جدول DAZN.",
+      "watchUrl": "https://www.dazn.com/de-DE/home",
+      "officialRightsUrl": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot",
+      "season": "2026/27"
+    },
+    {
+      "id": "spl-de-dazn-free",
+      "competition": "الدوري السعودي",
+      "competitionKey": "ksa.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "DAZN Free"
+      ],
+      "rights": "مباريات مباشرة مختارة أسبوعياً ضمن العرض المجاني لـDAZN؛ توفرها حسب جدول DAZN",
+      "freeStatus": "free-selected",
+      "accessNote": "يوفر DAZN في ألمانيا مباريات مباشرة مختارة أسبوعياً من هذه البطولة ضمن العرض المجاني، دون اشتراك مدفوع. يتطلب الحساب المجاني في بعض الحالات. ليست كل مباريات البطولة مجانية؛ تحقق من علامة المحتوى المجاني في جدول DAZN.",
+      "watchUrl": "https://www.dazn.com/de-DE/home",
+      "officialRightsUrl": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot",
+      "season": "2026/27"
     }
   ]
 }
