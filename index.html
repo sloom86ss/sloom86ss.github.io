@@ -2429,7 +2429,7 @@ async function refreshLiveScores(){
  const dateKeys=[omanDay(-1),omanDay(0),omanDay(1)];
  const targets=Object.entries(sportsData).filter(([key,league])=>isSloomAllowedLeague(key)&&(league.matches||[]).some(game=>{
   const start=Date.parse(game.date||game.time||'');
-  return Number.isFinite(start)&&start>=now-12*60*60*1000&&start<=now+24*60*60*1000&&game.status!=='cancelled';
+  return Number.isFinite(start)&&start>=now-36*60*60*1000&&start<=now+24*60*60*1000&&game.status!=='cancelled';
  }));
  if(!targets.length)return;
  const previous=JSON.parse(JSON.stringify(sportsData));
@@ -2504,7 +2504,8 @@ async function refreshLiveScores(){
 }
 
 document.getElementById('year').textContent=new Date().getFullYear();load();setInterval(load,300000);
-setInterval(()=>refreshLiveScores().catch(e=>console.warn('[SLOOM365 live scores]',e)),15000);
+// Refresh live scores and recent completed results every 15 seconds.
+setInterval(()=>{if(!document.hidden)refreshLiveScores().catch(e=>console.warn('[SLOOM365 live scores]',e));},15000);
 setInterval(updateSloomMinuteDisplays,1000);
 
 function clockAngles(date,zone){
