@@ -4,6 +4,7 @@
 (function(){
   'use strict';
   const CONFIG_URL='./data/sloom-live-sources.json';
+  const BROADCASTERS_URL='./data/sloom-broadcasters.json';
   let configPromise=null,overlay=null,activeFrame=null;
   const text=(value)=>String(value??'');
   const safeHttps=(value)=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:null;}catch(_){return null;}};
@@ -16,7 +17,7 @@
     if(overlay)return overlay;
     overlay=document.createElement('section');overlay.id='sloomLiveMatchPage';overlay.className='sloom-live-page';overlay.hidden=true;
     overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','مشاهدة المباراة مباشرة');
-    overlay.innerHTML='<div class="sloom-live-page__inner" dir="rtl"><header class="sloom-live-page__header"><button type="button" class="sloom-live-page__back">← العودة</button><div><b>سلوم كورة 365</b><small>مشاهدة المباراة</small></div><span class="sloom-live-page__live">● مباشر</span></header><div class="sloom-live-page__teams"><div class="sloom-live-page__team sloom-live-page__home"><span class="team-logo"></span><b class="team-name">الفريق الأول</b></div><div class="sloom-live-page__score">— : —</div><div class="sloom-live-page__team sloom-live-page__away"><span class="team-logo"></span><b class="team-name">الفريق الثاني</b></div></div><div class="sloom-live-page__competition"></div><div class="sloom-live-page__broadcast" hidden></div><div class="sloom-live-page__player" aria-live="polite"><div class="sloom-live-page__empty"><b>مصادر المشاهدة</b><span>جارٍ تحميل المصادر…</span></div></div><div class="sloom-live-page__servers"><h3>خيارات المشاهدة المتاحة</h3><div class="sloom-live-page__server-list"></div></div><p class="sloom-live-page__notice">تظهر هنا فقط مصادر البث التي تم التحقق من حقوقها. قد يفتح الناقل الرسمي خارج الموقع إذا لم يسمح بالتضمين.</p><button type="button" class="sloom-live-page__highlights">العودة إلى شاشة الملخصات</button></div>';
+    overlay.innerHTML='<div class="sloom-live-page__inner" dir="rtl"><header class="sloom-live-page__header"><button type="button" class="sloom-live-page__back">← العودة</button><div><b>سلوم كورة 365</b><small>مشاهدة المباراة</small></div><span class="sloom-live-page__live">● مباشر</span></header><div class="sloom-live-page__teams"><div class="sloom-live-page__team sloom-live-page__home"><span class="team-logo"></span><b class="team-name">الفريق الأول</b></div><div class="sloom-live-page__score">— : —</div><div class="sloom-live-page__team sloom-live-page__away"><span class="team-logo"></span><b class="team-name">الفريق الثاني</b></div></div><div class="sloom-live-page__competition"></div><div class="sloom-live-page__broadcast" hidden></div><section class="sloom-live-page__directory"><h3>دليل الناقلين الرسميين حسب البلد والبطولة</h3><div class="sloom-live-page__directory-filters"><label>بلد المشاهدة<select class="sloom-live-page__country"><option value="">اختر البلد أو المنطقة</option></select></label><label>البطولة<select class="sloom-live-page__competition"><option value="">اختر البطولة</option></select></label></div><div class="sloom-live-page__directory-results"><p>اختر البلد والبطولة لعرض الناقلين الرسميين.</p></div></section><div class="sloom-live-page__player" aria-live="polite"><div class="sloom-live-page__empty"><b>مصادر المشاهدة</b><span>جارٍ تحميل المصادر…</span></div></div><div class="sloom-live-page__servers"><h3>خيارات المشاهدة المتاحة</h3><div class="sloom-live-page__server-list"></div></div><p class="sloom-live-page__notice">تظهر هنا فقط مصادر البث التي تم التحقق من حقوقها. قد يفتح الناقل الرسمي خارج الموقع إذا لم يسمح بالتضمين.</p><button type="button" class="sloom-live-page__highlights">العودة إلى شاشة الملخصات</button></div>';
     document.body.appendChild(overlay);
     overlay.querySelector('.sloom-live-page__back').addEventListener('click',closePage);
     overlay.querySelector('.sloom-live-page__highlights').addEventListener('click',closePage);
@@ -27,6 +28,40 @@
     const logo=safeHttps(team?.logo),box=node.querySelector('.team-logo');box.replaceChildren();
     if(logo){const img=document.createElement('img');img.src=logo;img.alt='';img.loading='lazy';img.onerror=()=>img.remove();box.appendChild(img);}
     node.querySelector('.team-name').textContent=text(team?.name||'الفريق');
+  }
+  async function renderBroadcasterGuide(root){
+    const country=root.querySelector('.sloom-live-page__country');
+    const competition=root.querySelector('.sloom-live-page__competition');
+    const results=root.querySelector('.sloom-live-page__directory-results');
+    country.innerHTML='<option value="">اختر البلد أو المنطقة</option>';
+    competition.innerHTML='<option value="">اختر البطولة</option>';
+    results.textContent='جارٍ تحميل دليل الناقلين الرسميين…';
+    try{
+      const response=await fetch(BROADCASTERS_URL,{cache:'no-store'});
+      if(!response.ok)throw new Error('directory unavailable');
+      const data=await response.json(),entries=Array.isArray(data.entries)?data.entries:[];
+      const unique=(field)=>[...new Map(entries.map(x=>[x[field],x[field]])).keys()].filter(Boolean).sort((a,b)=>a.localeCompare(b,'ar'));
+      unique('territory').forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;country.appendChild(option);});
+      unique('competition').forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;competition.appendChild(option);});
+      const draw=()=>{
+        results.replaceChildren();
+        if(!country.value||!competition.value){const p=document.createElement('p');p.textContent='اختر البلد والبطولة لعرض الناقلين الرسميين.';results.appendChild(p);return;}
+        const matches=entries.filter(x=>x.territory===country.value&&x.competition===competition.value);
+        if(!matches.length){const p=document.createElement('p');p.textContent='لا تتوفر لدينا بيانات موثقة لهذه المنطقة والبطولة حتى الآن.';results.appendChild(p);return;}
+        matches.forEach(entry=>{
+          const card=document.createElement('article');card.className='sloom-live-page__directory-card';
+          const title=document.createElement('b');title.textContent=(entry.broadcasters||[]).join('، ');card.appendChild(title);
+          const rights=document.createElement('span');rights.textContent=entry.rights==='ملخصات فقط'?'ملخصات فقط — ليس بثاً مباشراً':'حقوق مباريات مباشرة';card.appendChild(rights);
+          const status=document.createElement('small');status.textContent=entry.freeStatus==='free-highlights'?'مجاني للملخصات فقط':'حالة المجانية: غير مؤكدة — تحقق من الناقل';card.appendChild(status);
+          const note=document.createElement('p');note.textContent=entry.accessNote||'';card.appendChild(note);
+          const url=safeHttps(entry.officialRightsUrl);
+          if(url){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='عرض مصدر الحقوق الرسمي ↗';card.appendChild(link);}
+          results.appendChild(card);
+        });
+      };
+      country.onchange=draw;competition.onchange=draw;
+      if(data.lastVerified){const stamp=document.createElement('small');stamp.className='sloom-live-page__directory-date';stamp.textContent='آخر مراجعة للدليل: '+data.lastVerified;results.appendChild(stamp);}
+    }catch(_){results.textContent='تعذر تحميل دليل الناقلين حالياً. حاول لاحقاً.';}
   }
   function stopPlayer(){
     if(activeFrame){activeFrame.src='about:blank';activeFrame.remove();activeFrame=null;}
@@ -64,6 +99,7 @@
     broadcast.hidden=!broadcastName;
     broadcast.textContent=broadcastName?'القنوات المذكورة في بيانات المباراة: '+broadcastName+' — قد تختلف حسب بلد المشاهد ولا تعني توفر بث مجاني.':'';
     root.hidden=false;document.body.classList.add('sloom-live-page-open');document.body.style.overflow='hidden';
+    renderBroadcasterGuide(root);
     const list=root.querySelector('.sloom-live-page__server-list');list.replaceChildren();
     root.querySelector('.sloom-live-page__player').innerHTML='<div class="sloom-live-page__empty"><b>جارٍ فحص المصادر</b><span>نعرض فقط روابط الناقلين المصرح بها.</span></div>';
     const config=await loadConfig();if(root.hidden)return;
