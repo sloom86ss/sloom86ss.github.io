@@ -42,10 +42,17 @@
       const data=await response.json(),entries=Array.isArray(data.entries)?data.entries:[];
       const unique=(field)=>[...new Map(entries.map(x=>[x[field],x[field]])).keys()].filter(Boolean).sort((a,b)=>a.localeCompare(b,'ar'));
       unique('territory').forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;country.appendChild(option);});
-      unique('competition').forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;competition.appendChild(option);});
+      const fillCompetitions=()=>{
+        const selected=competition.value;
+        competition.replaceChildren();
+        const first=document.createElement('option');first.value='';first.textContent='اختر البطولة';competition.appendChild(first);
+        const available=unique('competition').filter(name=>entries.some(x=>x.territory===country.value&&x.competition===name));
+        available.forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;competition.appendChild(option);});
+        if(available.includes(selected))competition.value=selected;
+      };
       const draw=()=>{
         results.replaceChildren();
-        if(!country.value||!competition.value){const p=document.createElement('p');p.textContent='اختر البلد والبطولة لعرض الناقلين الرسميين.';results.appendChild(p);return;}
+        if(!country.value||!competition.value){const p=document.createElement('p');p.textContent='اختر البلد أو المنطقة ثم البطولة لعرض الناقلين الرسميين.';results.appendChild(p);return;}
         const matches=entries.filter(x=>x.territory===country.value&&x.competition===competition.value);
         if(!matches.length){const p=document.createElement('p');p.textContent='لا تتوفر لدينا بيانات موثقة لهذه المنطقة والبطولة حتى الآن.';results.appendChild(p);return;}
         matches.forEach(entry=>{
@@ -55,12 +62,17 @@
           const status=document.createElement('small');status.textContent=entry.freeStatus==='free-highlights'?'مجاني للملخصات فقط — ليس بثاً مباشراً':entry.freeStatus==='free-all'?'جميع مباريات البطولة مجانية رسمياً داخل هذه المنطقة؛ قد تُقيّد المشاهدة خارجها':entry.freeStatus==='free-selected'?'توجد مباريات مختارة مجانية فقط؛ ليست كل مباريات البطولة مجانية':'حالة المجانية غير مؤكدة — تحقق من الناقل';card.appendChild(status);
           if(entry.season){const season=document.createElement('small');season.textContent='فترة الحقوق: '+entry.season;card.appendChild(season);}
           const note=document.createElement('p');note.textContent=entry.accessNote||'';card.appendChild(note);
+          const watchUrl=safeHttps(entry.watchUrl);
+          if(watchUrl){const link=document.createElement('a');link.href=watchUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='انتقل إلى منصة الناقل ↗';card.appendChild(link);}
+          const guideUrl=safeHttps(entry.watchGuideUrl);
+          if(guideUrl){const guide=document.createElement('a');guide.href=guideUrl;guide.target='_blank';guide.rel='noopener noreferrer';guide.textContent='طريقة مشاهدة المباراة ونطاق التغطية ↗';card.appendChild(guide);}
           const url=safeHttps(entry.officialRightsUrl);
-          if(url){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='عرض مصدر الحقوق الرسمي ↗';card.appendChild(link);}
+          if(url){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='مصدر تأكيد الحقوق ↗';card.appendChild(link);}
           results.appendChild(card);
         });
       };
-      country.onchange=draw;competition.onchange=draw;
+      country.onchange=()=>{fillCompetitions();draw();};competition.onchange=draw;
+      fillCompetitions();
       const stamp=root.querySelector('.sloom-live-page__directory-date');if(stamp)stamp.textContent=data.lastVerified?'آخر مراجعة للدليل: '+data.lastVerified:'';
     }catch(_){results.textContent='تعذر تحميل دليل الناقلين حالياً. حاول لاحقاً.';}
   }
