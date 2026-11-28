@@ -365,11 +365,21 @@
       ],
       "rights": "البث المباشر للدوري السعودي في المنطقة",
       "freeStatus": "free-selected",
-      "accessNote": "البث المباشر متاح مجاناً بجودة SD عبر التطبيق والقنوات الفضائية داخل نطاق حقوق ثمانية في الدول العربية فقط. الباقات المدفوعة تضيف جودة أعلى ومزايا أخرى. خارج هذا النطاق لا يعمل البث الرياضي حتى مع الاشتراك. قنوات ثمانية الفضائية مجانية عبر عربسات بدر 8 في دول تغطية القمر.",
+      "accessNote": "تتيح ثمانية خطة مجانية لمشاهدة مباريات كرة القدم المتاحة، مع جودة تصل إلى 720p وفق صفحة المساعدة الرسمية؛ وتتوفر قنواتها الفضائية الثلاث مجاناً دون تشفير عبر عربسات بدر 8. بث التطبيق الرياضي مقيد جغرافياً بالدول العربية، وتوفر مباراة بعينها يجب تأكيده من جدول ثمانية.",
       "officialRightsUrl": "https://www.spl.com.sa/en",
       "season": "2026/27",
       "watchUrl": "https://thmanyah.com/",
-      "watchGuideUrl": "https://ask.thmanyah.com/%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D9%81%D9%8A-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%AB%D9%85%D8%A7%D9%86%D9%8A%D8%A9"
+      "watchGuideUrl": "https://ask.thmanyah.com/en/thmanyah-packages-and-subscription-method",
+      "scheduleLinks": [
+        {
+          "label": "تفاصيل الخطة المجانية لمشاهدة مباريات كرة القدم عبر تطبيق ثمانية",
+          "url": "https://ask.thmanyah.com/en/thmanyah-packages-and-subscription-method"
+        },
+        {
+          "label": "القنوات الفضائية المجانية ثمانية وتغطية عربسات بدر 8",
+          "url": "https://ask.thmanyah.com/en/what-are-the-thamanyah-satellite-channels"
+        }
+      ]
     },
     {
       "id": "spl-global-selected",
