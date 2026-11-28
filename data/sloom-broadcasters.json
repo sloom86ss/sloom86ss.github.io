@@ -2504,6 +2504,128 @@
           "url": "https://www.mlssoccer.com/schedule/"
         }
       ]
+    },
+    {
+      "id": "argentina-primera-lpf",
+      "competition": "الدوري الأرجنتيني الممتاز",
+      "competitionKey": "arg.1",
+      "territory": "الأرجنتين",
+      "territoryCode": "AR",
+      "broadcasters": [
+        "LPF PLAY",
+        "TNT Sports",
+        "ESPN Premium"
+      ],
+      "rights": "جميع المباريات عبر LPF PLAY؛ ومباريات مختارة عبر TNT Sports وESPN",
+      "freeStatus": "unknown",
+      "accessNote": "تذكر رابطة الدوري أن جميع مباريات البطولة متاحة عبر LPF PLAY، مع 4 إلى 6 مباريات في كل جولة على TNT Sports و/أو ESPN. خطة LPF PLAY المجانية لا تعني أن كل المباريات المباشرة مجانية؛ راجع الخطة وجدول المباراة.",
+      "officialRightsUrl": "https://www.ligaprofesional.ar/?p=78247",
+      "season": "2026",
+      "scheduleUrl": "https://www.ligaprofesional.ar/",
+      "scheduleLabel": "رابطة الدوري الأرجنتيني — الجدول والإعلانات الرسمية",
+      "watchLinks": [
+        {
+          "label": "LPF PLAY — منصة الاتحاد الأرجنتيني",
+          "url": "https://www.lpfplay.com/"
+        },
+        {
+          "label": "TNT Sports Argentina",
+          "url": "https://www.tntsports.com.ar/"
+        },
+        {
+          "label": "ESPN Argentina",
+          "url": "https://www.espn.com.ar/"
+        }
+      ]
+    },
+    {
+      "id": "brasileirao-serie-a-br-2026",
+      "competition": "الدوري البرازيلي الدرجة الأولى",
+      "competitionKey": "bra.1",
+      "territory": "البرازيل",
+      "territoryCode": "BR",
+      "broadcasters": [
+        "TV Globo",
+        "Record",
+        "SporTV",
+        "Amazon",
+        "CazéTV",
+        "GE TV",
+        "Premiere"
+      ],
+      "rights": "مباريات مباشرة موزعة بين القنوات والمنصات؛ التوزيع يختلف حسب المباراة",
+      "freeStatus": "free-selected",
+      "accessNote": "أعلنت CBF قائمة شركاء بث موسم 2026، وتشمل قنوات مفتوحة ومنصات رقمية وخدمات مدفوعة. بعض المباريات المختارة متاحة مجاناً عبر القنوات المفتوحة أو القنوات الرقمية المجانية؛ تحقق من جدول كل مباراة ولا تفترض أن كل الجولات مجانية.",
+      "officialRightsUrl": "https://www.cbf.com.br/futebol-brasileiro/noticias/undefined/abc-fc-x-csa/cbf-fecha-parceria-de-transmissao-com-o-uol",
+      "season": "2026",
+      "scheduleUrl": "https://www.cbf.com.br/futebol-brasileiro/competicoes/campeonato-brasileiro-serie-a",
+      "scheduleLabel": "CBF — جدول ومباريات الدوري البرازيلي الرسمي",
+      "watchLinks": [
+        {
+          "label": "CBF — الاتحاد البرازيلي",
+          "url": "https://www.cbf.com.br/"
+        },
+        {
+          "label": "GE TV",
+          "url": "https://ge.globo.com/"
+        },
+        {
+          "label": "CazéTV",
+          "url": "https://www.youtube.com/@CazeTV"
+        }
+      ]
+    },
+    {
+      "id": "liga-mx-us-televisa-2026",
+      "competition": "الدوري المكسيكي Liga MX",
+      "competitionKey": "mex.1",
+      "territory": "الولايات المتحدة",
+      "territoryCode": "US",
+      "broadcasters": [
+        "TelevisaUnivision",
+        "TUDN",
+        "ViX"
+      ],
+      "rights": "مباريات مختارة لأندية Liga MX عبر منصات TelevisaUnivision",
+      "freeStatus": "unknown",
+      "accessNote": "أعلنت TelevisaUnivision تغطية مباريات أندية مختارة من Liga MX وLiga MX Femenil عبر منصاتها في موسم 2026/27. هذا ليس دليلاً على امتلاكها جميع مباريات الدوري؛ تحقق من النادي والمباراة والمنصة قبل العرض.",
+      "officialRightsUrl": "https://corporate.televisaunivision.com/press/2026/05/12/televisaunivision-announces-expansive-sports-portfolio-for-2026-27/",
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "TUDN",
+          "url": "https://www.tudn.com/"
+        },
+        {
+          "label": "ViX",
+          "url": "https://vix.com/"
+        }
+      ]
+    },
+    {
+      "id": "pl-gr",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "اليونان",
+      "territoryCode": "GR",
+      "broadcasters": [
+        "Nova"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الحقوق الرسمية للدوري الإنجليزي لمواسم 2025/26–2027/28 تذكر IMG مع إعادة الترخيص إلى Nova في اليونان. تحقق من جدول Nova للمباراة المحددة؛ لا توجد هنا إفادة بأن البث مجاني.",
+      "officialRightsUrl": "https://www.premierleague.com/es/news/3703577/premier-league-broadcast-deals-for-2025-2028/",
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "Nova Greece",
+          "url": "https://www.nova.gr/"
+        },
+        {
+          "label": "Premier League — حقوق البث الرسمية",
+          "url": "https://www.premierleague.com/es/news/3703577/premier-league-broadcast-deals-for-2025-2028/"
+        }
+      ]
     }
   ],
   "matchOverrides": [
