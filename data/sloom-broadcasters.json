@@ -991,6 +991,306 @@
           "url": "https://www.uefa.tv/"
         }
       ]
+    },
+    {
+      "id": "pl-ng-sportytv",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "نيجيريا",
+      "territoryCode": "NG",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+    },
+    {
+      "id": "seriea-ng-sportytv",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "نيجيريا",
+      "territoryCode": "NG",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+    },
+    {
+      "id": "bundesliga-ng-sportytv",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "نيجيريا",
+      "territoryCode": "NG",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+    },
+    {
+      "id": "pl-gh-sportytv",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "غانا",
+      "territoryCode": "GH",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+    },
+    {
+      "id": "seriea-gh-sportytv",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "غانا",
+      "territoryCode": "GH",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+    },
+    {
+      "id": "bundesliga-gh-sportytv",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "غانا",
+      "territoryCode": "GH",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+    },
+    {
+      "id": "pl-za-sportytv",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "جنوب أفريقيا",
+      "territoryCode": "ZA",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+    },
+    {
+      "id": "seriea-za-sportytv",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "جنوب أفريقيا",
+      "territoryCode": "ZA",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+    },
+    {
+      "id": "bundesliga-za-sportytv",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "جنوب أفريقيا",
+      "territoryCode": "ZA",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+    },
+    {
+      "id": "pl-ke-sportytv",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "كينيا",
+      "territoryCode": "KE",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+    },
+    {
+      "id": "seriea-ke-sportytv",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "كينيا",
+      "territoryCode": "KE",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+    },
+    {
+      "id": "bundesliga-ke-sportytv",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "كينيا",
+      "territoryCode": "KE",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
     }
   ],
   "matchOverrides": [
