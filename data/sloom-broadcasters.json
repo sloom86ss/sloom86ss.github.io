@@ -489,6 +489,22 @@
       "watchUrl": "https://www.youtube.com/@CazeTV",
       "officialRightsUrl": "https://blog.youtube/intl/pt-br/news-and-events/brasileirao-youtube-cazetv-2025/",
       "season": "2025–2027"
+    },
+    {
+      "id": "laliga-de-free-dazn",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "DAZN Free"
+      ],
+      "rights": "مباراة قمة مختارة واحدة أسبوعياً؛ بقية مباريات الدوري تتطلب باقة مدفوعة",
+      "freeStatus": "free-selected",
+      "accessNote": "يتيح DAZN مباراة مختارة واحدة من LALIGA مجاناً أسبوعياً دون اشتراك مدفوع، مع حساب DAZN مجاني. تحقق من المباراة المحددة في جدول DAZN؛ لا يشمل ذلك جميع مباريات الدوري.",
+      "watchUrl": "https://www.dazn.com/de-DE/home",
+      "officialRightsUrl": "https://dazngroup.com/press-room/laliga-live-auf-dazn-liga-der-weltmeister-startet-ab-15-august/",
+      "season": "2026/27"
     }
   ]
 }
