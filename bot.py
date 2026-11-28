@@ -460,6 +460,11 @@ def fetch_feed(item):
                 "period": (comp.get("status") or {}).get("period"),
                 "clock": (comp.get("status") or {}).get("displayClock", "")
             })
+        # A date-filter fallback that returns an empty scoreboard is not proof
+        # of fresh data; preserve the last verified fixtures and expose the feed as stale.
+        if date_fallback_used and not result["matches"] and successful_days:
+            successful_days = 0
+            errors.append("scoreboard fallback returned no usable fixtures; keeping the last verified feed")
         result["scoreboard_days_succeeded"] = successful_days
         result["scoreboard_days_expected"] = len(day_offsets)
         result["partial"] = successful_days < len(day_offsets)
