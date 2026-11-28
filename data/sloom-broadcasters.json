@@ -533,11 +533,11 @@
         "RTL",
         "NITRO"
       ],
-      "rights": "مباراة القمة مساء السبت مجاناً في كل جولة؛ 33 مباراة في الموسم حتى 2028/29",
+      "rights": "المباراة الرئيسية مساء السبت في كل جولة؛ 33 مباراة في الموسم حتى 2028/29",
       "freeStatus": "free-selected",
-      "accessNote": "ينقل RTL أو NITRO مباراة السبت المسائية المختارة من دوري الدرجة الثانية مباشرة ومجاناً في ألمانيا. لا يشمل ذلك جميع مباريات الجولة؛ تحقق من جدول RTL الرسمي لتحديد المباراة والقناة.",
+      "accessNote": "يبث RTL أو NITRO مباراة القمة مساء السبت مجاناً في ألمانيا. يعلن RTL جدول المباراة والقناة أسبوعياً؛ لا يشمل ذلك بقية مباريات الجولة.",
       "watchUrl": "https://www.rtl.de/",
-      "officialRightsUrl": "https://media.rtl.com/pressemappe/Sport-Information-Highlights-2026-27/",
+      "officialRightsUrl": "https://media.rtl.com/pressemappe/Fussball-Wettbewerbe-bei-RTL-Deutschland/",
       "season": "2026/27–2028/29"
     },
     {
@@ -577,22 +577,6 @@
       "id": "ligue1-de-dazn-free",
       "competition": "الدوري الفرنسي",
       "competitionKey": "fra.1",
-      "territory": "ألمانيا",
-      "territoryCode": "DE",
-      "broadcasters": [
-        "DAZN Free"
-      ],
-      "rights": "مباريات مباشرة مختارة أسبوعياً ضمن العرض المجاني لـDAZN؛ توفرها حسب جدول DAZN",
-      "freeStatus": "free-selected",
-      "accessNote": "يوفر DAZN في ألمانيا مباريات مباشرة مختارة أسبوعياً من هذه البطولة ضمن العرض المجاني، دون اشتراك مدفوع. يتطلب الحساب المجاني في بعض الحالات. ليست كل مباريات البطولة مجانية؛ تحقق من علامة المحتوى المجاني في جدول DAZN.",
-      "watchUrl": "https://www.dazn.com/de-DE/home",
-      "officialRightsUrl": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot",
-      "season": "2026/27"
-    },
-    {
-      "id": "spl-de-dazn-free",
-      "competition": "الدوري السعودي",
-      "competitionKey": "ksa.1",
       "territory": "ألمانيا",
       "territoryCode": "DE",
       "broadcasters": [
