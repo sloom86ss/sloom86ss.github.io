@@ -37,7 +37,7 @@
 
 .sloom-live-page__directory{margin:14px 0;padding:13px;border:1px solid #65458a;border-radius:13px;background:linear-gradient(145deg,#191024,#100a18)}
 .sloom-live-page__directory h3{margin:0 0 11px;color:#f5e7ff;font:800 13px Cairo,Arial,sans-serif}
-.sloom-live-page__directory-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sloom-live-page__competition-select{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid rgba(201,164,92,.35);border-radius:10px;background:#170f20;color:#fff;font:inherit;min-width:0}.sloom-live-page__competition-select option{background:#170f20;color:#fff}.sloom-live-page__directory-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .sloom-live-page__directory-filters label{display:grid;gap:5px;color:#d9c5eb;font:700 10px Cairo,Arial,sans-serif}
 .sloom-live-page__directory-filters select{width:100%;min-width:0;padding:10px;border:1px solid #72508f;border-radius:9px;background:#090610;color:#fff;font:700 11px Cairo,Arial,sans-serif}
 .sloom-live-page__directory-results{display:grid;gap:8px;margin-top:10px;color:#cbb9da;font:600 10px/1.8 Cairo,Arial,sans-serif}
