@@ -1916,7 +1916,7 @@ function renderStandings(){
  if(!count)root.innerHTML='<div class="empty">جداول الترتيب غير متاحة حالياً من مصدر البيانات.</div>';
 }
 
-// ScoreBat is the only player inside the dedicated video screen.
+// Legacy highlights renderer is intentionally disabled; the dedicated archive screen is hidden.
 function renderSloomAutoHighlights(){ return; }
 
 /* SLOOM KORA 365 — smart single-screen lineup mode */
@@ -2708,7 +2708,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
 
 
 <style id="sloom-video-clean-screen">
-/* ScoreBat archive hidden: keep its legacy container for compatibility, but remove it from the page layout. */
+/* Keep the legacy container hidden for compatibility; it is no longer part of the page layout. */
 #sloom-video-screen{display:none!important}
 #sloom-video-screen{display:block!important;width:100%!important;max-width:780px!important;margin:8px auto!important;padding:0!important;border:0!important;background:#000!important;box-shadow:none!important}
 #sloom-video-screen .sloom-summary-screen{width:100%!important;min-height:0!important;aspect-ratio:16/9!important;padding:0!important;margin:0!important;overflow:hidden!important;border:1px solid #332814!important;border-radius:12px!important;background:#000!important;display:block!important}
