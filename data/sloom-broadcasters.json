@@ -17,7 +17,13 @@
       "accessNote": "صفقة حقوق مباشرة لمواسم 2025/26–2027/28. لم يثبت أن المشاهدة مجانية؛ تحقق من الباقات والتوفر لدى الناقل.",
       "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters",
       "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
-      "scheduleLabel": "جدول Sky الرسمي لمواعيد مباريات الدوري الإنجليزي والقناة الناقلة"
+      "scheduleLabel": "جدول Sky الرسمي لمواعيد مباريات الدوري الإنجليزي والقناة الناقلة",
+      "watchLinks": [
+        {
+          "label": "Sky Deutschland — منصة المشاهدة",
+          "url": "https://www.sky.de/"
+        }
+      ]
     },
     {
       "id": "pl-mena",
@@ -32,7 +38,17 @@
       "rights": "مباريات مباشرة",
       "freeStatus": "unknown",
       "accessNote": "beIN صاحب الحقوق الحصرية في 24 دولة بالمنطقة حتى نهاية موسم 2027/28؛ خدمة TOD للبث للمشتركين. لم يثبت توفر مشاهدة مجانية للمباريات.",
-      "officialRightsUrl": "https://www.beinmediagroup.com/article/bein-media-group-extends-exclusive-broadcast-rights-of-the-premier-league-across-mena-until-2028/"
+      "officialRightsUrl": "https://www.beinmediagroup.com/article/bein-media-group-extends-exclusive-broadcast-rights-of-the-premier-league-across-mena-until-2028/",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS — المنصة الرسمية",
+          "url": "https://www.bein.com/"
+        },
+        {
+          "label": "TOD — البث الرقمي",
+          "url": "https://www.tod.tv/"
+        }
+      ]
     },
     {
       "id": "ucl-de",
@@ -56,6 +72,16 @@
         {
           "label": "جدول مباريات Prime Video المختارة في دوري الأبطال",
           "url": "https://www.aboutamazon.com/news/entertainment/champions-league-prime-video-how-to-watch-schedule"
+        }
+      ],
+      "watchLinks": [
+        {
+          "label": "DAZN Deutschland",
+          "url": "https://www.dazn.com/de-DE/home"
+        },
+        {
+          "label": "Prime Video Deutschland",
+          "url": "https://www.amazon.de/gp/video/storefront/"
         }
       ]
     },
@@ -87,7 +113,13 @@
       "rights": "مباريات مباشرة",
       "freeStatus": "unknown",
       "accessNote": "الناقل الرسمي للبطولة في منطقة الشرق الأوسط وشمال أفريقيا؛ تحقق من توفر المباراة والاشتراك في بلدك.",
-      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-final-tv-broadcast/"
+      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-final-tv-broadcast/",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS — المنصة الرسمية",
+          "url": "https://www.bein.com/"
+        }
+      ]
     },
     {
       "id": "bundesliga-de",
@@ -106,7 +138,21 @@
       "officialRightsUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
       "season": "2026/27",
       "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
-      "scheduleLabel": "جدول البوندسليغا الرسمي للقنوات الناقلة"
+      "scheduleLabel": "جدول البوندسليغا الرسمي للقنوات الناقلة",
+      "watchLinks": [
+        {
+          "label": "Sky Deutschland",
+          "url": "https://www.sky.de/"
+        },
+        {
+          "label": "DAZN Deutschland",
+          "url": "https://www.dazn.com/de-DE/home"
+        },
+        {
+          "label": "SAT.1 / Joyn — البث المجاني المختار",
+          "url": "https://www.joyn.de/"
+        }
+      ]
     },
     {
       "id": "seriea-de",
@@ -123,7 +169,13 @@
       "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlangert-serie-a-rechte-dach-bis-2029/",
       "season": "2026/27–2028/29",
       "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
-      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)"
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)",
+      "watchLinks": [
+        {
+          "label": "DAZN Deutschland",
+          "url": "https://www.dazn.com/de-DE/home"
+        }
+      ]
     },
     {
       "id": "laliga-de",
@@ -140,7 +192,13 @@
       "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlangert-mit-laliga-fur-die-saisons-2026-bis-2031-in-deutschland-osterreich-und-belgien-sowie-nun-auch-wieder-in-der-schweiz/",
       "season": "2026/27–2030/31",
       "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
-      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)"
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)",
+      "watchLinks": [
+        {
+          "label": "DAZN Deutschland",
+          "url": "https://www.dazn.com/de-DE/home"
+        }
+      ]
     },
     {
       "id": "europa-de",
@@ -167,6 +225,16 @@
         {
           "label": "صفحة RTL+ الرسمية لمباريات الدوري الأوروبي ومواعيدها",
           "url": "https://plus.rtl.de/uefa-europa-league-p_10491"
+        }
+      ],
+      "watchLinks": [
+        {
+          "label": "RTL+",
+          "url": "https://plus.rtl.de/"
+        },
+        {
+          "label": "Sky Deutschland",
+          "url": "https://www.sky.de/"
         }
       ]
     },
@@ -283,7 +351,13 @@
       "officialRightsUrl": "https://www.lfp.fr/article/la-ligue-1-mc-donald-s-accelere-son-developpement-international-avec-de-nouveaux-accords-de-diffusion-strategiques",
       "season": "2026/27",
       "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
-      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)"
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)",
+      "watchLinks": [
+        {
+          "label": "DAZN Deutschland",
+          "url": "https://www.dazn.com/de-DE/home"
+        }
+      ]
     },
     {
       "id": "ligue1-mena",
@@ -317,7 +391,21 @@
       "officialRightsUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/tv-partner",
       "season": "2026/27–2029/30",
       "scheduleUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/wettbewerbsinformationen",
-      "scheduleLabel": "معلومات DFB الرسمية ومواعيد جولات الكأس؛ راجع المباريات المجانية المختارة"
+      "scheduleLabel": "معلومات DFB الرسمية ومواعيد جولات الكأس؛ راجع المباريات المجانية المختارة",
+      "watchLinks": [
+        {
+          "label": "ARD Mediathek",
+          "url": "https://www.ardmediathek.de/"
+        },
+        {
+          "label": "ZDF",
+          "url": "https://www.zdf.de/"
+        },
+        {
+          "label": "RTL+",
+          "url": "https://plus.rtl.de/"
+        }
+      ]
     },
     {
       "id": "dfbpokal-de-pay",
@@ -334,7 +422,13 @@
       "officialRightsUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/tv-partner",
       "season": "2026/27–2029/30",
       "scheduleUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/wettbewerbsinformationen",
-      "scheduleLabel": "معلومات DFB الرسمية ومواعيد جولات الكأس؛ راجع المباريات المجانية المختارة"
+      "scheduleLabel": "معلومات DFB الرسمية ومواعيد جولات الكأس؛ راجع المباريات المجانية المختارة",
+      "watchLinks": [
+        {
+          "label": "Sky Deutschland",
+          "url": "https://www.sky.de/"
+        }
+      ]
     },
     {
       "id": "coppaitalia-it",
