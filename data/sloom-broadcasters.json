@@ -169,6 +169,66 @@
       "accessNote": "Telefónica هي الشريك الناقل المذكور لإسبانيا في قائمة UEFA لموسم 2026/27. تحقق من توفر المباراة والباقات.",
       "officialRightsUrl": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-uefa-europa-league-tv-broadcast-partners-li/",
       "season": "2026/27"
+    },
+    {
+      "id": "seriea-at",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "النمسا",
+      "territoryCode": "AT",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "DAZN صاحب الحقوق الحصرية في منطقة DACH حتى نهاية موسم 2028/29. تحقق من الباقة المطلوبة في بلدك.",
+      "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlaengert-serie-a-rechte-dach-bis-2029/",
+      "season": "2026/27–2028/29"
+    },
+    {
+      "id": "seriea-ch",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "سويسرا",
+      "territoryCode": "CH",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "DAZN صاحب الحقوق الحصرية في منطقة DACH حتى نهاية موسم 2028/29. تحقق من الباقة المطلوبة في بلدك.",
+      "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlaengert-serie-a-rechte-dach-bis-2029/",
+      "season": "2026/27–2028/29"
+    },
+    {
+      "id": "laliga-at",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "النمسا",
+      "territoryCode": "AT",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "DAZN صاحب الحقوق في النمسا حتى 2031. تحقق من الباقة المطلوبة.",
+      "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlangert-mit-laliga-fur-die-saisons-2026-bis-2031-in-deutschland-osterreich-und-belgien-sowie-nun-auch-wieder-in-der-schweiz/",
+      "season": "2026/27–2030/31"
+    },
+    {
+      "id": "laliga-ch",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "سويسرا",
+      "territoryCode": "CH",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "DAZN يعود صاحب الحقوق في سويسرا ابتداءً من موسم 2026/27 وحتى 2031. تحقق من الباقة المطلوبة.",
+      "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlangert-mit-laliga-fur-die-saisons-2026-bis-2031-in-deutschland-osterreich-und-belgien-sowie-nun-auch-wieder-in-der-schweiz/",
+      "season": "2026/27–2030/31"
     }
   ]
 }
