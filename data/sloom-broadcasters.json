@@ -446,7 +446,13 @@
       "freeStatus": "free-all",
       "accessNote": "أعلنت Mediaset امتلاك الحقوق الحصرية لجميع مباريات موسم 2026/27 بالبث التلفزيوني المفتوح والبث المباشر عبر منصاتها. التوفر خارج إيطاليا قد يكون مقيداً جغرافياً.",
       "officialRightsUrl": "https://mediasetinfinity.mediaset.it/news/mediasetinfinity/coppaitalia/coppa-italia-come-vedere-fiorentina-pisa-e-genoa-sudtirol_SE000000001529_t4L1ehddpuh47V3Pt9CYx8c",
-      "season": "2026/27"
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "Mediaset Infinity — البث الرسمي",
+          "url": "https://www.mediasetplay.mediaset.it/"
+        }
+      ]
     },
     {
       "id": "spl-mena",
@@ -472,6 +478,12 @@
         {
           "label": "القنوات الفضائية المجانية ثمانية وتغطية عربسات بدر 8",
           "url": "https://ask.thmanyah.com/en/what-are-the-thamanyah-satellite-channels"
+        }
+      ],
+      "watchLinks": [
+        {
+          "label": "ثمانية — مباريات متاحة بالخطة المجانية",
+          "url": "https://thmanyah.com/"
         }
       ]
     },
@@ -572,7 +584,13 @@
       "accessNote": "تؤكد القناة الرسمية للدوري أن المشجعين خارج الدول التي لديها ناقل رسمي يمكنهم مشاهدة جميع المباريات مباشرة عبر K League TV مع تسجيل مجاني. قد تختلف الإتاحة حسب بلد المشاهد؛ تحقق من التوفر داخل المنصة.",
       "officialRightsUrl": "https://www.kleague.com/schedule.do",
       "watchUrl": "https://tv.kleague.com/en-int/page/k-league-1",
-      "season": "2026"
+      "season": "2026",
+      "watchLinks": [
+        {
+          "label": "K League TV — البث الرسمي",
+          "url": "https://tv.kleague.com/en-int/page/k-league-1"
+        }
+      ]
     },
     {
       "id": "jleague-intl-youtube",
@@ -588,7 +606,13 @@
       "accessNote": "أكدت رابطة J.League رسمياً أن قناتها الدولية على YouTube تبث حتى أربع مباريات في كل أسبوع مباريات خارج اليابان والأسواق المباعة الحقوق. ليست كل المباريات مجانية عبر هذه القناة.",
       "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16008",
       "watchUrl": "https://www.youtube.com/@JLEAGUEInternational",
-      "season": "2026/27"
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "J.LEAGUE International — بث مجاني مختار",
+          "url": "https://www.youtube.com/@JLEAGUEInternational/streams"
+        }
+      ]
     },
     {
       "id": "fifa-plus-de",
@@ -604,7 +628,13 @@
       "accessNote": "FIFA+ على DAZN مجاني مع التسجيل، ويعرض مباريات مختارة من اتحادات وطنية وبطولات مختلفة. ليس ناقلاً مضموناً للدوريات الكبرى أو لكل مباراة؛ افحص جدول FIFA+ للمباراة المحددة. الخدمة متاحة في ألمانيا.",
       "officialRightsUrl": "https://inside.fifa.com/de/media-releases/fifa-plus-dazn-wichtiger-schritt-zum-global-home-of-football",
       "watchUrl": "https://www.dazn.com/fifaplus",
-      "season": "2026/27"
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "FIFA+ على DAZN — المحتوى المجاني",
+          "url": "https://www.dazn.com/fifaplus"
+        }
+      ]
     },
     {
       "id": "fifa-plus-mena",
@@ -620,7 +650,13 @@
       "accessNote": "FIFA+ على DAZN مجاني مع التسجيل في أكثر من 200 دولة، لكن التوفر والمحتوى يختلفان حسب البلد والحقوق، وبعض الدول مستثناة. هذا السجل لا يضمن التوفر في جميع دول المنطقة؛ تحقق من ظهور الخدمة والمباراة في DAZN قبل موعدها.",
       "officialRightsUrl": "https://inside.fifa.com/de/media-releases/fifa-plus-dazn-wichtiger-schritt-zum-global-home-of-football",
       "watchUrl": "https://www.dazn.com/fifaplus",
-      "season": "2026/27"
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "FIFA+ على DAZN — المحتوى المجاني",
+          "url": "https://www.dazn.com/fifaplus"
+        }
+      ]
     },
     {
       "id": "brasileirao-br-cazetv",
@@ -654,7 +690,13 @@
       "officialRightsUrl": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot",
       "season": "2026/27",
       "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
-      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)"
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)",
+      "watchLinks": [
+        {
+          "label": "DAZN Free — المباريات المجانية المختارة",
+          "url": "https://www.dazn.com/de-DE/home"
+        }
+      ]
     },
     {
       "id": "bundesliga-de-sat1-free",
@@ -671,7 +713,13 @@
       "accessNote": "حزمة البث المجاني تشمل مباريات محددة فقط وليست جميع مباريات البوندسليغا. تحقق من جدول SAT.1/Joyn للمباراة المحددة.",
       "watchUrl": "https://www.joyn.de/",
       "officialRightsUrl": "https://www.prosiebensat1.com/en/newsroom/goaaaaal-prosiebensat1-secures-live-rights-to-bundesliga-football-until2029-469185",
-      "season": "حتى 2028/29"
+      "season": "حتى 2028/29",
+      "watchLinks": [
+        {
+          "label": "Joyn / SAT.1 — المباريات المجانية المختارة",
+          "url": "https://www.joyn.de/"
+        }
+      ]
     },
     {
       "id": "bundesliga2-de-rtl-free",
@@ -688,7 +736,17 @@
       "accessNote": "يبث RTL أو NITRO مباراة القمة مساء السبت مجاناً في ألمانيا. يعلن RTL جدول المباراة والقناة أسبوعياً؛ لا يشمل ذلك بقية مباريات الجولة.",
       "watchUrl": "https://www.rtl.de/",
       "officialRightsUrl": "https://media.rtl.com/pressemappe/Fussball-Wettbewerbe-bei-RTL-Deutschland/",
-      "season": "2026/27–2028/29"
+      "season": "2026/27–2028/29",
+      "watchLinks": [
+        {
+          "label": "RTL — مباراة السبت المجانية",
+          "url": "https://www.rtl.de/"
+        },
+        {
+          "label": "RTL+ — منصة RTL",
+          "url": "https://plus.rtl.de/"
+        }
+      ]
     },
     {
       "id": "3liga-de-ard-free",
@@ -705,7 +763,13 @@
       "accessNote": "تُعرض 68 مباراة من دوري الدرجة الثالثة مجاناً في الموسم عبر ARD والقنوات الإقليمية التابعة لها. بقية المباريات ليست ضمن حزمة البث المجاني هذه. حقوق 2027/28 إلى 2030/31 تغيّرت: الحد الأدنى المعلن 38 مباراة مجانية، لذا لا تمدد رقم 68 إلى المواسم اللاحقة.",
       "watchUrl": "https://www.ardmediathek.de/",
       "officialRightsUrl": "https://www.dfb.de/news/waldhof-mannheim-und-fortuna-duesseldorf-eroeffnen-saison-in-der-3-liga",
-      "season": "2026/27"
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "ARD Mediathek — البث المجاني المختار",
+          "url": "https://www.ardmediathek.de/"
+        }
+      ]
     },
     {
       "id": "seriea-de-dazn-free",
@@ -723,7 +787,13 @@
       "officialRightsUrl": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot",
       "season": "2026/27",
       "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
-      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)"
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)",
+      "watchLinks": [
+        {
+          "label": "DAZN Free — المباريات المجانية المختارة",
+          "url": "https://www.dazn.com/de-DE/home"
+        }
+      ]
     },
     {
       "id": "ligue1-de-dazn-free",
@@ -741,7 +811,13 @@
       "officialRightsUrl": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot",
       "season": "2026/27",
       "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
-      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)"
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)",
+      "watchLinks": [
+        {
+          "label": "DAZN Free — المباريات المجانية المختارة",
+          "url": "https://www.dazn.com/de-DE/home"
+        }
+      ]
     },
     {
       "id": "jleague-j1-international-youtube-2026",
@@ -773,7 +849,13 @@
       "accessNote": "تندرج ألمانيا ضمن التغطية الدولية المعلنة لقناة J.LEAGUE International ما لم تُبع الحقوق إلى ناقل محلي. بث مجاني رسمي لما يصل إلى 4 مباريات مختارة من J1 في كل جولة، بتعليق إنجليزي؛ لا يشمل جميع مباريات الجولة. تحقق من جدول القناة قبل المباراة.",
       "watchUrl": "https://www.youtube.com/@JLEAGUEInternational/streams",
       "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16008",
-      "watchGuideUrl": "https://www.jleague.jp/en/where-to-watch/"
+      "watchGuideUrl": "https://www.jleague.jp/en/where-to-watch/",
+      "watchLinks": [
+        {
+          "label": "J.LEAGUE International — بث مجاني مختار",
+          "url": "https://www.youtube.com/@JLEAGUEInternational/streams"
+        }
+      ]
     },
     {
       "competition": "دوري الشباب الأوروبي UEFA Youth League",
@@ -790,7 +872,13 @@
       "scheduleLabel": "تقويم UEFA.tv للمباريات المباشرة المتاحة",
       "id": "uefa-youth-de",
       "territory": "ألمانيا",
-      "territoryCode": "DE"
+      "territoryCode": "DE",
+      "watchLinks": [
+        {
+          "label": "UEFA.tv — البث المباشر المجاني المختار",
+          "url": "https://www.uefa.tv/"
+        }
+      ]
     },
     {
       "competition": "دوري الشباب الأوروبي UEFA Youth League",
@@ -807,7 +895,13 @@
       "scheduleLabel": "تقويم UEFA.tv للمباريات المباشرة المتاحة",
       "id": "uefa-youth-mena",
       "territory": "الشرق الأوسط وشمال أفريقيا",
-      "territoryCode": "MENA"
+      "territoryCode": "MENA",
+      "watchLinks": [
+        {
+          "label": "UEFA.tv — البث المباشر المجاني المختار",
+          "url": "https://www.uefa.tv/"
+        }
+      ]
     },
     {
       "competition": "دوري الشباب الأوروبي UEFA Youth League",
@@ -824,7 +918,13 @@
       "scheduleLabel": "تقويم UEFA.tv للمباريات المباشرة المتاحة",
       "id": "uefa-youth-world",
       "territory": "بقية دول العالم",
-      "territoryCode": "INTL"
+      "territoryCode": "INTL",
+      "watchLinks": [
+        {
+          "label": "UEFA.tv — البث المباشر المجاني المختار",
+          "url": "https://www.uefa.tv/"
+        }
+      ]
     }
   ]
 }
