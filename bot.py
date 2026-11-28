@@ -429,6 +429,17 @@ def fetch_feed(item):
                 "detail": status.get("shortDetail") or status.get("detail", ""),
                 "venue": (comp.get("venue") or {}).get("fullName", ""),
                 "broadcast": ", ".join(x.get("names", [""])[0] for x in comp.get("broadcasts", []) if x.get("names")),
+                "broadcast_regions": [
+                    {
+                        "name": item.get("media", {}).get("shortName") or item.get("media", {}).get("name") or "",
+                        "region": item.get("region", ""),
+                        "language": item.get("lang", ""),
+                        "market": (item.get("market") or {}).get("type", ""),
+                        "type": (item.get("type") or {}).get("shortName", "")
+                    }
+                    for item in comp.get("geoBroadcasts", [])
+                    if (item.get("media", {}).get("shortName") or item.get("media", {}).get("name"))
+                ],
                 "status_detail": status.get("detail", ""),
                 "status_short": status.get("shortDetail", ""),
                 "period": (comp.get("status") or {}).get("period"),
