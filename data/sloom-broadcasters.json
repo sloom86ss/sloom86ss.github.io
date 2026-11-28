@@ -539,6 +539,23 @@
       "watchUrl": "https://www.rtl.de/",
       "officialRightsUrl": "https://media.rtl.com/pressemappe/Sport-Information-Highlights-2026-27/",
       "season": "2026/27–2028/29"
+    },
+    {
+      "id": "3liga-de-ard-free",
+      "competition": "الدوري الألماني الدرجة الثالثة",
+      "competitionKey": "ger.3",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "ARD",
+        "القنوات الإقليمية الألمانية Dritte Programme"
+      ],
+      "rights": "68 مباراة مباشرة مجانية في موسم 2026/27؛ حتى مباراتين في نهاية الأسبوع",
+      "freeStatus": "free-selected",
+      "accessNote": "تُعرض 68 مباراة من دوري الدرجة الثالثة مجاناً في الموسم عبر ARD والقنوات الإقليمية التابعة لها. بقية المباريات ليست ضمن حزمة البث المجاني هذه. حقوق 2027/28 إلى 2030/31 تغيّرت: الحد الأدنى المعلن 38 مباراة مجانية، لذا لا تمدد رقم 68 إلى المواسم اللاحقة.",
+      "watchUrl": "https://www.ardmediathek.de/",
+      "officialRightsUrl": "https://www.dfb.de/news/waldhof-mannheim-und-fortuna-duesseldorf-eroeffnen-saison-in-der-3-liga",
+      "season": "2026/27"
     }
   ]
 }
