@@ -2437,9 +2437,21 @@ async function refreshLiveScores(){
  const results=await Promise.allSettled(targets.map(async([key,league])=>{
   const beforeMatches=JSON.stringify(league.matches||[]);
   // ESPN scoreboard date-range requests are unreliable; query each calendar day separately.
-  const dayResults=await Promise.allSettled(dateKeys.map(day=>{
+  let dateFallbackAttempted=false;
+  const dayResults=await Promise.allSettled(dateKeys.map(async day=>{
    const liveUrl='https://site.api.espn.com/apis/site/v2/sports/'+key+'/scoreboard?dates='+day+'&limit=500&_='+Date.now();
-   return fetchEspnJson(liveUrl,{ttl:10000,timeout:8000,retries:1});
+   try{
+    return await fetchEspnJson(liveUrl,{ttl:10000,timeout:8000,retries:1});
+   }catch(error){
+    // If ESPN rejects the optional date filter (HTTP 400), retry once per league
+    // using its default scoreboard. A failed fallback leaves the verified scores untouched.
+    if(!dateFallbackAttempted&&/HTTP 400|Bad Request/i.test(String(error?.message||error))){
+     dateFallbackAttempted=true;
+     const fallbackUrl='https://site.api.espn.com/apis/site/v2/sports/'+key+'/scoreboard?limit=500&_='+Date.now();
+     return await fetchEspnJson(fallbackUrl,{ttl:10000,timeout:8000,retries:1});
+    }
+    throw error;
+   }
   }));
   const eventMap=new Map();
   let successfulDays=0;
