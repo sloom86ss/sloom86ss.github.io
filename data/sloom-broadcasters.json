@@ -519,7 +519,13 @@
       "freeStatus": "unknown",
       "accessNote": "أكد CAF بث مباريات الجولتين الأولى والثانية في سبتمبر/أكتوبر 2026 عبر beIN SPORTS. لا يُستنتج من هذا أن كل مباريات البطولة مجانية.",
       "officialRightsUrl": "https://www.cafonline.com/afcon2025/news/totalenergies-caf-africa-cup-of-nations-pamoja-2027-where-to-watch-matchday-1-of-the-qualifiers/",
-      "season": "تصفيات 2027"
+      "season": "تصفيات 2027",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS — الموقع الرسمي",
+          "url": "https://www.beinsports.com/"
+        }
+      ]
     },
     {
       "id": "afconq-ssa-fta",
@@ -542,7 +548,17 @@
       "freeStatus": "free-selected",
       "accessNote": "أعلن CAF هذه القنوات ضمن شركاء البث المجاني لمباريات مختارة من التصفيات في سبتمبر/أكتوبر 2026. لا يعني ذلك بث جميع المباريات أو استمرار نفس التوزيع لكل جولة.",
       "officialRightsUrl": "https://www.cafonline.com/afcon2025/news/totalenergies-caf-africa-cup-of-nations-pamoja-2027-where-to-watch-matchday-1-of-the-qualifiers/",
-      "season": "تصفيات 2027"
+      "season": "تصفيات 2027",
+      "watchLinks": [
+        {
+          "label": "CAF TV — القناة الرسمية، وقد تُطبق قيود حقوق حسب البلد",
+          "url": "https://www.youtube.com/@CAF_TV"
+        },
+        {
+          "label": "تأكيد CAF الرسمي لناقلي الجولة الأولى",
+          "url": "https://www.cafonline.com/afcon2025/news/totalenergies-caf-africa-cup-of-nations-pamoja-2027-where-to-watch-matchday-1-of-the-qualifiers/"
+        }
+      ]
     },
     {
       "id": "afconq-fr-ssa",
@@ -557,7 +573,13 @@
       "freeStatus": "unknown",
       "accessNote": "أكد CAF شراكة CANAL+ في أكثر من 30 دولة ناطقة بالفرنسية في أفريقيا جنوب الصحراء؛ لا يوجد تأكيد رسمي بأن الخدمة مجانية.",
       "officialRightsUrl": "https://www.cafonline.com/afcon2025/news/totalenergies-caf-africa-cup-of-nations-pamoja-2027-where-to-watch-matchday-1-of-the-qualifiers/",
-      "season": "تصفيات 2027"
+      "season": "تصفيات 2027",
+      "watchLinks": [
+        {
+          "label": "CANAL+ — الموقع الرسمي",
+          "url": "https://www.canalplus.com/"
+        }
+      ]
     },
     {
       "id": "afc-mongolia-mnb",
