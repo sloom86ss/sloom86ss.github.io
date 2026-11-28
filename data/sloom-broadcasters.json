@@ -522,6 +522,23 @@
       "watchUrl": "https://www.joyn.de/",
       "officialRightsUrl": "https://www.prosiebensat1.com/en/newsroom/goaaaaal-prosiebensat1-secures-live-rights-to-bundesliga-football-until2029-469185",
       "season": "حتى 2028/29"
+    },
+    {
+      "id": "bundesliga2-de-rtl-free",
+      "competition": "دوري الدرجة الثانية الألماني",
+      "competitionKey": "ger.2",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "RTL",
+        "NITRO"
+      ],
+      "rights": "مباراة القمة مساء السبت مجاناً في كل جولة؛ 33 مباراة في الموسم حتى 2028/29",
+      "freeStatus": "free-selected",
+      "accessNote": "ينقل RTL أو NITRO مباراة السبت المسائية المختارة من دوري الدرجة الثانية مباشرة ومجاناً في ألمانيا. لا يشمل ذلك جميع مباريات الجولة؛ تحقق من جدول RTL الرسمي لتحديد المباراة والقناة.",
+      "watchUrl": "https://www.rtl.de/",
+      "officialRightsUrl": "https://media.rtl.com/pressemappe/Sport-Information-Highlights-2026-27/",
+      "season": "2026/27–2028/29"
     }
   ]
 }
