@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "دليل إرشادي لحقوق البث الرسمية حسب المنطقة والبطولة. لا يحتوي روابط بث أو تضمين. حالة المجانية غير مؤكدة إلا إذا نص المصدر الرسمي عليها صراحة.",
+  "description": "دليل إرشادي لحقوق البث الرسمية حسب المنطقة والبطولة. لا يحتوي روابط بث أو تضمين. حالة المجانية غير مؤكدة إلا إذا نص المصدر الرسمي عليها صراحة. الحقوق تتغير حسب الموسم والمباراة.",
   "lastVerified": "2026-11-28",
   "entries": [
     {
@@ -74,6 +74,101 @@
       "freeStatus": "unknown",
       "accessNote": "الناقل الرسمي للبطولة في منطقة الشرق الأوسط وشمال أفريقيا؛ تحقق من توفر المباراة والاشتراك في بلدك.",
       "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-final-tv-broadcast/"
+    },
+    {
+      "id": "bundesliga-de",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "Sky Deutschland",
+        "DAZN",
+        "SAT.1"
+      ],
+      "rights": "مباريات مباشرة؛ SAT.1 لمباريات مختارة",
+      "freeStatus": "free-selected",
+      "accessNote": "Sky ينقل مباريات الجمعة والسبت الفردية، وDAZN مؤتمرات السبت ومباريات الأحد. SAT.1 لديه باقة مباريات مختارة مجانية فقط؛ تحقق من المباراة المحددة في الجدول الرسمي.",
+      "officialRightsUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "season": "2026/27"
+    },
+    {
+      "id": "seriea-de",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "DAZN صاحب الحقوق الحصرية في ألمانيا والنمسا وسويسرا حتى نهاية موسم 2028/29. المشاهدة ضمن باقات DAZN المدفوعة؛ المباريات التحضيرية المجانية لا تعني أن مباريات الدوري مجانية.",
+      "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlangert-serie-a-rechte-dach-bis-2029/",
+      "season": "2026/27–2028/29"
+    },
+    {
+      "id": "laliga-de",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "DAZN صاحب الحقوق الحصرية في ألمانيا والنمسا وبلجيكا، ومعها سويسرا ابتداءً من 2026/27، حتى 2031. تحقق من الباقة المطلوبة في بلدك.",
+      "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlangert-mit-laliga-fur-die-saisons-2026-bis-2031-in-deutschland-osterreich-und-belgien-sowie-nun-auch-wieder-in-der-schweiz/",
+      "season": "2026/27–2030/31"
+    },
+    {
+      "id": "europa-de",
+      "competition": "الدوري الأوروبي UEFA",
+      "competitionKey": "uefa.europa",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "RTL",
+        "NITRO",
+        "RTL+",
+        "Sky"
+      ],
+      "rights": "مباريات مباشرة حسب توزيع كل مباراة",
+      "freeStatus": "unknown",
+      "accessNote": "الناقلون الرسميون في ألمانيا؛ القناة أو الخدمة تختلف من مباراة لأخرى. افحص جدول الناقل قبل المباراة ولا تفترض أن جميع المباريات متاحة مجاناً.",
+      "officialRightsUrl": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-uefa-europa-league-tv-broadcast-partners-li/",
+      "season": "2026/27"
+    },
+    {
+      "id": "europa-it",
+      "competition": "الدوري الأوروبي UEFA",
+      "competitionKey": "uefa.europa",
+      "territory": "إيطاليا",
+      "territoryCode": "IT",
+      "broadcasters": [
+        "Sky"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "Sky هو الشريك الناقل المذكور لإيطاليا في قائمة UEFA لموسم 2026/27. تحقق من المباراة والباقات لدى الناقل.",
+      "officialRightsUrl": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-uefa-europa-league-tv-broadcast-partners-li/",
+      "season": "2026/27"
+    },
+    {
+      "id": "europa-es",
+      "competition": "الدوري الأوروبي UEFA",
+      "competitionKey": "uefa.europa",
+      "territory": "إسبانيا",
+      "territoryCode": "ES",
+      "broadcasters": [
+        "Telefónica"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "Telefónica هي الشريك الناقل المذكور لإسبانيا في قائمة UEFA لموسم 2026/27. تحقق من توفر المباراة والباقات.",
+      "officialRightsUrl": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-uefa-europa-league-tv-broadcast-partners-li/",
+      "season": "2026/27"
     }
   ]
 }
