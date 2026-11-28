@@ -387,11 +387,13 @@ def fetch_feed(item):
     errors = []
     try:
         # ESPN no longer accepts date ranges on the Site scoreboard endpoint.
-        # Fetch yesterday, today and tomorrow separately, then deduplicate by event ID.
+        # Poll today's fixtures for every competition. Keep the wider adjacent-day
+        # window for the 25 core competitions only, limiting load on the undocumented API.
         local_today = datetime.now(ZoneInfo("Asia/Muscat")).date()
         events_by_id = {}
         successful_days = 0
-        for offset in (-1, 0, 1):
+        day_offsets = (-1, 0, 1) if key in DETAILED_FEEDS else (0,)
+        for offset in day_offsets:
             day = (local_today + timedelta(days=offset)).strftime("%Y%m%d")
             try:
                 payload = get_json(f"{BASE}/{key}/scoreboard?dates={day}")
@@ -433,8 +435,8 @@ def fetch_feed(item):
                 "clock": (comp.get("status") or {}).get("displayClock", "")
             })
         result["scoreboard_days_succeeded"] = successful_days
-        result["scoreboard_days_expected"] = 3
-        result["partial"] = successful_days < 3
+        result["scoreboard_days_expected"] = len(day_offsets)
+        result["partial"] = successful_days < len(day_offsets)
         if successful_days > 0:
             # A failed adjacent-day request must not invalidate today's
             # successful scoreboard. Keep the failure visible for monitoring.
@@ -445,7 +447,7 @@ def fetch_feed(item):
             result["updated_at"] = None
             result["stale"] = True
             errors.append(
-                f"scoreboard incomplete: {successful_days}/3 date requests succeeded"
+                f"scoreboard incomplete: {successful_days}/{len(day_offsets)} date requests succeeded"
             )
     except Exception as exc:
         errors.append("scoreboard: " + str(exc)[:140])
