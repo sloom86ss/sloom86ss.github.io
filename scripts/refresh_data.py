@@ -516,15 +516,31 @@ def main():
             day_events = {}
             successful_days = []
             failed_days = []
+            date_fallback_used = False
             for day in DATE_KEYS:
                 try:
                     scoreboard = fetch_json(base_url + "/scoreboard?" + urllib.parse.urlencode({"dates": day, "limit": 100}))
-                    successful_days.append(day)
-                    for event in scoreboard.get("events") or []:
-                        if isinstance(event, dict) and event.get("id"):
-                            day_events[str(event["id"])] = event
+                except urllib.error.HTTPError as day_error:
+                    if day_error.code == 400 and not date_fallback_used:
+                        date_fallback_used = True
+                        try:
+                            # Retry once without the optional date filter for feeds that reject it.
+                            scoreboard = fetch_json(base_url + "/scoreboard?" + urllib.parse.urlencode({"limit": 100}))
+                            successful_days.append(day + " (provider default fallback)")
+                        except Exception as fallback_error:
+                            failed_days.append((day, "HTTP 400; default scoreboard fallback failed: " + str(fallback_error)))
+                            continue
+                    else:
+                        failed_days.append((day, str(day_error)))
+                        continue
                 except Exception as day_error:
                     failed_days.append((day, str(day_error)))
+                    continue
+                else:
+                    successful_days.append(day)
+                for event in scoreboard.get("events") or []:
+                    if isinstance(event, dict) and event.get("id"):
+                        day_events[str(event["id"])] = event
             if not successful_days:
                 details = "; ".join(f"scoreboard[{day}]: {message}" for day, message in failed_days)
                 raise RuntimeError(f"all {len(DATE_KEYS)} date requests failed: {details}")
