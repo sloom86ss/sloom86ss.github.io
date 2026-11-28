@@ -1,6 +1,6 @@
 {
-  "healthy": true,
-  "checked_at": "2026-11-28T16:58:23.390814+00:00",
+  "healthy": false,
+  "checked_at": "2026-11-28T19:28:00.095324+00:00",
   "checks": {
     "homepage": {
       "ok": true,
@@ -23,8 +23,8 @@
       "detail": "sitemap.xml وrobots.txt سليمان"
     },
     "sports_data": {
-      "ok": true,
-      "detail": "JSON سليم؛ 25 بطولة؛ 129 مباراة؛ 100 خبر؛ عمر البيانات 34 دقيقة"
+      "ok": false,
+      "detail": "تحديث بعض الدوريات متأخر: دوري المؤتمر الأوروبي (المصدر متعثر)"
     }
   }
 }
