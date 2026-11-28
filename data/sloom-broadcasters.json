@@ -15,7 +15,8 @@
       "rights": "مباريات مباشرة",
       "freeStatus": "unknown",
       "accessNote": "صفقة حقوق مباشرة لمواسم 2025/26–2027/28. لم يثبت أن المشاهدة مجانية؛ تحقق من الباقات والتوفر لدى الناقل.",
-      "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters"
+      "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan"
     },
     {
       "id": "pl-mena",
@@ -45,7 +46,8 @@
       "rights": "مباريات مباشرة",
       "freeStatus": "unknown",
       "accessNote": "الناقلان الرسميان للمباريات في ألمانيا لموسم 2026/27. لا يعني ذلك أن كل المباريات متاحة ضمن اشتراك واحد أو مجاناً.",
-      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-final-tv-broadcast/"
+      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-final-tv-broadcast/",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan"
     },
     {
       "id": "ucl-de-zdf",
@@ -59,7 +61,8 @@
       "rights": "ملخصات فقط",
       "freeStatus": "free-highlights",
       "accessNote": "حقوق الملخصات فقط؛ لا تعرض ZDF كخيار لمشاهدة المباراة كاملة مباشرة.",
-      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-final-tv-broadcast/"
+      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-final-tv-broadcast/",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan"
     },
     {
       "id": "ucl-mena",
@@ -139,7 +142,8 @@
       "freeStatus": "unknown",
       "accessNote": "الناقلون الرسميون في ألمانيا؛ القناة أو الخدمة تختلف من مباراة لأخرى. افحص جدول الناقل قبل المباراة ولا تفترض أن جميع المباريات متاحة مجاناً.",
       "officialRightsUrl": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-uefa-europa-league-tv-broadcast-partners-li/",
-      "season": "2026/27"
+      "season": "2026/27",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan"
     },
     {
       "id": "europa-it",
@@ -276,7 +280,8 @@
       "freeStatus": "free-selected",
       "accessNote": "تتوزع مباريات البث المجاني بين ARD وZDF وRTL. ليس كل لقاء متاحاً مجاناً؛ تحقق من جدول المباراة المحددة.",
       "officialRightsUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/tv-partner",
-      "season": "2026/27–2029/30"
+      "season": "2026/27–2029/30",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan"
     },
     {
       "id": "dfbpokal-de-pay",
@@ -291,7 +296,8 @@
       "freeStatus": "unknown",
       "accessNote": "Sky ينقل المباريات الـ63 كاملة عبر خدمة مدفوعة؛ البث المجاني متاح لمباريات مختارة عبر شركاء البث المجاني.",
       "officialRightsUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/tv-partner",
-      "season": "2026/27–2029/30"
+      "season": "2026/27–2029/30",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan"
     },
     {
       "id": "coppaitalia-it",
@@ -539,7 +545,8 @@
       "accessNote": "يبث RTL أو NITRO مباراة القمة مساء السبت مجاناً في ألمانيا. يعلن RTL جدول المباراة والقناة أسبوعياً؛ لا يشمل ذلك بقية مباريات الجولة.",
       "watchUrl": "https://www.rtl.de/",
       "officialRightsUrl": "https://media.rtl.com/pressemappe/Fussball-Wettbewerbe-bei-RTL-Deutschland/",
-      "season": "2026/27–2028/29"
+      "season": "2026/27–2028/29",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan"
     },
     {
       "id": "3liga-de-ard-free",
