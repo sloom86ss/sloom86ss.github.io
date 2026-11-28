@@ -48,3 +48,11 @@
 .sloom-live-page__directory-card p{margin:0;color:#d0c2db}
 .sloom-live-page__directory-card a{color:#e6c77e;text-decoration:underline;font-weight:800}
 @media(max-width:520px){.sloom-live-page__directory-filters{grid-template-columns:1fr}}
+
+.sloom-live-page__availability{display:inline-flex;align-items:center;justify-content:center;justify-self:start;width:max-content;max-width:100%;padding:4px 9px;border-radius:999px;font-size:10px;font-weight:900;line-height:1.6}
+.sloom-live-page__availability.is-free{background:#173c2c;color:#a8f0c5;border:1px solid #347a55}
+.sloom-live-page__availability.is-selected{background:#40300f;color:#ffe2a0;border:1px solid #9a7736}
+.sloom-live-page__availability.is-highlights{background:#292039;color:#d7c2ef;border:1px solid #6c5488}
+.sloom-live-page__availability.is-unknown{background:#3a1c24;color:#ffc1c8;border:1px solid #8e4551}
+.sloom-live-page__directory-card .sloom-live-page__availability-note{color:#d5c6e2;font-size:10px;line-height:1.8}
+.sloom-live-page__directory-card .sloom-live-page__watch-link{display:block;width:fit-content;max-width:100%;margin-top:5px;padding:7px 10px;border:1px solid #9a7736;border-radius:8px;background:#261b0c;color:#ffe4a8;text-decoration:none;font-size:10px}
