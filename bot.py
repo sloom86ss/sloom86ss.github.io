@@ -49,6 +49,7 @@ FEEDS = {
     "soccer/fifa.worldq.afc": ("تصفيات كأس العالم آسيا", "football"),
     "soccer/fifa.worldq.concacaf": ("تصفيات كأس العالم كونكاكاف", "football"),
     "soccer/fifa.worldq.conmebol": ("تصفيات كأس العالم أمريكا الجنوبية", "football"),
+    "soccer/fifa.worldq.ofc": ("تصفيات كأس العالم أوقيانوسيا", "football"),
     "soccer/uefa.champions_qual": ("تصفيات دوري أبطال أوروبا", "football"),
     "soccer/uefa.europa_qual": ("تصفيات الدوري الأوروبي", "football"),
     "soccer/uefa.europa.conf_qual": ("تصفيات دوري المؤتمر الأوروبي", "football"),
