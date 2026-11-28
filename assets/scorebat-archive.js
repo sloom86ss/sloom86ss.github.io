@@ -148,7 +148,11 @@
         option.textContent=(match.title||'مباراة')+' — '+(match.competition||'')+dateText;
         matchSelect.appendChild(option);
       });
-      count.textContent='أرشيف ScoreBat: '+matches.length+' مباراة متاحة';
+      const updatedAt=data.updated_at?new Date(data.updated_at):null;
+      const updatedText=updatedAt&&!Number.isNaN(updatedAt.getTime())
+        ?updatedAt.toLocaleString('ar',{dateStyle:'medium',timeStyle:'short'})
+        :'غير محدد';
+      count.textContent='أرشيف ScoreBat: '+matches.length+' مباراة متاحة — آخر تحديث: '+updatedText;
       if(matches.length){matchSelect.value='0';fillVideos();}
       else player.textContent='سيظهر الأرشيف هنا بعد أول مزامنة للمباريات';
     })
