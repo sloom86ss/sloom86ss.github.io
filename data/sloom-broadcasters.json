@@ -22,6 +22,10 @@
         {
           "label": "Sky Deutschland — منصة المشاهدة",
           "url": "https://www.sky.de/"
+        },
+        {
+          "label": "Premier League — قائمة الحقوق الرسمية 2025–28",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
         }
       ]
     },
@@ -47,6 +51,10 @@
         {
           "label": "TOD — البث الرقمي",
           "url": "https://www.tod.tv/"
+        },
+        {
+          "label": "Premier League — قائمة الحقوق الرسمية 2025–28",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
         }
       ]
     },
@@ -197,6 +205,10 @@
         {
           "label": "DAZN Deutschland",
           "url": "https://www.dazn.com/de-DE/home"
+        },
+        {
+          "label": "LALIGA — دليل الناقلين الرسمي 2026/27",
+          "url": "https://www.laliga.com/en-GB/where-to-watch-laliga-easports"
         }
       ]
     },
@@ -317,7 +329,13 @@
       "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlangert-mit-laliga-fur-die-saisons-2026-bis-2031-in-deutschland-osterreich-und-belgien-sowie-nun-auch-wieder-in-der-schweiz/",
       "season": "2026/27–2030/31",
       "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
-      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)"
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)",
+      "watchLinks": [
+        {
+          "label": "LALIGA — دليل الناقلين الرسمي 2026/27",
+          "url": "https://www.laliga.com/en-GB/where-to-watch-laliga-easports"
+        }
+      ]
     },
     {
       "id": "laliga-ch",
@@ -334,7 +352,13 @@
       "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlangert-mit-laliga-fur-die-saisons-2026-bis-2031-in-deutschland-osterreich-und-belgien-sowie-nun-auch-wieder-in-der-schweiz/",
       "season": "2026/27–2030/31",
       "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
-      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)"
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)",
+      "watchLinks": [
+        {
+          "label": "LALIGA — دليل الناقلين الرسمي 2026/27",
+          "url": "https://www.laliga.com/en-GB/where-to-watch-laliga-easports"
+        }
+      ]
     },
     {
       "id": "ligue1-de",
@@ -356,6 +380,10 @@
         {
           "label": "DAZN Deutschland",
           "url": "https://www.dazn.com/de-DE/home"
+        },
+        {
+          "label": "Ligue 1 — دليل الناقلين الدوليين الرسمي",
+          "url": "https://ligue1.com/en/international-broadcasters"
         }
       ]
     },
@@ -372,7 +400,13 @@
       "freeStatus": "unknown",
       "accessNote": "LFP Media تسمي beIN SPORTS ضمن شركائها للشرق الأوسط وشمال أفريقيا. لم يثبت أن المباريات متاحة مجاناً.",
       "officialRightsUrl": "https://www.lfp.fr/article/la-ligue-1-mc-donald-s-accelere-son-developpement-international-avec-de-nouveaux-accords-de-diffusion-strategiques",
-      "season": "2026/27"
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "Ligue 1 — دليل الناقلين الدوليين الرسمي",
+          "url": "https://ligue1.com/en/international-broadcasters"
+        }
+      ]
     },
     {
       "id": "dfbpokal-de-free",
@@ -872,6 +906,10 @@
         {
           "label": "شروط ومباريات DAZN المجانية الرسمية",
           "url": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot"
+        },
+        {
+          "label": "Ligue 1 — دليل الناقلين الدوليين الرسمي",
+          "url": "https://ligue1.com/en/international-broadcasters"
         }
       ]
     },
@@ -1291,6 +1329,590 @@
         }
       ],
       "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+    },
+    {
+      "id": "pl-fr",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "فرنسا",
+      "territoryCode": "FR",
+      "broadcasters": [
+        "CANAL+"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "حقوق بث مباشر 2025/26–2027/28 وفق قائمة الدوري الرسمية؛ تحقق من جدول القناة.",
+      "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "CANAL+ — الموقع الرسمي",
+          "url": "https://www.canalplus.com/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
+        }
+      ]
+    },
+    {
+      "id": "pl-it",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "إيطاليا",
+      "territoryCode": "IT",
+      "broadcasters": [
+        "Sky Italia"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "حقوق بث مباشر 2025/26–2027/28 وفق قائمة الدوري الرسمية؛ تحقق من جدول القناة.",
+      "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "Sky Italia — الموقع الرسمي",
+          "url": "https://www.sky.it/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
+        }
+      ]
+    },
+    {
+      "id": "pl-es",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "إسبانيا",
+      "territoryCode": "ES",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "حقوق بث مباشر 2025/26–2027/28 وفق قائمة الدوري الرسمية؛ تحقق من جدول القناة.",
+      "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/es-ES/home"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
+        }
+      ]
+    },
+    {
+      "id": "pl-uk",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "المملكة المتحدة",
+      "territoryCode": "GB",
+      "broadcasters": [
+        "Sky Sports",
+        "TNT Sports"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "حقوق البث المباشر لموسم 2026/27 عبر Sky Sports وTNT Sports؛ BBC Sport للملخصات.",
+      "officialRightsUrl": "https://www.premierleague.com/en/about/faq/broadcast",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "Sky Sports — الموقع الرسمي",
+          "url": "https://www.skysports.com/football"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.premierleague.com/en/about/faq/broadcast"
+        },
+        {
+          "label": "Premier League — قائمة الحقوق الرسمية 2025–28",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
+        }
+      ]
+    },
+    {
+      "id": "pl-us",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "الولايات المتحدة",
+      "territoryCode": "US",
+      "broadcasters": [
+        "NBC Sports"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "الناقل الرسمي في الولايات المتحدة وفق دورة الحقوق 2025/26–2027/28.",
+      "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "NBC Sports — الموقع الرسمي",
+          "url": "https://www.nbcsports.com/soccer"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
+        }
+      ]
+    },
+    {
+      "id": "pl-br",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "البرازيل",
+      "territoryCode": "BR",
+      "broadcasters": [
+        "ESPN"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "الناقل الرسمي في البرازيل وفق دورة الحقوق 2025/26–2027/28.",
+      "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "ESPN — الموقع الرسمي",
+          "url": "https://www.espn.com.br/futebol/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
+        }
+      ]
+    },
+    {
+      "id": "pl-ca",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "كندا",
+      "territoryCode": "CA",
+      "broadcasters": [
+        "Fubo"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "الناقل الرسمي في كندا وفق دورة الحقوق 2025/26–2027/28.",
+      "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "Fubo — الموقع الرسمي",
+          "url": "https://www.fubo.tv/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
+        }
+      ]
+    },
+    {
+      "id": "pl-ssa",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "أفريقيا جنوب الصحراء",
+      "territoryCode": "SSA",
+      "broadcasters": [
+        "SuperSport"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "الناقل الإقليمي الرسمي؛ القنوات وتوزيع المباريات يختلفان حسب الدولة.",
+      "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "SuperSport — الموقع الرسمي",
+          "url": "https://supersport.com/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
+        }
+      ]
+    },
+    {
+      "id": "laliga-fr",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "فرنسا",
+      "territoryCode": "FR",
+      "broadcasters": [
+        "DAZN",
+        "Disney+"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "اتفاق 2026/27–2028/29؛ DAZN وDisney+ يوزعان المباريات العشر لكل جولة.",
+      "officialRightsUrl": "https://www.laliga.com/noticias/disney-y-dazn-nuevos-hogares-de-laliga-ea-sports-en-francia",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/fr-FR/home"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.laliga.com/noticias/disney-y-dazn-nuevos-hogares-de-laliga-ea-sports-en-francia"
+        },
+        {
+          "label": "LALIGA — دليل الناقلين الرسمي 2026/27",
+          "url": "https://www.laliga.com/en-GB/where-to-watch-laliga-easports"
+        }
+      ]
+    },
+    {
+      "id": "laliga-us",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "الولايات المتحدة",
+      "territoryCode": "US",
+      "broadcasters": [
+        "ESPN+",
+        "ESPN Deportes",
+        "ABC",
+        "ESPN",
+        "ESPN2"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "ESPN يعرض جميع مباريات الموسم 2026/27 على منصاته، مع مباريات مختارة على قنوات ESPN وABC.",
+      "officialRightsUrl": "https://www.laliga.com/en-GB/news/laliga-returns-to-espn-on-august-15-for-the-2026-27-season-after-leading-all-leagues-with-24-players-represented-in-the-world-cup-final",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "ESPN+ — الموقع الرسمي",
+          "url": "https://www.espn.com/soccer/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.laliga.com/en-GB/news/laliga-returns-to-espn-on-august-15-for-the-2026-27-season-after-leading-all-leagues-with-24-players-represented-in-the-world-cup-final"
+        },
+        {
+          "label": "LALIGA — دليل الناقلين الرسمي 2026/27",
+          "url": "https://www.laliga.com/en-GB/where-to-watch-laliga-easports"
+        }
+      ]
+    },
+    {
+      "id": "seriea-it",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "إيطاليا",
+      "territoryCode": "IT",
+      "broadcasters": [
+        "DAZN",
+        "Sky Italia"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "DAZN وSky Italia يظهران كمرخصين في جدول برمجة الدوري 2026/27؛ يختلف توزيع كل مباراة.",
+      "officialRightsUrl": "https://images.legaseriea.it/image/private/fl_attachment/prd/czailts3apyt3kuxjran.pdf",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/it-IT/home"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/czailts3apyt3kuxjran.pdf"
+        }
+      ]
+    },
+    {
+      "id": "seriea-us-es",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "الولايات المتحدة — تعليق إسباني",
+      "territoryCode": "US",
+      "broadcasters": [
+        "Telemundo",
+        "Universo",
+        "Peacock",
+        "Telemundo Deportes Ahora"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "حقوق حصرية باللغة الإسبانية من 2026/27 إلى 2028/29؛ هذا السجل لا يحدد حقوق التعليق الإنجليزي.",
+      "officialRightsUrl": "https://en.legaseriea.it/serie-a/news/telemundo-acquires-exclusive-u-s-spanish-language-rights-to-the-serie-a-championship-coppa-italia-and-supercoppa-italiana",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "Telemundo — الموقع الرسمي",
+          "url": "https://www.telemundo.com/deportes"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://en.legaseriea.it/serie-a/news/telemundo-acquires-exclusive-u-s-spanish-language-rights-to-the-serie-a-championship-coppa-italia-and-supercoppa-italiana"
+        }
+      ]
+    },
+    {
+      "id": "ligue1-fr",
+      "competition": "الدوري الفرنسي",
+      "competitionKey": "fra.1",
+      "territory": "فرنسا",
+      "territoryCode": "FR",
+      "broadcasters": [
+        "Ligue 1+"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "منصة Ligue 1+ تعرض جميع مباريات الدوري الفرنسي 2026/27 حصرياً داخل فرنسا.",
+      "officialRightsUrl": "https://ligue1.com/fr/articles/l1_article_5623",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "Ligue 1+ — الموقع الرسمي",
+          "url": "https://plus.ligue1.com/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://ligue1.com/fr/articles/l1_article_5623"
+        },
+        {
+          "label": "Ligue 1 — دليل الناقلين الدوليين الرسمي",
+          "url": "https://ligue1.com/en/international-broadcasters"
+        }
+      ]
+    },
+    {
+      "id": "ligue1-uk-ie",
+      "competition": "الدوري الفرنسي",
+      "competitionKey": "fra.1",
+      "territory": "المملكة المتحدة وأيرلندا",
+      "territoryCode": "GB-IE",
+      "broadcasters": [
+        "Ligue 1+"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "منصة Ligue 1+ متاحة للمقيمين في المملكة المتحدة وأيرلندا؛ تطبق قيود حجب مباريات السبت.",
+      "officialRightsUrl": "https://ligue1.com/en/legal/cg-l1plus",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "Ligue 1+ — الموقع الرسمي",
+          "url": "https://en.ligue1plus.fr/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://ligue1.com/en/legal/cg-l1plus"
+        },
+        {
+          "label": "Ligue 1 — دليل الناقلين الدوليين الرسمي",
+          "url": "https://ligue1.com/en/international-broadcasters"
+        }
+      ]
+    },
+    {
+      "id": "spl-es",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "sau.1",
+      "territory": "إسبانيا",
+      "territoryCode": "ES",
+      "broadcasters": [
+        "Movistar+"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "أدرجت الرابطة Movistar+ ضمن شركاء البث في إسبانيا؛ تحقق من الجدول الحالي.",
+      "officialRightsUrl": "https://www.spl.com.sa/en/index",
+      "season": "2026/27 — راجع جدول الرابطة",
+      "watchLinks": [
+        {
+          "label": "Movistar+ — الموقع الرسمي",
+          "url": "https://www.movistarplus.es/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.spl.com.sa/en/index"
+        }
+      ]
+    },
+    {
+      "id": "spl-fr",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "sau.1",
+      "territory": "فرنسا",
+      "territoryCode": "FR",
+      "broadcasters": [
+        "DAZN",
+        "ZackNani"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "دليل الرابطة يسرد DAZN وZackNani في فرنسا؛ راجع توفر المباراة في جدول كل ناقل.",
+      "officialRightsUrl": "https://www.spl.com.sa/en/news/where-to-watch",
+      "season": "2026/27 — راجع جدول الرابطة",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/fr-FR/home"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.spl.com.sa/en/news/where-to-watch"
+        }
+      ]
+    },
+    {
+      "id": "spl-it",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "sau.1",
+      "territory": "إيطاليا",
+      "territoryCode": "IT",
+      "broadcasters": [
+        "Como TV",
+        "Sportitalia"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "دليل الرابطة يسرد Como TV وSportitalia في إيطاليا؛ تحقق من المباراة.",
+      "officialRightsUrl": "https://www.spl.com.sa/en/news/where-to-watch",
+      "season": "2026/27 — راجع جدول الرابطة",
+      "watchLinks": [
+        {
+          "label": "Como TV — الموقع الرسمي",
+          "url": "https://www.sportitalia.com/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.spl.com.sa/en/news/where-to-watch"
+        }
+      ]
+    },
+    {
+      "id": "spl-dach",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "sau.1",
+      "territory": "ألمانيا والنمسا وسويسرا",
+      "territoryCode": "DACH",
+      "broadcasters": [
+        "DAZN",
+        "Sportdigital"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "دليل الرابطة يسرد DAZN وSportdigital لهذه الدول الثلاث.",
+      "officialRightsUrl": "https://www.spl.com.sa/en/news/where-to-watch",
+      "season": "2026/27 — راجع جدول الرابطة",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.sportdigital.de/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.spl.com.sa/en/news/where-to-watch"
+        }
+      ]
+    },
+    {
+      "id": "spl-uk-ca",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "sau.1",
+      "territory": "المملكة المتحدة وكندا ودول مختارة",
+      "territoryCode": "INTL-16",
+      "broadcasters": [
+        "قناة الدوري السعودي الرسمية على YouTube",
+        "OneFootball"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "الدليل الرسمي يسرد القناة الرسمية وOneFootball في أسواق مختارة؛ لا يعني أن كل مباراة متاحة على كل منصة.",
+      "officialRightsUrl": "https://www.spl.com.sa/en/news/where-to-watch",
+      "season": "2026/27 — راجع جدول الرابطة",
+      "watchLinks": [
+        {
+          "label": "قناة الدوري السعودي الرسمية على YouTube — الموقع الرسمي",
+          "url": "https://www.youtube.com/@SaudiProLeague"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.spl.com.sa/en/news/where-to-watch"
+        }
+      ]
+    },
+    {
+      "id": "spl-india",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "sau.1",
+      "territory": "الهند وبنغلاديش وسريلانكا ونيبال",
+      "territoryCode": "SOUTH-ASIA",
+      "broadcasters": [
+        "FanCode"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "شريك البث المدرج من الرابطة لأسواق جنوب آسيا المذكورة.",
+      "officialRightsUrl": "https://www.spl.com.sa/en/news/where-to-watch",
+      "season": "2026/27 — راجع جدول الرابطة",
+      "watchLinks": [
+        {
+          "label": "FanCode — الموقع الرسمي",
+          "url": "https://www.fancode.com/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.spl.com.sa/en/news/where-to-watch"
+        }
+      ]
+    },
+    {
+      "id": "spl-asia",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "sau.1",
+      "territory": "شرق وجنوب شرق آسيا",
+      "territoryCode": "ASIA-SPOTV",
+      "broadcasters": [
+        "SPOTV"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "شريك البث المدرج في اليابان وإندونيسيا وتايلاند وماليزيا وسنغافورة والفلبين وفيتنام وغيرها.",
+      "officialRightsUrl": "https://www.spl.com.sa/en/news/where-to-watch",
+      "season": "2026/27 — راجع جدول الرابطة",
+      "watchLinks": [
+        {
+          "label": "SPOTV — الموقع الرسمي",
+          "url": "https://www.spotvnow.com/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.spl.com.sa/en/news/where-to-watch"
+        }
+      ]
+    },
+    {
+      "id": "spl-americas",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "sau.1",
+      "territory": "الأمريكتان والكاريبي",
+      "territoryCode": "AMERICAS",
+      "broadcasters": [
+        "FOX Sports"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "FOX Sports مدرج في الولايات المتحدة والكاريبي والمكسيك وأمريكا اللاتينية وأمريكا الوسطى.",
+      "officialRightsUrl": "https://www.spl.com.sa/en/news/where-to-watch",
+      "season": "2026/27 — راجع جدول الرابطة",
+      "watchLinks": [
+        {
+          "label": "FOX Sports — الموقع الرسمي",
+          "url": "https://www.foxsports.com/soccer"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.spl.com.sa/en/news/where-to-watch"
+        }
+      ]
     }
   ],
   "matchOverrides": [
