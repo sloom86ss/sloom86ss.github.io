@@ -229,6 +229,86 @@
       "accessNote": "DAZN يعود صاحب الحقوق في سويسرا ابتداءً من موسم 2026/27 وحتى 2031. تحقق من الباقة المطلوبة.",
       "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlangert-mit-laliga-fur-die-saisons-2026-bis-2031-in-deutschland-osterreich-und-belgien-sowie-nun-auch-wieder-in-der-schweiz/",
       "season": "2026/27–2030/31"
+    },
+    {
+      "id": "ligue1-de",
+      "competition": "الدوري الفرنسي",
+      "competitionKey": "fra.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "مباريات الدوري مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "LFP Media تؤكد DAZN ضمن شركاء بث الدوري الفرنسي في ألمانيا والنمسا وسويسرا لموسم 2026/27. تحقق من الباقة وتوفر المباراة.",
+      "officialRightsUrl": "https://www.lfp.fr/article/la-ligue-1-mc-donald-s-accelere-son-developpement-international-avec-de-nouveaux-accords-de-diffusion-strategiques",
+      "season": "2026/27"
+    },
+    {
+      "id": "ligue1-mena",
+      "competition": "الدوري الفرنسي",
+      "competitionKey": "fra.1",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA",
+      "broadcasters": [
+        "beIN SPORTS"
+      ],
+      "rights": "مباريات الدوري مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "LFP Media تسمي beIN SPORTS ضمن شركائها للشرق الأوسط وشمال أفريقيا. لم يثبت أن المباريات متاحة مجاناً.",
+      "officialRightsUrl": "https://www.lfp.fr/article/la-ligue-1-mc-donald-s-accelere-son-developpement-international-avec-de-nouveaux-accords-de-diffusion-strategiques",
+      "season": "2026/27"
+    },
+    {
+      "id": "dfbpokal-de-free",
+      "competition": "كأس ألمانيا DFB-Pokal",
+      "competitionKey": "ger.dfb_pokal",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "ARD",
+        "ZDF",
+        "RTL"
+      ],
+      "rights": "مباريات مختارة مباشرة مجاناً؛ 15 مباراة على الأقل في الموسم",
+      "freeStatus": "free-selected",
+      "accessNote": "تتوزع مباريات البث المجاني بين ARD وZDF وRTL. ليس كل لقاء متاحاً مجاناً؛ تحقق من جدول المباراة المحددة.",
+      "officialRightsUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/tv-partner",
+      "season": "2026/27–2029/30"
+    },
+    {
+      "id": "dfbpokal-de-pay",
+      "competition": "كأس ألمانيا DFB-Pokal",
+      "competitionKey": "ger.dfb_pokal",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "rights": "جميع مباريات البطولة مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "Sky ينقل المباريات الـ63 كاملة عبر خدمة مدفوعة؛ البث المجاني متاح لمباريات مختارة عبر شركاء البث المجاني.",
+      "officialRightsUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/tv-partner",
+      "season": "2026/27–2029/30"
+    },
+    {
+      "id": "coppaitalia-it",
+      "competition": "كأس إيطاليا Coppa Italia",
+      "competitionKey": "ita.coppa_italia",
+      "territory": "إيطاليا",
+      "territoryCode": "IT",
+      "broadcasters": [
+        "Mediaset",
+        "Italia 1",
+        "Mediaset Infinity",
+        "SportMediaset.it"
+      ],
+      "rights": "جميع مباريات البطولة مباشرة ومجاناً داخل إيطاليا عبر القنوات والمنصات المذكورة",
+      "freeStatus": "free-all",
+      "accessNote": "أعلنت Mediaset امتلاك الحقوق الحصرية لجميع مباريات موسم 2026/27 بالبث التلفزيوني المفتوح والبث المباشر عبر منصاتها. التوفر خارج إيطاليا قد يكون مقيداً جغرافياً.",
+      "officialRightsUrl": "https://mediasetinfinity.mediaset.it/news/mediasetinfinity/coppaitalia/coppa-italia-come-vedere-fiorentina-pisa-e-genoa-sudtirol_SE000000001529_t4L1ehddpuh47V3Pt9CYx8c",
+      "season": "2026/27"
     }
   ]
 }
