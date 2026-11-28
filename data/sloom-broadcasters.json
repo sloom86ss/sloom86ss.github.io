@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "دليل إرشادي لحقوق البث الرسمية حسب المنطقة والبطولة. لا يحتوي روابط بث أو تضمين. حالة المجانية غير مؤكدة إلا إذا نص المصدر الرسمي عليها صراحة. الحقوق تتغير حسب الموسم والمباراة.",
-  "lastVerified": "2026-11-28",
+  "lastVerified": "2026-11-29",
   "entries": [
     {
       "id": "pl-de",
@@ -2385,6 +2385,125 @@
         }
       ],
       "season": "2026"
+    },
+    {
+      "id": "scottish-premiership-uk",
+      "competition": "الدوري الاسكتلندي الممتاز",
+      "competitionKey": "sco.1",
+      "territory": "المملكة المتحدة",
+      "territoryCode": "GB",
+      "broadcasters": [
+        "Sky Sports",
+        "Premier Sports"
+      ],
+      "rights": "مباريات مباشرة مختارة",
+      "freeStatus": "unknown",
+      "accessNote": "حقوق موسم 2026/27: Sky Sports يعرض حتى 60 مباراة مباشرة، وPremier Sports حتى 22 مباراة. لا يعني ذلك أن جميع مباريات الموسم متاحة على قناة واحدة؛ تحقق من جدول المباراة.",
+      "officialRightsUrl": "https://spfl.co.uk/news/fixtures-qa-51267",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.skygroup.sky/en-gb/article/how-to-watch-the-2026-27-scottish-premiership-season-on-sky-sports",
+      "scheduleLabel": "إعلان Sky الرسمي عن جدول وحقوق الدوري الاسكتلندي 2026/27",
+      "watchLinks": [
+        {
+          "label": "Sky Sports — منصة المشاهدة",
+          "url": "https://www.skysports.com/"
+        },
+        {
+          "label": "Premier Sports — منصة المشاهدة",
+          "url": "https://www.premiersports.com/"
+        }
+      ]
+    },
+    {
+      "id": "swiss-super-league-ch",
+      "competition": "الدوري السويسري الممتاز",
+      "competitionKey": "sui.1",
+      "territory": "سويسرا",
+      "territoryCode": "CH",
+      "broadcasters": [
+        "blue Sport",
+        "SRG SSR (SRF/RTS/RSI)"
+      ],
+      "rights": "جميع المباريات على blue Sport؛ مباراة واحدة من كل جولة على التلفزيون المجاني",
+      "freeStatus": "free-selected",
+      "accessNote": "حقوق 2025/26–2029/30: blue Sport ينقل جميع مباريات الدوري باشتراك، بينما تعرض قنوات SRG مباراة واحدة من كل جولة مجاناً في المناطق اللغوية السويسرية. تحقق من اختيار الجولة والقناة.",
+      "officialRightsUrl": "https://sfl.ch/de/tv-rechte-tv-situation",
+      "season": "2026/27–2029/30",
+      "scheduleUrl": "https://sfl.ch/de/tv-rechte-tv-situation",
+      "scheduleLabel": "صفحة رابطة الدوري السويسري الرسمية لحقوق البث",
+      "watchLinks": [
+        {
+          "label": "blue Sport — البث الرسمي",
+          "url": "https://www.blueplus.ch/"
+        },
+        {
+          "label": "SRF Sport — البث والبرامج",
+          "url": "https://www.srf.ch/sport"
+        },
+        {
+          "label": "RTS Sport",
+          "url": "https://www.rts.ch/sport/"
+        },
+        {
+          "label": "RSI Sport",
+          "url": "https://www.rsi.ch/sport/"
+        }
+      ]
+    },
+    {
+      "id": "austrian-bundesliga-at",
+      "competition": "الدوري النمساوي الممتاز",
+      "competitionKey": "aut.1",
+      "territory": "النمسا",
+      "territoryCode": "AT",
+      "broadcasters": [
+        "Sky Sport Austria",
+        "ORF"
+      ],
+      "rights": "جميع المباريات على Sky؛ أربع مباريات مباشرة بالموسم على ORF",
+      "freeStatus": "free-selected",
+      "accessNote": "حقوق 2026/27: Sky ينقل المباريات الـ195 مباشرة باشتراك، وORF لديه أربع مباريات مباشرة بالموسم مجاناً بشكل مشترك، إضافة إلى الملخصات. لا تعتبر بقية مباريات الدوري مجانية.",
+      "officialRightsUrl": "https://www.oefbl.at/de/news/artikel/verlaengerung-der-partnerschaft-zwischen-der-bundesliga-und-sky-oesterreich",
+      "season": "2026/27–2030/31",
+      "scheduleUrl": "https://sport.orf.at/",
+      "scheduleLabel": "جدول ORF الرسمي؛ تحقق من المباريات الأربع المجانية",
+      "watchLinks": [
+        {
+          "label": "Sky Sport Austria",
+          "url": "https://www.sky.at/"
+        },
+        {
+          "label": "ORF ON — البث المجاني",
+          "url": "https://on.orf.at/"
+        }
+      ]
+    },
+    {
+      "id": "mls-global-apple-2026",
+      "competition": "الدوري الأمريكي MLS",
+      "competitionKey": "usa.1",
+      "territory": "أكثر من 100 دولة ومنطقة (بحسب توفر الخدمة)",
+      "territoryCode": "GLOBAL",
+      "broadcasters": [
+        "Apple TV"
+      ],
+      "rights": "جميع مباريات الموسم العادي 2026",
+      "freeStatus": "unknown",
+      "accessNote": "أعلنت MLS أن مباريات الموسم العادي الـ510 لعام 2026 متاحة عبر Apple TV في أكثر من 100 دولة ومنطقة. يتطلب الوصول اشتراك Apple TV، وقد يختلف توفر الخدمة حسب البلد؛ لا تُصنف المباريات كمجانية.",
+      "officialRightsUrl": "https://www.mlssoccer.com/news/mls-announces-2026-regular-season-schedule",
+      "season": "2026",
+      "scheduleUrl": "https://www.mlssoccer.com/schedule/",
+      "scheduleLabel": "جدول MLS الرسمي لمباريات الموسم",
+      "watchLinks": [
+        {
+          "label": "Apple TV — منصة المشاهدة",
+          "url": "https://tv.apple.com/"
+        },
+        {
+          "label": "MLS — الجدول الرسمي",
+          "url": "https://www.mlssoccer.com/schedule/"
+        }
+      ]
     }
   ],
   "matchOverrides": [
