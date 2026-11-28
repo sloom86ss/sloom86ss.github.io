@@ -473,6 +473,22 @@
       "officialRightsUrl": "https://inside.fifa.com/de/media-releases/fifa-plus-dazn-wichtiger-schritt-zum-global-home-of-football",
       "watchUrl": "https://www.dazn.com/fifaplus",
       "season": "2026/27"
+    },
+    {
+      "id": "brasileirao-br-cazetv",
+      "competition": "الدوري البرازيلي الدرجة الأولى",
+      "competitionKey": "bra.1",
+      "territory": "البرازيل",
+      "territoryCode": "BR",
+      "broadcasters": [
+        "CazéTV على YouTube"
+      ],
+      "rights": "مباراة واحدة في كل جولة؛ 38 مباراة في الموسم",
+      "freeStatus": "free-selected",
+      "accessNote": "بث مجاني لمباريات مختارة داخل البرازيل عبر قناة CazéTV الرسمية على YouTube. لا يعني ذلك بث جميع مباريات البطولة، وقد يقيّد YouTube المشاهدة حسب البلد وحقوق الحدث. تحقق من جدول البث للمباراة المحددة.",
+      "watchUrl": "https://www.youtube.com/@CazeTV",
+      "officialRightsUrl": "https://blog.youtube/intl/pt-br/news-and-events/brasileirao-youtube-cazetv-2025/",
+      "season": "2025–2027"
     }
   ]
 }
