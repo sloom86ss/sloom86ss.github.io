@@ -462,14 +462,14 @@
       "id": "fifa-plus-mena",
       "competition": "مباريات مختارة من اتحادات FIFA حول العالم",
       "competitionKey": "fifa.plus",
-      "territory": "الشرق الأوسط وشمال أفريقيا",
-      "territoryCode": "MENA",
+      "territory": "دول مختارة في الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA-SELECTED",
       "broadcasters": [
         "FIFA+ على DAZN"
       ],
       "rights": "مباريات مباشرة مختارة من اتحادات وطنية وبطولات متعددة",
       "freeStatus": "free-selected",
-      "accessNote": "FIFA+ على DAZN متاح مجاناً في أكثر من 200 دولة مع التسجيل، مع استثناءات جغرافية ومحتوى يتغير حسب البلد. لا يعني ذلك بث كل مباريات البطولات الكبرى. تحقق من ظهور المباراة في جدول المنصة قبل موعدها.",
+      "accessNote": "FIFA+ على DAZN مجاني مع التسجيل في أكثر من 200 دولة، لكن التوفر والمحتوى يختلفان حسب البلد والحقوق، وبعض الدول مستثناة. هذا السجل لا يضمن التوفر في جميع دول المنطقة؛ تحقق من ظهور الخدمة والمباراة في DAZN قبل موعدها.",
       "officialRightsUrl": "https://inside.fifa.com/de/media-releases/fifa-plus-dazn-wichtiger-schritt-zum-global-home-of-football",
       "watchUrl": "https://www.dazn.com/fifaplus",
       "season": "2026/27"
