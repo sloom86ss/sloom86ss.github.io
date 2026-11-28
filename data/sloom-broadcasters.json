@@ -309,6 +309,89 @@
       "accessNote": "أعلنت Mediaset امتلاك الحقوق الحصرية لجميع مباريات موسم 2026/27 بالبث التلفزيوني المفتوح والبث المباشر عبر منصاتها. التوفر خارج إيطاليا قد يكون مقيداً جغرافياً.",
       "officialRightsUrl": "https://mediasetinfinity.mediaset.it/news/mediasetinfinity/coppaitalia/coppa-italia-come-vedere-fiorentina-pisa-e-genoa-sudtirol_SE000000001529_t4L1ehddpuh47V3Pt9CYx8c",
       "season": "2026/27"
+    },
+    {
+      "id": "spl-mena",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "ksa.1",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA",
+      "broadcasters": [
+        "ثمانية"
+      ],
+      "rights": "البث المباشر للدوري السعودي في المنطقة",
+      "freeStatus": "unknown",
+      "accessNote": "رابطة الدوري السعودي تذكر ثمانية كناقل حصري للمشاهدين في السعودية ومنطقة الشرق الأوسط وشمال أفريقيا. لم نثبت أن كل المباريات متاحة مجاناً.",
+      "officialRightsUrl": "https://www.spl.com.sa/en",
+      "season": "2026/27"
+    },
+    {
+      "id": "spl-global-selected",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "ksa.1",
+      "territory": "16 سوقاً دولياً مختاراً (تختلف حسب البلد)",
+      "territoryCode": "INTL-SELECTED",
+      "broadcasters": [
+        "قنوات الدوري السعودي الرسمية"
+      ],
+      "rights": "توزيع مباشر عبر قنوات مملوكة للرابطة في أسواق دولية مختارة",
+      "freeStatus": "unknown",
+      "accessNote": "الموقع الرسمي يذكر 16 سوقاً دولياً مختاراً، لكنه لا يسرد أسماء هذه الأسواق في الصفحة؛ لذلك لا نعرض هذا الخيار كمتاح في بلد المستخدم ولا نعده مجانياً.",
+      "officialRightsUrl": "https://www.spl.com.sa/en",
+      "season": "2026/27"
+    },
+    {
+      "id": "afconq-mena",
+      "competition": "تصفيات كأس أمم أفريقيا 2027",
+      "competitionKey": "africa.cup_of_nations_qual",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA",
+      "broadcasters": [
+        "beIN SPORTS"
+      ],
+      "rights": "بث التصفيات في المنطقة",
+      "freeStatus": "unknown",
+      "accessNote": "أكد CAF بث مباريات الجولتين الأولى والثانية في سبتمبر/أكتوبر 2026 عبر beIN SPORTS. لا يُستنتج من هذا أن كل مباريات البطولة مجانية.",
+      "officialRightsUrl": "https://www.cafonline.com/afcon2025/news/totalenergies-caf-africa-cup-of-nations-pamoja-2027-where-to-watch-matchday-1-of-the-qualifiers/",
+      "season": "تصفيات 2027"
+    },
+    {
+      "id": "afconq-ssa-fta",
+      "competition": "تصفيات كأس أمم أفريقيا 2027",
+      "competitionKey": "africa.cup_of_nations_qual",
+      "territory": "دول أفريقية مختارة",
+      "territoryCode": "SSA-SELECTED",
+      "broadcasters": [
+        "RTI (ساحل العاج)",
+        "RTNC (الكونغو الديمقراطية)",
+        "CRTV (الكاميرون)",
+        "Botswana TV (بوتسوانا)",
+        "SABC (جنوب أفريقيا)",
+        "Azam TV (شرق أفريقيا)",
+        "SNRT (المغرب)",
+        "OnTime Sports (مصر)",
+        "RBS (رواندا)"
+      ],
+      "rights": "مباريات مختارة عبر قنوات مجانية مفتوحة",
+      "freeStatus": "free-selected",
+      "accessNote": "أعلن CAF هذه القنوات ضمن شركاء البث المجاني لمباريات مختارة من التصفيات في سبتمبر/أكتوبر 2026. لا يعني ذلك بث جميع المباريات أو استمرار نفس التوزيع لكل جولة.",
+      "officialRightsUrl": "https://www.cafonline.com/afcon2025/news/totalenergies-caf-africa-cup-of-nations-pamoja-2027-where-to-watch-matchday-1-of-the-qualifiers/",
+      "season": "تصفيات 2027"
+    },
+    {
+      "id": "afconq-fr-ssa",
+      "competition": "تصفيات كأس أمم أفريقيا 2027",
+      "competitionKey": "africa.cup_of_nations_qual",
+      "territory": "أكثر من 30 دولة ناطقة بالفرنسية في أفريقيا جنوب الصحراء",
+      "territoryCode": "SSA-FR",
+      "broadcasters": [
+        "CANAL+"
+      ],
+      "rights": "بث التصفيات باللغة الفرنسية",
+      "freeStatus": "unknown",
+      "accessNote": "أكد CAF شراكة CANAL+ في أكثر من 30 دولة ناطقة بالفرنسية في أفريقيا جنوب الصحراء؛ لا يوجد تأكيد رسمي بأن الخدمة مجانية.",
+      "officialRightsUrl": "https://www.cafonline.com/afcon2025/news/totalenergies-caf-africa-cup-of-nations-pamoja-2027-where-to-watch-matchday-1-of-the-qualifiers/",
+      "season": "تصفيات 2027"
     }
   ]
 }
