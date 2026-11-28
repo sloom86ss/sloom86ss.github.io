@@ -387,23 +387,27 @@
       ],
       "rights": "مباريات مختارة مباشرة مجاناً؛ 15 مباراة على الأقل في الموسم",
       "freeStatus": "free-selected",
-      "accessNote": "تتوزع مباريات البث المجاني بين ARD وZDF وRTL. ليس كل لقاء متاحاً مجاناً؛ تحقق من جدول المباراة المحددة.",
+      "accessNote": "للمواسم 2026/27 إلى 2029/30: ARD وZDF وRTL يتقاسمون بث 15 مباراة على الأقل في الموسم مجاناً عبر التلفزيون المفتوح، مع ملخصات لجميع المباريات. Sky ينقل المباريات الـ63 كاملة باشتراك. تحقق من جدول كل مباراة لمعرفة القناة والموعد.",
       "officialRightsUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/tv-partner",
       "season": "2026/27–2029/30",
-      "scheduleUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/wettbewerbsinformationen",
+      "scheduleUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/tv-partner",
       "scheduleLabel": "معلومات DFB الرسمية ومواعيد جولات الكأس؛ راجع المباريات المجانية المختارة",
       "watchLinks": [
         {
-          "label": "ARD Mediathek",
+          "label": "ARD Mediathek — البث والملخصات",
           "url": "https://www.ardmediathek.de/"
         },
         {
-          "label": "ZDF",
+          "label": "ZDF — البث والملخصات",
           "url": "https://www.zdf.de/"
         },
         {
-          "label": "RTL+",
+          "label": "RTL+ — مباريات مختارة",
           "url": "https://plus.rtl.de/"
+        },
+        {
+          "label": "صفحة شركاء البث الرسمية من DFB",
+          "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/tv-partner"
         }
       ]
     },
@@ -764,7 +768,7 @@
       ],
       "rights": "68 مباراة مباشرة مجانية في موسم 2026/27؛ حتى مباراتين في نهاية الأسبوع",
       "freeStatus": "free-selected",
-      "accessNote": "تُعرض 68 مباراة من دوري الدرجة الثالثة مجاناً في الموسم عبر ARD والقنوات الإقليمية التابعة لها. بقية المباريات ليست ضمن حزمة البث المجاني هذه. حقوق 2027/28 إلى 2030/31 تغيّرت: الحد الأدنى المعلن 38 مباراة مجانية، لذا لا تمدد رقم 68 إلى المواسم اللاحقة.",
+      "accessNote": "في موسم 2026/27 تُعرض 68 مباراة مجاناً عبر ARD والقنوات الإقليمية التابعة لها. للحقوق الجديدة من 2027/28 إلى 2030/31، أكد DFB استمرار بث 380 مباراة على MagentaSport مع بقاء 38 مباراة على الأقل مجانية عبر شركاء Free-TV؛ لا تفترض أن رقم 68 يستمر في المواسم اللاحقة.",
       "watchUrl": "https://www.ardmediathek.de/",
       "officialRightsUrl": "https://www.dfb.de/news/waldhof-mannheim-und-fortuna-duesseldorf-eroeffnen-saison-in-der-3-liga",
       "season": "2026/27",
@@ -772,6 +776,10 @@
         {
           "label": "ARD Mediathek — البث المجاني المختار",
           "url": "https://www.ardmediathek.de/"
+        },
+        {
+          "label": "إعلان DFB الرسمي عن حقوق 2027/28–2030/31",
+          "url": "https://www.dfb.de/news/medienrechte-der-3-liga-fuer-die-spielzeiten-2027/2028-bis-2030/2031-vergeben/"
         }
       ]
     },
