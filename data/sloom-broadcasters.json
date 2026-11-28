@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "description": "دليل إرشادي لحقوق البث الرسمية حسب المنطقة والبطولة. لا يحتوي روابط بث أو تضمين. حالة المجانية غير مؤكدة إلا إذا نص المصدر الرسمي عليها صراحة.",
+  "lastVerified": "2026-11-28",
+  "entries": [
+    {
+      "id": "pl-de",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "صفقة حقوق مباشرة لمواسم 2025/26–2027/28. لم يثبت أن المشاهدة مجانية؛ تحقق من الباقات والتوفر لدى الناقل.",
+      "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters"
+    },
+    {
+      "id": "pl-mena",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA",
+      "broadcasters": [
+        "beIN SPORTS",
+        "TOD"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "beIN صاحب الحقوق الحصرية في 24 دولة بالمنطقة حتى نهاية موسم 2027/28؛ خدمة TOD للبث للمشتركين. لم يثبت توفر مشاهدة مجانية للمباريات.",
+      "officialRightsUrl": "https://www.beinmediagroup.com/article/bein-media-group-extends-exclusive-broadcast-rights-of-the-premier-league-across-mena-until-2028/"
+    },
+    {
+      "id": "ucl-de",
+      "competition": "دوري أبطال أوروبا",
+      "competitionKey": "uefa.champions",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "DAZN",
+        "Amazon Prime Video"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "الناقلان الرسميان للمباريات في ألمانيا لموسم 2026/27. لا يعني ذلك أن كل المباريات متاحة ضمن اشتراك واحد أو مجاناً.",
+      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-final-tv-broadcast/"
+    },
+    {
+      "id": "ucl-de-zdf",
+      "competition": "دوري أبطال أوروبا",
+      "competitionKey": "uefa.champions",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "ZDF"
+      ],
+      "rights": "ملخصات فقط",
+      "freeStatus": "free-highlights",
+      "accessNote": "حقوق الملخصات فقط؛ لا تعرض ZDF كخيار لمشاهدة المباراة كاملة مباشرة.",
+      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-final-tv-broadcast/"
+    },
+    {
+      "id": "ucl-mena",
+      "competition": "دوري أبطال أوروبا",
+      "competitionKey": "uefa.champions",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA",
+      "broadcasters": [
+        "beIN SPORTS"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "الناقل الرسمي للبطولة في منطقة الشرق الأوسط وشمال أفريقيا؛ تحقق من توفر المباراة والاشتراك في بلدك.",
+      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-final-tv-broadcast/"
+    }
+  ]
+}
