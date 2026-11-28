@@ -52,7 +52,7 @@
           const card=document.createElement('article');card.className='sloom-live-page__directory-card';
           const title=document.createElement('b');title.textContent=(entry.broadcasters||[]).join('، ');card.appendChild(title);
           const rights=document.createElement('span');rights.textContent=entry.rights||'حقوق البث حسب الناقل';card.appendChild(rights);
-          const status=document.createElement('small');status.textContent=entry.freeStatus==='free-highlights'?'مجاني للملخصات فقط — ليس بثاً مباشراً':entry.freeStatus==='free-selected'?'توجد مباريات مختارة مجانية فقط؛ ليست كل مباريات البطولة مجانية':'حالة المجانية غير مؤكدة — تحقق من الناقل';card.appendChild(status);
+          const status=document.createElement('small');status.textContent=entry.freeStatus==='free-highlights'?'مجاني للملخصات فقط — ليس بثاً مباشراً':entry.freeStatus==='free-all'?'جميع مباريات البطولة مجانية رسمياً داخل هذه المنطقة؛ قد تُقيّد المشاهدة خارجها':entry.freeStatus==='free-selected'?'توجد مباريات مختارة مجانية فقط؛ ليست كل مباريات البطولة مجانية':'حالة المجانية غير مؤكدة — تحقق من الناقل';card.appendChild(status);
           if(entry.season){const season=document.createElement('small');season.textContent='فترة الحقوق: '+entry.season;card.appendChild(season);}
           const note=document.createElement('p');note.textContent=entry.accessNote||'';card.appendChild(note);
           const url=safeHttps(entry.officialRightsUrl);
