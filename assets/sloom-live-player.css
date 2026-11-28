@@ -30,3 +30,6 @@
 .sloom-live-page__broadcast[hidden]{display:none!important}
 
 .sloom-live-page__guide-link+.sloom-live-page__guide-link{margin-top:7px}
+
+.sloom-live-page__no-servers{max-width:680px;margin-inline:auto}
+.sloom-live-page__no-servers small{display:block;max-width:620px;margin:9px auto 0;color:#d4c6df;font-size:10px;line-height:2;text-align:center}
