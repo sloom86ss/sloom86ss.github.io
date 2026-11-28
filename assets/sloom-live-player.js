@@ -29,7 +29,21 @@
     if(logo){const img=document.createElement('img');img.src=logo;img.alt='';img.loading='lazy';img.onerror=()=>img.remove();box.appendChild(img);}
     node.querySelector('.team-name').textContent=text(team?.name||'الفريق');
   }
-  async function renderBroadcasterGuide(root){
+  function viewerTerritoryCode(){
+    let zone='';
+    try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(_){}
+    const map={
+      'Europe/Berlin':'DE','Europe/Vienna':'AT','Europe/Zurich':'CH',
+      'Europe/London':'GB','Europe/Madrid':'ES','Europe/Rome':'IT',
+      'Europe/Paris':'FR','Europe/Amsterdam':'NL','Europe/Brussels':'BE',
+      'Europe/Stockholm':'SE','Europe/Oslo':'NO','Europe/Copenhagen':'DK',
+      'Europe/Helsinki':'FI','Europe/Istanbul':'TR','Asia/Riyadh':'MENA',
+      'Asia/Dubai':'MENA','Asia/Muscat':'MENA','Asia/Qatar':'MENA',
+      'Africa/Cairo':'MENA','Africa/Casablanca':'MENA'
+    };
+    return map[zone]||'';
+  }
+  async function renderBroadcasterGuide(root,info){
     const country=root.querySelector('.sloom-live-page__country');
     const competition=root.querySelector('.sloom-live-page__competition-select');
     const results=root.querySelector('.sloom-live-page__directory-results');
@@ -72,7 +86,18 @@
         });
       };
       country.onchange=()=>{fillCompetitions();draw();};competition.onchange=draw;
+      const preferredTerritory=viewerTerritoryCode();
+      if(preferredTerritory){
+        const territoryOption=[...country.options].find(option=>entries.some(x=>x.territory===option.value&&x.territoryCode===preferredTerritory));
+        if(territoryOption)country.value=territoryOption.value;
+      }
       fillCompetitions();
+      const matchCompetitionKey=text(info?.leagueKey||'').replace(/^soccer\\//,'');
+      if(matchCompetitionKey){
+        const matchingEntry=entries.find(x=>x.territory===country.value&&text(x.competitionKey||'')===matchCompetitionKey);
+        if(matchingEntry)competition.value=matchingEntry.competition;
+      }
+      draw();
       const stamp=root.querySelector('.sloom-live-page__directory-date');if(stamp)stamp.textContent=data.lastVerified?'آخر مراجعة للدليل: '+data.lastVerified:'';
     }catch(_){results.textContent='تعذر تحميل دليل الناقلين حالياً. حاول لاحقاً.';}
   }
@@ -112,7 +137,7 @@
     broadcast.hidden=!broadcastName;
     broadcast.textContent=broadcastName?'القنوات المذكورة في بيانات المباراة: '+broadcastName+' — قد تختلف حسب بلد المشاهد ولا تعني توفر بث مجاني.':'';
     root.hidden=false;document.body.classList.add('sloom-live-page-open');document.body.style.overflow='hidden';
-    renderBroadcasterGuide(root);
+    renderBroadcasterGuide(root,info);
     const list=root.querySelector('.sloom-live-page__server-list');list.replaceChildren();
     root.querySelector('.sloom-live-page__player').innerHTML='<div class="sloom-live-page__empty"><b>جارٍ فحص المصادر</b><span>نعرض فقط روابط الناقلين المصرح بها.</span></div>';
     const config=await loadConfig();if(root.hidden)return;
