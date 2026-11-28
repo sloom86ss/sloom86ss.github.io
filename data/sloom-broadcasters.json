@@ -585,7 +585,7 @@
       ],
       "rights": "جميع مباريات K League متاحة دولياً عبر منصة الدوري في المناطق غير المشمولة باتفاقيات ناقلين محليين",
       "freeStatus": "free-all",
-      "accessNote": "تؤكد القناة الرسمية للدوري أن المشجعين خارج الدول التي لديها ناقل رسمي يمكنهم مشاهدة جميع المباريات مباشرة عبر K League TV مع تسجيل مجاني. قد تختلف الإتاحة حسب بلد المشاهد؛ تحقق من التوفر داخل المنصة.",
+      "accessNote": "منصة K League TV الرسمية موجهة للمشاهدين خارج كوريا الجنوبية وتعرض مباريات K League ومحتوى الفيديو. أعلن الدوري عند إطلاقها أنها مجانية دون رسوم؛ تحقق من التسجيل والتوفر الحالي في بلدك قبل المباراة، فقد تتغير شروط الوصول والحقوق المحلية.",
       "officialRightsUrl": "https://www.kleague.com/schedule.do",
       "watchUrl": "https://tv.kleague.com/en-int/page/k-league-1",
       "season": "2026",
@@ -593,6 +593,10 @@
         {
           "label": "K League TV — البث الرسمي",
           "url": "https://tv.kleague.com/en-int/page/k-league-1"
+        },
+        {
+          "label": "إعلان K League الرسمي عن منصة K League TV",
+          "url": "https://www.kleague.com/news_view.do?orderBy=seq&page=1&seq=8886&viewOption="
         }
       ]
     },
@@ -607,7 +611,7 @@
       ],
       "rights": "حتى أربع مباريات مختارة من J1 League مباشرة كل أسبوع مباريات مع تعليق إنجليزي",
       "freeStatus": "free-selected",
-      "accessNote": "أكدت رابطة J.League رسمياً أن قناتها الدولية على YouTube تبث حتى أربع مباريات في كل أسبوع مباريات خارج اليابان والأسواق المباعة الحقوق. ليست كل المباريات مجانية عبر هذه القناة.",
+      "accessNote": "تبث القناة الرسمية J.LEAGUE International حتى 4 مباريات من J1 أسبوعياً بتعليق إنجليزي في 2026/27، باستثناء اليابان ومناطق الحقوق المباعة. راجع صفحة Where to Watch الرسمية لمعرفة الناقل المحلي في بلدك؛ البث المجاني لا يشمل كل المباريات.",
       "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16008",
       "watchUrl": "https://www.youtube.com/@JLEAGUEInternational",
       "season": "2026/27",
@@ -615,6 +619,10 @@
         {
           "label": "J.LEAGUE International — بث مجاني مختار",
           "url": "https://www.youtube.com/@JLEAGUEInternational/streams"
+        },
+        {
+          "label": "جدول وحقوق البث الرسمية لرابطة J.LEAGUE",
+          "url": "https://www.jleague.jp/en/where-to-watch/"
         }
       ]
     },
@@ -673,10 +681,16 @@
       ],
       "rights": "مباراة واحدة في كل جولة؛ 38 مباراة في الموسم",
       "freeStatus": "free-selected",
-      "accessNote": "بث مجاني لمباريات مختارة داخل البرازيل عبر قناة CazéTV الرسمية على YouTube. لا يعني ذلك بث جميع مباريات البطولة، وقد يقيّد YouTube المشاهدة حسب البلد وحقوق الحدث. تحقق من جدول البث للمباراة المحددة.",
+      "accessNote": "قناة CazéTV هي وجهة البث الرسمية للمباريات المختارة في البرازيل وفق اتفاقات البث المعلنة؛ لا تفترض أن جميع مباريات الدوري مجانية أو متاحة خارج البرازيل. تحقق من جدول القناة وقيود المنطقة.",
       "watchUrl": "https://www.youtube.com/@CazeTV",
       "officialRightsUrl": "https://blog.youtube/intl/pt-br/news-and-events/brasileirao-youtube-cazetv-2025/",
-      "season": "2025–2027"
+      "season": "2025–2027",
+      "watchLinks": [
+        {
+          "label": "قناة CazéTV الرسمية على YouTube",
+          "url": "https://www.youtube.com/@CazeTV/streams"
+        }
+      ]
     },
     {
       "id": "laliga-de-free-dazn",
@@ -850,10 +864,16 @@
       ],
       "rights": "حتى 4 مباريات مختارة من J1 في كل جولة أسبوعية؛ تعليق إنجليزي",
       "freeStatus": "free-selected",
-      "accessNote": "بث رسمي مجاني للمباريات المختارة فقط، وليس جميع مباريات الجولة. لا يعمل في اليابان أو المناطق التي بيعت فيها حقوق البث لناقل محلي؛ تحقق من توفر البث في بلدك.",
+      "accessNote": "تبث القناة الرسمية J.LEAGUE International حتى 4 مباريات من J1 أسبوعياً بتعليق إنجليزي في 2026/27، باستثناء اليابان ومناطق الحقوق المباعة. راجع صفحة Where to Watch الرسمية لمعرفة الناقل المحلي في بلدك؛ البث المجاني لا يشمل كل المباريات.",
       "watchUrl": "https://www.youtube.com/@JLEAGUEInternational/streams",
       "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16008",
-      "watchGuideUrl": "https://www.jleague.jp/en/where-to-watch/"
+      "watchGuideUrl": "https://www.jleague.jp/en/where-to-watch/",
+      "watchLinks": [
+        {
+          "label": "جدول وحقوق البث الرسمية لرابطة J.LEAGUE",
+          "url": "https://www.jleague.jp/en/where-to-watch/"
+        }
+      ]
     },
     {
       "id": "jleague-j1-de-2026",
@@ -866,7 +886,7 @@
       ],
       "rights": "حتى 4 مباريات مختارة من J1 في كل جولة أسبوعية؛ تعليق إنجليزي",
       "freeStatus": "free-selected",
-      "accessNote": "تندرج ألمانيا ضمن التغطية الدولية المعلنة لقناة J.LEAGUE International ما لم تُبع الحقوق إلى ناقل محلي. بث مجاني رسمي لما يصل إلى 4 مباريات مختارة من J1 في كل جولة، بتعليق إنجليزي؛ لا يشمل جميع مباريات الجولة. تحقق من جدول القناة قبل المباراة.",
+      "accessNote": "تبث القناة الرسمية J.LEAGUE International حتى 4 مباريات من J1 أسبوعياً بتعليق إنجليزي في 2026/27، باستثناء اليابان ومناطق الحقوق المباعة. راجع صفحة Where to Watch الرسمية لمعرفة الناقل المحلي في بلدك؛ البث المجاني لا يشمل كل المباريات.",
       "watchUrl": "https://www.youtube.com/@JLEAGUEInternational/streams",
       "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16008",
       "watchGuideUrl": "https://www.jleague.jp/en/where-to-watch/",
@@ -874,6 +894,10 @@
         {
           "label": "J.LEAGUE International — بث مجاني مختار",
           "url": "https://www.youtube.com/@JLEAGUEInternational/streams"
+        },
+        {
+          "label": "جدول وحقوق البث الرسمية لرابطة J.LEAGUE",
+          "url": "https://www.jleague.jp/en/where-to-watch/"
         }
       ]
     },
