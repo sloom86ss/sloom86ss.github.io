@@ -71,7 +71,7 @@
     const sources=(entry&&Array.isArray(entry.sources)?entry.sources:[]).filter(s=>s&&s.authorized===true&&((s.embeddable===true&&safeHttps(s.embedUrl))||safeHttps(s.officialUrl)));
     if(!sources.length){
       root.querySelector('.sloom-live-page__player').innerHTML='<div class="sloom-live-page__empty"><b>لا يتوفر ناقل مجاني موثّق لهذه المباراة حالياً</b><span>لم نضف أي سيرفر غير متحقق من حقوقه. يمكنك العودة إلى شاشة الملخصات ومتابعة تفاصيل المباراة.</span></div>';
-      list.innerHTML='<div class="sloom-live-page__no-servers"><span>لا توجد خيارات مشاهدة مصرح بها لهذه المباراة حالياً.</span><a class="sloom-live-page__guide-link" href="https://www.football4free.com/en/" target="_blank" rel="noopener noreferrer">🔎 ابحث عن ناقل مجاني رسمي حسب بلدك</a><small>دليل خارجي للناقلين الرسميين؛ قد تختلف الحقوق والتغطية حسب الدولة.</small></div>';return;
+      list.innerHTML='<div class="sloom-live-page__no-servers"><span>لا توجد خيارات مشاهدة مصرح بها لهذه المباراة حالياً.</span><a class="sloom-live-page__guide-link" href="https://www.dazn.com/fifaplus" target="_blank" rel="noopener noreferrer">🌍 FIFA+ على DAZN — مباريات مباشرة مجانية مختارة</a><a class="sloom-live-page__guide-link" href="https://www.football4free.com/en/" target="_blank" rel="noopener noreferrer">🔎 دليل الناقلين الرسميين حسب بلدك</a><small>FIFA+ يعرض مباريات مختارة مجاناً وليس كل الدوريات أو كل المباريات. تحقق من التوفر وحقوق بلدك؛ الدليل الثاني يعرّفك بالناقلين ولا يستضيف البث.</small></div>';return;
     }
     sources.forEach((source,index)=>{
       const button=document.createElement('button');button.type='button';button.className='sloom-live-page__server';button.dataset.sourceId=text(source.id||index);
