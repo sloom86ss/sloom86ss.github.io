@@ -2429,7 +2429,10 @@ async function refreshLiveScores(){
  const dateKeys=[omanDay(-1),omanDay(0),omanDay(1)];
  const targets=Object.entries(sportsData).filter(([key,league])=>isSloomAllowedLeague(key)&&(league.matches||[]).some(game=>{
   const start=Date.parse(game.date||game.time||'');
-  return Number.isFinite(start)&&start>=now-36*60*60*1000&&start<=now+24*60*60*1000&&game.status!=='cancelled';
+  // Poll every 15s only for live games, kickoffs within 90 minutes,
+  // and recently completed results (last 6 hours).
+  if(game.status==='in')return true;
+  return Number.isFinite(start)&&start>=now-6*60*60*1000&&start<=now+90*60*1000&&game.status!=='cancelled';
  }));
  if(!targets.length)return;
  const previous=JSON.parse(JSON.stringify(sportsData));
@@ -2439,7 +2442,7 @@ async function refreshLiveScores(){
   // ESPN scoreboard date-range requests are unreliable; query each calendar day separately.
   let dateFallbackAttempted=false;
   const dayResults=await Promise.allSettled(dateKeys.map(async day=>{
-   const liveUrl='https://site.api.espn.com/apis/site/v2/sports/'+key+'/scoreboard?dates='+day+'&limit=500&_='+Date.now();
+   const liveUrl='https://site.api.espn.com/apis/site/v2/sports/'+key+'/scoreboard?dates='+day+'&limit=500';
    try{
     return await fetchEspnJson(liveUrl,{ttl:10000,timeout:8000,retries:1});
    }catch(error){
