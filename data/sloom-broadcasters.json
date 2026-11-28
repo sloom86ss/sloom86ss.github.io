@@ -927,5 +927,330 @@
       ]
     }
   ],
-  "matchOverrides": []
+  "matchOverrides": [
+    {
+      "matchId": "401879225",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Nottingham Forest",
+      "away": "Chelsea",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Premier League",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401879227",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Leeds United",
+      "away": "Coventry City",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport 08",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401879226",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Manchester United",
+      "away": "Brentford",
+      "broadcasters": [
+        "Sky Deutschland",
+        "RTL+"
+      ],
+      "channel": "Sky Sport Premier League; RTL+",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401878752",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Ipswich Town",
+      "away": "Aston Villa",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Premier League",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401879229",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Everton",
+      "away": "Liverpool",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Premier League",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401879231",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Brighton & Hove Albion",
+      "away": "Newcastle United",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport 06",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401879230",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Crystal Palace",
+      "away": "Hull City",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport 08",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401879228",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Fulham",
+      "away": "AFC Bournemouth",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport 07",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401879224",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Sunderland",
+      "away": "Tottenham Hotspur",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Premier League (Goal Rush selection)",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401878753",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Arsenal",
+      "away": "Manchester City",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Premier League; Sky Sport Top Event",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401884720",
+      "territoryCode": "DE",
+      "competitionKey": "ger.1",
+      "status": "verified",
+      "home": "Werder Bremen",
+      "away": "Borussia Mönchengladbach",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Bundesliga",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/bundesliga-heute-live-auf-sky-sport-uebertragung-des-1-spieltags/12385049/34943",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401884721",
+      "territoryCode": "DE",
+      "competitionKey": "ger.1",
+      "status": "verified",
+      "home": "FC Cologne",
+      "away": "SV Elversberg",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Bundesliga 3",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401884722",
+      "territoryCode": "DE",
+      "competitionKey": "ger.1",
+      "status": "verified",
+      "home": "Hamburg SV",
+      "away": "Bayern Munich",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Bundesliga 1; Sky Sport Top Event",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/bundesliga-heute-live-auf-sky-sport-uebertragung-des-1-spieltags/12385049/34943",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401884723",
+      "territoryCode": "DE",
+      "competitionKey": "ger.1",
+      "status": "verified",
+      "home": "Mainz",
+      "away": "1. FC Union Berlin",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Bundesliga 2",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/bundesliga-heute-live-auf-sky-sport-uebertragung-des-1-spieltags/12385049/34943",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401884719",
+      "territoryCode": "DE",
+      "competitionKey": "ger.1",
+      "status": "verified",
+      "home": "SC Paderborn 07",
+      "away": "Schalke 04",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Bundesliga 4",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/bundesliga-heute-live-auf-sky-sport-uebertragung-des-1-spieltags/12385049/34943",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401884726",
+      "territoryCode": "DE",
+      "competitionKey": "ger.1",
+      "status": "verified",
+      "home": "VfB Stuttgart",
+      "away": "Eintracht Frankfurt",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Bundesliga 1; Sky Sport Top Event",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/bundesliga-heute-live-auf-sky-sport-uebertragung-des-1-spieltags/12385049/34943",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401884724",
+      "territoryCode": "DE",
+      "competitionKey": "ger.1",
+      "status": "verified",
+      "home": "SC Freiburg",
+      "away": "RB Leipzig",
+      "broadcasters": [
+        "DAZN Deutschland"
+      ],
+      "channel": "DAZN",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401884725",
+      "territoryCode": "DE",
+      "competitionKey": "ger.1",
+      "status": "verified",
+      "home": "TSG Hoffenheim",
+      "away": "FC Augsburg",
+      "broadcasters": [
+        "DAZN Deutschland"
+      ],
+      "channel": "DAZN",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401884727",
+      "territoryCode": "DE",
+      "competitionKey": "ger.1",
+      "status": "verified",
+      "home": "Borussia Dortmund",
+      "away": "Bayer Leverkusen",
+      "broadcasters": [
+        "DAZN Deutschland"
+      ],
+      "channel": "DAZN",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    }
+  ]
 }
