@@ -2626,6 +2626,145 @@
           "url": "https://www.premierleague.com/es/news/3703577/premier-league-broadcast-deals-for-2025-2028/"
         }
       ]
+    },
+    {
+      "id": "laliga-ssa-dazn-2026",
+      "competition": "الدوري الإسباني LaLiga",
+      "competitionKey": "esp.1",
+      "territory": "أفريقيا جنوب الصحراء — 48 سوقاً",
+      "territoryCode": "SSA",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "جميع مباريات LaLiga EA SPORTS — 380 مباراة في الموسم",
+      "freeStatus": "unknown",
+      "accessNote": "أعلنت LaLiga حصول DAZN على الحقوق في 48 سوقاً بجنوب الصحراء حتى نهاية موسم 2028/29، مع البث المباشر والطلب اللاحق والتعليق الإنجليزي والإسباني. يتطلب الوصول اشتراك DAZN وفق تفاصيل الخدمة المحلية.",
+      "officialRightsUrl": "https://www.laliga.com/en-US/news/dazn-expands-its-global-footprint-in-sub-saharan-africa-bringing-every-laliga-ea-sports-match-to-fans-in-the-region-through-2029",
+      "season": "2026/27–2028/29",
+      "scheduleUrl": "https://www.laliga.com/en-GB/laliga-easports/calendar",
+      "scheduleLabel": "LaLiga — الجدول الرسمي",
+      "watchLinks": [
+        {
+          "label": "DAZN — المشاهدة الرسمية",
+          "url": "https://www.dazn.com/"
+        }
+      ]
+    },
+    {
+      "id": "bundesliga-th-ais-2026",
+      "competition": "الدوري الألماني Bundesliga",
+      "competitionKey": "ger.1",
+      "territory": "تايلاند",
+      "territoryCode": "TH",
+      "broadcasters": [
+        "AIS PLAY"
+      ],
+      "rights": "جميع مباريات الدوري التسع في كل جولة",
+      "freeStatus": "unknown",
+      "accessNote": "AIS هي الناقل الحصري في تايلاند لثلاثة مواسم من 2026/27 إلى 2028/29، وتذكر إعلانها توفر المباريات التسع في كل جولة. لم يثبت أن البث مجاني؛ تحقق من باقة AIS PLAY المحلية.",
+      "officialRightsUrl": "https://www.ais.th/en/about-us/pr-news/bundesliga",
+      "season": "2026/27–2028/29",
+      "scheduleUrl": "https://www.bundesliga.com/en/bundesliga/matchday",
+      "scheduleLabel": "Bundesliga — جدول المباريات الرسمي",
+      "watchLinks": [
+        {
+          "label": "AIS PLAY — المنصة الرسمية",
+          "url": "https://aisplay.ais.co.th/"
+        }
+      ]
+    },
+    {
+      "id": "psl-ssa-supersport-2026",
+      "competition": "الدوري الجنوب أفريقي الممتاز Betway Premiership",
+      "competitionKey": "rsa.1",
+      "territory": "أفريقيا جنوب الصحراء",
+      "territoryCode": "SSA",
+      "broadcasters": [
+        "SuperSport",
+        "DStv"
+      ],
+      "rights": "مباريات الدوري مباشرة عبر SuperSport على DStv",
+      "freeStatus": "unknown",
+      "accessNote": "أكدت رابطة الدوري الجنوب أفريقي تمديد اتفاق حقوق البث مع CANAL+ لبث مسابقات PSL مباشرة عبر SuperSport على DStv في أنحاء أفريقيا جنوب الصحراء. لا يوجد تأكيد بأن المباريات مجانية.",
+      "officialRightsUrl": "https://supersport-legacy-psl-dev-wa-cdgedvbkfydwf5dr.westeurope-01.azurewebsites.net/news/article/5615114-canal-group-announces-extension-of-ps",
+      "season": "2026 وما بعده — مدة التمديد لم تحدد في الإعلان",
+      "scheduleUrl": "https://www.psl.co.za/",
+      "scheduleLabel": "Premier Soccer League — الموقع الرسمي",
+      "watchLinks": [
+        {
+          "label": "SuperSport Football",
+          "url": "https://www.supersport.com/football"
+        }
+      ]
+    },
+    {
+      "id": "jleague-j1-th-bg-sports-2026",
+      "competition": "الدوري الياباني J1 League",
+      "competitionKey": "jpn.1",
+      "territory": "تايلاند",
+      "territoryCode": "TH",
+      "broadcasters": [
+        "BG SPORTS"
+      ],
+      "rights": "مباريات J1 وJ2، إضافة إلى مباريات أندية محددة في J3",
+      "freeStatus": "unknown",
+      "accessNote": "تسجل رابطة J.League قناة BG SPORTS على YouTube كناقل رسمي في تايلاند لمباريات J1 وJ2، مع حقوق محددة لبعض أندية J3. لم يحدد الإعلان أن كل المحتوى مجاني؛ افحص القناة وجدول المباراة.",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16008",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.jleague.jp/en/",
+      "scheduleLabel": "J.League — الجدول الرسمي",
+      "watchLinks": [
+        {
+          "label": "BG SPORTS — القناة الرسمية",
+          "url": "https://www.youtube.com/@BGSPORTS"
+        }
+      ]
+    },
+    {
+      "id": "jleague-j1-china-kball-2026",
+      "competition": "الدوري الياباني J1 League",
+      "competitionKey": "jpn.1",
+      "territory": "الصين",
+      "territoryCode": "CN",
+      "broadcasters": [
+        "K-BALL"
+      ],
+      "rights": "مباريات J1 League",
+      "freeStatus": "unknown",
+      "accessNote": "أدرجت رابطة J.League منصة K-BALL ضمن الناقلين الرسميين في الصين لموسم 2026/27. لا توجد معلومة مؤكدة عن المجانية أو نطاق كل مباراة؛ تحقق من المنصة وجدولها.",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16008",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.jleague.jp/en/",
+      "scheduleLabel": "J.League — الجدول الرسمي",
+      "watchLinks": [
+        {
+          "label": "J.League — الموقع الرسمي",
+          "url": "https://www.jleague.jp/en/"
+        }
+      ]
+    },
+    {
+      "id": "jleague-j1-br-canalgoat-2026",
+      "competition": "الدوري الياباني J1 League",
+      "competitionKey": "jpn.1",
+      "territory": "البرازيل",
+      "territoryCode": "BR",
+      "broadcasters": [
+        "Canal GOAT"
+      ],
+      "rights": "مباريات J1 League",
+      "freeStatus": "unknown",
+      "accessNote": "أدرجت رابطة J.League منصة Canal GOAT كناقل رسمي في البرازيل لموسم 2026/27. لا يثبت الإعلان أن كل مباراة متاحة مجاناً؛ تحقق من جدول القناة.",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16008",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.jleague.jp/en/",
+      "scheduleLabel": "J.League — الجدول الرسمي",
+      "watchLinks": [
+        {
+          "label": "Canal GOAT — القناة",
+          "url": "https://www.youtube.com/@canalgoat"
+        }
+      ]
     }
   ],
   "matchOverrides": [
