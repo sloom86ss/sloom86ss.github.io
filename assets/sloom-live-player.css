@@ -28,3 +28,5 @@
 
 .sloom-live-page__broadcast{margin:0 auto 12px;max-width:760px;padding:9px 12px;border:1px solid #55436b;border-radius:10px;background:#171020;color:#d7c8e5;text-align:center;font:600 10px/1.8 Cairo,Arial,sans-serif}
 .sloom-live-page__broadcast[hidden]{display:none!important}
+
+.sloom-live-page__guide-link+.sloom-live-page__guide-link{margin-top:7px}
