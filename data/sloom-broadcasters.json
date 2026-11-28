@@ -441,6 +441,38 @@
       "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16008",
       "watchUrl": "https://www.youtube.com/@JLEAGUEInternational",
       "season": "2026/27"
+    },
+    {
+      "id": "fifa-plus-de",
+      "competition": "مباريات مختارة من اتحادات FIFA حول العالم",
+      "competitionKey": "fifa.plus",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "FIFA+ على DAZN"
+      ],
+      "rights": "مباريات مباشرة مختارة من أكثر من 270 بطولة واتحاداً وطنياً عبر منصة FIFA+ المجانية",
+      "freeStatus": "free-selected",
+      "accessNote": "FIFA+ على DAZN مجاني مع التسجيل، ويعرض مباريات مختارة من اتحادات وطنية وبطولات مختلفة. ليس ناقلاً مضموناً للدوريات الكبرى أو لكل مباراة؛ افحص جدول FIFA+ للمباراة المحددة. الخدمة متاحة في ألمانيا.",
+      "officialRightsUrl": "https://inside.fifa.com/de/media-releases/fifa-plus-dazn-wichtiger-schritt-zum-global-home-of-football",
+      "watchUrl": "https://www.dazn.com/fifaplus",
+      "season": "2026/27"
+    },
+    {
+      "id": "fifa-plus-mena",
+      "competition": "مباريات مختارة من اتحادات FIFA حول العالم",
+      "competitionKey": "fifa.plus",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA",
+      "broadcasters": [
+        "FIFA+ على DAZN"
+      ],
+      "rights": "مباريات مباشرة مختارة من اتحادات وطنية وبطولات متعددة",
+      "freeStatus": "free-selected",
+      "accessNote": "FIFA+ على DAZN متاح مجاناً في أكثر من 200 دولة مع التسجيل، مع استثناءات جغرافية ومحتوى يتغير حسب البلد. لا يعني ذلك بث كل مباريات البطولات الكبرى. تحقق من ظهور المباراة في جدول المنصة قبل موعدها.",
+      "officialRightsUrl": "https://inside.fifa.com/de/media-releases/fifa-plus-dazn-wichtiger-schritt-zum-global-home-of-football",
+      "watchUrl": "https://www.dazn.com/fifaplus",
+      "season": "2026/27"
     }
   ]
 }
