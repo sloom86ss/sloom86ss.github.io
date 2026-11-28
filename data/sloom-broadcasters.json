@@ -492,19 +492,36 @@
     },
     {
       "id": "laliga-de-free-dazn",
-      "competition": "الدوري الإسباني",
+      "competition": "الدوريات الأوروبية المختارة – يتضمن الدوري الإسباني",
       "competitionKey": "esp.1",
       "territory": "ألمانيا",
       "territoryCode": "DE",
       "broadcasters": [
         "DAZN Free"
       ],
-      "rights": "مباراة قمة مختارة واحدة أسبوعياً؛ بقية مباريات الدوري تتطلب باقة مدفوعة",
+      "rights": "مباريات مختارة أسبوعياً من LALIGA وSerie A وLigue 1 وSaudi Pro League بحسب جدول DAZN المجاني",
       "freeStatus": "free-selected",
-      "accessNote": "يتيح DAZN مباراة مختارة واحدة من LALIGA مجاناً أسبوعياً دون اشتراك مدفوع، مع حساب DAZN مجاني. تحقق من المباراة المحددة في جدول DAZN؛ لا يشمل ذلك جميع مباريات الدوري.",
+      "accessNote": "يوفر DAZN في ألمانيا محتوى مجانياً أسبوعياً يشمل مباريات مباشرة مختارة من LALIGA وSerie A وLigue 1 والدوري السعودي، دون اشتراك مدفوع مع حساب مجاني. المباراة والدوري المتاحان يتغيران حسب البرنامج؛ لا يوجد ضمان لمباراة من كل دوري أسبوعياً.",
       "watchUrl": "https://www.dazn.com/de-DE/home",
-      "officialRightsUrl": "https://dazngroup.com/press-room/laliga-live-auf-dazn-liga-der-weltmeister-startet-ab-15-august/",
+      "officialRightsUrl": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot",
       "season": "2026/27"
+    },
+    {
+      "id": "bundesliga-de-sat1-free",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "SAT.1",
+        "Joyn"
+      ],
+      "rights": "مباريات مختارة مباشرة مجاناً كل موسم، تشمل افتتاح الموسم ومواعيد مختارة قبل وبعد التوقف الشتوي ومباريات الملحق",
+      "freeStatus": "free-selected",
+      "accessNote": "حزمة البث المجاني تشمل مباريات محددة فقط وليست جميع مباريات البوندسليغا. تحقق من جدول SAT.1/Joyn للمباراة المحددة.",
+      "watchUrl": "https://www.joyn.de/",
+      "officialRightsUrl": "https://www.prosiebensat1.com/en/newsroom/goaaaaal-prosiebensat1-secures-live-rights-to-bundesliga-football-until2029-469185",
+      "season": "حتى 2028/29"
     }
   ]
 }
