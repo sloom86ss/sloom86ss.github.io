@@ -56,3 +56,7 @@
 .sloom-live-page__availability.is-unknown{background:#3a1c24;color:#ffc1c8;border:1px solid #8e4551}
 .sloom-live-page__directory-card .sloom-live-page__availability-note{color:#d5c6e2;font-size:10px;line-height:1.8}
 .sloom-live-page__directory-card .sloom-live-page__watch-link{display:block;width:fit-content;max-width:100%;margin-top:5px;padding:7px 10px;border:1px solid #9a7736;border-radius:8px;background:#261b0c;color:#ffe4a8;text-decoration:none;font-size:10px}
+
+.sloom-live-page__match-confirmed{border-color:#9b7a3d;background:linear-gradient(145deg,#241a0d,#120d16)}
+.sloom-live-page__match-channel{color:#f2d89e!important;font-size:11px!important;font-weight:800}
+.sloom-live-page__match-verification-note{color:#cdbedb!important;line-height:1.8}
