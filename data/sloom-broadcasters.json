@@ -409,6 +409,38 @@
       "accessNote": "أعلن الاتحاد الآسيوي شراكة لثلاثة مواسم تشمل بطولات المنتخبات والأندية والشباب والنساء والصالات، مع بث مجاني مفتوح في منغوليا حتى موسم 2028/29. هذا الاستحقاق خاص بمنغوليا.",
       "officialRightsUrl": "https://www.the-afc.com/en/more/afc_news.html/news/mnb-becomes-home-afc-football-mongolia-until-202829",
       "season": "2026/27–2028/29"
+    },
+    {
+      "id": "kleague-world-free",
+      "competition": "الدوري الكوري الجنوبي K League 1",
+      "competitionKey": "kor.1",
+      "territory": "أوروبا وأفريقيا والأمريكتان ومناطق دولية غير مباعة الحقوق",
+      "territoryCode": "INTL-NON-SOLD",
+      "broadcasters": [
+        "K League TV – المنصة الرسمية للدوري"
+      ],
+      "rights": "جميع مباريات K League متاحة دولياً عبر منصة الدوري في المناطق غير المشمولة باتفاقيات ناقلين محليين",
+      "freeStatus": "free-all",
+      "accessNote": "تؤكد القناة الرسمية للدوري أن المشجعين خارج الدول التي لديها ناقل رسمي يمكنهم مشاهدة جميع المباريات مباشرة عبر K League TV مع تسجيل مجاني. قد تختلف الإتاحة حسب بلد المشاهد؛ تحقق من التوفر داخل المنصة.",
+      "officialRightsUrl": "https://www.kleague.com/schedule.do",
+      "watchUrl": "https://tv.kleague.com/en-int/page/k-league-1",
+      "season": "2026"
+    },
+    {
+      "id": "jleague-intl-youtube",
+      "competition": "الدوري الياباني J1 League",
+      "competitionKey": "jpn.1",
+      "territory": "عالمي – باستثناء اليابان والدول التي بيعت فيها الحقوق",
+      "territoryCode": "INTL-NON-SOLD",
+      "broadcasters": [
+        "J.LEAGUE International – YouTube"
+      ],
+      "rights": "حتى أربع مباريات مختارة من J1 League مباشرة كل أسبوع مباريات مع تعليق إنجليزي",
+      "freeStatus": "free-selected",
+      "accessNote": "أكدت رابطة J.League رسمياً أن قناتها الدولية على YouTube تبث حتى أربع مباريات في كل أسبوع مباريات خارج اليابان والأسواق المباعة الحقوق. ليست كل المباريات مجانية عبر هذه القناة.",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16008",
+      "watchUrl": "https://www.youtube.com/@JLEAGUEInternational",
+      "season": "2026/27"
     }
   ]
 }
