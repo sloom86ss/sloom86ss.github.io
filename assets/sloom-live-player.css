@@ -108,3 +108,6 @@
 .sloom-live-page__external-panel>a span{font:600 10px/1.8 Cairo,Arial,sans-serif;color:#dbe4eb}
 .sloom-live-page__external-panel>a small{font:800 10px Cairo,Arial,sans-serif;color:#f3d28c}
 .sloom-live-page__external-close{position:absolute;top:7px;left:9px;border:0;background:transparent;color:#25313b;font:900 28px Arial;cursor:pointer}
+
+.sloom-live-page__external-countdown{margin:6px 2px 0;color:#c5d0d9;font:700 10px/1.8 Cairo,Arial,sans-serif}
+.sloom-live-page__external-trigger[hidden]{display:none!important}
