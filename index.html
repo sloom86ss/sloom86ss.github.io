@@ -1810,6 +1810,7 @@ a{accent-color:#b77aff}
  <a href="#standingsSection"><span>🏆</span><b>الترتيب</b></a>
  <a href="#teamsDirectory"><span>🛡️</span><b>الأندية</b></a>
  <a href="#news"><span>📰</span><b>الأخبار</b></a>
+ <a href="#watchGuide"><span>📺</span><b>دليل الناقلين</b></a>
 </nav>
 
 
@@ -1837,6 +1838,20 @@ a{accent-color:#b77aff}
 <!-- مصادر الفيديو معروضة أعلى الصفحة بجوار الهوية الرئيسية -->
 
 <div class="leagues" id="leagues"><div class="empty">جارٍ تحميل النتائج الرياضية…</div></div>
+
+<section id="watchGuide" class="watch-guide" aria-label="دليل الناقلين الرسميين">
+ <div class="watch-guide-head"><h2>📺 دليل الناقلين الرسميين</h2><span id="watchGuideStatus">جارٍ تحميل الدليل…</span></div>
+ <p class="watch-guide-intro">اعرف القنوات والمنصات الرسمية حسب البطولة والبلد. روابط هذه الصفحة تفتح موقع الناقل الأصلي؛ وقد تتطلب اشتراكاً أو تكون مقيدة جغرافياً. لا تعني الإشارة إلى ناقل أن المباراة متاحة مجاناً.</p>
+ <div class="watch-guide-filters">
+  <label for="watchTerritory">بلد المشاهدة</label>
+  <select id="watchTerritory"><option value="عُمان">عُمان</option></select>
+  <label for="watchCompetition">البطولة</label>
+  <select id="watchCompetition"><option value="all">كل البطولات</option></select>
+ </div>
+ <div id="watchGuideCards" class="watch-guide-grid"><div class="empty">جارٍ تحميل بيانات الناقلين…</div></div>
+ <p class="watch-guide-note">تنبيه: روابط المنصات تفتح المواقع الرسمية للناقلين ولا تمثل رابط بث مباشر للمباراة. تحقق من جدول الناقل وحقوق بلدك قبل المشاهدة. المجانية لا تُذكر إلا عندما يؤكدها المصدر الرسمي وللمباريات المحددة فقط.</p>
+</section>
+
 <section id="standingsSection" class="standings-section">
  <div class="section-head"><h3>🏆 جداول ترتيب البطولات</h3><small>ترتيب الفرق والنقاط</small></div>
  <div id="standingsTables"><div class="empty">جارٍ تحميل جداول الترتيب…</div></div>
@@ -3067,5 +3082,58 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
 <link rel="stylesheet" href="./assets/sloom-live-player.css?v=8">
 <script src="./assets/sloom-live-player.js?v=18" defer></script>
 <script src="./assets/scorebat-archive.js?v=3" defer></script>
+
+<script id="sloom-official-broadcaster-directory">
+(()=> {
+ const DATA_URL='/data/sloom-broadcasters.json';
+ const territory=document.getElementById('watchTerritory');
+ const competition=document.getElementById('watchCompetition');
+ const cards=document.getElementById('watchGuideCards');
+ const status=document.getElementById('watchGuideStatus');
+ if(!territory||!competition||!cards||!status)return;
+ let entries=[];
+ const escText=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const safeUrl=value=>{try{const u=new URL(String(value||''),location.origin);return u.protocol==='https:'?u.href:''}catch{return ''}};
+ const freeLabels={'unknown':'المجانية غير مؤكدة','free-highlights':'ملخصات مجانية فقط','free-selected':'مباريات مختارة مجانية','free-all':'بث مجاني حسب شروط الناقل'};
+ function render(){
+  const place=territory.value,league=competition.value;
+  const relevant=entries.filter(item=>{
+   const territoryMatch=item.territory===place||(place==='عُمان'&&item.territory==='الشرق الأوسط وشمال أفريقيا');
+   return territoryMatch&&(league==='all'||item.competition===league);
+  });
+  status.textContent=relevant.length+' خيارات ناقل';
+  if(!relevant.length){cards.innerHTML='<div class="empty">لا توجد بيانات ناقل موثقة لهذا الاختيار حالياً.</div>';return}
+  cards.innerHTML=relevant.map(item=>{
+   const links=(item.watchLinks||[]).map(link=>{
+    const url=safeUrl(link.url);if(!url)return '';
+    return '<a href="'+escText(url)+'" target="_blank" rel="noopener noreferrer nofollow">'+escText(link.label||'الموقع الرسمي للناقل')+' ↗</a>';
+   }).join('');
+   const schedule=(item.scheduleLinks||[]).concat(item.scheduleUrl?[{label:item.scheduleLabel||'جدول الناقل الرسمي',url:item.scheduleUrl}]:[]).map(link=>{
+    const url=safeUrl(link.url);if(!url)return '';
+    return '<a href="'+escText(url)+'" target="_blank" rel="noopener noreferrer nofollow">'+escText(link.label||'جدول المباريات')+' ↗</a>';
+   }).join('');
+   const rightsUrl=safeUrl(item.officialRightsUrl);
+   const rights=rightsUrl?'<a href="'+escText(rightsUrl)+'" target="_blank" rel="noopener noreferrer nofollow">مصدر الحقوق الرسمي ↗</a>':'';
+   return '<article class="watch-guide-card"><b>'+escText(item.competition)+'</b><p>الناقل: '+escText((item.broadcasters||[]).join('، '))+'</p><p>'+escText(item.accessNote||'تحقق من جدول الناقل وتوفر المباراة في بلدك.')+'</p><small>'+escText(freeLabels[item.freeStatus]||freeLabels.unknown)+(item.season?' · '+escText(item.season):'')+'</small><div class="watch-guide-links">'+links+schedule+rights+'</div></article>';
+  }).join('');
+ }
+ fetch(DATA_URL,{cache:'no-cache'}).then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json()}).then(data=>{
+  if(!Array.isArray(data.entries))throw new Error('Invalid broadcaster directory');
+  entries=data.entries.filter(item=>item&&item.competition&&item.territory&&Array.isArray(item.broadcasters));
+  const territories=[...new Set(entries.map(item=>item.territory))].sort((a,b)=>a.localeCompare(b,'ar'));
+  territory.innerHTML=territories.map(place=>'<option value="'+escText(place)+'">'+escText(place)+'</option>').join('');
+  territory.value=territories.includes('عُمان')?'عُمان':territories[0]||'';
+  const competitions=[...new Set(entries.map(item=>item.competition))].sort((a,b)=>a.localeCompare(b,'ar'));
+  competition.innerHTML='<option value="all">كل البطولات</option>'+competitions.map(name=>'<option value="'+escText(name)+'">'+escText(name)+'</option>').join('');
+  render();
+ }).catch(()=>{
+  status.textContent='تعذر تحميل الدليل';
+  cards.innerHTML='<div class="empty">تعذر تحميل دليل الناقلين حالياً. يمكنك إعادة المحاولة لاحقاً.</div>';
+ });
+ territory.addEventListener('change',render);
+ competition.addEventListener('change',render);
+})();
+</script>
+
 </body>
 </html>
