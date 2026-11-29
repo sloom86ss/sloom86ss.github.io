@@ -566,8 +566,16 @@ def preserve_verified_match_fields(previous, current):
 
             # Preserve manually verified broadcaster links for the same fixture ID.
             # The feed supplies channel names, not watch URLs; never derive a stream URL from it.
-            if old.get("broadcast_verified") is True:
+            if old.get("broadcast_verified") is True and (
+                old.get("broadcast_free") is True
+                or str(old.get("free_status") or old.get("freeStatus") or "").lower()
+                in {"free", "free-selected", "free-all"}
+            ):
                 match["broadcast_verified"] = True
+                match["broadcast_free"] = True
+                free_status = str(old.get("free_status") or old.get("freeStatus") or "").lower()
+                if free_status in {"free", "free-selected", "free-all"}:
+                    match["free_status"] = free_status
                 for field in ("broadcast_url", "watch_url"):
                     raw_url = old.get(field)
                     parsed_url = urlparse(str(raw_url or ""))
