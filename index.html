@@ -3112,7 +3112,8 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
    const confirmedFree=['free-selected','free-all'].includes(item.freeStatus)&&Array.isArray(item.freeWatchLinks)&&item.freeWatchLinks.length>0;
    return territoryMatch&&confirmedFree&&(league==='all'||item.competition===league);
   });
-  const relevant=candidates.filter(item=>item.territory===place||!candidates.some(other=>other.competition===item.competition&&other.territory===place));
+  const relevant=candidates.filter(item=>item.territory===place||!candidates.some(other=>other.competition===item.competition&&other.territory===place))
+   .sort((a,b)=>(a.priority??20)-(b.priority??20)||String(a.competition).localeCompare(String(b.competition),'ar'));
   status.textContent=relevant.length+' خيارات مجانية مؤكدة';
   if(!relevant.length){cards.innerHTML='<div class="empty">لا توجد حالياً روابط بث مجاني مباشر موثقة لهذا البلد والبطولة. لن نعرض روابط مدفوعة أو غير مؤكدة.</div>';return}
   cards.innerHTML=relevant.map(item=>{
@@ -3120,7 +3121,8 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
     const url=safeUrl(link.url);if(!url)return '';
     return '<a href="'+escText(url)+'" target="_blank" rel="noopener noreferrer nofollow">'+escText(link.label||'المشاهدة المجانية الرسمية')+' ↗</a>';
    }).join('');
-   return '<article class="watch-guide-card"><b>'+escText(item.competition)+'</b><p>الناقل المجاني: '+escText((item.broadcasters||[]).join('، '))+'</p><p>'+escText(item.accessNote||'المشاهدة المجانية للمباريات المحددة فقط؛ تحقق من جدول الناقل.')+'</p><small>'+escText(freeLabels[item.freeStatus])+(item.season?' · '+escText(item.season):'')+'</small><div class="watch-guide-links">'+links+'</div></article>';
+   const langs=Array.isArray(item.commentaryLanguages)&&item.commentaryLanguages.length?item.commentaryLanguages.join(' / '):'غير مؤكدة حالياً';
+   return '<article class="watch-guide-card"><b>'+escText(item.competition)+'</b><p>الناقل المجاني: '+escText((item.broadcasters||[]).join('، '))+'</p><p>لغة التعليق: '+escText(langs)+'</p><p>'+escText(item.commentaryNote||'لغة التعليق تخضع لتأكيد الناقل للمباراة المحددة.')+'</p><p>'+escText(item.accessNote||'المشاهدة المجانية للمباريات المحددة فقط؛ تحقق من جدول الناقل.')+'</p><small>'+escText(freeLabels[item.freeStatus])+(item.season?' · '+escText(item.season):'')+'</small><div class="watch-guide-links">'+links+'</div></article>';
   }).join('');
  }
  fetch(DATA_URL,{cache:'no-cache'}).then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json()}).then(data=>{
