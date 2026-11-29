@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "دليل إرشادي لحقوق البث الرسمية حسب المنطقة والبطولة. لا يحتوي روابط بث أو تضمين. حالة المجانية غير مؤكدة إلا إذا نص المصدر الرسمي عليها صراحة. الحقوق تتغير حسب الموسم والمباراة. تشمل الإمارات وجورجيا إدخالات منفصلة عندما تتوفر قائمة حقوق رسمية؛ لا يُستنتج توفر بلد من تطابق التوقيت.",
+  "description": "دليل إرشادي لحقوق البث الرسمية حسب المنطقة والبطولة. لا يحتوي روابط بث أو تضمين. حالة المجانية غير مؤكدة إلا إذا نص المصدر الرسمي عليها صراحة. الحقوق تتغير حسب الموسم والمباراة. بعض أدلة المباريات الفردية تثبت وجود ناقل في البلد ولا تعني أن كل المباريات متاحة على كل القنوات.",
   "lastVerified": "2026-11-29",
   "entries": [
     {
@@ -3240,6 +3240,78 @@
       "accessNote": "تسجل UEFA Fast Media شريك البث في أرمينيا لموسم 2026/27. تحقق من المنصة وتوفر المباراة؛ لم تثبت المجانية.",
       "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-channels-live-streams/",
       "season": "2026/27"
+    },
+    {
+      "id": "laliga-ge",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "جورجيا",
+      "territoryCode": "GE",
+      "broadcasters": [
+        "Setanta Sports",
+        "Silknet"
+      ],
+      "rights": "مباريات مباشرة حسب جدول الناقل المحلي",
+      "freeStatus": "unknown",
+      "accessNote": "دليل بث مباراة رسمي لموسم 2026/27 يذكر Setanta Sports وSilknet لجورجيا. تحقق من جدول المباراة والباقات لدى الناقل؛ المجانية غير مؤكدة.",
+      "officialRightsUrl": "https://www.athletic-club.eus/en/news/2026/11/04/where-to-watch-ca-osasuna-vs-athletic-club-laliga-2026-27-md12/",
+      "watchLinks": [
+        {
+          "label": "Setanta Sports — المنصة الرسمية",
+          "url": "https://setantasports.com/"
+        },
+        {
+          "label": "Silknet — الموقع الرسمي",
+          "url": "https://silknet.com/"
+        }
+      ]
+    },
+    {
+      "id": "laliga-az",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "أذربيجان",
+      "territoryCode": "AZ",
+      "broadcasters": [
+        "Setanta Sports",
+        "Sport TV",
+        "Az TV"
+      ],
+      "rights": "مباريات مباشرة حسب جدول الناقل المحلي",
+      "freeStatus": "unknown",
+      "accessNote": "دليل بث مباراة رسمي لموسم 2026/27 يذكر Setanta Sports وSport TV وAz TV لأذربيجان. تحقق من جدول المباراة؛ لا يعني ذكر القنوات أن كل مباراة متاحة على كل قناة أو مجاناً.",
+      "officialRightsUrl": "https://www.athletic-club.eus/en/news/2026/11/04/where-to-watch-ca-osasuna-vs-athletic-club-laliga-2026-27-md12/",
+      "watchLinks": [
+        {
+          "label": "Setanta Sports — المنصة الرسمية",
+          "url": "https://setantasports.com/"
+        },
+        {
+          "label": "AzTV — الموقع الرسمي",
+          "url": "https://aztv.az/"
+        }
+      ]
+    },
+    {
+      "id": "laliga-am",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "أرمينيا",
+      "territoryCode": "AM",
+      "broadcasters": [
+        "Setanta Sports",
+        "Fast Media"
+      ],
+      "rights": "مباريات مباشرة حسب جدول الناقل المحلي",
+      "freeStatus": "unknown",
+      "accessNote": "دليل بث مباراة رسمي لموسم 2026/27 يذكر Setanta Sports وFast Media لأرمينيا. تحقق من جدول المباراة والباقات لدى الناقل؛ المجانية غير مؤكدة.",
+      "officialRightsUrl": "https://www.athletic-club.eus/en/news/2026/11/04/where-to-watch-ca-osasuna-vs-athletic-club-laliga-2026-27-md12/",
+      "watchLinks": [
+        {
+          "label": "Setanta Sports — المنصة الرسمية",
+          "url": "https://setantasports.com/"
+        }
+      ]
     }
   ],
   "matchOverrides": [
