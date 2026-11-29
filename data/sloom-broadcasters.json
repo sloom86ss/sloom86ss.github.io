@@ -41,22 +41,19 @@
       ],
       "rights": "مباريات مباشرة",
       "freeStatus": "unknown",
-      "accessNote": "beIN صاحب الحقوق الحصرية في 24 دولة بالمنطقة حتى نهاية موسم 2027/28؛ خدمة TOD للبث للمشتركين. لم يثبت توفر مشاهدة مجانية للمباريات.",
+      "accessNote": "beIN صاحب الحقوق الحصرية لجميع مباريات الدوري في 24 دولة بمنطقة MENA حتى نهاية موسم 2027/28. TOD يوفر المشاهدة الرقمية للمشتركين؛ المجانية غير مؤكدة.",
       "officialRightsUrl": "https://www.beinmediagroup.com/article/bein-media-group-extends-exclusive-broadcast-rights-of-the-premier-league-across-mena-until-2028/",
       "watchLinks": [
         {
-          "label": "beIN SPORTS — المنصة الرسمية",
+          "label": "beIN SPORTS — الموقع الرسمي",
           "url": "https://www.bein.com/"
         },
         {
-          "label": "TOD — البث الرقمي",
+          "label": "TOD — المشاهدة الرقمية",
           "url": "https://www.tod.tv/"
-        },
-        {
-          "label": "Premier League — قائمة الحقوق الرسمية 2025–28",
-          "url": "https://www.premierleague.com/ar/media/broadcasters"
         }
-      ]
+      ],
+      "season": "2025/26–2027/28"
     },
     {
       "id": "ucl-de",
@@ -394,17 +391,22 @@
       "territory": "الشرق الأوسط وشمال أفريقيا",
       "territoryCode": "MENA",
       "broadcasters": [
-        "beIN SPORTS"
+        "beIN SPORTS",
+        "TOD"
       ],
-      "rights": "مباريات الدوري مباشرة",
+      "rights": "مباريات مباشرة؛ أربع مباريات على الأقل في كل جولة وفق الاتفاق الإقليمي",
       "freeStatus": "unknown",
-      "accessNote": "LFP Media تسمي beIN SPORTS ضمن شركائها للشرق الأوسط وشمال أفريقيا. لم يثبت أن المباريات متاحة مجاناً.",
-      "officialRightsUrl": "https://www.lfp.fr/article/la-ligue-1-mc-donald-s-accelere-son-developpement-international-avec-de-nouveaux-accords-de-diffusion-strategiques",
-      "season": "2026/27",
+      "accessNote": "تمديد الحقوق الحصرية لـ beIN في MENA حتى نهاية موسم 2028/29؛ يشمل الاتفاق أربع مباريات مباشرة على الأقل في كل جولة.",
+      "officialRightsUrl": "https://www.beinsports.com/en-mena/football/ligue-1/articles/bein-media-group-extends-long-term-deal-for-ligue-1-ligue-2-2024-08-16",
+      "season": "2024/25–2028/29",
       "watchLinks": [
         {
-          "label": "Ligue 1 — دليل الناقلين الدوليين الرسمي",
-          "url": "https://ligue1.com/en/international-broadcasters"
+          "label": "beIN SPORTS — الموقع الرسمي",
+          "url": "https://www.bein.com/"
+        },
+        {
+          "label": "TOD — المشاهدة الرقمية",
+          "url": "https://www.tod.tv/"
         }
       ]
     },
@@ -501,11 +503,11 @@
       "broadcasters": [
         "ثمانية"
       ],
-      "rights": "البث المباشر للدوري السعودي في المنطقة",
-      "freeStatus": "free-selected",
-      "accessNote": "تتيح ثمانية خطة مجانية لمشاهدة مباريات كرة القدم المتاحة، مع جودة تصل إلى 720p وفق صفحة المساعدة الرسمية؛ وتتوفر قنواتها الفضائية الثلاث مجاناً دون تشفير عبر عربسات بدر 8. بث التطبيق الرياضي مقيد جغرافياً بالدول العربية، وتوفر مباراة بعينها يجب تأكيده من جدول ثمانية.",
-      "officialRightsUrl": "https://www.spl.com.sa/en",
-      "season": "2026/27",
+      "rights": "حقوق حصرية للمسابقات السعودية في MENA",
+      "freeStatus": "unknown",
+      "accessNote": "عقد حقوق نهائي لمدة ستة مواسم من 2025/26 إلى 2030/31، ويشمل عُمان ضمن منطقة MENA. لا تفترض المجانية؛ راجع شروط منصة ثمانية وجدولها.",
+      "officialRightsUrl": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details?anCat=1&anId=93325&locale=en",
+      "season": "2025/26–2030/31",
       "watchUrl": "https://thmanyah.com/",
       "watchGuideUrl": "https://ask.thmanyah.com/en/thmanyah-packages-and-subscription-method",
       "scheduleLinks": [
@@ -520,10 +522,16 @@
       ],
       "watchLinks": [
         {
-          "label": "ثمانية — مباريات متاحة بالخطة المجانية",
-          "url": "https://thmanyah.com/"
+          "label": "ثمانية — المنصة الرسمية",
+          "url": "https://thmanyahplatform.com/"
+        },
+        {
+          "label": "رابطة الدوري السعودي — أين تشاهد",
+          "url": "https://www.spl.com.sa/en/news/where-to-watch"
         }
-      ]
+      ],
+      "scheduleUrl": "https://www.spl.com.sa/en/news/where-to-watch",
+      "scheduleLabel": "دليل الناقلين الرسمي من رابطة الدوري السعودي"
     },
     {
       "id": "spl-global-selected",
@@ -2868,18 +2876,18 @@
         "beIN SPORTS",
         "TOD"
       ],
-      "rights": "جميع مباريات الدوري مباشرة ضمن اتفاق الحقوق الإقليمي حتى نهاية موسم 2027/28",
+      "rights": "جميع مباريات الدوري مباشرة وحصرياً في MENA",
       "freeStatus": "unknown",
-      "accessNote": "تؤكد LaLiga أن beIN يملك الحقوق الحصرية في 23 سوقاً بالمنطقة، ومنها سلطنة عُمان، حتى نهاية 2027/28. البث الرقمي عبر TOD للمشتركين؛ لم يثبت توفر بث مجاني عام. تحقق من جدول المباراة والباقة.",
+      "accessNote": "تمديد حقوق beIN في 23 سوقاً من MENA حتى نهاية موسم 2027/28؛ المشاهدة الرقمية عبر TOD للمشتركين.",
       "officialRightsUrl": "https://www.laliga.com/en-GB/news/bein-extends-exclusive-laliga-broadcast-rights-across-34-markets-in-mena-and-apac",
-      "season": "2026/27",
+      "season": "2024/25–2027/28",
       "watchLinks": [
         {
           "label": "beIN SPORTS — الموقع الرسمي",
           "url": "https://www.bein.com/"
         },
         {
-          "label": "TOD — البث الرقمي",
+          "label": "TOD — المشاهدة الرقمية",
           "url": "https://www.tod.tv/"
         }
       ]
@@ -2891,18 +2899,17 @@
       "territory": "الشرق الأوسط وشمال أفريقيا",
       "territoryCode": "MENA",
       "broadcasters": [
-        "STARZPLAY MAX",
-        "Abu Dhabi Sports Premium"
+        "STARZPLAY"
       ],
-      "rights": "جميع مباريات موسم 2026/27 مباشرة حسب إعلان STARZPLAY",
+      "rights": "جميع مباريات الدوري الـ380 مباشرة وحصرياً في MENA",
       "freeStatus": "unknown",
-      "accessNote": "أعلنت STARZPLAY تغطية حصرية مباشرة لجميع مباريات الدوري الإيطالي 2026/27 في منطقة MENA عبر باقة STARZPLAY MAX. تعامل معه كخيار اشتراك مدفوع، ولا تعرضه مجاناً. تأكد من إتاحة الاشتراك والمباراة في بلد المستخدم.",
+      "accessNote": "إعلان STARZPLAY الرسمي يؤكد التغطية المباشرة والحصرية لموسم 2026/27 في MENA؛ لا يعني ذلك أن المشاهدة مجانية.",
       "officialRightsUrl": "https://blog.starzplayarabia.com/en/serie-a-kicks-off-live-and-exclusively-on-starzplay-on-22-august/",
       "season": "2026/27",
       "watchLinks": [
         {
-          "label": "STARZPLAY — المنصة الرسمية",
-          "url": "https://starzplay.com/"
+          "label": "STARZPLAY — صفحة بث الدوري الإيطالي",
+          "url": "https://starzplay.com/channels/seriea"
         }
       ]
     },
@@ -2914,22 +2921,26 @@
       "territoryCode": "MENA",
       "broadcasters": [
         "MBC Action",
-        "MBC1",
+        "MBC",
         "Shahid"
       ],
-      "rights": "جميع المباريات عبر Shahid؛ ثلاث مباريات أسبوعياً مجاناً على MBC Action وفق اتفاق 2025–2028",
+      "rights": "مباريات مختارة مجانية على MBC Action؛ جميع المباريات عبر Shahid وفق شروط الوصول",
       "freeStatus": "free-selected",
-      "accessNote": "اتفاق DFL الرسمي مع MBC Group يغطي MENA لثلاثة مواسم من 2025/26 إلى 2027/28. تعرض MBC Action ثلاث مباريات أسبوعياً مجاناً، بينما تتوفر جميع المباريات عبر Shahid؛ لا تفترض أن المباراة المحددة ضمن الثلاث المجانية حتى يظهر جدول MBC الرسمي.",
-      "officialRightsUrl": "https://www.bundesliga.com/en/news/Bundesliga-international-lands-historic-three-year-deal-with-mbc-group-for-the-mena-region-33372",
-      "season": "2026/27",
+      "accessNote": "حقوق MBC الإقليمية تغطي مواسم 2025/26–2027/28. المجانية تخص مباريات مختارة على MBC Action فقط؛ وقد تتطلب المشاهدة الرقمية اشتراكاً أو تخضع للمنطقة.",
+      "officialRightsUrl": "https://www.bundesliga.com/en/bundesliga/info/broadcasters",
+      "season": "2025/26–2027/28",
       "watchLinks": [
         {
-          "label": "MBC Action — القناة الرسمية",
-          "url": "https://www.mbc.net/"
+          "label": "MBC Shahid — مباريات الدوري الألماني 2026/27",
+          "url": "https://shahid.mbc.net/ar/shows/الدوري-الألماني-الموسم-2026/season-49923461977306-49924023846389"
         },
         {
-          "label": "Shahid — مشاهدة الدوري الألماني",
-          "url": "https://shahid.mbc.net/en/shows/Bundesliga-season-2026/season-49923461977306-49924023846389"
+          "label": "MBC Action — البث الرسمي",
+          "url": "https://shahid.mbc.net/en/livestream/MBC-Action/livechannel-400921"
+        },
+        {
+          "label": "Bundesliga — دليل الناقلين الرسمي",
+          "url": "https://www.bundesliga.com/en/bundesliga/info/broadcasters"
         }
       ]
     },
@@ -2943,23 +2954,19 @@
         "beIN SPORTS",
         "TOD"
       ],
-      "rights": "جميع مباريات الدوري مباشرة عبر beIN SPORTS؛ البث الرقمي عبر TOD وفق الباقة والتوفر",
+      "rights": "جميع مباريات الدوري مباشرة وحصرياً في MENA",
       "freeStatus": "unknown",
-      "season": "2026/27",
-      "accessNote": "حقوق beIN الحصرية في منطقة MENA حتى نهاية موسم 2027/28. أعلنت Ooredoo في عُمان إتاحة TOD عبر باقات أو إضافات مدفوعة؛ لا تعرض المباريات كخيار مجاني.",
-      "officialRightsUrl": "https://www.beinsports.com/en-mena/football/premier-league/articles-video/bein-media-group-extends-exclusive-broadcast-rights-of-the-premier-league-across-mena-until-2028-2025-06-17",
+      "season": "2025/26–2027/28",
+      "accessNote": "حقوق beIN الحصرية في عُمان ضمن 24 دولة في الشرق الأوسط وشمال أفريقيا حتى نهاية موسم 2027/28. TOD منصة البث الرقمي للمشتركين؛ لم يثبت توفر المباريات مجاناً.",
+      "officialRightsUrl": "https://www.beinmediagroup.com/article/bein-media-group-extends-exclusive-broadcast-rights-of-the-premier-league-across-mena-until-2028/",
       "watchLinks": [
         {
-          "label": "beIN SPORTS — المنصة الرسمية",
+          "label": "beIN SPORTS — الموقع الرسمي",
           "url": "https://www.bein.com/"
         },
         {
-          "label": "TOD — البث الرقمي",
+          "label": "TOD — المشاهدة الرقمية",
           "url": "https://www.tod.tv/"
-        },
-        {
-          "label": "Ooredoo عُمان — شراكة TOD",
-          "url": "https://www.ooredoo.com/en/media/news_view/ooredoo-group-and-tod-by-bein-extend-collaboration-to-kuwait-and-oman/"
         }
       ]
     },
@@ -2973,18 +2980,18 @@
         "beIN SPORTS",
         "TOD"
       ],
-      "rights": "جميع مباريات الدوري مباشرة",
+      "rights": "جميع مباريات الدوري مباشرة وحصرياً في MENA",
       "freeStatus": "unknown",
-      "season": "2026/27–2027/28",
-      "accessNote": "تؤكد رابطة LALIGA امتداد حقوق beIN في عُمان ضمن أسواق MENA حتى نهاية موسم 2027/28. تحقق من باقة المشاهدة وتوفر المباراة.",
+      "season": "2024/25–2027/28",
+      "accessNote": "حقوق beIN الحصرية في عُمان ضمن 23 سوقاً في MENA حتى نهاية موسم 2027/28؛ TOD للمشاهدة الرقمية للمشتركين. تحقق من المباراة والباقة.",
       "officialRightsUrl": "https://www.laliga.com/en-GB/news/bein-extends-exclusive-laliga-broadcast-rights-across-34-markets-in-mena-and-apac",
       "watchLinks": [
         {
-          "label": "beIN SPORTS — المنصة الرسمية",
+          "label": "beIN SPORTS — الموقع الرسمي",
           "url": "https://www.bein.com/"
         },
         {
-          "label": "TOD — البث الرقمي",
+          "label": "TOD — المشاهدة الرقمية",
           "url": "https://www.tod.tv/"
         }
       ]
@@ -2996,17 +3003,17 @@
       "territory": "عُمان",
       "territoryCode": "OM",
       "broadcasters": [
-        "STARZPLAY MAX"
+        "STARZPLAY"
       ],
-      "rights": "جميع مباريات موسم 2026/27 مباشرة حسب إعلان STARZPLAY",
+      "rights": "جميع مباريات الدوري الـ380 مباشرة وحصرياً في MENA",
       "freeStatus": "unknown",
       "season": "2026/27",
-      "accessNote": "تعلن STARZPLAY نقل مباريات الدوري الإيطالي في منطقة MENA. تحقق من توفر الاشتراك والمباراة في عُمان؛ لا تعرضه كخيار مجاني.",
+      "accessNote": "أعلنت STARZPLAY تغطية مباشرة وحصرية لجميع مباريات موسم 2026/27 في منطقة MENA. يتطلب الوصول التحقق من الباقة وتوفر الخدمة في بلدك.",
       "officialRightsUrl": "https://blog.starzplayarabia.com/en/serie-a-kicks-off-live-and-exclusively-on-starzplay-on-22-august/",
       "watchLinks": [
         {
-          "label": "STARZPLAY — المنصة الرسمية",
-          "url": "https://starzplay.com/"
+          "label": "STARZPLAY — صفحة بث الدوري الإيطالي",
+          "url": "https://starzplay.com/channels/seriea"
         }
       ]
     },
@@ -3018,22 +3025,26 @@
       "territoryCode": "OM",
       "broadcasters": [
         "MBC Action",
-        "MBC1",
+        "MBC",
         "Shahid"
       ],
-      "rights": "جميع المباريات عبر Shahid؛ ثلاث مباريات أسبوعياً مجاناً على MBC Action وفق اتفاق 2025–2028",
+      "rights": "مباريات مختارة مجانية على MBC Action؛ جميع المباريات متاحة عبر Shahid وفق شروط الوصول",
       "freeStatus": "free-selected",
-      "season": "2026/27",
-      "accessNote": "اتفاق DFL مع MBC Group يغطي منطقة MENA لثلاثة مواسم من 2025/26 إلى 2027/28. ثلاث مباريات أسبوعياً مجاناً على MBC Action، وجميع المباريات عبر Shahid. تحقق من جدول المباراة قبل عرضها كخيار مجاني.",
-      "officialRightsUrl": "https://www.bundesliga.com/en/news/Bundesliga-international-lands-historic-three-year-deal-with-mbc-group-for-the-mena-region-33372",
+      "season": "2025/26–2027/28",
+      "accessNote": "اتفاق MBC مع Bundesliga يغطي 2025/26 إلى 2027/28. تُعرض مباريات مختارة مجاناً على MBC Action؛ أما Shahid فقد يعرض بعض الفعاليات مجاناً ويقيّد أخرى بالمنطقة أو الاشتراك. راجع جدول المباراة.",
+      "officialRightsUrl": "https://www.bundesliga.com/en/bundesliga/info/broadcasters",
       "watchLinks": [
         {
-          "label": "MBC — القنوات الرسمية",
-          "url": "https://www.mbc.net/"
+          "label": "MBC Shahid — مباريات الدوري الألماني 2026/27",
+          "url": "https://shahid.mbc.net/ar/shows/الدوري-الألماني-الموسم-2026/season-49923461977306-49924023846389"
         },
         {
-          "label": "Shahid — المنصة الرسمية",
-          "url": "https://shahid.mbc.net/"
+          "label": "MBC Action — البث الرسمي",
+          "url": "https://shahid.mbc.net/en/livestream/MBC-Action/livechannel-400921"
+        },
+        {
+          "label": "Bundesliga — دليل الناقلين الرسمي",
+          "url": "https://www.bundesliga.com/en/bundesliga/info/broadcasters"
         }
       ]
     },
@@ -3047,18 +3058,18 @@
         "beIN SPORTS",
         "TOD"
       ],
-      "rights": "أربع مباريات مباشرة على الأقل أسبوعياً وفق اتفاق beIN لمواسم 2024/25–2028/29؛ تحقق من جدول المباراة.",
+      "rights": "مباريات مباشرة؛ أربع مباريات على الأقل في كل جولة وفق الاتفاق الإقليمي",
       "freeStatus": "unknown",
-      "season": "2026/27",
-      "accessNote": "beIN صاحب الحقوق الحصرية في عُمان ضمن اتفاق MENA حتى نهاية موسم 2028/29. الاتفاق يضمن أربع مباريات مباشرة على الأقل أسبوعياً، وليس بالضرورة كل مباريات الجولة. المشاهدة المجانية غير مؤكدة.",
+      "season": "2024/25–2028/29",
+      "accessNote": "beIN صاحب الحقوق الحصرية في عُمان ضمن 24 دولة من MENA حتى نهاية موسم 2028/29، مع أربع مباريات مباشرة على الأقل في كل جولة. تحقق من جدول القنوات.",
       "officialRightsUrl": "https://www.beinsports.com/en-mena/football/ligue-1/articles/bein-media-group-extends-long-term-deal-for-ligue-1-ligue-2-2024-08-16",
       "watchLinks": [
         {
-          "label": "beIN SPORTS — المنصة الرسمية",
+          "label": "beIN SPORTS — الموقع الرسمي",
           "url": "https://www.bein.com/"
         },
         {
-          "label": "TOD — البث الرقمي",
+          "label": "TOD — المشاهدة الرقمية",
           "url": "https://www.tod.tv/"
         }
       ]
@@ -3072,21 +3083,23 @@
       "broadcasters": [
         "ثمانية"
       ],
-      "rights": "حقوق البث الحصرية في عُمان ضمن منطقة MENA حتى موسم 2030/31؛ قنوات فضائية مجانية وتطبيق",
-      "freeStatus": "free-selected",
-      "season": "2026/27–2030/31",
-      "accessNote": "تؤكد وثائق الحقوق الرسمية إدراج عُمان ضمن نطاق MENA. قنوات ثمانية الفضائية مجانية عبر عربسات بدر 8؛ تختلف قوة الاستقبال حسب الموقع والتجهيزات.",
+      "rights": "حقوق حصرية للمسابقات السعودية في MENA",
+      "freeStatus": "unknown",
+      "season": "2025/26–2030/31",
+      "accessNote": "عقد حقوق نهائي لمدة ستة مواسم من 2025/26 إلى 2030/31، ويشمل عُمان ضمن منطقة MENA. لا تفترض المجانية؛ راجع شروط منصة ثمانية وجدولها.",
       "officialRightsUrl": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details?anCat=1&anId=93325&locale=en",
       "watchLinks": [
         {
-          "label": "ثمانية — التطبيق والمشاهدة",
-          "url": "https://thmanyah.com/"
+          "label": "ثمانية — المنصة الرسمية",
+          "url": "https://thmanyahplatform.com/"
         },
         {
-          "label": "ثمانية — معلومات القنوات المجانية وتردداتها",
-          "url": "https://ask.thmanyah.com/en/what-are-the-thamanyah-satellite-channels"
+          "label": "رابطة الدوري السعودي — أين تشاهد",
+          "url": "https://www.spl.com.sa/en/news/where-to-watch"
         }
-      ]
+      ],
+      "scheduleUrl": "https://www.spl.com.sa/en/news/where-to-watch",
+      "scheduleLabel": "دليل الناقلين الرسمي من رابطة الدوري السعودي"
     },
     {
       "id": "pl-ae",
