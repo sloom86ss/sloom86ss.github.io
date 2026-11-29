@@ -3102,10 +3102,11 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
  const freeLabels={'unknown':'المجانية غير مؤكدة','free-highlights':'ملخصات مجانية فقط','free-selected':'مباريات مختارة مجانية','free-all':'بث مجاني حسب شروط الناقل'};
  function render(){
   const place=territory.value,league=competition.value;
-  const relevant=entries.filter(item=>{
+  const candidates=entries.filter(item=>{
    const territoryMatch=item.territory===place||(place==='عُمان'&&item.territory==='الشرق الأوسط وشمال أفريقيا');
    return territoryMatch&&(league==='all'||item.competition===league);
   });
+  const relevant=candidates.filter(item=>item.territory===place||!candidates.some(other=>other.competition===item.competition&&other.territory===place));
   status.textContent=relevant.length+' خيارات ناقل';
   if(!relevant.length){cards.innerHTML='<div class="empty">لا توجد بيانات ناقل موثقة لهذا الاختيار حالياً.</div>';return}
   cards.innerHTML=relevant.map(item=>{
