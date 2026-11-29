@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "دليل إرشادي لحقوق البث الرسمية حسب المنطقة والبطولة. لا يحتوي روابط بث أو تضمين. حالة المجانية غير مؤكدة إلا إذا نص المصدر الرسمي عليها صراحة. الحقوق تتغير حسب الموسم والمباراة. بعض أدلة المباريات الفردية تثبت وجود ناقل في البلد ولا تعني أن كل المباريات متاحة على كل القنوات.",
+  "description": "دليل إرشادي لحقوق البث الرسمية حسب المنطقة والبطولة. لا يحتوي روابط بث أو تضمين. حالة المجانية غير مؤكدة إلا إذا نص المصدر الرسمي عليها صراحة. الحقوق تتغير حسب الموسم والمباراة. لا يُستنتج توفر بلد من تطابق التوقيت، وتُعرض حقوق كل بلد مستقلة.",
   "lastVerified": "2026-11-29",
   "entries": [
     {
@@ -3335,6 +3335,102 @@
         {
           "label": "TOD — البث الرقمي",
           "url": "https://www.tod.tv/"
+        }
+      ]
+    },
+    {
+      "id": "bundesliga-ge",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "جورجيا",
+      "territoryCode": "GE",
+      "broadcasters": [
+        "Setanta Sports"
+      ],
+      "rights": "مباريات مباشرة حتى نهاية موسم 2028/29",
+      "freeStatus": "unknown",
+      "accessNote": "تمديد حقوق Bundesliga International مع Setanta Sports في هذا البلد حتى نهاية موسم 2028/29. المشاهدة عبر المنصة أو القنوات حسب الباقة المحلية؛ المجانية غير مؤكدة.",
+      "officialRightsUrl": "https://www.arunfoot.com/bundesliga-international-setanta-sports-extends-partnership-across-eurasian-territories/",
+      "watchLinks": [
+        {
+          "label": "Setanta Sports — المنصة الرسمية",
+          "url": "https://setantasports.com/"
+        },
+        {
+          "label": "Bundesliga — دليل الناقلين",
+          "url": "https://www.bundesliga.com/en/bundesliga/info/broadcasters"
+        }
+      ]
+    },
+    {
+      "id": "bundesliga-az",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "أذربيجان",
+      "territoryCode": "AZ",
+      "broadcasters": [
+        "Setanta Sports"
+      ],
+      "rights": "مباريات مباشرة حتى نهاية موسم 2028/29",
+      "freeStatus": "unknown",
+      "accessNote": "تمديد حقوق Bundesliga International مع Setanta Sports في هذا البلد حتى نهاية موسم 2028/29. المشاهدة عبر المنصة أو القنوات حسب الباقة المحلية؛ المجانية غير مؤكدة.",
+      "officialRightsUrl": "https://www.arunfoot.com/bundesliga-international-setanta-sports-extends-partnership-across-eurasian-territories/",
+      "watchLinks": [
+        {
+          "label": "Setanta Sports — المنصة الرسمية",
+          "url": "https://setantasports.com/"
+        },
+        {
+          "label": "Bundesliga — دليل الناقلين",
+          "url": "https://www.bundesliga.com/en/bundesliga/info/broadcasters"
+        }
+      ]
+    },
+    {
+      "id": "bundesliga-am",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "أرمينيا",
+      "territoryCode": "AM",
+      "broadcasters": [
+        "Setanta Sports"
+      ],
+      "rights": "مباريات مباشرة حتى نهاية موسم 2028/29",
+      "freeStatus": "unknown",
+      "accessNote": "تمديد حقوق Bundesliga International مع Setanta Sports في هذا البلد حتى نهاية موسم 2028/29. المشاهدة عبر المنصة أو القنوات حسب الباقة المحلية؛ المجانية غير مؤكدة.",
+      "officialRightsUrl": "https://www.arunfoot.com/bundesliga-international-setanta-sports-extends-partnership-across-eurasian-territories/",
+      "watchLinks": [
+        {
+          "label": "Setanta Sports — المنصة الرسمية",
+          "url": "https://setantasports.com/"
+        },
+        {
+          "label": "Bundesliga — دليل الناقلين",
+          "url": "https://www.bundesliga.com/en/bundesliga/info/broadcasters"
+        }
+      ]
+    },
+    {
+      "id": "ligue1-am",
+      "competition": "الدوري الفرنسي",
+      "competitionKey": "fra.1",
+      "territory": "أرمينيا",
+      "territoryCode": "AM",
+      "broadcasters": [
+        "Vivaro Media LLC"
+      ],
+      "rights": "مباريات مباشرة وفق جدول الناقل المحلي",
+      "freeStatus": "unknown",
+      "accessNote": "صفحة الناقلين الدوليين الرسمية لـLFP تسمي Vivaro Media LLC لأرمينيا. تحقق من جدول المباريات والباقات؛ المجانية غير مؤكدة.",
+      "officialRightsUrl": "https://www.sta.lfp.fr/international-broadcasters",
+      "watchLinks": [
+        {
+          "label": "Vivaro — الموقع الرسمي",
+          "url": "https://vivaro.media/"
+        },
+        {
+          "label": "LFP — دليل الناقلين الدوليين",
+          "url": "https://www.sta.lfp.fr/international-broadcasters"
         }
       ]
     }
