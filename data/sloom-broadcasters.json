@@ -798,9 +798,11 @@
           "url": "https://www.youtube.com/@JLEAGUEInternational/streams"
         }
       ],
-      "priority": 20,
-      "commentaryLanguages": [],
-      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+      "priority": 15,
+      "commentaryLanguages": [
+        "الإنجليزية"
+      ],
+      "commentaryNote": "تؤكد رابطة J.LEAGUE تعليقاً إنجليزياً للبث الدولي المختار؛ حتى أربع مباريات أسبوعياً فقط، باستثناء اليابان ومناطق الحقوق المباعة. لا تفترض وجود تعليق عربي."
     },
     {
       "id": "fifa-plus-de",
@@ -881,7 +883,7 @@
       ],
       "priority": 16,
       "commentaryLanguages": [],
-      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+      "commentaryNote": "المصدر المجاني المحدد يخص مباريات مختارة داخل البرازيل؛ لغة التعليق للمباراة المحددة غير مؤكدة."
     },
     {
       "id": "laliga-de-free-dazn",
@@ -1118,8 +1120,10 @@
         }
       ],
       "priority": 15,
-      "commentaryLanguages": [],
-      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+      "commentaryLanguages": [
+        "الإنجليزية"
+      ],
+      "commentaryNote": "تؤكد رابطة J.LEAGUE تعليقاً إنجليزياً للبث الدولي المختار؛ حتى أربع مباريات أسبوعياً فقط، باستثناء اليابان ومناطق الحقوق المباعة. لا تفترض وجود تعليق عربي."
     },
     {
       "id": "jleague-j1-de-2026",
@@ -3015,7 +3019,7 @@
       ],
       "priority": 17,
       "commentaryLanguages": [],
-      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+      "commentaryNote": "لا يوجد حالياً إثبات أن المباريات المباشرة مجانية؛ لغة التعليق لا تعرض إلا بعد تأكيد الناقل للمباراة."
     },
     {
       "id": "brasileirao-serie-a-br-2026",
@@ -3061,7 +3065,7 @@
       ],
       "priority": 16,
       "commentaryLanguages": [],
-      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+      "commentaryNote": "توجد مباريات مختارة عبر قنوات مجانية داخل البرازيل؛ تحقق من الناقل والمباراة والمنطقة. لغة التعليق غير مؤكدة حتى إعلان جدول المباراة."
     },
     {
       "id": "liga-mx-us-televisa-2026",
@@ -4126,40 +4130,62 @@
       "id": "league-qat-1",
       "competition": "الدوري القطري",
       "competitionKey": "qat.1",
-      "territory": "عالمي",
-      "territoryCode": "WORLD",
-      "broadcasters": [],
-      "rights": "قيد البحث والتحقق",
+      "territory": "قطر",
+      "territoryCode": "QA",
+      "broadcasters": [
+        "قنوات الكأس الرياضية"
+      ],
+      "rights": "الناقل المضيف للدوري؛ حالة الإتاحة المجانية تختلف حسب المباراة والقناة",
       "freeStatus": "unknown",
-      "accessNote": "لم يتم اعتماد ناقل مجاني موثوق بعد. لن يظهر رابط مشاهدة حتى يتم التحقق من مجانية البث وحقوق إتاحته.",
+      "accessNote": "تؤكد رابطة نجوم قطر أن جميع مباريات الدوري تُبث عبر الناقل المضيف قنوات الكأس. لم نعتمد رابطاً مجانياً قبل التحقق من المباراة والقناة المحددتين.",
       "priority": 9,
       "commentaryLanguages": [],
-      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل."
+      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل.",
+      "officialRightsUrl": "https://www.qsl.qa/en/about",
+      "watchLinks": [
+        {
+          "label": "قنوات الكأس — الموقع الرسمي",
+          "url": "https://www.alkass.net/"
+        }
+      ]
     },
     {
       "id": "league-oma-1",
       "competition": "الدوري العماني",
       "competitionKey": "oma.1",
-      "territory": "عالمي",
-      "territoryCode": "WORLD",
-      "broadcasters": [],
-      "rights": "قيد البحث والتحقق",
+      "territory": "سلطنة عُمان",
+      "territoryCode": "OM",
+      "broadcasters": [
+        "عُمان الرياضية",
+        "AYN TV"
+      ],
+      "rights": "تغطية محلية؛ يلزم تأكيد المباراة في جدول البث",
       "freeStatus": "unknown",
-      "accessNote": "لم يتم اعتماد ناقل مجاني موثوق بعد. لن يظهر رابط مشاهدة حتى يتم التحقق من مجانية البث وحقوق إتاحته.",
+      "accessNote": "تظهر منصة AYN الرسمية برامج دوري جندال للموسم 2026/27، كما تسجل أدلة البرامج عُمان الرياضية وAYN لبعض المباريات. لا نعتمد بثاً مجانياً لكل مباراة قبل مطابقة جدولها.",
       "priority": 10,
       "commentaryLanguages": [],
-      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل."
+      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل.",
+      "officialRightsUrl": "https://ayn.om/live/159",
+      "watchLinks": [
+        {
+          "label": "AYN TV — البث المباشر الرسمي",
+          "url": "https://ayn.om/live/159"
+        }
+      ]
     },
     {
       "id": "league-kuw-1",
       "competition": "الدوري الكويتي",
       "competitionKey": "kuw.1",
-      "territory": "عالمي",
-      "territoryCode": "WORLD",
-      "broadcasters": [],
-      "rights": "قيد البحث والتحقق",
+      "territory": "الكويت",
+      "territoryCode": "KW",
+      "broadcasters": [
+        "KTV Sports",
+        "الكويت الرياضية 2"
+      ],
+      "rights": "ناقلون محليون مرصودون؛ المجانية غير مثبتة",
       "freeStatus": "unknown",
-      "accessNote": "لم يتم اعتماد ناقل مجاني موثوق بعد. لن يظهر رابط مشاهدة حتى يتم التحقق من مجانية البث وحقوق إتاحته.",
+      "accessNote": "تظهر سجلات البث KTV Sports والكويت الرياضية 2 ضمن ناقلي مباريات الدوري، لكن لا يوجد تأكيد رسمي كافٍ هنا بأن المباراة المحددة مجانية أو متاحة خارج الكويت.",
       "priority": 11,
       "commentaryLanguages": [],
       "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل."
@@ -4168,43 +4194,72 @@
       "id": "league-irq-1",
       "competition": "الدوري العراقي",
       "competitionKey": "irq.1",
-      "territory": "عالمي",
-      "territoryCode": "WORLD",
-      "broadcasters": [],
-      "rights": "قيد البحث والتحقق",
+      "territory": "العراق",
+      "territoryCode": "IQ",
+      "broadcasters": [
+        "قناة عشتار",
+        "العراقية الرياضية",
+        "Iraqi Sport HD",
+        "المنصة"
+      ],
+      "rights": "حقوق وتغطية محلية؛ يلزم تأكيد جدول كل مباراة",
       "freeStatus": "unknown",
-      "accessNote": "لم يتم اعتماد ناقل مجاني موثوق بعد. لن يظهر رابط مشاهدة حتى يتم التحقق من مجانية البث وحقوق إتاحته.",
+      "accessNote": "أفادت تقارير في أكتوبر 2026 باستمرار عشتار ناقلاً حصرياً للدوري بعد اتفاق جديد، كما تظهر قنوات عراقية ومنصة رقمية في قوائم المباريات. لم يتم إثبات المجانية أو التوفر خارج العراق.",
       "priority": 12,
       "commentaryLanguages": [],
-      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل."
+      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل.",
+      "officialRightsUrl": "https://www.shafaq.com/en/sport/Broadcast-deal-restores-Iraq-Stars-League-coverage"
     },
     {
       "id": "league-mar-1",
       "competition": "الدوري المغربي",
       "competitionKey": "mar.1",
-      "territory": "عالمي",
-      "territoryCode": "WORLD",
-      "broadcasters": [],
-      "rights": "قيد البحث والتحقق",
+      "territory": "المغرب",
+      "territoryCode": "MA",
+      "broadcasters": [
+        "Arryadia / SNRT"
+      ],
+      "rights": "تغطية مباشرة متعددة الوسائط؛ المباراة والقناة تحددان من جدول SNRT",
       "freeStatus": "unknown",
-      "accessNote": "لم يتم اعتماد ناقل مجاني موثوق بعد. لن يظهر رابط مشاهدة حتى يتم التحقق من مجانية البث وحقوق إتاحته.",
+      "accessNote": "تثبت وثيقة SNRT الرسمية لموسم 2025/26 تغطية 240 مباراة مباشرة وتدفقاً رقمياً عبر تطبيق وموقع Botola. لم نثبت أن كل مباراة مجانية أو أن رابط البث يعمل خارج نطاق الحقوق؛ تحقق من جدول Arryadia/SNRT للمباراة.",
       "priority": 13,
       "commentaryLanguages": [],
-      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل."
+      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل.",
+      "officialRightsUrl": "https://www.regiesnrt.ma/sites/default/files/snrt/regie/offres/Offre%20Botola%20Pro%202025-2026.pdf",
+      "watchLinks": [
+        {
+          "label": "Arryadia — القناة الرياضية المغربية",
+          "url": "https://arryadia.snrt.ma/"
+        },
+        {
+          "label": "SNRT Live",
+          "url": "https://snrtlive.ma/"
+        }
+      ]
     },
     {
       "id": "league-tha-1",
       "competition": "الدوري التايلاندي",
       "competitionKey": "tha.1",
-      "territory": "عالمي",
-      "territoryCode": "WORLD",
-      "broadcasters": [],
-      "rights": "قيد البحث والتحقق",
+      "territory": "تايلاند",
+      "territoryCode": "TH",
+      "broadcasters": [
+        "AIS PLAY",
+        "MONOMAX"
+      ],
+      "rights": "حقوق حصرية للدوري التايلاندي 2025/26–2028/29",
       "freeStatus": "unknown",
-      "accessNote": "لم يتم اعتماد ناقل مجاني موثوق بعد. لن يظهر رابط مشاهدة حتى يتم التحقق من مجانية البث وحقوق إتاحته.",
+      "accessNote": "الحقوق الحصرية لدى تحالف AIS–GULF–JAS حتى 2028/29. قوائم موسم 2026/27 تشير إلى AIS PLAY وMONOMAX؛ باقات المشاهدة مدفوعة، ولم نعتمد بثاً مجانياً لمباراة كاملة.",
       "priority": 14,
       "commentaryLanguages": [],
-      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل."
+      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل.",
+      "officialRightsUrl": "https://www.gulf.co.th/en/newsroom/news-and-activities/470/gulf-ais-and-jas-secure-exclusive-thai-league-broadcast-rights-to-elevate-thai-football-globally",
+      "watchLinks": [
+        {
+          "label": "AIS PLAY — معلومات الدوري",
+          "url": "https://www.ais.th/en/consumers/entertainment/sport/thai-league-1"
+        }
+      ]
     }
   ],
   "matchOverrides": [
