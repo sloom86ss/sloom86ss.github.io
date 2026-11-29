@@ -3148,6 +3148,36 @@
       "accessNote": "تذكر UEFA كلاً من Setanta وSilknet كشريكين ناقلين في جورجيا لموسم 2026/27. تحقق من المباراة والاشتراك والتوفر المحلي؛ لم تثبت المجانية.",
       "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-streams/",
       "season": "2026/27"
+    },
+    {
+      "id": "laliga-ae",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "الإمارات",
+      "territoryCode": "AE",
+      "broadcasters": [
+        "beIN SPORTS"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "أكدت LALIGA امتداد حقوق beIN إلى 34 سوقاً في الشرق الأوسط وشمال أفريقيا وآسيا والمحيط الهادئ، وتشمل أسواق MENA. تحقق من الباقة وجدول المباراة داخل الإمارات؛ لم تثبت المجانية.",
+      "officialRightsUrl": "https://www.laliga.com/en-GB/news/bein-extends-exclusive-laliga-broadcast-rights-across-34-markets-in-mena-and-apac",
+      "season": "حتى 2027/28 في MENA"
+    },
+    {
+      "id": "seriea-ae",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "الإمارات",
+      "territoryCode": "AE",
+      "broadcasters": [
+        "STARZPLAY"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة حسب إعلان الناقل الإقليمي",
+      "freeStatus": "unknown",
+      "accessNote": "أعلنت STARZPLAY التغطية الحصرية للدوري الإيطالي 2026/27 في منطقة الشرق الأوسط وشمال أفريقيا. تحقق من توفر الخدمة والمباراة والباقة في الإمارات؛ لم تثبت المجانية.",
+      "officialRightsUrl": "https://blog.starzplayarabia.com/en/serie-a-kicks-off-live-and-exclusively-on-starzplay-on-22-august/",
+      "season": "2026/27"
     }
   ],
   "matchOverrides": [
