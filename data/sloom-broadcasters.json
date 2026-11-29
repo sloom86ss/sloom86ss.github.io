@@ -445,6 +445,16 @@
           "label": "صفحة شركاء البث الرسمية من DFB",
           "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/tv-partner"
         }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "ARD Mediathek — مباريات مجانية مختارة",
+          "url": "https://www.ardmediathek.de/"
+        },
+        {
+          "label": "ZDF — مباريات مجانية مختارة",
+          "url": "https://www.zdf.de/"
+        }
       ]
     },
     {
@@ -490,6 +500,12 @@
       "watchLinks": [
         {
           "label": "Mediaset Infinity — البث الرسمي",
+          "url": "https://www.mediasetplay.mediaset.it/"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "Mediaset Infinity — البث المجاني",
           "url": "https://www.mediasetplay.mediaset.it/"
         }
       ]
@@ -662,6 +678,12 @@
           "label": "إعلان K League الرسمي عن منصة K League TV",
           "url": "https://www.kleague.com/news_view.do?orderBy=seq&page=1&seq=8886&viewOption="
         }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "K League TV — البث الرسمي المجاني",
+          "url": "https://tv.kleague.com/en-int/page/k-league-1"
+        }
       ]
     },
     {
@@ -687,6 +709,12 @@
         {
           "label": "جدول وحقوق البث الرسمية لرابطة J.LEAGUE",
           "url": "https://www.jleague.jp/en/where-to-watch/"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "J.LEAGUE International — بث مجاني مختار",
+          "url": "https://www.youtube.com/@JLEAGUEInternational/streams"
         }
       ]
     },
@@ -754,6 +782,12 @@
           "label": "قناة CazéTV الرسمية على YouTube",
           "url": "https://www.youtube.com/@CazeTV/streams"
         }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "CazéTV — مباريات مجانية مختارة",
+          "url": "https://www.youtube.com/@CazeTV/streams"
+        }
       ]
     },
     {
@@ -782,6 +816,12 @@
           "label": "شروط ومباريات DAZN المجانية الرسمية",
           "url": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot"
         }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "DAZN Free — المباريات المجانية المختارة",
+          "url": "https://www.dazn.com/de-DE/home"
+        }
       ]
     },
     {
@@ -803,6 +843,12 @@
       "watchLinks": [
         {
           "label": "Joyn / SAT.1 — المباريات المجانية المختارة",
+          "url": "https://www.joyn.de/"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "Joyn / SAT.1 — مباريات مختارة مجاناً",
           "url": "https://www.joyn.de/"
         }
       ]
@@ -887,6 +933,12 @@
           "label": "شروط ومباريات DAZN المجانية الرسمية",
           "url": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot"
         }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "DAZN Free — المباريات المجانية المختارة",
+          "url": "https://www.dazn.com/de-DE/home"
+        }
       ]
     },
     {
@@ -919,6 +971,12 @@
           "label": "Ligue 1 — دليل الناقلين الدوليين الرسمي",
           "url": "https://ligue1.com/en/international-broadcasters"
         }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "DAZN Free — المباريات المجانية المختارة",
+          "url": "https://www.dazn.com/de-DE/home"
+        }
       ]
     },
     {
@@ -940,6 +998,12 @@
         {
           "label": "جدول وحقوق البث الرسمية لرابطة J.LEAGUE",
           "url": "https://www.jleague.jp/en/where-to-watch/"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "J.LEAGUE International — بث مجاني مختار",
+          "url": "https://www.youtube.com/@JLEAGUEInternational/streams"
         }
       ]
     },
@@ -990,6 +1054,12 @@
           "label": "UEFA.tv — البث المباشر المجاني المختار",
           "url": "https://www.uefa.tv/"
         }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "UEFA.tv — البث المباشر المجاني المختار",
+          "url": "https://www.uefa.tv/"
+        }
       ]
     },
     {
@@ -1013,6 +1083,12 @@
           "label": "UEFA.tv — البث المباشر المجاني المختار",
           "url": "https://www.uefa.tv/"
         }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "UEFA.tv — البث المباشر المجاني المختار",
+          "url": "https://www.uefa.tv/"
+        }
       ]
     },
     {
@@ -1032,6 +1108,12 @@
       "territory": "بقية دول العالم",
       "territoryCode": "INTL",
       "watchLinks": [
+        {
+          "label": "UEFA.tv — البث المباشر المجاني المختار",
+          "url": "https://www.uefa.tv/"
+        }
+      ],
+      "freeWatchLinks": [
         {
           "label": "UEFA.tv — البث المباشر المجاني المختار",
           "url": "https://www.uefa.tv/"
@@ -1061,7 +1143,13 @@
           "url": "https://sporty.com/about-us/index.html"
         }
       ],
-      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ]
     },
     {
       "id": "seriea-ng-sportytv",
@@ -1086,7 +1174,13 @@
           "url": "https://sporty.com/about-us/index.html"
         }
       ],
-      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ]
     },
     {
       "id": "bundesliga-ng-sportytv",
@@ -1111,7 +1205,13 @@
           "url": "https://sporty.com/about-us/index.html"
         }
       ],
-      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ]
     },
     {
       "id": "pl-gh-sportytv",
@@ -1136,7 +1236,13 @@
           "url": "https://sporty.com/about-us/index.html"
         }
       ],
-      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ]
     },
     {
       "id": "seriea-gh-sportytv",
@@ -1161,7 +1267,13 @@
           "url": "https://sporty.com/about-us/index.html"
         }
       ],
-      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ]
     },
     {
       "id": "bundesliga-gh-sportytv",
@@ -1186,7 +1298,13 @@
           "url": "https://sporty.com/about-us/index.html"
         }
       ],
-      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ]
     },
     {
       "id": "pl-za-sportytv",
@@ -1211,7 +1329,13 @@
           "url": "https://sporty.com/about-us/index.html"
         }
       ],
-      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ]
     },
     {
       "id": "seriea-za-sportytv",
@@ -1236,7 +1360,13 @@
           "url": "https://sporty.com/about-us/index.html"
         }
       ],
-      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ]
     },
     {
       "id": "bundesliga-za-sportytv",
@@ -1261,7 +1391,13 @@
           "url": "https://sporty.com/about-us/index.html"
         }
       ],
-      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ]
     },
     {
       "id": "pl-ke-sportytv",
@@ -1286,7 +1422,13 @@
           "url": "https://sporty.com/about-us/index.html"
         }
       ],
-      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ]
     },
     {
       "id": "seriea-ke-sportytv",
@@ -1311,7 +1453,13 @@
           "url": "https://sporty.com/about-us/index.html"
         }
       ],
-      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ]
     },
     {
       "id": "bundesliga-ke-sportytv",
@@ -1336,7 +1484,13 @@
           "url": "https://sporty.com/about-us/index.html"
         }
       ],
-      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة"
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ]
     },
     {
       "id": "pl-fr",
@@ -2456,6 +2610,20 @@
           "label": "RSI Sport",
           "url": "https://www.rsi.ch/sport/"
         }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "SRF Sport — مباريات مجانية مختارة",
+          "url": "https://www.srf.ch/sport"
+        },
+        {
+          "label": "RTS Sport — مباريات مجانية مختارة",
+          "url": "https://www.rts.ch/sport/"
+        },
+        {
+          "label": "RSI Sport — مباريات مجانية مختارة",
+          "url": "https://www.rsi.ch/sport/"
+        }
       ]
     },
     {
@@ -2482,6 +2650,12 @@
         },
         {
           "label": "ORF ON — البث المجاني",
+          "url": "https://on.orf.at/"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "ORF ON — مباريات مجانية مختارة",
           "url": "https://on.orf.at/"
         }
       ]
@@ -2580,6 +2754,12 @@
         {
           "label": "CazéTV",
           "url": "https://www.youtube.com/@CazeTV"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "CazéTV — مباريات مجانية مختارة",
+          "url": "https://www.youtube.com/@CazeTV/streams"
         }
       ]
     },
@@ -2942,6 +3122,12 @@
           "label": "Bundesliga — دليل الناقلين الرسمي",
           "url": "https://www.bundesliga.com/en/bundesliga/info/broadcasters"
         }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "MBC Action — البث المجاني",
+          "url": "https://shahid.mbc.net/en/livestream/MBC-Action/livechannel-400921"
+        }
       ]
     },
     {
@@ -3045,6 +3231,12 @@
         {
           "label": "Bundesliga — دليل الناقلين الرسمي",
           "url": "https://www.bundesliga.com/en/bundesliga/info/broadcasters"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "MBC Action — البث المجاني",
+          "url": "https://shahid.mbc.net/en/livestream/MBC-Action/livechannel-400921"
         }
       ]
     },
@@ -3779,5 +3971,53 @@
     "to": "2031-12-31",
     "label": "2026–2031",
     "note": "هذه فترة التغطية المستهدفة للدليل فقط؛ لا تعني أن عقود حقوق البث لكل بطولة أو بلد مضمونة حتى 2031. يجب تسجيل تاريخ بداية ونهاية كل عقد من مصدر رسمي، وترك السنوات غير المؤكدة بحالة pending."
-  }
+  },
+  "utc4Markets": [
+    {
+      "name": "عُمان",
+      "code": "OM",
+      "tz": "Asia/Muscat"
+    },
+    {
+      "name": "الإمارات",
+      "code": "AE",
+      "tz": "Asia/Dubai"
+    },
+    {
+      "name": "جورجيا",
+      "code": "GE",
+      "tz": "Asia/Tbilisi"
+    },
+    {
+      "name": "أرمينيا",
+      "code": "AM",
+      "tz": "Asia/Yerevan"
+    },
+    {
+      "name": "أذربيجان",
+      "code": "AZ",
+      "tz": "Asia/Baku"
+    },
+    {
+      "name": "موريشيوس",
+      "code": "MU",
+      "tz": "Indian/Mauritius"
+    },
+    {
+      "name": "سيشل",
+      "code": "SC",
+      "tz": "Indian/Mahe"
+    },
+    {
+      "name": "ريونيون",
+      "code": "RE",
+      "tz": "Indian/Reunion"
+    },
+    {
+      "name": "روسيا — مناطق UTC+4",
+      "code": "RU-SAM",
+      "tz": "Europe/Samara",
+      "note": "سامارا، ساراتوف، أوليانوفسك، أستراخان"
+    }
+  ]
 }
