@@ -564,6 +564,19 @@ def preserve_verified_match_fields(previous, current):
                 if not current_team.get("logo") and old_team.get("logo"):
                     current_team["logo"] = old_team["logo"]
 
+            # Preserve manually verified broadcaster links for the same fixture ID.
+            # The feed supplies channel names, not watch URLs; never derive a stream URL from it.
+            if old.get("broadcast_verified") is True:
+                match["broadcast_verified"] = True
+                for field in ("broadcast_url", "watch_url"):
+                    raw_url = old.get(field)
+                    parsed_url = urlparse(str(raw_url or ""))
+                    if parsed_url.scheme == "https" and parsed_url.netloc:
+                        match[field] = raw_url
+                source_name = old.get("broadcast_source")
+                if isinstance(source_name, str) and source_name.strip():
+                    match["broadcast_source"] = source_name.strip()
+
             # Protect a live match from a brief stale "pre" response. Explicit
             # postponements, suspensions and cancellations remain authoritative.
             detail = str(match.get("detail", "")) + " " + str(match.get("status_detail", ""))
