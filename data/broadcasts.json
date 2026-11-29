@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "purpose": "Official football live-broadcast discovery. This directory is not a stream relay and does not imply rights to embed or redistribute video.",
+  "checked_at": "2026-11-29",
+  "rules": [
+    "Only list a fixture when an official competition, federation or rights-holder confirms the broadcaster for the viewer's territory.",
+    "Prefer an official embedded player only when the rights-holder permits embedding; otherwise open the official broadcaster page.",
+    "Never label highlights, replays, schedules or audio as a live video stream.",
+    "Never mark a paid service as free. Recheck price, territory and fixture availability before display."
+  ],
+  "providers": [
+    {
+      "id": "fifa-plus",
+      "name": "FIFA+",
+      "kind": "official_free_selected_live",
+      "url": "https://www.fifa.com/fifaplus",
+      "territory": "varies_by_country",
+      "coverage": "Selected live matches from participating member associations and competitions; not every fixture.",
+      "embed": "only_if_official_player_allows",
+      "status": "verified_platform"
+    },
+    {
+      "id": "uefa-tv",
+      "name": "UEFA.tv",
+      "kind": "official_free_selected_live",
+      "url": "https://www.uefa.tv/",
+      "territory": "geo_restricted",
+      "coverage": "Selected youth, women's and futsal matches; flagship UEFA competitions generally are not live here.",
+      "embed": "only_if_official_player_allows",
+      "status": "verified_platform"
+    },
+    {
+      "id": "uefa-where-to-watch",
+      "name": "UEFA Where to Watch",
+      "kind": "official_broadcaster_locator",
+      "url": "https://www.uefa.com/uefachampionsleague/news/0253-0e99a1c2f2f0-2d5b7d5c9c7f-1000--where-to-watch-the-uefa-champions-league/",
+      "territory": "select_country_and_competition",
+      "coverage": "Use competition-specific current broadcaster listings; confirm the exact fixture.",
+      "embed": "no_stream_locator_only",
+      "status": "locator_reference"
+    },
+    {
+      "id": "football4free",
+      "name": "Football4Free",
+      "kind": "rights_discovery_directory",
+      "url": "https://www.football4free.com/en/",
+      "territory": "varies_by_country",
+      "coverage": "Discovery of free legal broadcaster offers; verify each match with the broadcaster before publishing.",
+      "embed": "no_stream_directory_only",
+      "status": "discovery_only"
+    }
+  ],
+  "fallback_policy": "If no verified free stream exists for the exact match and territory, show official broadcaster information and clearly label any paid option. Do not insert unofficial stream URLs."
+}
