@@ -1117,7 +1117,7 @@
           "url": "https://www.youtube.com/@JLEAGUEInternational/streams"
         }
       ],
-      "priority": 20,
+      "priority": 15,
       "commentaryLanguages": [],
       "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
     },
@@ -1146,7 +1146,7 @@
           "url": "https://www.jleague.jp/en/where-to-watch/"
         }
       ],
-      "priority": 20,
+      "priority": 15,
       "commentaryLanguages": [],
       "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
     },
@@ -4121,6 +4121,90 @@
       "priority": 4,
       "commentaryLanguages": [],
       "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "league-qat-1",
+      "competition": "الدوري القطري",
+      "competitionKey": "qat.1",
+      "territory": "عالمي",
+      "territoryCode": "WORLD",
+      "broadcasters": [],
+      "rights": "قيد البحث والتحقق",
+      "freeStatus": "unknown",
+      "accessNote": "لم يتم اعتماد ناقل مجاني موثوق بعد. لن يظهر رابط مشاهدة حتى يتم التحقق من مجانية البث وحقوق إتاحته.",
+      "priority": 9,
+      "commentaryLanguages": [],
+      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل."
+    },
+    {
+      "id": "league-oma-1",
+      "competition": "الدوري العماني",
+      "competitionKey": "oma.1",
+      "territory": "عالمي",
+      "territoryCode": "WORLD",
+      "broadcasters": [],
+      "rights": "قيد البحث والتحقق",
+      "freeStatus": "unknown",
+      "accessNote": "لم يتم اعتماد ناقل مجاني موثوق بعد. لن يظهر رابط مشاهدة حتى يتم التحقق من مجانية البث وحقوق إتاحته.",
+      "priority": 10,
+      "commentaryLanguages": [],
+      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل."
+    },
+    {
+      "id": "league-kuw-1",
+      "competition": "الدوري الكويتي",
+      "competitionKey": "kuw.1",
+      "territory": "عالمي",
+      "territoryCode": "WORLD",
+      "broadcasters": [],
+      "rights": "قيد البحث والتحقق",
+      "freeStatus": "unknown",
+      "accessNote": "لم يتم اعتماد ناقل مجاني موثوق بعد. لن يظهر رابط مشاهدة حتى يتم التحقق من مجانية البث وحقوق إتاحته.",
+      "priority": 11,
+      "commentaryLanguages": [],
+      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل."
+    },
+    {
+      "id": "league-irq-1",
+      "competition": "الدوري العراقي",
+      "competitionKey": "irq.1",
+      "territory": "عالمي",
+      "territoryCode": "WORLD",
+      "broadcasters": [],
+      "rights": "قيد البحث والتحقق",
+      "freeStatus": "unknown",
+      "accessNote": "لم يتم اعتماد ناقل مجاني موثوق بعد. لن يظهر رابط مشاهدة حتى يتم التحقق من مجانية البث وحقوق إتاحته.",
+      "priority": 12,
+      "commentaryLanguages": [],
+      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل."
+    },
+    {
+      "id": "league-mar-1",
+      "competition": "الدوري المغربي",
+      "competitionKey": "mar.1",
+      "territory": "عالمي",
+      "territoryCode": "WORLD",
+      "broadcasters": [],
+      "rights": "قيد البحث والتحقق",
+      "freeStatus": "unknown",
+      "accessNote": "لم يتم اعتماد ناقل مجاني موثوق بعد. لن يظهر رابط مشاهدة حتى يتم التحقق من مجانية البث وحقوق إتاحته.",
+      "priority": 13,
+      "commentaryLanguages": [],
+      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل."
+    },
+    {
+      "id": "league-tha-1",
+      "competition": "الدوري التايلاندي",
+      "competitionKey": "tha.1",
+      "territory": "عالمي",
+      "territoryCode": "WORLD",
+      "broadcasters": [],
+      "rights": "قيد البحث والتحقق",
+      "freeStatus": "unknown",
+      "accessNote": "لم يتم اعتماد ناقل مجاني موثوق بعد. لن يظهر رابط مشاهدة حتى يتم التحقق من مجانية البث وحقوق إتاحته.",
+      "priority": 14,
+      "commentaryLanguages": [],
+      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل."
     }
   ],
   "matchOverrides": [
@@ -4504,13 +4588,23 @@
     }
   ],
   "displayPolicy": {
-    "priorityOrder": "المسابقات الكبرى أولاً ثم بقية الدوريات العالمية",
+    "priorityOrder": "الدوريات الأوروبية الكبرى ثم السعودي والقطري والعماني والكويتي والعراقي والمغربي والتايلاندي والياباني ثم بقية الدوريات العالمية",
     "freeOnly": true,
     "commentaryLanguages": [
       "العربية",
       "الإنجليزية"
     ],
     "commentaryRule": "لا تعرض لغة التعليق إلا إذا أكدها الناقل رسمياً للمباراة المحددة",
-    "referenceTimezone": "Asia/Muscat"
+    "referenceTimezone": "Asia/Muscat",
+    "regionalLeagues": [
+      "الدوري القطري",
+      "الدوري العماني",
+      "الدوري الكويتي",
+      "الدوري العراقي",
+      "الدوري المغربي",
+      "الدوري التايلاندي",
+      "الدوري الياباني J1",
+      "الدوري السعودي للمحترفين"
+    ]
   }
 }
