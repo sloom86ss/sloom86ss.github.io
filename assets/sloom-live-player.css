@@ -72,3 +72,15 @@
 .sloom-live-page__source-attribution{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 11px;background:linear-gradient(90deg,#100a18f2,#241333f2);border-bottom:1px solid #9b743d;color:#d9c9e8;font:700 10px/1.5 Cairo,Arial,sans-serif;pointer-events:none}
 .sloom-live-page__source-attribution b{color:#ffe2a0;font-size:11px;font-weight:900}
 .sloom-live-page__player iframe{top:34px;height:calc(100% - 34px)}
+
+/* External viewing directories are links only, never embedded streams */
+.sloom-live-page__external{margin:14px 0;padding:12px;border:1px solid #66502d;border-radius:13px;background:linear-gradient(145deg,#1b1420,#100c16)}
+.sloom-live-page__external h3{margin:0 0 6px;color:#f4dfad;font:900 13px Cairo,Arial,sans-serif}
+.sloom-live-page__external>p{margin:0 0 10px;color:#c6b8d2;font:600 10px/1.9 Cairo,Arial,sans-serif}
+.sloom-live-page__external-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sloom-live-page__external-list a{display:grid;gap:4px;padding:10px;border:1px solid #57436c;border-radius:10px;background:#0b0810;text-decoration:none}
+.sloom-live-page__external-list b{color:#ffe2a0;font:900 12px Cairo,Arial,sans-serif}
+.sloom-live-page__external-list span{color:#c8bbd3;font:600 10px/1.8 Cairo,Arial,sans-serif}
+.sloom-live-page__external-list small{color:#d7b56d;font:800 10px Cairo,Arial,sans-serif}
+.sloom-live-page__external-list a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:520px){.sloom-live-page__external-list{grid-template-columns:1fr}}
