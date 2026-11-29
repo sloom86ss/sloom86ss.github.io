@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "دليل إرشادي لحقوق البث الرسمية حسب المنطقة والبطولة. لا يحتوي روابط بث أو تضمين. حالة المجانية غير مؤكدة إلا إذا نص المصدر الرسمي عليها صراحة. الحقوق تتغير حسب الموسم والمباراة.",
+  "description": "دليل إرشادي لحقوق البث الرسمية حسب المنطقة والبطولة. لا يحتوي روابط بث أو تضمين. حالة المجانية غير مؤكدة إلا إذا نص المصدر الرسمي عليها صراحة. الحقوق تتغير حسب الموسم والمباراة. تشمل الإمارات وجورجيا إدخالات منفصلة عندما تتوفر قائمة حقوق رسمية؛ لا يُستنتج توفر بلد من تطابق التوقيت.",
   "lastVerified": "2026-11-29",
   "entries": [
     {
@@ -3087,6 +3087,67 @@
           "url": "https://ask.thmanyah.com/en/what-are-the-thamanyah-satellite-channels"
         }
       ]
+    },
+    {
+      "id": "pl-ae",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "الإمارات",
+      "territoryCode": "AE",
+      "broadcasters": [
+        "beIN SPORTS"
+      ],
+      "rights": "مباريات مباشرة ضمن حقوق الشرق الأوسط وشمال أفريقيا",
+      "freeStatus": "unknown",
+      "accessNote": "تندرج الإمارات ضمن نطاق الشرق الأوسط وشمال أفريقيا لدى beIN وفق قائمة حقوق الدوري الإنجليزي 2025/26–2027/28. تحقق من جدول المباراة وباقة المشاهدة داخل الإمارات؛ لا يعني ذلك أنها مجانية.",
+      "officialRightsUrl": "https://www.premierleague.com/en/media/broadcasters",
+      "season": "2025/26–2027/28"
+    },
+    {
+      "id": "ucl-ae",
+      "competition": "دوري أبطال أوروبا",
+      "competitionKey": "uefa.champions",
+      "territory": "الإمارات",
+      "territoryCode": "AE",
+      "broadcasters": [
+        "beIN SPORTS"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "تذكر UEFA beIN شريكاً لمنطقة الشرق الأوسط وشمال أفريقيا. تحقق من توفر المباراة والباقات داخل الإمارات؛ لم تثبت المجانية.",
+      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-streams/",
+      "season": "2026/27"
+    },
+    {
+      "id": "pl-ge",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "جورجيا",
+      "territoryCode": "GE",
+      "broadcasters": [
+        "Saran Media"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "Saran Media هو صاحب الحقوق المذكور لجورجيا في قائمة الدوري الإنجليزي لمواسم 2025/26–2027/28. تحقق من القناة أو المنصة وتوفر المباراة؛ لم تثبت المجانية.",
+      "officialRightsUrl": "https://www.premierleague.com/en/media/broadcasters",
+      "season": "2025/26–2027/28"
+    },
+    {
+      "id": "ucl-ge",
+      "competition": "دوري أبطال أوروبا",
+      "competitionKey": "uefa.champions",
+      "territory": "جورجيا",
+      "territoryCode": "GE",
+      "broadcasters": [
+        "Setanta",
+        "Silknet"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "تذكر UEFA كلاً من Setanta وSilknet كشريكين ناقلين في جورجيا لموسم 2026/27. تحقق من المباراة والاشتراك والتوفر المحلي؛ لم تثبت المجانية.",
+      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-streams/",
+      "season": "2026/27"
     }
   ],
   "matchOverrides": [
