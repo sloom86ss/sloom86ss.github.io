@@ -539,7 +539,7 @@ def send_ntfy(title, message, priority="default"):
         return False
 
 def preserve_verified_match_fields(previous, current):
-    """Do not erase a previously observed score when ESPN temporarily omits it."""
+    """Preserve scores and manually verified broadcaster links for matching fixture IDs."""
     old_matches = {}
     for league in (previous.get("leagues") or {}).values():
         for match in league.get("matches", []):
