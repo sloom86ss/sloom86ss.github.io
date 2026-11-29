@@ -3178,6 +3178,68 @@
       "accessNote": "أعلنت STARZPLAY التغطية الحصرية للدوري الإيطالي 2026/27 في منطقة الشرق الأوسط وشمال أفريقيا. تحقق من توفر الخدمة والمباراة والباقة في الإمارات؛ لم تثبت المجانية.",
       "officialRightsUrl": "https://blog.starzplayarabia.com/en/serie-a-kicks-off-live-and-exclusively-on-starzplay-on-22-august/",
       "season": "2026/27"
+    },
+    {
+      "id": "pl-az",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "أذربيجان",
+      "territoryCode": "AZ",
+      "broadcasters": [
+        "Saran Media"
+      ],
+      "rights": "حقوق بث مباشر للدوري الإنجليزي",
+      "freeStatus": "unknown",
+      "accessNote": "تدرج رابطة الدوري الإنجليزي Saran Media صاحب الحقوق في أذربيجان لمواسم 2025/26–2027/28. تحقق من المنصة وجدول المباراة محلياً؛ لم تثبت المجانية.",
+      "officialRightsUrl": "https://www.premierleague.com/es/media/broadcasters",
+      "season": "2025/26–2027/28"
+    },
+    {
+      "id": "ucl-az",
+      "competition": "دوري أبطال أوروبا",
+      "competitionKey": "uefa.champions",
+      "territory": "أذربيجان",
+      "territoryCode": "AZ",
+      "broadcasters": [
+        "CBC Sport",
+        "TVNet",
+        "İctimai TV"
+      ],
+      "rights": "شركاء بث رسميون لدوري أبطال أوروبا",
+      "freeStatus": "unknown",
+      "accessNote": "تسجل UEFA هذه القنوات شركاء بث في أذربيجان لموسم 2026/27. توزيع المباريات والتوفر الرقمي يختلف حسب اللقاء؛ لم تثبت مجانية كل مباراة.",
+      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-channels-live-streams/",
+      "season": "2026/27"
+    },
+    {
+      "id": "pl-am",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "أرمينيا",
+      "territoryCode": "AM",
+      "broadcasters": [
+        "Saran Media"
+      ],
+      "rights": "حقوق بث مباشر للدوري الإنجليزي",
+      "freeStatus": "unknown",
+      "accessNote": "تدرج رابطة الدوري الإنجليزي Saran Media صاحب الحقوق في أرمينيا لمواسم 2025/26–2027/28. تحقق من المنصة وجدول المباراة محلياً؛ لم تثبت المجانية.",
+      "officialRightsUrl": "https://www.premierleague.com/es/media/broadcasters",
+      "season": "2025/26–2027/28"
+    },
+    {
+      "id": "ucl-am",
+      "competition": "دوري أبطال أوروبا",
+      "competitionKey": "uefa.champions",
+      "territory": "أرمينيا",
+      "territoryCode": "AM",
+      "broadcasters": [
+        "Fast Media"
+      ],
+      "rights": "شريك بث رسمي لدوري أبطال أوروبا",
+      "freeStatus": "unknown",
+      "accessNote": "تسجل UEFA Fast Media شريك البث في أرمينيا لموسم 2026/27. تحقق من المنصة وتوفر المباراة؛ لم تثبت المجانية.",
+      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-channels-live-streams/",
+      "season": "2026/27"
     }
   ],
   "matchOverrides": [
