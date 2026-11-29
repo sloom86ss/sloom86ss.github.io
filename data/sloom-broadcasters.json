@@ -3047,11 +3047,11 @@
         "beIN SPORTS",
         "TOD"
       ],
-      "rights": "جميع مباريات الدوري مباشرة ضمن تغطية beIN الإقليمية لموسم 2026/27",
+      "rights": "أربع مباريات مباشرة على الأقل أسبوعياً وفق اتفاق beIN لمواسم 2024/25–2028/29؛ تحقق من جدول المباراة.",
       "freeStatus": "unknown",
       "season": "2026/27",
-      "accessNote": "أعلنت beIN بث جميع مباريات Ligue 1 حصرياً في أسواق MENA لموسم 2026/27، عبر beIN SPORTS وTOD. تحقق من الباقة وتوفر المباراة في عُمان.",
-      "officialRightsUrl": "https://www.zawya.com/en/press-release/companies-news/european-football-returns-to-bein-sports-for-the-2026-27-season-427869",
+      "accessNote": "beIN صاحب الحقوق الحصرية في عُمان ضمن اتفاق MENA حتى نهاية موسم 2028/29. الاتفاق يضمن أربع مباريات مباشرة على الأقل أسبوعياً، وليس بالضرورة كل مباريات الجولة. المشاهدة المجانية غير مؤكدة.",
+      "officialRightsUrl": "https://www.beinsports.com/en-mena/football/ligue-1/articles/bein-media-group-extends-long-term-deal-for-ligue-1-ligue-2-2024-08-16",
       "watchLinks": [
         {
           "label": "beIN SPORTS — المنصة الرسمية",
@@ -3310,6 +3310,31 @@
         {
           "label": "Setanta Sports — المنصة الرسمية",
           "url": "https://setantasports.com/"
+        }
+      ]
+    },
+    {
+      "id": "ligue1-ae",
+      "competition": "الدوري الفرنسي",
+      "competitionKey": "fra.1",
+      "territory": "الإمارات",
+      "territoryCode": "AE",
+      "broadcasters": [
+        "beIN SPORTS",
+        "TOD"
+      ],
+      "rights": "أربع مباريات مباشرة على الأقل أسبوعياً وفق اتفاق beIN لمواسم 2024/25–2028/29",
+      "freeStatus": "unknown",
+      "accessNote": "beIN صاحب الحقوق الحصرية في الإمارات ضمن اتفاق MENA حتى نهاية موسم 2028/29. الاتفاق يضمن أربع مباريات مباشرة على الأقل أسبوعياً؛ تحقق من جدول المباراة والباقات. المجانية غير مؤكدة.",
+      "officialRightsUrl": "https://www.beinsports.com/en-mena/football/ligue-1/articles/bein-media-group-extends-long-term-deal-for-ligue-1-ligue-2-2024-08-16",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS — المنصة الرسمية",
+          "url": "https://www.bein.com/"
+        },
+        {
+          "label": "TOD — البث الرقمي",
+          "url": "https://www.tod.tv/"
         }
       ]
     }
