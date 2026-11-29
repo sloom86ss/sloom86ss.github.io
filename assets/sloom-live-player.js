@@ -229,7 +229,7 @@
         anchor.append(name,detail,order);matchExternalList.appendChild(anchor);
       });
     }else{
-      const note=document.createElement('span');note.textContent='لا توجد روابط خارجية خاصة بهذه المباراة تم التحقق من حقوقها بعد.';matchExternalList.appendChild(note);
+      const note=document.createElement('span');note.textContent='لا توجد روابط مباشرة مؤكدة لهذه المباراة حالياً. يمكنك البحث عن بث مجاني مرخص لدى الدليل الخارجي.';matchExternalList.appendChild(note);const guide=document.createElement('a');guide.href='https://www.football4free.com/';guide.target='_blank';guide.rel='noopener noreferrer';guide.className='sloom-live-page__guide-link';guide.textContent='ابحث عن بث مجاني مرخص في Football4Free';matchExternalList.appendChild(guide);
     }
     if(!sources.length){
       root.querySelector('.sloom-live-page__player').innerHTML='<div class="sloom-live-page__empty"><b>لا يتوفر مصدر مشاهدة مصرح به ومتحقق لهذه المباراة حالياً</b><span>لم نضف أي سيرفر غير متحقق من حقوقه. يمكنك العودة إلى شاشة الملخصات ومتابعة تفاصيل المباراة.</span></div>';
