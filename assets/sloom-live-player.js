@@ -5,7 +5,7 @@
   'use strict';
   const CONFIG_URL='./data/sloom-live-sources.json';
   const BROADCASTERS_URL='./data/sloom-broadcasters.json';
-  let configPromise=null,overlay=null,activeFrame=null;
+  let configPromise=null,overlay=null,activeFrame=null,externalWindowTimer=null;
   const text=(value)=>String(value??'');
   const safeHttps=(value)=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:null;}catch(_){return null;}};
   const matchKey=(info)=>text(info?.match?.id||'').trim();
@@ -17,7 +17,7 @@
     if(overlay)return overlay;
     overlay=document.createElement('section');overlay.id='sloomLiveMatchPage';overlay.className='sloom-live-page';overlay.hidden=true;
     overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','صفحة المباراة وخيارات المشاهدة والناقلين الرسميين');
-    overlay.innerHTML='<div class="sloom-live-page__inner" dir="rtl"><header class="sloom-live-page__header"><button type="button" class="sloom-live-page__back">← العودة</button><div><b>سلوم كورة 365</b><small>مشاهدة المباراة</small></div><span class="sloom-live-page__live">● مباشر</span></header><div class="sloom-live-page__teams"><div class="sloom-live-page__team sloom-live-page__home"><span class="team-logo"></span><b class="team-name">الفريق الأول</b></div><div class="sloom-live-page__score">— : —</div><div class="sloom-live-page__team sloom-live-page__away"><span class="team-logo"></span><b class="team-name">الفريق الثاني</b></div></div><div class="sloom-live-page__competition"></div><div class="sloom-live-page__broadcast" hidden></div><section class="sloom-live-page__directory"><h3>دليل الناقلين الرسميين حسب البلد والبطولة</h3><div class="sloom-live-page__directory-filters"><label>بلد أو منطقة المشاهدة<select class="sloom-live-page__country"><option value="">اختر البلد أو المنطقة</option></select></label><label>البطولة<select class="sloom-live-page__competition-select"><option value="">اختر البطولة</option></select></label></div><div class="sloom-live-page__directory-results"><p>اختر البلد والبطولة لعرض الناقلين الرسميين.</p></div><small class="sloom-live-page__directory-date"></small></section><section class="sloom-live-page__free-platforms"><h3>منصات رسمية مجانية — مباريات مختارة</h3><p>هذه منصات رسمية تعرض بعض المباريات مجاناً فقط. ليست كل مباراة متاحة، وقد تختلف المشاهدة حسب البلد والحقوق. تحقق من صفحة الحدث قبل الموعد.</p><div class="sloom-live-page__free-platform-list"><span>جارٍ تحميل المنصات الرسمية…</span></div></section><section class="sloom-live-page__external"><button type="button" class="sloom-live-page__external-trigger" aria-expanded="false">مواقع مشاهدة خارجية <span>☰</span></button><div class="sloom-live-page__external-panel" hidden><button type="button" class="sloom-live-page__external-close" aria-label="إغلاق">×</button><h3>منصات ومواقع خارجية</h3><p>تفتح هذه الروابط خارج سلوم كورة 365. لا نستضيف البث ولا نضمن توفر كل مباراة. تحقق من حقوق المشاهدة في بلدك، ولا تثبّت ملفات APK من مصادر غير موثوقة.</p><a href="https://www.dazn.com/fifaplus" target="_blank" rel="noopener noreferrer"><b>FIFA+ على DAZN</b><span>مباريات مجانية مختارة حسب البلد والحقوق</span><small>فتح الموقع الرسمي ↗</small></a><a href="https://www.uefa.tv/" target="_blank" rel="noopener noreferrer"><b>UEFA.tv</b><span>محتوى ومباريات مختارة؛ بعض المحتوى مقيد جغرافياً</span><small>فتح الموقع الرسمي ↗</small></a><a href="https://www.football4free.com/en/" target="_blank" rel="noopener noreferrer"><b>Football4Free</b><span>دليل لاكتشاف خيارات المشاهدة؛ تحقق من الناقل الرسمي لكل مباراة</span><small>فتح الدليل الخارجي ↗</small></a><a href="https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partne/" target="_blank" rel="noopener noreferrer"><b>دليل ناقلي UEFA</b><span>اعرف الناقل الرسمي حسب الدولة والبطولة</span><small>فتح دليل الحقوق ↗</small></a></div></section><div class="sloom-live-page__player" aria-live="polite"><div class="sloom-live-page__empty"><b>مصادر المشاهدة</b><span>جارٍ تحميل المصادر…</span></div></div><div class="sloom-live-page__servers"><h3>خيارات المشاهدة المتاحة</h3><div class="sloom-live-page__server-list"></div></div><p class="sloom-live-page__notice">تظهر هنا فقط مصادر البث التي تم التحقق من حقوقها. قد يفتح الناقل الرسمي خارج الموقع إذا لم يسمح بالتضمين.</p><button type="button" class="sloom-live-page__highlights">العودة إلى شاشة الملخصات</button></div>';
+    overlay.innerHTML='<div class="sloom-live-page__inner" dir="rtl"><header class="sloom-live-page__header"><button type="button" class="sloom-live-page__back">← العودة</button><div><b>سلوم كورة 365</b><small>مشاهدة المباراة</small></div><span class="sloom-live-page__live">● مباشر</span></header><div class="sloom-live-page__teams"><div class="sloom-live-page__team sloom-live-page__home"><span class="team-logo"></span><b class="team-name">الفريق الأول</b></div><div class="sloom-live-page__score">— : —</div><div class="sloom-live-page__team sloom-live-page__away"><span class="team-logo"></span><b class="team-name">الفريق الثاني</b></div></div><div class="sloom-live-page__competition"></div><div class="sloom-live-page__broadcast" hidden></div><section class="sloom-live-page__directory"><h3>دليل الناقلين الرسميين حسب البلد والبطولة</h3><div class="sloom-live-page__directory-filters"><label>بلد أو منطقة المشاهدة<select class="sloom-live-page__country"><option value="">اختر البلد أو المنطقة</option></select></label><label>البطولة<select class="sloom-live-page__competition-select"><option value="">اختر البطولة</option></select></label></div><div class="sloom-live-page__directory-results"><p>اختر البلد والبطولة لعرض الناقلين الرسميين.</p></div><small class="sloom-live-page__directory-date"></small></section><section class="sloom-live-page__free-platforms"><h3>منصات رسمية مجانية — مباريات مختارة</h3><p>هذه منصات رسمية تعرض بعض المباريات مجاناً فقط. ليست كل مباراة متاحة، وقد تختلف المشاهدة حسب البلد والحقوق. تحقق من صفحة الحدث قبل الموعد.</p><div class="sloom-live-page__free-platform-list"><span>جارٍ تحميل المنصات الرسمية…</span></div></section><section class="sloom-live-page__external"><button type="button" class="sloom-live-page__external-trigger" aria-expanded="false">مواقع مشاهدة خارجية <span>☰</span></button><p class="sloom-live-page__external-countdown" aria-live="polite">تظهر روابط المشاهدة قبل موعد المباراة بـ30 دقيقة.</p><div class="sloom-live-page__external-panel" hidden><button type="button" class="sloom-live-page__external-close" aria-label="إغلاق">×</button><h3>منصات ومواقع خارجية</h3><p>تفتح هذه الروابط خارج سلوم كورة 365. لا نستضيف البث ولا نضمن توفر كل مباراة. تحقق من حقوق المشاهدة في بلدك، ولا تثبّت ملفات APK من مصادر غير موثوقة.</p><a href="https://www.dazn.com/fifaplus" target="_blank" rel="noopener noreferrer"><b>FIFA+ على DAZN</b><span>مباريات مجانية مختارة حسب البلد والحقوق</span><small>فتح الموقع الرسمي ↗</small></a><a href="https://www.uefa.tv/" target="_blank" rel="noopener noreferrer"><b>UEFA.tv</b><span>محتوى ومباريات مختارة؛ بعض المحتوى مقيد جغرافياً</span><small>فتح الموقع الرسمي ↗</small></a><a href="https://www.football4free.com/en/" target="_blank" rel="noopener noreferrer"><b>Football4Free</b><span>دليل لاكتشاف خيارات المشاهدة؛ تحقق من الناقل الرسمي لكل مباراة</span><small>فتح الدليل الخارجي ↗</small></a><a href="https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partne/" target="_blank" rel="noopener noreferrer"><b>دليل ناقلي UEFA</b><span>اعرف الناقل الرسمي حسب الدولة والبطولة</span><small>فتح دليل الحقوق ↗</small></a></div></section><div class="sloom-live-page__player" aria-live="polite"><div class="sloom-live-page__empty"><b>مصادر المشاهدة</b><span>جارٍ تحميل المصادر…</span></div></div><div class="sloom-live-page__servers"><h3>خيارات المشاهدة المتاحة</h3><div class="sloom-live-page__server-list"></div></div><p class="sloom-live-page__notice">تظهر هنا فقط مصادر البث التي تم التحقق من حقوقها. قد يفتح الناقل الرسمي خارج الموقع إذا لم يسمح بالتضمين.</p><button type="button" class="sloom-live-page__highlights">العودة إلى شاشة الملخصات</button></div>';
     document.body.appendChild(overlay);
     overlay.querySelector('.sloom-live-page__back').addEventListener('click',closePage);
     overlay.querySelector('.sloom-live-page__highlights').addEventListener('click',closePage);
@@ -143,7 +143,7 @@
   }
   function closePage(){
     if(!overlay||overlay.hidden)return;
-    stopPlayer();overlay.hidden=true;document.body.classList.remove('sloom-live-page-open');document.body.style.overflow='';
+    stopPlayer();if(externalWindowTimer){clearInterval(externalWindowTimer);externalWindowTimer=null;}overlay.hidden=true;document.body.classList.remove('sloom-live-page-open');document.body.style.overflow='';
   }
   function playSource(source){
     if(source?.authorized!==true)return;
@@ -167,6 +167,27 @@
     }else return;
     overlay.querySelectorAll('.sloom-live-page__server').forEach(button=>button.classList.toggle('active',button.dataset.sourceId===text(source.id)));
   }
+  function updateExternalAvailability(root,match){
+    const trigger=root.querySelector('.sloom-live-page__external-trigger');
+    const panel=root.querySelector('.sloom-live-page__external-panel');
+    const countdown=root.querySelector('.sloom-live-page__external-countdown');
+    const kickoffValue=match?.date||match?.time;
+    const kickoff=kickoffValue?new Date(kickoffValue).getTime():NaN;
+    const now=Date.now(),windowStart=kickoff-30*60*1000;
+    const available=Number.isFinite(kickoff)&&now>=windowStart&&match?.status!=='post';
+    trigger.hidden=!available;
+    if(!available)panel.hidden=true;
+    if(!Number.isFinite(kickoff)){
+      countdown.textContent='موعد المباراة غير متاح؛ لن نعرض روابطاً بتوقيت غير مؤكد.';
+    }else if(now<windowStart){
+      const remaining=windowStart-now,h=Math.floor(remaining/3600000),m=Math.floor((remaining%3600000)/60000);
+      countdown.textContent='تُفتح روابط المواقع الخارجية قبل البداية بـ30 دقيقة. يتبقى '+(h?h+' ساعة و':'')+m+' دقيقة لظهورها.';
+    }else if(match?.status==='post'){
+      countdown.textContent='انتهت المباراة؛ روابط المشاهدة المباشرة مخفية.';
+    }else{
+      countdown.textContent='روابط المشاهدة الخارجية متاحة الآن — قبل المباراة بنصف ساعة أو أثناءها.';
+    }
+  }
   async function open(info){
     const root=ensureOverlay(),g=info?.match||{},home=g.home||{},away=g.away||{};
     stopPlayer();setTeam(root.querySelector('.sloom-live-page__home'),home);setTeam(root.querySelector('.sloom-live-page__away'),away);
@@ -184,6 +205,10 @@
     root.hidden=false;document.body.classList.add('sloom-live-page-open');document.body.style.overflow='hidden';
     renderBroadcasterGuide(root,info);
     renderFreePlatforms(root);
+    updateExternalAvailability(root,g);
+    if(externalWindowTimer)clearInterval(externalWindowTimer);
+    externalWindowTimer=setInterval(()=>{if(!root.hidden)updateExternalAvailability(root,g);},15000);
+
     const list=root.querySelector('.sloom-live-page__server-list');list.replaceChildren();
     root.querySelector('.sloom-live-page__player').innerHTML='<div class="sloom-live-page__empty"><b>جارٍ فحص المصادر</b><span>نعرض فقط روابط الناقلين المصرح بها.</span></div>';
     const config=await loadConfig();if(root.hidden)return;
