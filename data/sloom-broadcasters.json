@@ -2932,6 +2932,161 @@
           "url": "https://shahid.mbc.net/en/shows/Bundesliga-season-2026/season-49923461977306-49924023846389"
         }
       ]
+    },
+    {
+      "id": "pl-om",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "عُمان",
+      "territoryCode": "OM",
+      "broadcasters": [
+        "beIN SPORTS",
+        "TOD"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة عبر beIN SPORTS؛ البث الرقمي عبر TOD وفق الباقة والتوفر",
+      "freeStatus": "unknown",
+      "season": "2026/27",
+      "accessNote": "حقوق beIN الحصرية في منطقة MENA حتى نهاية موسم 2027/28. أعلنت Ooredoo في عُمان إتاحة TOD عبر باقات أو إضافات مدفوعة؛ لا تعرض المباريات كخيار مجاني.",
+      "officialRightsUrl": "https://www.beinsports.com/en-mena/football/premier-league/articles-video/bein-media-group-extends-exclusive-broadcast-rights-of-the-premier-league-across-mena-until-2028-2025-06-17",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS — المنصة الرسمية",
+          "url": "https://www.bein.com/"
+        },
+        {
+          "label": "TOD — البث الرقمي",
+          "url": "https://www.tod.tv/"
+        },
+        {
+          "label": "Ooredoo عُمان — شراكة TOD",
+          "url": "https://www.ooredoo.com/en/media/news_view/ooredoo-group-and-tod-by-bein-extend-collaboration-to-kuwait-and-oman/"
+        }
+      ]
+    },
+    {
+      "id": "laliga-om",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "عُمان",
+      "territoryCode": "OM",
+      "broadcasters": [
+        "beIN SPORTS",
+        "TOD"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة",
+      "freeStatus": "unknown",
+      "season": "2026/27–2027/28",
+      "accessNote": "تؤكد رابطة LALIGA امتداد حقوق beIN في عُمان ضمن أسواق MENA حتى نهاية موسم 2027/28. تحقق من باقة المشاهدة وتوفر المباراة.",
+      "officialRightsUrl": "https://www.laliga.com/en-GB/news/bein-extends-exclusive-laliga-broadcast-rights-across-34-markets-in-mena-and-apac",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS — المنصة الرسمية",
+          "url": "https://www.bein.com/"
+        },
+        {
+          "label": "TOD — البث الرقمي",
+          "url": "https://www.tod.tv/"
+        }
+      ]
+    },
+    {
+      "id": "serie-a-om",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "عُمان",
+      "territoryCode": "OM",
+      "broadcasters": [
+        "STARZPLAY MAX"
+      ],
+      "rights": "جميع مباريات موسم 2026/27 مباشرة حسب إعلان STARZPLAY",
+      "freeStatus": "unknown",
+      "season": "2026/27",
+      "accessNote": "تعلن STARZPLAY نقل مباريات الدوري الإيطالي في منطقة MENA. تحقق من توفر الاشتراك والمباراة في عُمان؛ لا تعرضه كخيار مجاني.",
+      "officialRightsUrl": "https://blog.starzplayarabia.com/en/serie-a-kicks-off-live-and-exclusively-on-starzplay-on-22-august/",
+      "watchLinks": [
+        {
+          "label": "STARZPLAY — المنصة الرسمية",
+          "url": "https://starzplay.com/"
+        }
+      ]
+    },
+    {
+      "id": "bundesliga-om",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "عُمان",
+      "territoryCode": "OM",
+      "broadcasters": [
+        "MBC Action",
+        "MBC1",
+        "Shahid"
+      ],
+      "rights": "جميع المباريات عبر Shahid؛ ثلاث مباريات أسبوعياً مجاناً على MBC Action وفق اتفاق 2025–2028",
+      "freeStatus": "free-selected",
+      "season": "2026/27",
+      "accessNote": "اتفاق DFL مع MBC Group يغطي منطقة MENA لثلاثة مواسم من 2025/26 إلى 2027/28. ثلاث مباريات أسبوعياً مجاناً على MBC Action، وجميع المباريات عبر Shahid. تحقق من جدول المباراة قبل عرضها كخيار مجاني.",
+      "officialRightsUrl": "https://www.bundesliga.com/en/news/Bundesliga-international-lands-historic-three-year-deal-with-mbc-group-for-the-mena-region-33372",
+      "watchLinks": [
+        {
+          "label": "MBC — القنوات الرسمية",
+          "url": "https://www.mbc.net/"
+        },
+        {
+          "label": "Shahid — المنصة الرسمية",
+          "url": "https://shahid.mbc.net/"
+        }
+      ]
+    },
+    {
+      "id": "ligue1-om",
+      "competition": "الدوري الفرنسي",
+      "competitionKey": "fra.1",
+      "territory": "عُمان",
+      "territoryCode": "OM",
+      "broadcasters": [
+        "beIN SPORTS",
+        "TOD"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة ضمن تغطية beIN الإقليمية لموسم 2026/27",
+      "freeStatus": "unknown",
+      "season": "2026/27",
+      "accessNote": "أعلنت beIN بث جميع مباريات Ligue 1 حصرياً في أسواق MENA لموسم 2026/27، عبر beIN SPORTS وTOD. تحقق من الباقة وتوفر المباراة في عُمان.",
+      "officialRightsUrl": "https://www.zawya.com/en/press-release/companies-news/european-football-returns-to-bein-sports-for-the-2026-27-season-427869",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS — المنصة الرسمية",
+          "url": "https://www.bein.com/"
+        },
+        {
+          "label": "TOD — البث الرقمي",
+          "url": "https://www.tod.tv/"
+        }
+      ]
+    },
+    {
+      "id": "spl-om",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "sau.1",
+      "territory": "عُمان",
+      "territoryCode": "OM",
+      "broadcasters": [
+        "ثمانية"
+      ],
+      "rights": "حقوق البث الحصرية في عُمان ضمن منطقة MENA حتى موسم 2030/31؛ قنوات فضائية مجانية وتطبيق",
+      "freeStatus": "free-selected",
+      "season": "2026/27–2030/31",
+      "accessNote": "تؤكد وثائق الحقوق الرسمية إدراج عُمان ضمن نطاق MENA. قنوات ثمانية الفضائية مجانية عبر عربسات بدر 8؛ تختلف قوة الاستقبال حسب الموقع والتجهيزات.",
+      "officialRightsUrl": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details?anCat=1&anId=93325&locale=en",
+      "watchLinks": [
+        {
+          "label": "ثمانية — التطبيق والمشاهدة",
+          "url": "https://thmanyah.com/"
+        },
+        {
+          "label": "ثمانية — معلومات القنوات المجانية وتردداتها",
+          "url": "https://ask.thmanyah.com/en/what-are-the-thamanyah-satellite-channels"
+        }
+      ]
     }
   ],
   "matchOverrides": [
