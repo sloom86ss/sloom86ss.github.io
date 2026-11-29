@@ -84,3 +84,14 @@
 .sloom-live-page__external-list small{color:#d7b56d;font:800 10px Cairo,Arial,sans-serif}
 .sloom-live-page__external-list a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:520px){.sloom-live-page__external-list{grid-template-columns:1fr}}
+
+/* Official free-to-view platforms: selected fixtures only */
+.sloom-live-page__free-platforms{margin:14px 0;padding:12px;border:1px solid #477453;border-radius:13px;background:linear-gradient(145deg,#102319,#100c16)}
+.sloom-live-page__free-platforms h3{margin:0 0 6px;color:#b9f0c7;font:900 13px Cairo,Arial,sans-serif}
+.sloom-live-page__free-platforms>p{margin:0 0 10px;color:#c6d5c9;font:600 10px/1.9 Cairo,Arial,sans-serif}
+.sloom-live-page__free-platform-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sloom-live-page__free-platform-card{display:grid;gap:6px;padding:10px;border:1px solid #376448;border-radius:10px;background:#0b1510}
+.sloom-live-page__free-platform-card b{color:#c5f4d0;font:900 12px Cairo,Arial,sans-serif}
+.sloom-live-page__free-platform-card span{color:#c5d4c8;font:600 10px/1.8 Cairo,Arial,sans-serif}
+.sloom-live-page__free-platform-card a{color:#f2d89e;font:800 10px Cairo,Arial,sans-serif;text-decoration:underline}
+@media(max-width:520px){.sloom-live-page__free-platform-list{grid-template-columns:1fr}}
