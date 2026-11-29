@@ -32,7 +32,9 @@ jobs:
         with:
           python-version: '3.11'
       - name: Validate collector
-        run: python -m py_compile bot.py backup_collector.py monitor.py repair.py smart_responder.py scripts/refresh_data.py scripts/generate_seo_pages.py
+        run: python -m py_compile bot.py backup_collector.py monitor.py repair.py smart_responder.py scripts/refresh_data.py scripts/generate_seo_pages.py scripts/validate_competitions.py
+      - name: Validate global competition registry
+        run: python scripts/validate_competitions.py
       - name: Validate SLOOM360 JavaScript
         run: |
           python - <<'PY'
