@@ -60,3 +60,10 @@
 .sloom-live-page__match-confirmed{border-color:#9b7a3d;background:linear-gradient(145deg,#241a0d,#120d16)}
 .sloom-live-page__match-channel{color:#f2d89e!important;font-size:11px!important;font-weight:800}
 .sloom-live-page__match-verification-note{color:#cdbedb!important;line-height:1.8}
+
+
+/* Match watch entry from every scheduled/finished match details modal */
+.sloom-match-watch-button{display:block;width:100%;margin:12px 0;padding:12px 14px;border:1px solid #b68b43;border-radius:12px;background:linear-gradient(120deg,#2b1c38,#171020);color:#ffe4a8;font:900 12px Cairo,Arial,sans-serif;cursor:pointer}
+.sloom-match-watch-button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sloom-live-page__live.is-upcoming{color:#e7c77f}
+.sloom-live-page__live.is-ended{color:#b8a9c8}
