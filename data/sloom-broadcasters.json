@@ -2857,6 +2857,81 @@
           "url": "https://www.mplus.com.mo/"
         }
       ]
+    },
+    {
+      "id": "laliga-mena-oman",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA",
+      "broadcasters": [
+        "beIN SPORTS",
+        "TOD"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة ضمن اتفاق الحقوق الإقليمي حتى نهاية موسم 2027/28",
+      "freeStatus": "unknown",
+      "accessNote": "تؤكد LaLiga أن beIN يملك الحقوق الحصرية في 23 سوقاً بالمنطقة، ومنها سلطنة عُمان، حتى نهاية 2027/28. البث الرقمي عبر TOD للمشتركين؛ لم يثبت توفر بث مجاني عام. تحقق من جدول المباراة والباقة.",
+      "officialRightsUrl": "https://www.laliga.com/en-GB/news/bein-extends-exclusive-laliga-broadcast-rights-across-34-markets-in-mena-and-apac",
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS — الموقع الرسمي",
+          "url": "https://www.bein.com/"
+        },
+        {
+          "label": "TOD — البث الرقمي",
+          "url": "https://www.tod.tv/"
+        }
+      ]
+    },
+    {
+      "id": "serie-a-mena-oman",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA",
+      "broadcasters": [
+        "STARZPLAY MAX",
+        "Abu Dhabi Sports Premium"
+      ],
+      "rights": "جميع مباريات موسم 2026/27 مباشرة حسب إعلان STARZPLAY",
+      "freeStatus": "unknown",
+      "accessNote": "أعلنت STARZPLAY تغطية حصرية مباشرة لجميع مباريات الدوري الإيطالي 2026/27 في منطقة MENA عبر باقة STARZPLAY MAX. تعامل معه كخيار اشتراك مدفوع، ولا تعرضه مجاناً. تأكد من إتاحة الاشتراك والمباراة في بلد المستخدم.",
+      "officialRightsUrl": "https://blog.starzplayarabia.com/en/serie-a-kicks-off-live-and-exclusively-on-starzplay-on-22-august/",
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "STARZPLAY — المنصة الرسمية",
+          "url": "https://starzplay.com/"
+        }
+      ]
+    },
+    {
+      "id": "bundesliga-mena-oman",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA",
+      "broadcasters": [
+        "MBC Action",
+        "MBC1",
+        "Shahid"
+      ],
+      "rights": "جميع المباريات عبر Shahid؛ ثلاث مباريات أسبوعياً مجاناً على MBC Action وفق اتفاق 2025–2028",
+      "freeStatus": "free-selected",
+      "accessNote": "اتفاق DFL الرسمي مع MBC Group يغطي MENA لثلاثة مواسم من 2025/26 إلى 2027/28. تعرض MBC Action ثلاث مباريات أسبوعياً مجاناً، بينما تتوفر جميع المباريات عبر Shahid؛ لا تفترض أن المباراة المحددة ضمن الثلاث المجانية حتى يظهر جدول MBC الرسمي.",
+      "officialRightsUrl": "https://www.bundesliga.com/en/news/Bundesliga-international-lands-historic-three-year-deal-with-mbc-group-for-the-mena-region-33372",
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "MBC Action — القناة الرسمية",
+          "url": "https://www.mbc.net/"
+        },
+        {
+          "label": "Shahid — مشاهدة الدوري الألماني",
+          "url": "https://shahid.mbc.net/en/shows/Bundesliga-season-2026/season-49923461977306-49924023846389"
+        }
+      ]
     }
   ],
   "matchOverrides": [
