@@ -95,3 +95,16 @@
 .sloom-live-page__free-platform-card span{color:#c5d4c8;font:600 10px/1.8 Cairo,Arial,sans-serif}
 .sloom-live-page__free-platform-card a{color:#f2d89e;font:800 10px Cairo,Arial,sans-serif;text-decoration:underline}
 @media(max-width:520px){.sloom-live-page__free-platform-list{grid-template-columns:1fr}}
+
+/* Compact external destinations menu, opens links outside this site */
+.sloom-live-page__external{margin:14px 0;position:relative}
+.sloom-live-page__external-trigger{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 15px;border:1px solid #b68b43;border-radius:11px;background:#202b36;color:#fff;font:800 13px Cairo,Arial,sans-serif;cursor:pointer}
+.sloom-live-page__external-panel[hidden]{display:none!important}
+.sloom-live-page__external-panel{position:relative;margin-top:9px;padding:15px;background:#fff;color:#202b36;border-radius:12px;box-shadow:0 10px 30px #0006;display:grid;gap:9px}
+.sloom-live-page__external-panel h3{margin:24px 0 0;color:#202b36;font:900 15px Cairo,Arial,sans-serif}
+.sloom-live-page__external-panel p{margin:0 0 5px;color:#59636d;font:600 10px/1.9 Cairo,Arial,sans-serif}
+.sloom-live-page__external-panel>a{display:grid;gap:3px;padding:11px 13px;border-radius:10px;background:#263442;color:#fff;text-decoration:none}
+.sloom-live-page__external-panel>a b{font:900 13px Cairo,Arial,sans-serif}
+.sloom-live-page__external-panel>a span{font:600 10px/1.8 Cairo,Arial,sans-serif;color:#dbe4eb}
+.sloom-live-page__external-panel>a small{font:800 10px Cairo,Arial,sans-serif;color:#f3d28c}
+.sloom-live-page__external-close{position:absolute;top:7px;left:9px;border:0;background:transparent;color:#25313b;font:900 28px Arial;cursor:pointer}
