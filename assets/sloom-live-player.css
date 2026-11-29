@@ -67,3 +67,8 @@
 .sloom-match-watch-button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .sloom-live-page__live.is-upcoming{color:#e7c77f}
 .sloom-live-page__live.is-ended{color:#b8a9c8}
+
+/* Clearly credit the external broadcaster above an authorized embedded stream */
+.sloom-live-page__source-attribution{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 11px;background:linear-gradient(90deg,#100a18f2,#241333f2);border-bottom:1px solid #9b743d;color:#d9c9e8;font:700 10px/1.5 Cairo,Arial,sans-serif;pointer-events:none}
+.sloom-live-page__source-attribution b{color:#ffe2a0;font-size:11px;font-weight:900}
+.sloom-live-page__player iframe{top:34px;height:calc(100% - 34px)}
