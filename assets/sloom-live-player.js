@@ -44,7 +44,7 @@
       'Europe/Paris':'FR','Europe/Amsterdam':'NL','Europe/Brussels':'BE',
       'Europe/Stockholm':'SE','Europe/Oslo':'NO','Europe/Copenhagen':'DK',
       'Europe/Helsinki':'FI','Europe/Istanbul':'TR','Asia/Riyadh':'MENA',
-      'Asia/Dubai':'MENA','Asia/Muscat':'MENA','Asia/Qatar':'MENA',
+      'Asia/Dubai':'AE','Asia/Muscat':'OM','Asia/Tbilisi':'GE','Asia/Qatar':'MENA',
       'Africa/Cairo':'MENA','Africa/Casablanca':'MENA'
     };
     return map[zone]||'';
