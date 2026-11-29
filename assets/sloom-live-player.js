@@ -216,14 +216,16 @@
     const sources=(entry&&Array.isArray(entry.sources)?entry.sources:[]).filter(s=>s&&s.authorized===true&&((s.embeddable===true&&safeHttps(s.embedUrl))||safeHttps(s.officialUrl)));
     const matchExternalList=root.querySelector('.sloom-live-page__match-external-list');
     matchExternalList.replaceChildren();
+    const externalSlotLabels={primary:'الرابط الأساسي',backup1:'الاحتياطي الأول',backup2:'الاحتياطي الثاني'};
     const externalLinks=(entry&&Array.isArray(entry.externalLinks)?entry.externalLinks:[])
-      .filter(link=>link&&link.authorized===true&&safeHttps(link.url)).slice(0,3);
+      .filter(link=>link&&link.authorized===true&&externalSlotLabels[link.slot]&&safeHttps(link.url))
+      .sort((a,b)=>Object.keys(externalSlotLabels).indexOf(a.slot)-Object.keys(externalSlotLabels).indexOf(b.slot)).slice(0,3);
     if(externalLinks.length){
       externalLinks.forEach((link,index)=>{
         const anchor=document.createElement('a');anchor.href=safeHttps(link.url);anchor.target='_blank';anchor.rel='noopener noreferrer';
-        const name=document.createElement('b');name.textContent=text(link.providerName||link.name||('رابط المشاهدة '+(index+1)));
+        const name=document.createElement('b');name.textContent=text(link.providerName||link.name||('موقع المشاهدة '+(index+1)));
         const detail=document.createElement('span');detail.textContent=text(link.description||'يفتح موقع الناقل الخارجي مباشرة');
-        const order=document.createElement('small');order.textContent=['الرابط الأساسي','الاحتياطي الأول','الاحتياطي الثاني'][index];
+        const order=document.createElement('small');order.textContent=externalSlotLabels[link.slot];
         anchor.append(name,detail,order);matchExternalList.appendChild(anchor);
       });
     }else{
