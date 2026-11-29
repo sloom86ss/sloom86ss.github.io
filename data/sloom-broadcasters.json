@@ -3638,6 +3638,29 @@
           "url": "https://www.sta.lfp.fr/international-broadcasters"
         }
       ]
+    },
+    {
+      "id": "azerbaijan-premier-league-idman-free",
+      "competition": "الدوري الأذربيجاني الممتاز",
+      "competitionKey": "aze.premier",
+      "territory": "أذربيجان",
+      "territoryCode": "AZ",
+      "broadcasters": [
+        "İdman TV"
+      ],
+      "rights": "مباراة واحدة مباشرة من كل جولة على İdman TV، بالتوازي مع CBC Sport",
+      "freeStatus": "free-selected",
+      "season": "2025/26–2026/27",
+      "accessNote": "أعلنت رابطة كرة القدم الأذربيجانية بث مباراة واحدة من كل جولة مباشرة على İdman TV. القناة مفتوحة مجاناً داخل أذربيجان؛ تحقق من توفر المشغل خارج البلد لأن البث قد يكون مقيداً جغرافياً.",
+      "officialRightsUrl": "https://idmantv.az/az/news/90027259/misli-premyer-liqasinin-her-turundan-bir-qarsilasma-idman-tv-vasitesile-de-canli-yayimlanacaq",
+      "freeWatchLinks": [
+        {
+          "label": "İdman TV — البث الرسمي",
+          "url": "https://www.idmantv.az/az/"
+        }
+      ],
+      "scheduleUrl": "https://idmantv.az/en/program",
+      "scheduleLabel": "جدول برامج İdman TV الرسمي"
     }
   ],
   "matchOverrides": [
