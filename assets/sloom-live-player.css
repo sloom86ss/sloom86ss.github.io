@@ -111,3 +111,13 @@
 
 .sloom-live-page__external-countdown{margin:6px 2px 0;color:#c5d0d9;font:700 10px/1.8 Cairo,Arial,sans-serif}
 .sloom-live-page__external-trigger[hidden]{display:none!important}
+
+
+/* Three curated match-specific external destinations */
+.sloom-live-page__match-external-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+.sloom-live-page__match-external-list a{display:grid;gap:4px;padding:10px;border:1px solid #9b743d;border-radius:10px;background:#241a0d;color:#fff;text-decoration:none}
+.sloom-live-page__match-external-list b{color:#ffe2a0;font:900 12px Cairo,Arial,sans-serif}
+.sloom-live-page__match-external-list span{color:#e0d5c7;font:600 10px/1.8 Cairo,Arial,sans-serif}
+.sloom-live-page__match-external-list small{color:#d7b56d;font:800 10px Cairo,Arial,sans-serif}
+.sloom-live-page__match-external-list>span{grid-column:1/-1;color:#b9a9c7;font:600 10px/1.8 Cairo,Arial,sans-serif}
+@media(max-width:520px){.sloom-live-page__match-external-list{grid-template-columns:1fr}}
