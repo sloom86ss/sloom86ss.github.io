@@ -127,7 +127,12 @@
     if(embedUrl){
       stopPlayer();
       const player=overlay.querySelector('.sloom-live-page__player');player.replaceChildren();
-      const frame=document.createElement('iframe');frame.src=embedUrl;frame.title=text(source.label||'بث المباراة');
+      const providerName=text(source.providerName||source.label||'الناقل الخارجي').trim();
+      const attribution=document.createElement('div');attribution.className='sloom-live-page__source-attribution';
+      const attributionLabel=document.createElement('span');attributionLabel.textContent='مصدر البث الخارجي';
+      const attributionName=document.createElement('b');attributionName.textContent=providerName;
+      attribution.append(attributionLabel,attributionName);player.appendChild(attribution);
+      const frame=document.createElement('iframe');frame.src=embedUrl;frame.title=providerName+' — بث المباراة';
       frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.loading='lazy';
       frame.referrerPolicy='strict-origin-when-cross-origin';frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation allow-forms');
       player.appendChild(frame);activeFrame=frame;
@@ -164,7 +169,7 @@
     }
     sources.forEach((source,index)=>{
       const button=document.createElement('button');button.type='button';button.className='sloom-live-page__server';button.dataset.sourceId=text(source.id||index);
-      const label=text(source.label||(source.embeddable===true?'السيرفر '+(index+1):'الناقل الرسمي '+(index+1)));
+      const label=text(source.providerName||source.label||(source.embeddable===true?'السيرفر '+(index+1):'الناقل الرسمي '+(index+1)));
       button.appendChild(document.createTextNode(label));
       const meta=[source.quality,...(Array.isArray(source.languages)?source.languages:[]),source.embeddable===true?'داخل الموقع':'فتح موقع الناقل'].filter(Boolean).join(' · ');
       if(meta){const small=document.createElement('small');small.textContent=meta;button.appendChild(small);}
