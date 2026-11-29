@@ -1846,7 +1846,7 @@ a{accent-color:#b77aff}
 
 <section id="watchGuide" class="watch-guide" aria-label="دليل الناقلين الرسميين">
  <div class="watch-guide-head"><h2>📺 دليل الناقلين الرسميين</h2><span id="watchGuideStatus">جارٍ تحميل الدليل…</span></div>
- <p class="watch-guide-intro">اعرف القنوات والمنصات الرسمية حسب البطولة والبلد. روابط هذه الصفحة تفتح موقع الناقل الأصلي؛ وقد تتطلب اشتراكاً أو تكون مقيدة جغرافياً. لا تعني الإشارة إلى ناقل أن المباراة متاحة مجاناً.</p>
+ <p class="watch-guide-intro">تظهر هنا روابط المشاهدة المجانية الرسمية فقط للدول التي تستخدم توقيت UTC+4. قد يختلف توفر البث حسب حقوق البلد والمباراة؛ لا تظهر الروابط المدفوعة أو غير المؤكدة.</p>
  <div class="watch-guide-filters">
   <label for="watchTerritory">بلد المشاهدة</label>
   <select id="watchTerritory"><option value="عُمان">عُمان</option></select>
@@ -1854,7 +1854,7 @@ a{accent-color:#b77aff}
   <select id="watchCompetition"><option value="all">كل البطولات</option></select>
  </div>
  <div id="watchGuideCards" class="watch-guide-grid"><div class="empty">جارٍ تحميل بيانات الناقلين…</div></div>
- <p class="watch-guide-note">تنبيه: روابط المنصات تفتح المواقع الرسمية للناقلين ولا تمثل رابط بث مباشر للمباراة. تحقق من جدول الناقل وحقوق بلدك قبل المشاهدة. المجانية لا تُذكر إلا عندما يؤكدها المصدر الرسمي وللمباريات المحددة فقط.</p>
+ <p class="watch-guide-note">تنبيه: لا نعرض إلا خيارات مجانية موثقة. بعض الروابط تخص مباريات مختارة وقد تخضع لقيود جغرافية؛ لا يعني اختيار دولة UTC+4 أن البث متاح تلقائياً في عُمان.</p>
 </section>
 
 <section id="standingsSection" class="standings-section">
@@ -3099,38 +3099,33 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
  let entries=[];
  const escText=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const safeUrl=value=>{try{const u=new URL(String(value||''),location.origin);return u.protocol==='https:'?u.href:''}catch{return ''}};
- const freeLabels={'unknown':'المجانية غير مؤكدة','free-highlights':'ملخصات مجانية فقط','free-selected':'مباريات مختارة مجانية','free-all':'بث مجاني حسب شروط الناقل'};
+ const freeLabels={'free-selected':'بث مجاني لمباريات مختارة','free-all':'بث مجاني'};
  function render(){
   const place=territory.value,league=competition.value;
   const candidates=entries.filter(item=>{
    const territoryMatch=item.territory===place||(place==='عُمان'&&item.territory==='الشرق الأوسط وشمال أفريقيا');
-   return territoryMatch&&(league==='all'||item.competition===league);
+   const confirmedFree=['free-selected','free-all'].includes(item.freeStatus)&&Array.isArray(item.freeWatchLinks)&&item.freeWatchLinks.length>0;
+   return territoryMatch&&confirmedFree&&(league==='all'||item.competition===league);
   });
   const relevant=candidates.filter(item=>item.territory===place||!candidates.some(other=>other.competition===item.competition&&other.territory===place));
-  status.textContent=relevant.length+' خيارات ناقل';
-  if(!relevant.length){cards.innerHTML='<div class="empty">لا توجد بيانات ناقل موثقة لهذا الاختيار حالياً.</div>';return}
+  status.textContent=relevant.length+' خيارات مجانية مؤكدة';
+  if(!relevant.length){cards.innerHTML='<div class="empty">لا توجد حالياً روابط بث مجاني مباشر موثقة لهذا البلد والبطولة. لن نعرض روابط مدفوعة أو غير مؤكدة.</div>';return}
   cards.innerHTML=relevant.map(item=>{
-   const links=(item.watchLinks||[]).map(link=>{
+   const links=(item.freeWatchLinks||[]).map(link=>{
     const url=safeUrl(link.url);if(!url)return '';
-    return '<a href="'+escText(url)+'" target="_blank" rel="noopener noreferrer nofollow">'+escText(link.label||'الموقع الرسمي للناقل')+' ↗</a>';
+    return '<a href="'+escText(url)+'" target="_blank" rel="noopener noreferrer nofollow">'+escText(link.label||'المشاهدة المجانية الرسمية')+' ↗</a>';
    }).join('');
-   const schedule=(item.scheduleLinks||[]).concat(item.scheduleUrl?[{label:item.scheduleLabel||'جدول الناقل الرسمي',url:item.scheduleUrl}]:[]).map(link=>{
-    const url=safeUrl(link.url);if(!url)return '';
-    return '<a href="'+escText(url)+'" target="_blank" rel="noopener noreferrer nofollow">'+escText(link.label||'جدول المباريات')+' ↗</a>';
-   }).join('');
-   const rightsUrl=safeUrl(item.officialRightsUrl);
-   const rights=rightsUrl?'<a href="'+escText(rightsUrl)+'" target="_blank" rel="noopener noreferrer nofollow">مصدر الحقوق الرسمي ↗</a>':'';
-   return '<article class="watch-guide-card"><b>'+escText(item.competition)+'</b><p>الناقل: '+escText((item.broadcasters||[]).join('، '))+'</p><p>'+escText(item.accessNote||'تحقق من جدول الناقل وتوفر المباراة في بلدك.')+'</p><small>'+escText(freeLabels[item.freeStatus]||freeLabels.unknown)+(item.season?' · '+escText(item.season):'')+'</small><div class="watch-guide-links">'+links+schedule+rights+'</div></article>';
+   return '<article class="watch-guide-card"><b>'+escText(item.competition)+'</b><p>الناقل المجاني: '+escText((item.broadcasters||[]).join('، '))+'</p><p>'+escText(item.accessNote||'المشاهدة المجانية للمباريات المحددة فقط؛ تحقق من جدول الناقل.')+'</p><small>'+escText(freeLabels[item.freeStatus])+(item.season?' · '+escText(item.season):'')+'</small><div class="watch-guide-links">'+links+'</div></article>';
   }).join('');
  }
  fetch(DATA_URL,{cache:'no-cache'}).then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json()}).then(data=>{
   if(!Array.isArray(data.entries))throw new Error('Invalid broadcaster directory');
   entries=data.entries.filter(item=>item&&item.competition&&item.territory&&Array.isArray(item.broadcasters));
-  const territories=[...new Set(entries.map(item=>item.territory))].sort((a,b)=>a.localeCompare(b,'ar'));
-  territory.innerHTML=territories.map(place=>'<option value="'+escText(place)+'">'+escText(place)+'</option>').join('');
-  territory.value=territories.includes('عُمان')?'عُمان':territories[0]||'';
-  const competitions=[...new Set(entries.map(item=>item.competition))].sort((a,b)=>a.localeCompare(b,'ar'));
-  competition.innerHTML='<option value="all">كل البطولات</option>'+competitions.map(name=>'<option value="'+escText(name)+'">'+escText(name)+'</option>').join('');
+  const markets=Array.isArray(data.utc4Markets)?data.utc4Markets:[{name:'عُمان',code:'OM',tz:'Asia/Muscat'}];
+  territory.innerHTML=markets.map(market=>'<option value="'+escText(market.name)+'">'+escText(market.name)+' · UTC+4</option>').join('');
+  territory.value=markets.some(market=>market.name==='عُمان')?'عُمان':markets[0]?.name||'';
+  const competitions=[...new Set(entries.filter(item=>['free-selected','free-all'].includes(item.freeStatus)&&Array.isArray(item.freeWatchLinks)&&item.freeWatchLinks.length>0).map(item=>item.competition))].sort((a,b)=>a.localeCompare(b,'ar'));
+  competition.innerHTML='<option value="all">كل البطولات المجانية</option>'+competitions.map(name=>'<option value="'+escText(name)+'">'+escText(name)+'</option>').join('');
   render();
  }).catch(()=>{
   status.textContent='تعذر تحميل الدليل';
