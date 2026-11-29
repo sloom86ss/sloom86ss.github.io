@@ -3661,6 +3661,43 @@
       ],
       "scheduleUrl": "https://idmantv.az/en/program",
       "scheduleLabel": "جدول برامج İdman TV الرسمي"
+    },
+    {
+      "id": "bundesliga-uae-mbc-action-free",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "الإمارات",
+      "territoryCode": "AE",
+      "broadcasters": [
+        "MBC Action",
+        "MBC",
+        "Shahid"
+      ],
+      "rights": "مباريات مختارة مجانية على MBC Action؛ جميع المباريات متاحة عبر Shahid وفق شروط الوصول",
+      "freeStatus": "free-selected",
+      "season": "2025/26–2027/28",
+      "accessNote": "حقوق MBC الإقليمية تشمل الإمارات. تُعرض مباريات مختارة مجاناً على MBC Action؛ تحقق من جدول المباراة وتوفر البث في بلدك.",
+      "officialRightsUrl": "https://www.bundesliga.com/en/bundesliga/info/broadcasters",
+      "watchLinks": [
+        {
+          "label": "MBC Shahid — مباريات الدوري الألماني 2026/27",
+          "url": "https://shahid.mbc.net/ar/shows/الدوري-الألماني-الموسم-2026/season-49923461977306-49924023846389"
+        },
+        {
+          "label": "MBC Action — البث الرسمي",
+          "url": "https://shahid.mbc.net/en/livestream/MBC-Action/livechannel-400921"
+        },
+        {
+          "label": "Bundesliga — دليل الناقلين الرسمي",
+          "url": "https://www.bundesliga.com/en/bundesliga/info/broadcasters"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "MBC Action — البث المجاني",
+          "url": "https://shahid.mbc.net/en/livestream/MBC-Action/livechannel-400921"
+        }
+      ]
     }
   ],
   "matchOverrides": [
