@@ -562,7 +562,9 @@ def main():
             except Exception as exc:
                 errors.append(f"{key} teams: {exc}")
             try:
-                table = parse_standings(fetch_json(base_url + "/standings")) if previous.get("standings") else []
+                # ESPN soccer standings are served from /apis/v2/, not /apis/site/v2/ used by scoreboard/teams.
+                standings_url = f"https://site.api.espn.com/apis/v2/sports/soccer/{urllib.parse.quote(slug, safe='.')}/standings"
+                table = parse_standings(fetch_json(standings_url)) if previous.get("standings") else []
                 if table:
                     previous["standings"] = table
             except Exception as exc:
