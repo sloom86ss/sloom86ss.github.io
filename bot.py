@@ -35,6 +35,178 @@ FEEDS = {
     "soccer/sco.1": ("الدوري الاسكتلندي", "football"),
     "soccer/jpn.1": ("الدوري الياباني", "football"),
     "soccer/mex.1": ("الدوري المكسيكي", "football"),
+    "soccer/fifa.wwc": ("كأس العالم للسيدات", "football"),
+    "soccer/fifa.world.u20": ("كأس العالم تحت 20 سنة", "football"),
+    "soccer/fifa.world.u17": ("كأس العالم تحت 17 سنة", "football"),
+    "soccer/fifa.wworld.u17": ("كأس العالم للسيدات تحت 17 سنة", "football"),
+    "soccer/fifa.cwc": ("كأس العالم للأندية", "football"),
+    "soccer/fifa.friendly": ("مباريات دولية ودية", "football"),
+    "soccer/fifa.friendly.w": ("مباريات ودية للسيدات", "football"),
+    "soccer/fifa.worldq": ("تصفيات كأس العالم", "football"),
+    "soccer/fifa.worldq.uefa": ("تصفيات كأس العالم أوروبا", "football"),
+    "soccer/fifa.worldq.caf": ("تصفيات كأس العالم أفريقيا", "football"),
+    "soccer/fifa.worldq.afc": ("تصفيات كأس العالم آسيا", "football"),
+    "soccer/fifa.worldq.concacaf": ("تصفيات كأس العالم كونكاكاف", "football"),
+    "soccer/fifa.worldq.conmebol": ("تصفيات كأس العالم أمريكا الجنوبية", "football"),
+    "soccer/fifa.worldq.ofc": ("تصفيات كأس العالم أوقيانوسيا", "football"),
+    "soccer/uefa.champions_qual": ("تصفيات دوري أبطال أوروبا", "football"),
+    "soccer/uefa.europa_qual": ("تصفيات الدوري الأوروبي", "football"),
+    "soccer/uefa.europa.conf_qual": ("تصفيات دوري المؤتمر الأوروبي", "football"),
+    "soccer/uefa.super_cup": ("السوبر الأوروبي", "football"),
+    "soccer/uefa.wchampions": ("دوري أبطال أوروبا للسيدات", "football"),
+    "soccer/uefa.euro": ("بطولة أمم أوروبا", "football"),
+    "soccer/uefa.euroq": ("تصفيات أمم أوروبا", "football"),
+    "soccer/uefa.weuro": ("بطولة أمم أوروبا للسيدات", "football"),
+    "soccer/uefa.euro_u21": ("أمم أوروبا تحت 21 سنة", "football"),
+    "soccer/uefa.euro.u19": ("أمم أوروبا تحت 19 سنة", "football"),
+    "soccer/uefa.nations": ("دوري الأمم الأوروبية", "football"),
+    "soccer/uefa.w.nations": ("دوري الأمم الأوروبية للسيدات", "football"),
+    "soccer/eng.2": ("التشامبيونشيب الإنجليزي", "football"),
+    "soccer/eng.3": ("الدوري الإنجليزي الدرجة الأولى", "football"),
+    "soccer/eng.4": ("الدوري الإنجليزي الدرجة الثانية", "football"),
+    "soccer/eng.5": ("الدوري الوطني الإنجليزي", "football"),
+    "soccer/eng.fa": ("كأس الاتحاد الإنجليزي", "football"),
+    "soccer/eng.league_cup": ("كأس الرابطة الإنجليزية", "football"),
+    "soccer/eng.trophy": ("كأس الرابطة للأندية الإنجليزية", "football"),
+    "soccer/eng.w.1": ("الدوري الإنجليزي للسيدات", "football"),
+    "soccer/esp.2": ("الدرجة الثانية الإسبانية", "football"),
+    "soccer/esp.copa_del_rey": ("كأس ملك إسبانيا", "football"),
+    "soccer/esp.super_cup": ("السوبر الإسباني", "football"),
+    "soccer/esp.w.1": ("الدوري الإسباني للسيدات", "football"),
+    "soccer/ger.2": ("الدوري الألماني الدرجة الثانية", "football"),
+    "soccer/ger.dfb_pokal": ("كأس ألمانيا", "football"),
+    "soccer/ger.super_cup": ("السوبر الألماني", "football"),
+    "soccer/ita.2": ("الدوري الإيطالي الدرجة الثانية", "football"),
+    "soccer/ita.coppa_italia": ("كأس إيطاليا", "football"),
+    "soccer/ita.super_cup": ("السوبر الإيطالي", "football"),
+    "soccer/fra.2": ("الدوري الفرنسي الدرجة الثانية", "football"),
+    "soccer/fra.coupe_de_france": ("كأس فرنسا", "football"),
+    "soccer/fra.w.1": ("الدوري الفرنسي للسيدات", "football"),
+    "soccer/ned.2": ("الدوري الهولندي الدرجة الثانية", "football"),
+    "soccer/ned.cup": ("كأس هولندا", "football"),
+    "soccer/bel.1": ("الدوري البلجيكي", "football"),
+    "soccer/aut.1": ("الدوري النمساوي", "football"),
+    "soccer/gre.1": ("الدوري اليوناني", "football"),
+    "soccer/den.1": ("الدوري الدنماركي", "football"),
+    "soccer/nor.1": ("الدوري النرويجي", "football"),
+    "soccer/swe.1": ("الدوري السويدي", "football"),
+    "soccer/irl.1": ("الدوري الأيرلندي", "football"),
+    "soccer/rus.1": ("الدوري الروسي", "football"),
+    "soccer/usa.open": ("كأس الولايات المتحدة", "football"),
+    "soccer/usa.nwsl": ("الدوري الأمريكي للسيدات", "football"),
+    "soccer/usa.usl.1": ("دوري USL الأمريكي", "football"),
+    "soccer/concacaf.champions": ("دوري أبطال كونكاكاف", "football"),
+    "soccer/concacaf.leagues.cup": ("كأس الدوريات", "football"),
+    "soccer/concacaf.gold": ("الكأس الذهبية", "football"),
+    "soccer/concacaf.nations.league": ("دوري أمم كونكاكاف", "football"),
+    "soccer/mex.2": ("الدوري المكسيكي الدرجة الثانية", "football"),
+    "soccer/conmebol.libertadores": ("كوبا ليبرتادوريس", "football"),
+    "soccer/conmebol.sudamericana": ("كوبا سود أمريكانا", "football"),
+    "soccer/conmebol.recopa": ("ريكوبا أمريكا الجنوبية", "football"),
+    "soccer/conmebol.america": ("كوبا أمريكا", "football"),
+    "soccer/arg.copa": ("كأس الأرجنتين", "football"),
+    "soccer/bra.2": ("الدوري البرازيلي الدرجة الثانية", "football"),
+    "soccer/bra.copa_do_brazil": ("كأس البرازيل", "football"),
+    "soccer/chi.1": ("الدوري التشيلي", "football"),
+    "soccer/col.1": ("الدوري الكولومبي", "football"),
+    "soccer/par.1": ("الدوري الباراغواياني", "football"),
+    "soccer/per.1": ("الدوري البيروفي", "football"),
+    "soccer/uru.1": ("الدوري الأوروغواياني", "football"),
+    "soccer/ecu.1": ("الدوري الإكوادوري", "football"),
+    "soccer/rsa.1": ("الدوري الجنوب أفريقي", "football"),
+    "soccer/nga.1": ("الدوري النيجيري", "football"),
+    "soccer/gha.1": ("الدوري الغاني", "football"),
+    "soccer/afc.asian.cup": ("كأس آسيا", "football"),
+    "soccer/chn.1": ("الدوري الصيني", "football"),
+    "soccer/ind.1": ("الدوري الهندي", "football"),
+    "soccer/tha.1": ("الدوري التايلاندي", "football"),
+    "soccer/mys.1": ("الدوري الماليزي", "football"),
+    "soccer/idn.1": ("الدوري الإندونيسي", "football"),
+    "soccer/sgp.1": ("الدوري السنغافوري", "football"),
+    "soccer/aus.1": ("الدوري الأسترالي", "football"),
+    "soccer/club.friendly": ("مباريات ودية للأندية", "football"),
+    "soccer/fifa.friendly_u21": ("مباريات دولية تحت 21 سنة", "football"),
+    "soccer/fifa.u20.friendly": ("مباريات دولية تحت 20 سنة", "football"),
+    "soccer/fifa.shebelieves": ("بطولة شي بيليفز للسيدات", "football"),
+    "soccer/fifa.w.champions_cup": ("كأس أبطال العالم للسيدات", "football"),
+    "soccer/fifa.intercontinental_cup": ("كأس القارات للأندية", "football"),
+    "soccer/fifa.olympics": ("كرة القدم الأولمبية", "football"),
+    "soccer/fifa.w.olympics": ("كرة القدم الأولمبية للسيدات", "football"),
+    "soccer/fifa.wwcq.ply": ("ملحق تصفيات كأس العالم للسيدات", "football"),
+    "soccer/fifa.wworldq.uefa": ("تصفيات كأس العالم للسيدات أوروبا", "football"),
+    "soccer/uefa.euro_u21_qual": ("تصفيات أمم أوروبا تحت 21 سنة", "football"),
+    "soccer/eng.charity": ("درع الاتحاد الإنجليزي", "football"),
+    "soccer/eng.asia_trophy": ("كأس آسيا للدوري الإنجليزي", "football"),
+    "soccer/eng.w.fa": ("كأس الاتحاد الإنجليزي للسيدات", "football"),
+    "soccer/eng.w.charity": ("درع الاتحاد الإنجليزي للسيدات", "football"),
+    "soccer/esp.joan_gamper": ("كأس خوان جامبر", "football"),
+    "soccer/esp.copa_de_la_reina": ("كأس ملكة إسبانيا", "football"),
+    "soccer/ger.playoff.relegation": ("ملحق الصعود والهبوط الألماني", "football"),
+    "soccer/ger.2.promotion.relegation": ("ملحق الدرجة الثانية الألمانية", "football"),
+    "soccer/ned.3": ("الدوري الهولندي الدرجة الثالثة", "football"),
+    "soccer/ned.supercup": ("السوبر الهولندي", "football"),
+    "soccer/ned.w.1": ("الدوري الهولندي للسيدات", "football"),
+    "soccer/ned.w.knvb_cup": ("كأس هولندا للسيدات", "football"),
+    "soccer/sco.2": ("الدوري الاسكتلندي الدرجة الثانية", "football"),
+    "soccer/sco.3": ("الدوري الاسكتلندي الدرجة الثالثة", "football"),
+    "soccer/sco.4": ("الدوري الاسكتلندي الدرجة الرابعة", "football"),
+    "soccer/sco.tennents": ("كأس اسكتلندا", "football"),
+    "soccer/sco.cis": ("كأس الرابطة الاسكتلندية", "football"),
+    "soccer/sco.challenge": ("كأس التحدي الاسكتلندي", "football"),
+    "soccer/por.taca.portugal": ("كأس البرتغال", "football"),
+    "soccer/cyp.1": ("الدوري القبرصي", "football"),
+    "soccer/usa.nwsl.cup": ("كأس الدوري الأمريكي للسيدات", "football"),
+    "soccer/usa.nwsl.summer.cup": ("كأس الصيف الأمريكي المكسيكي للسيدات", "football"),
+    "soccer/usa.usl.l1": ("دوري USL الأمريكي الدرجة الأولى", "football"),
+    "soccer/usa.w.usl.1": ("الدوري الأمريكي للسيدات", "football"),
+    "soccer/usa.ncaa.m.1": ("دوري الجامعات الأمريكي للرجال", "football"),
+    "soccer/usa.ncaa.w.1": ("دوري الجامعات الأمريكي للسيدات", "football"),
+    "soccer/concacaf.w.gold": ("الكأس الذهبية للسيدات", "football"),
+    "soccer/concacaf.w.champions_cup": ("دوري أبطال كونكاكاف للسيدات", "football"),
+    "soccer/campeones.cup": ("كأس كامبيونيس", "football"),
+    "soccer/can.w.nsl": ("الدوري الكندي للسيدات", "football"),
+    "soccer/mex.campeon": ("كأس أبطال المكسيك", "football"),
+    "soccer/mex.supercopa": ("السوبر المكسيكي", "football"),
+    "soccer/conmebol.america_qual": ("تصفيات كوبا أمريكا", "football"),
+    "soccer/conmebol.america.femenina": ("كوبا أمريكا للسيدات", "football"),
+    "soccer/global.finalissima": ("فيناليسيما", "football"),
+    "soccer/bol.1": ("الدوري البوليفي", "football"),
+    "soccer/ven.1": ("الدوري الفنزويلي", "football"),
+    "soccer/caf.nations_qual": ("تصفيات كأس أمم أفريقيا", "football"),
+    "soccer/aus.w.1": ("الدوري الأسترالي للسيدات", "football"),
+    "soccer/nonfifa": ("مباريات المنتخبات غير الأعضاء في FIFA", "football"),
+    "soccer/friendly.emirates_cup": ("كأس الإمارات الودية", "football"),
+    "soccer/global.champs_cup": ("كأس الأبطال الدولية", "football"),
+    "soccer/generic.ussf": ("مباريات الاتحاد الأمريكي", "football"),
+}
+
+# Keep richer enrichment on established core competitions; all global feeds still poll scoreboards.
+DETAILED_FEEDS = {
+    "soccer/eng.1",
+    "soccer/esp.1",
+    "soccer/ita.1",
+    "soccer/ger.1",
+    "soccer/fra.1",
+    "soccer/ksa.1",
+    "soccer/ksa.kings.cup",
+    "soccer/afc.champions",
+    "soccer/afc.cup",
+    "soccer/caf.champions",
+    "soccer/caf.confed",
+    "soccer/caf.nations",
+    "soccer/por.1",
+    "soccer/ned.1",
+    "soccer/bra.1",
+    "soccer/arg.1",
+    "soccer/uefa.champions",
+    "soccer/uefa.europa",
+    "soccer/fifa.world",
+    "soccer/usa.1",
+    "soccer/uefa.europa.conf",
+    "soccer/tur.1",
+    "soccer/sco.1",
+    "soccer/jpn.1",
+    "soccer/mex.1",
 }
 NOW = lambda: datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
@@ -214,21 +386,39 @@ def fetch_feed(item):
     errors = []
     try:
         # ESPN no longer accepts date ranges on the Site scoreboard endpoint.
-        # Fetch yesterday, today and tomorrow separately, then deduplicate by event ID.
+        # Poll today's fixtures for every competition. Keep the wider adjacent-day
+        # window for the 25 core competitions only, limiting load on the undocumented API.
         local_today = datetime.now(ZoneInfo("Asia/Muscat")).date()
         events_by_id = {}
         successful_days = 0
-        for offset in (-1, 0, 1):
+        day_offsets = (-1, 0, 1) if key in DETAILED_FEEDS else (0,)
+        date_fallback_used = False
+        for offset in day_offsets:
             day = (local_today + timedelta(days=offset)).strftime("%Y%m%d")
             try:
                 payload = get_json(f"{BASE}/{key}/scoreboard?dates={day}")
-                successful_days += 1
-                for event in payload.get("events", []):
-                    event_id = str(event.get("id", ""))
-                    if event_id:
-                        events_by_id[event_id] = event
+            except urllib.error.HTTPError as exc:
+                # Some ESPN competition feeds reject the dates parameter with HTTP 400.
+                # Retry that feed once without the optional parameter; never invent fixtures.
+                if exc.code == 400 and not date_fallback_used:
+                    date_fallback_used = True
+                    try:
+                        payload = get_json(f"{BASE}/{key}/scoreboard", attempts=2)
+                        errors.append(f"scoreboard[{day}]: HTTP 400; recovered using provider default scoreboard")
+                    except Exception as fallback_exc:
+                        errors.append(f"scoreboard[{day}]: HTTP 400; fallback failed: " + str(fallback_exc)[:100])
+                        continue
+                else:
+                    errors.append(f"scoreboard[{day}]: " + str(exc)[:120])
+                    continue
             except Exception as exc:
                 errors.append(f"scoreboard[{day}]: " + str(exc)[:120])
+                continue
+            successful_days += 1
+            for event in payload.get("events", []):
+                event_id = str(event.get("id", ""))
+                if event_id:
+                    events_by_id[event_id] = event
         for event in events_by_id.values():
             comp = (event.get("competitions") or [{}])[0]
             competitors = comp.get("competitors", [])
@@ -254,14 +444,30 @@ def fetch_feed(item):
                 "detail": status.get("shortDetail") or status.get("detail", ""),
                 "venue": (comp.get("venue") or {}).get("fullName", ""),
                 "broadcast": ", ".join(x.get("names", [""])[0] for x in comp.get("broadcasts", []) if x.get("names")),
+                "broadcast_regions": [
+                    {
+                        "name": item.get("media", {}).get("shortName") or item.get("media", {}).get("name") or "",
+                        "region": item.get("region", ""),
+                        "language": item.get("lang", ""),
+                        "market": (item.get("market") or {}).get("type", ""),
+                        "type": (item.get("type") or {}).get("shortName", "")
+                    }
+                    for item in comp.get("geoBroadcasts", [])
+                    if (item.get("media", {}).get("shortName") or item.get("media", {}).get("name"))
+                ],
                 "status_detail": status.get("detail", ""),
                 "status_short": status.get("shortDetail", ""),
                 "period": (comp.get("status") or {}).get("period"),
                 "clock": (comp.get("status") or {}).get("displayClock", "")
             })
+        # A date-filter fallback that returns an empty scoreboard is not proof
+        # of fresh data; preserve the last verified fixtures and expose the feed as stale.
+        if date_fallback_used and not result["matches"] and successful_days:
+            successful_days = 0
+            errors.append("scoreboard fallback returned no usable fixtures; keeping the last verified feed")
         result["scoreboard_days_succeeded"] = successful_days
-        result["scoreboard_days_expected"] = 3
-        result["partial"] = successful_days < 3
+        result["scoreboard_days_expected"] = len(day_offsets)
+        result["partial"] = successful_days < len(day_offsets)
         if successful_days > 0:
             # A failed adjacent-day request must not invalidate today's
             # successful scoreboard. Keep the failure visible for monitoring.
@@ -272,36 +478,37 @@ def fetch_feed(item):
             result["updated_at"] = None
             result["stale"] = True
             errors.append(
-                f"scoreboard incomplete: {successful_days}/3 date requests succeeded"
+                f"scoreboard incomplete: {successful_days}/{len(day_offsets)} date requests succeeded"
             )
     except Exception as exc:
         errors.append("scoreboard: " + str(exc)[:140])
-    try:
-        payload = get_json(f"{BASE}/{key}/news")
-        for article in payload.get("articles", [])[:20]:
-            published = article.get("published", "")
-            published_dt = parse_published(published)
-            age = (datetime.now(timezone.utc) - published_dt).total_seconds() if published_dt else None
-            link = (article.get("links", {}).get("web") or {}).get("href", "")
-            host = (urlparse(link).hostname or "").lower()
-            # Keep only recent articles from ESPN's official HTTPS domains.
-            if not (published_dt and 0 <= age <= 7 * 86400 and link.startswith("https://")
-                    and (host == "espn.com" or host.endswith(".espn.com") or host == "espn.co.uk" or host.endswith(".espn.co.uk"))):
-                continue
-            images = article.get("images") or []
-            result["news"].append({
-                "headline": article.get("headline") or article.get("description") or "خبر رياضي",
-                "description": article.get("description", ""),
-                "link": link,
-                "image": images[0].get("url", "") if images else "",
-                "source": name,
-                "published": published_dt.isoformat(timespec="seconds").replace("+00:00", "Z"),
-                "fetched_at": NOW(),
-                "category": "transfers" if re.search(r"transfer|signs|signing|deal|loan|gossip|انتقال|صفقة|ضم|تعاقد", (article.get("headline") or "") + " " + (article.get("description") or ""), re.I) else "news"
-            })
-    except Exception as exc:
-        errors.append("news: " + str(exc)[:100])
-    if category == "football":
+    if key in DETAILED_FEEDS:
+        try:
+            payload = get_json(f"{BASE}/{key}/news")
+            for article in payload.get("articles", [])[:20]:
+                published = article.get("published", "")
+                published_dt = parse_published(published)
+                age = (datetime.now(timezone.utc) - published_dt).total_seconds() if published_dt else None
+                link = (article.get("links", {}).get("web") or {}).get("href", "")
+                host = (urlparse(link).hostname or "").lower()
+                # Keep only recent articles from ESPN's official HTTPS domains.
+                if not (published_dt and 0 <= age <= 7 * 86400 and link.startswith("https://")
+                        and (host == "espn.com" or host.endswith(".espn.com") or host == "espn.co.uk" or host.endswith(".espn.co.uk"))):
+                    continue
+                images = article.get("images") or []
+                result["news"].append({
+                    "headline": article.get("headline") or article.get("description") or "خبر رياضي",
+                    "description": article.get("description", ""),
+                    "link": link,
+                    "image": images[0].get("url", "") if images else "",
+                    "source": name,
+                    "published": published_dt.isoformat(timespec="seconds").replace("+00:00", "Z"),
+                    "fetched_at": NOW(),
+                    "category": "transfers" if re.search(r"transfer|signs|signing|deal|loan|gossip|انتقال|صفقة|ضم|تعاقد", (article.get("headline") or "") + " " + (article.get("description") or ""), re.I) else "news"
+                })
+        except Exception as exc:
+            errors.append("news: " + str(exc)[:100])
+    if category == "football" and key in DETAILED_FEEDS:
         try:
             result["teams"] = team_rows(get_json(f"{BASE}/{key}/teams"))
         except Exception as exc:

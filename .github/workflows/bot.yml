@@ -9,6 +9,7 @@ on:
     paths-ignore:
       - 'data.json'
       - 'monitor_state.json'
+      - 'eye-of-pitch-365/data/**'
 
 permissions:
   contents: write
@@ -31,7 +32,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Validate collector
-        run: python -m py_compile bot.py backup_collector.py monitor.py repair.py smart_responder.py scripts/refresh_data.py
+        run: python -m py_compile bot.py backup_collector.py monitor.py repair.py smart_responder.py scripts/refresh_data.py scripts/generate_seo_pages.py
       - name: Validate SLOOM360 JavaScript
         run: |
           python - <<'PY'
@@ -44,12 +45,19 @@ jobs:
           node --check /tmp/index.html.js
           node --check /tmp/sloom360.html.js
           node --check /tmp/ai.html.js
+          node --check assets/sloom-live-player.js
           node --check --input-type=module < api/chat.js
           node --check --input-type=module < api/match.js
           python - <<'PY'
           import json, xml.etree.ElementTree as ET
           from pathlib import Path
           json.loads(Path("data.json").read_text(encoding="utf-8"))
+          directory = json.loads(Path("data/sloom-broadcasters.json").read_text(encoding="utf-8"))
+          assert isinstance(directory.get("entries"), list)
+          for entry in directory["entries"]:
+              assert entry.get("competition") and entry.get("territory") and entry.get("broadcasters")
+              assert entry.get("officialRightsUrl", "").startswith("https://")
+              assert entry.get("freeStatus") in {"unknown", "free-highlights", "free-selected", "free-all"}
           ET.parse("sitemap.xml")
           assert "Sitemap: https://sloom86ss.github.io/sitemap.xml" in Path("robots.txt").read_text(encoding="utf-8")
           print("JSON, sitemap and robots checks passed")
@@ -62,7 +70,7 @@ jobs:
           NTFY_SERVER: ${{ vars.NTFY_SERVER }}
         run: python -u bot.py
       - name: Run independent keyless backup for stale leagues
-        if: always() && steps.primary_collector.outcome != 'skipped'
+        if: always()
         run: python -u backup_collector.py
       - name: Diagnose stale feeds and retry once when needed
         env:
@@ -79,7 +87,8 @@ jobs:
           git fetch origin main
           git reset --hard origin/main
           cp /tmp/sloom365-data.json data.json
-          git add data.json
+          python -u scripts/generate_seo_pages.py
+          git add data.json seo sitemap.xml
           git diff --cached --quiet && echo "No football data changes" && exit 0
           git commit -m "Update football scores, clubs and standings"
           git push origin main
