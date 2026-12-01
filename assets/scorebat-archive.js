@@ -12,6 +12,18 @@
   let activeFailureHandler=null;
   let tickerObserver=null;
   let tickerRenderQueued=false;
+  let archiveVisible=false;
+  let waitingForVisibility=false;
+  if('IntersectionObserver' in window){
+    const visibilityObserver=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){
+        archiveVisible=true;
+        visibilityObserver.disconnect();
+        if(waitingForVisibility){waitingForVisibility=false;showVideo();}
+      }
+    },{rootMargin:'120px 0px',threshold:0.01});
+    visibilityObserver.observe(document.getElementById('sloom-video-screen')||root);
+  }else{archiveVisible=true;}
 
   function renderHighlightsTicker(){
     const track=document.getElementById('tickerTrack');
@@ -155,6 +167,11 @@
     player.replaceChildren();
     if(!url){player.classList.add('is-empty');player.textContent='لا يتوفر رابط فيديو لهذا الملخص حالياً.';return;}
     player.classList.remove('is-empty');
+    if(!archiveVisible){
+      waitingForVisibility=true;
+      player.textContent='سيبدأ تشغيل الملخص تلقائياً عند ظهور شاشة الملخصات.';
+      return;
+    }
     const iframe=document.createElement('iframe');
     iframe.id='sloomArchiveIframe';
     const playerOrigin=new URL(url).origin;
