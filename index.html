@@ -1942,8 +1942,8 @@ function verifiedBroadcastName(match){
 }
 function getCategory(key){if(key.startsWith('soccer/'))return'football';if(key.startsWith('basketball/'))return'basketball';if(key.startsWith('football/'))return'americanfootball';if(key.startsWith('hockey/'))return'hockey';if(key.startsWith('baseball/'))return'baseball';return'other'}
 function leagueIsFresh(league){const t=Date.parse(league.updated_at||'');const age=Date.now()-t;/* A source timestamp slightly ahead of the device clock is not stale data. */return !league.stale&&Number.isFinite(t)&&age>=-2*60*1000&&age<=35*60*1000}
-function renderStandings(){
- const root=document.getElementById('standingsTables');if(!root)return;
+function renderStandings(targetRoot){
+ const root=targetRoot||document.getElementById('standingsTables');if(!root)return;
  root.innerHTML='';
  let count=0;
  Object.entries(sportsData).forEach(([key,league])=>{
@@ -3275,12 +3275,26 @@ footer{border-color:#3b2a4c!important}
 #standingsSection .scoreaxis-widget{width:100%;min-width:300px;min-height:220px}
 #standingsSection .scoreaxis-credit{padding:7px 10px;text-align:center;color:#c9a8e8;font-size:10px}
 #standingsSection .scoreaxis-credit a{color:#e2c7ff;text-decoration:underline}
+#standingsSection .sloom-live-standings-panel{margin-top:14px;padding:12px;border:1px solid #563277;border-radius:16px;background:linear-gradient(145deg,#171020,#0e0915)}
+#standingsSection .sloom-live-standings-panel .league{margin:10px 0;padding:10px;border:1px solid #39264d;border-radius:12px;background:#100b18}
+#standingsSection .sloom-live-standings-panel .league-title{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#f3d58b}
+#standingsSection .sloom-live-standings-panel .standings-table-wrap{overflow-x:auto}
+#standingsSection .sloom-live-standings-panel .full-standings-table{width:100%;min-width:560px;border-collapse:collapse;color:#f5effb}
+#standingsSection .sloom-live-standings-panel .full-standings-table th,#standingsSection .sloom-live-standings-panel .full-standings-table td{padding:8px 6px;text-align:center;border-bottom:1px solid #382647;white-space:nowrap}
+#standingsSection .sloom-live-standings-panel .standing-team{text-align:right;display:flex;align-items:center;gap:7px}
+#standingsSection .sloom-live-standings-panel .standing-team img{width:22px;height:22px;object-fit:contain}
 </style>
 <script id="sloom-scoreaxis-primary-tables-v2-script">
 (()=>{
+ const renderLiveStandings=window.renderStandings;
  const mount=()=>{
   const host=document.getElementById('standingsTables');
-  if(!host||host.dataset.scoreaxisPrimary==='1')return;
+  if(!host)return;
+  if(host.dataset.scoreaxisPrimary==='1'){
+   const liveRoot=host.querySelector('#sloom-live-standings');
+   if(liveRoot&&typeof renderLiveStandings==='function')renderLiveStandings(liveRoot);
+   return;
+  }
   host.dataset.scoreaxisPrimary='1';
   host.innerHTML='<div class="scoreaxis-frame"><div id="widget-1et7mx51dfw3" class="scoreaxis-widget" style="width: auto;height: auto;font-size: 21px;background-color: #ffffff;color: #141416;border: 1px solid;border-color: #ff0000;overflow: auto;"></div><div class="widget-main-link" style="padding: 6px 12px;font-weight: 500;">Live data by <a href="https://www.scoreaxis.com/" style="color: inherit;">Scoreaxis</a></div></div>';
   const widget=host.querySelector('#widget-1et7mx51dfw3');
@@ -3313,6 +3327,12 @@ footer{border-color:#3b2a4c!important}
    leagueGrid.appendChild(link);
   });
   host.appendChild(leaguePanel);
+  const livePanel=document.createElement('section');
+  livePanel.className='sloom-live-standings-panel';
+  livePanel.innerHTML='<div class="sloom-arab-leagues-head"><strong>📊 جداول البطولات المتاحة مباشرة</strong><span>من بيانات الموقع</span></div><div id="sloom-live-standings"></div>';
+  host.appendChild(livePanel);
+  const liveRoot=livePanel.querySelector('#sloom-live-standings');
+  if(typeof renderLiveStandings==='function')renderLiveStandings(liveRoot);
  };
  window.renderStandings=mount;
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
