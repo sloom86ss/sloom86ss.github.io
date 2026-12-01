@@ -147,7 +147,8 @@
     const url=getVideoUrl(video);
     if(activeFailureHandler){window.removeEventListener('message',activeFailureHandler);activeFailureHandler=null;}
     player.replaceChildren();
-    if(!url){player.textContent='رابط الفيديو غير متاح من المصدر حالياً';return;}
+    if(!url){player.classList.add('is-empty');player.textContent='لا يتوفر رابط فيديو لهذا الملخص حالياً.';return;}
+    player.classList.remove('is-empty');
     const iframe=document.createElement('iframe');
     iframe.id='sloomArchiveIframe';
     const playerOrigin=new URL(url).origin;
@@ -187,7 +188,7 @@
     });
     videoSelect.disabled=!match?.videos?.length;
     if(match?.videos?.length){videoSelect.value='0';showVideo();}
-    else player.textContent='لا توجد فيديوهات متاحة لهذه المباراة';
+    else {player.classList.add('is-empty');player.textContent='لا توجد فيديوهات متاحة لهذه المباراة حالياً.';}
   }
 
   Promise.allSettled([
@@ -220,12 +221,12 @@
       matchSelect.appendChild(option);
     });
     if(matches.length){matchSelect.value='0';fillVideos();observeHighlightsTicker();}
-    else {player.textContent='لا توجد ملخصات متاحة حالياً.';}
+    else {player.classList.add('is-empty');player.textContent='لا توجد ملخصات متاحة حالياً.';}
   }).catch(()=>{
     matchSelect.innerHTML='<option>الأرشيف غير متاح حالياً</option>';
     videoSelect.innerHTML='<option>لا توجد قائمة ملخصات</option>';
     videoSelect.disabled=true;
-    player.textContent='تعذر تحميل الأرشيف. حاول لاحقاً.';
+    player.classList.add('is-empty');player.textContent='تعذر تحميل الأرشيف حالياً. حاول لاحقاً.';
   });
 
   matchSelect.addEventListener('change',fillVideos);
