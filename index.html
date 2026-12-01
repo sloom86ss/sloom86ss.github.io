@@ -3516,26 +3516,70 @@ body .sloom-bottom-nav a.active{background:#246db2!important;color:#fff!importan
 @media(max-width:760px){body .wrap{padding:9px 9px 94px!important}body .sloom-header-top{flex-wrap:wrap!important}body .sloom-header-nav{width:100%!important;display:flex!important;overflow-x:auto!important}body .sloom-header-nav a{flex:1 0 auto!important}}
 </style>
 
-<style id="sloom365-final-layout-summary-ticker-fix">
-#tickerTrack.ticker-track,#tickerTrack.ticker-loop-ready,#newsTicker .ticker-track{animation-duration:600s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important}
-.sloom-match-marquee-track{animation-duration:360s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important}
-#tickerTrack.ticker-track,.sloom-match-marquee-track{will-change:transform}
+<style id="sloom365-koraplus-neon-design-v1">
+:root{--bg:#080909;--panel:#111313;--panel2:#191c1b;--line:#292e2b;--green:#c8ff00;--muted:#9ba39c;--white:#f4f6f3;--red:#ff4057}
+html{scroll-behavior:smooth;background:#080909}
+body{background:#080909!important;background-image:radial-gradient(ellipse at 50% -18%,#1c2115 0,transparent 48%)!important;color:#f4f6f3!important;padding-bottom:92px!important}
+.wrap{width:min(1120px,100%)!important;padding:10px 12px 110px!important}
+.sloom-header-top,header{position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;min-height:62px!important;padding:7px 10px!important;margin-bottom:8px!important;background:#0c0e0d!important;border:1px solid #252a26!important;border-radius:12px!important;box-shadow:0 4px 18px #0008!important}
+.sloom-header-top .brand h1,header .brand h1{color:#f6f7f4!important;font-size:19px!important}
+.sloom-header-top .brand small,header .brand small{color:#a4aaa4!important}
+.sloom-logo-animated{filter:drop-shadow(0 0 8px #c8ff0055)}
+#sloom-header-actions{display:flex!important;gap:6px!important;margin:0!important}
+#sloom-header-actions button{min-height:34px!important;padding:5px 9px!important;border-radius:9px!important;font-size:10px!important;background:#171b16!important;color:#d8ff64!important;border:1px solid #596b23!important}
+#sloom-header-install{background:#c8ff00!important;color:#101300!important;border-color:#c8ff00!important}
+.ticker,#newsTicker{display:flex!important;align-items:center!important;gap:10px!important;min-height:48px!important;margin:8px 0 7px!important;padding:8px 10px!important;border:0!important;border-radius:3px!important;background:#c8ff00!important;color:#101300!important;box-shadow:none!important}
+#newsTicker .ticker-label{flex:none!important;background:#101300!important;color:#c8ff00!important;border-radius:3px!important;padding:5px 8px!important}
+#newsTicker .ticker-track{color:#101300!important}
+#newsTicker .ticker-track span,#newsTicker .ticker-track b{color:#101300!important;font-weight:900!important}
+.sloom-match-marquee{height:49px!important;margin:0 0 10px!important;padding:0 10px!important;background:#0e1110!important;border:1px solid #292e2b!important;border-radius:8px!important}
+.sloom-match-ticker-item{color:#e9eee8!important;font-size:12px!important}
+.sloom-match-ticker-score{color:#c8ff00!important}
 .sloom-category-strip,.sloom-quick-grid{display:none!important}
-#sloom-video-screen{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:980px!important;margin:12px auto 18px!important;padding:12px!important;border:1px solid #604276!important;border-radius:16px!important;background:linear-gradient(145deg,#171020,#09070e)!important;box-shadow:0 7px 22px #0005!important}
-#sloom-video-screen .sloom-summary-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin:0 0 11px!important;padding:0 2px 10px!important;border-bottom:1px solid #49345d!important;color:#f0d58a!important}
-#sloom-video-screen .sloom-summary-heading strong{display:block!important;font-size:17px!important;font-weight:900!important}
-#sloom-video-screen .sloom-summary-heading small{display:block!important;margin-top:4px!important;color:#c4b3d2!important;font-size:11px!important}
-#sloom-video-screen .sloom-summary-heading>span{color:#cdb9dc!important;font-size:10px!important;text-align:left!important}
-#sloom-video-screen .sloom-archive-ui{display:grid!important;grid-template-columns:1fr!important;gap:9px!important}
-#sloom-video-screen .sloom-archive-controls{display:none!important}
-#sloom-video-screen .sloom-archive-player{display:block!important;position:relative!important;width:100%!important;min-height:190px!important;aspect-ratio:16/9!important;overflow:hidden!important;border:1px solid #49305f!important;border-radius:12px!important;background:#050308!important}
-#sloom-video-screen .sloom-archive-player.is-empty{display:grid!important;place-items:center!important;min-height:150px!important;aspect-ratio:auto!important;padding:18px!important;color:#d8c4e9!important;background:#100b18!important;text-align:center!important}
-#sloom-video-screen .sloom-archive-player iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;border:0!important}
-#sloom-video-screen .sloom-summary-screen{display:block!important;visibility:visible!important;width:100%!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;overflow:visible!important;background:transparent!important}
-#newsTicker{margin:9px 0 8px!important}.sloom-match-marquee{margin:0 0 10px!important}
-.upcoming-board,.stats,.arabic-league-nav,.leagues,.watch-guide,.standings-section,.teams-directory{margin-top:12px!important}
-.section-head{margin-top:17px!important;margin-bottom:9px!important}.league{margin-bottom:10px!important;border-radius:14px!important}.match{padding:11px 0 5px!important}
-@media(max-width:520px){#sloom-video-screen{padding:9px!important;margin:9px auto 13px!important}#sloom-video-screen .sloom-summary-heading{align-items:flex-start!important}#sloom-video-screen .sloom-summary-heading strong{font-size:15px!important}#sloom-video-screen .sloom-summary-heading>span{max-width:100px!important}}
+.sloom-header-nav{position:fixed!important;z-index:2147482000!important;left:8px!important;right:8px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important;top:auto!important;transform:none!important;width:auto!important;max-width:700px!important;margin:0 auto!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;padding:6px!important;background:#111514f5!important;border:1px solid #3a433b!important;border-radius:15px!important;box-shadow:0 8px 30px #000c!important;backdrop-filter:blur(14px)!important}
+.sloom-header-nav a{min-width:0!important;min-height:49px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:4px 2px!important;border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;color:#b7beb7!important;font-size:9px!important;font-weight:800!important;line-height:1.2!important}
+.sloom-header-nav a span{font-size:18px!important}
+.sloom-header-nav a.active,.sloom-header-nav a:hover{background:#c8ff00!important;color:#111500!important;border-color:#c8ff00!important;box-shadow:0 0 14px #c8ff0040!important}
+.upcoming-board,.stat,.league,.news-card,.watch-guide,.standings-section,.team-chip,.install-app-panel,.clock-card,.whatsapp-channel,#sloom-video-screen{background:#111514!important;color:#f3f5f1!important;border:1px solid #2c332e!important;box-shadow:0 5px 18px #0006!important}
+.upcoming-board{border-radius:14px!important}
+.upcoming-board-head h2,.section-head h3,.league-title b{color:#f3f5f1!important}
+.upcoming-board-head>span,.section-head small,.stat span,.league-title span,.match-meta{color:#9ba49c!important}
+.stat b{color:#c8ff00!important}
+.filter,.arabic-league-nav button{background:#151917!important;color:#dce2dc!important;border:1px solid #303832!important;border-radius:8px!important;transition:background .22s,border-color .22s,transform .22s!important}
+.filter.active,.arabic-league-nav button.active{background:#c8ff00!important;color:#101300!important;border-color:#c8ff00!important}
+.filter:active,.arabic-league-nav button:active{transform:scale(.96)!important}
+.league{border-radius:13px!important;padding:13px!important}
+.match{border-color:#282f2a!important}
+.team{color:#f0f3ef!important}
+.score{background:#202621!important;color:#c8ff00!important;border:1px solid #414c3e!important;border-radius:8px!important}
+.live{color:#ff5368!important}
+.empty{background:#111514!important;color:#9ba49c!important;border-color:#394239!important}
+.news-card b{color:#f1f4ef!important}.news-card small{color:#9ba49c!important}
+.news-card,.team-chip,.league,.upcoming-board-card{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important}
+.news-card:hover,.team-chip:hover,.league:hover,.upcoming-board-card:hover{transform:translateY(-2px)!important;border-color:#8eae20!important;box-shadow:0 8px 22px #0008!important}
+#sloom-video-screen{max-width:100%!important;margin:10px auto 14px!important;padding:11px!important;border-radius:13px!important;background:#111514!important;border-color:#394239!important}
+#sloom-video-screen .sloom-summary-heading{border-color:#343c35!important}
+#sloom-video-screen .sloom-summary-heading strong,#sloom-video-screen .sloom-video-heading b{color:#f5f7f2!important}
+#sloom-video-screen .sloom-summary-heading small,#sloom-video-screen .sloom-video-heading small{color:#a8b1a8!important}
+#sloom-video-screen .sloom-archive-player{border:1px solid #3a433b!important;border-radius:10px!important;background:#050606!important}
+#sloom-video-screen .sloom-archive-player.is-empty{background:#0b0e0c!important;color:#d6dfd4!important}
+#standingsSection .scoreaxis-frame,#standingsSection .sloom-live-standings-panel{background:#111514!important;border:1px solid #303832!important;color:#f2f5ef!important}
+#standingsSection .sloom-arab-league-link{background:#171c18!important;color:#e8eee7!important;border-color:#343d35!important}
+#standingsSection .sloom-scoreaxis-builder-help{background:#171c18!important;color:#dce4da!important;border-color:#414c3e!important}
+#standingsSection .sloom-scoreaxis-builder-help strong{color:#c8ff00!important}
+#standingsSection .sloom-scoreaxis-builder-help a{background:#c8ff00!important;color:#101300!important}
+.hero{background:linear-gradient(135deg,#171c14,#0c0f0d)!important;border:1px solid #39452b!important;color:#f4f6f3!important}
+.hero h2,.hero h2 span{color:#c8ff00!important}.hero p{color:#b0b8b0!important}
+.hero-logo-only{background:radial-gradient(circle,#202817,#0b0e0c)!important;border-color:#586c2b!important}
+.hero-logo-caption{color:#c8ff00!important}
+.btn.primary,.install-app-button{background:#c8ff00!important;color:#111500!important;border-color:#c8ff00!important}
+footer{color:#8d978e!important;border-color:#292f2a!important}
+.club-dialog{background:#111514!important;border-color:#53642c!important}
+.club-fact{background:#1a201b!important;border-color:#303832!important}
+.club-modal-head h3{color:#f4f6f3!important}
+@media(min-width:760px){.sloom-header-nav{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;width:auto!important;max-width:none!important;flex:1 1 auto!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}.sloom-header-top{flex-wrap:nowrap!important}.wrap{padding-bottom:50px!important}}
+@media(max-width:650px){.sloom-header-top{flex-wrap:wrap!important;min-height:58px!important}.sloom-header-top .brand{width:auto!important;justify-content:flex-start!important}.sloom-header-nav{width:auto!important;flex:initial!important}.sloom-match-marquee{height:44px!important}.upcoming-board-list{grid-template-columns:1fr!important}.wrap{padding-inline:9px!important;padding-bottom:100px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 
 </body>
