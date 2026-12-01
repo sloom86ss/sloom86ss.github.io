@@ -176,7 +176,7 @@
     iframe.title=video.title||'ملخص المباراة';
     iframe.allow='fullscreen; picture-in-picture';
     iframe.allowFullscreen=true;
-    iframe.loading='eager';
+    iframe.loading='lazy';
     iframe.referrerPolicy='strict-origin-when-cross-origin';
     iframe.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block';
     player.appendChild(iframe);
@@ -193,7 +193,21 @@
       videoSelect.appendChild(option);
     });
     videoSelect.disabled=!match?.videos?.length;
-    if(match?.videos?.length){videoSelect.value='0';showVideo();}
+    if(match?.videos?.length){
+      videoSelect.value='0';
+      player.classList.add('is-empty');
+      player.replaceChildren();
+      const prompt=document.createElement('div');
+      prompt.className='sloom-archive-play-prompt';
+      const message=document.createElement('span');
+      message.textContent='الملخص جاهز — اضغط لتشغيل الفيديو';
+      const play=document.createElement('button');
+      play.type='button';
+      play.textContent='▶ تشغيل الملخص';
+      play.addEventListener('click',showVideo,{once:true});
+      prompt.append(message,play);
+      player.appendChild(prompt);
+    }
     else {player.classList.add('is-empty');player.textContent='لا توجد فيديوهات متاحة لهذه المباراة حالياً.';}
   }
 
