@@ -147,6 +147,15 @@
  <div class="sloom-hero-bottom"><span>لا يتم تشغيل بث غير موثّق أو روابط غير رسمية</span><span>16:9</span></div>
 </section>
 <div class="sloom-featured-match-bar" id="sloomFeaturedMatch" aria-live="polite">⚽ جارٍ تجهيز أبرز مباريات اليوم…</div>
+<section class="sloom-main-match-area" aria-label="مباريات كرة القدم ونتائجها">
+ <div class="section-head" id="matches"><h3>⚽ المباريات والنتائج</h3><small id="dayLabel">كرة القدم العالمية</small></div>
+ <div class="filters day-switcher sloom-filter-pills" id="dayFilters"><button class="filter" data-day="live">مباشر</button><button class="filter active" data-day="today">اليوم</button><button class="filter" data-day="tomorrow">غداً</button><button class="filter" data-day="yesterday">الأمس</button></div>
+ <div class="arabic-league-nav" id="arabicLeagueNav">
+ <button class="active" data-region="all">كل الدوريات المعتمدة</button>
+</div>
+
+ <div class="leagues" id="leagues"><div class="empty">جارٍ تحميل النتائج الرياضية…</div></div>
+</section>
 <!-- أرشيف الملخصات moved below match data and news; never display as the current match. -->
 
 <nav class="sloom-category-strip" aria-label="اختصارات الأقسام">
@@ -173,14 +182,7 @@
 
 </section>
 <section class="stats"><div class="stat"><b id="matchCount">—</b><span>مباراة معروضة</span></div><div class="stat"><b id="liveCount">—</b><span>مباشر الآن</span></div><div class="stat"><b id="updated">—</b><span>آخر تحديث</span></div></section>
-<div class="section-head"><h3>🏆 الدوريات المعتمدة</h3><small>بطولات كرة القدم المدعومة</small></div>
-<div class="arabic-league-nav" id="arabicLeagueNav">
- <button class="active" data-region="all">كل الدوريات المعتمدة</button>
-</div>
-<div class="section-head" id="matches"><h3>⚽ المباريات والنتائج</h3><small id="dayLabel">كرة القدم العالمية</small></div><div class="filters day-switcher sloom-filter-pills" id="dayFilters"><button class="filter" data-day="live">مباشر</button><button class="filter active" data-day="today">اليوم</button><button class="filter" data-day="tomorrow">غداً</button><button class="filter" data-day="yesterday">الأمس</button></div>
-<!-- مصادر الفيديو معروضة أعلى الصفحة بجوار الهوية الرئيسية -->
 
-<div class="leagues" id="leagues"><div class="empty">جارٍ تحميل النتائج الرياضية…</div></div>
  <section class="sloom-standings-section" aria-label="البطولات والترتيب">
   <div class="section-head" id="standingsTables"><h3>🏆 البطولات والترتيب</h3><small>جداول ترتيب الدوريات</small></div>
  </section>
@@ -429,7 +431,7 @@ function render(){
  }
  const dayNames={live:'المباريات المباشرة المؤكدة',today:'مباريات اليوم بتوقيت عُمان',yesterday:'مباريات الأمس بتوقيت عُمان',tomorrow:'مباريات الغد بتوقيت عُمان'};document.getElementById('dayLabel').textContent=dayNames[activeDay];
  const root=document.getElementById('leagues');root.innerHTML='';let total=0,live=0,shown=0;const news=[];
- Object.entries(sportsData).forEach(([key,league])=>{if(!isSloomAllowedLeague(key))return;if(activeRegion!=='all'&&activeRegion!==key)return;(league.news||[]).forEach(n=>news.push(n));if(!leagueIsFresh(league))return;const cat=league.category||getCategory(key);if(cat!=='football')return;const games=league.matches||[];if(!games.length&&activeRegion==='all')return;total+=games.length;live+=games.filter(g=>g.status==='in').length;if(activeFilter!=='all'&&activeFilter!==cat)return;const dayGames=activeDay==='live'?games.filter(g=>g.status==='in'):games.filter(g=>{const d=new Date(g.date||g.time||'');if(Number.isNaN(d.getTime()))return false;const key=x=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Muscat',year:'numeric',month:'2-digit',day:'2-digit'}).format(x);const today=key(new Date());const [yy,mm,dd]=today.split('-').map(Number);const offset=activeDay==='yesterday'?-1:activeDay==='tomorrow'?1:0;const target=new Date(Date.UTC(yy,mm-1,dd+offset)).toISOString().slice(0,10);return key(d)===target});
+ Object.entries(sportsData).forEach(([key,league])=>{if(!isSloomAllowedLeague(key))return;if(activeRegion!=='all'&&activeRegion!==key)return;(league.news||[]).forEach(n=>news.push(n));if(!leagueIsFresh(league))return;const cat=league.category||getCategory(key);if(cat!=='football')return;const games=league.matches||[];if(!games.length&&activeRegion==='all')return;total+=games.length;live+=games.filter(g=>g.status==='in').length;if(activeFilter!=='all'&&activeFilter!==cat)return;const dayGames=activeDay==='live'?games.filter(g=>g.status==='in'):games.filter(g=>{const d=new Date(g.date||g.time||'');if(Number.isNaN(d.getTime()))return false;if(activeDay==='live'&&!dayGames.length)return;const key=x=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Muscat',year:'numeric',month:'2-digit',day:'2-digit'}).format(x);const today=key(new Date());const [yy,mm,dd]=today.split('-').map(Number);const offset=activeDay==='yesterday'?-1:activeDay==='tomorrow'?1:0;const target=new Date(Date.UTC(yy,mm-1,dd+offset)).toISOString().slice(0,10);return key(d)===target});
  const upcoming=activeDay==='today'&&!dayGames.length?games.filter(g=>g.date&&Date.parse(g.date)>Date.now()).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)).slice(0,2):[];
  const visibleGames=dayGames.length?dayGames:upcoming;shown++;
  const card=document.createElement('section');card.className='league';
