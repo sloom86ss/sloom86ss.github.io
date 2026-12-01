@@ -99,12 +99,19 @@
 
 
 </head>
-<body><main class="wrap">
+<body><main class="wrap" id="home">
 
 <header class="sloom-header-top">
  <div class="sloom-brand-stack"><div class="brand"><img class="sloom-logo-animated" src="assets/sloom360-logo.svg" alt="سلوم كورة 365 | SLOOM KORA 365" style="width:40px;height:40px;max-width:12vw;object-fit:contain;flex:none"><div><h1>سلوم كورة 365</h1><small>SLOOM FOOTBALL365</small></div></div>
  </div>
  
+ <nav class="sloom-header-nav" aria-label="القائمة الرئيسية">
+  <a href="#home">الرئيسية</a>
+  <a href="#matches">مباريات اليوم</a>
+  <a href="#news">الأخبار</a>
+  <a href="#standingsTables">البطولات والترتيب</a>
+  <a href="#sloom-video-screen">الفيديوهات</a>
+  <a href="#analysis">آراء وتحليلات</a>
  </nav>
 <div id="sloom-header-actions" aria-label="التنبيهات وتثبيت التطبيق">
  <button id="sloom-header-install" type="button">📲 تنزيل التطبيق</button>
@@ -183,19 +190,10 @@
   const header=document.querySelector('.sloom-header-top');
   const ticker=document.getElementById('newsTicker');
   const matchTicker=document.querySelector('.sloom-match-marquee');
-  const archive=document.getElementById('sloom-video-screen');
-  /* Put both news strips immediately below the header, ahead of the video archive. */
+  /* Keep both tickers below the header; the archive remains after news in page flow. */
   if(header&&ticker)header.insertAdjacentElement('afterend',ticker);
   if(ticker&&matchTicker)ticker.insertAdjacentElement('afterend',matchTicker);
   else if(header&&matchTicker)header.insertAdjacentElement('afterend',matchTicker);
-  if(matchTicker&&archive)matchTicker.insertAdjacentElement('afterend',archive);
-  if(archive){
-   archive.style.setProperty('display','block','important');
-   archive.style.setProperty('visibility','visible','important');
-   archive.style.setProperty('opacity','1','important');
-   archive.style.setProperty('position','relative','important');
-   archive.style.setProperty('z-index','1','important');
-  }
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});
  else arrange();
