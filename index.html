@@ -1882,7 +1882,24 @@ a{accent-color:#b77aff}
 </main>
 
 <script id="sloom365-section-order">
-(()=>{const arrange=()=>{const video=document.querySelector('.sloom-video-feature'),header=document.querySelector('.sloom-header-top');if(video&&header&&header.nextElementSibling!==video)header.insertAdjacentElement('afterend',video);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});else arrange();})();
+(()=> {
+ const arrange=()=>{
+  const archive=document.getElementById('sloom-video-screen');
+  const upcoming=document.querySelector('.upcoming-board');
+  const header=document.querySelector('.sloom-header-top');
+  const video=document.querySelector('.sloom-video-feature');
+  if(archive){
+   if(upcoming)upcoming.insertAdjacentElement('afterend',archive);
+   else if(header)header.insertAdjacentElement('afterend',archive);
+   archive.style.setProperty('display','block','important');
+   archive.style.setProperty('visibility','visible','important');
+   archive.style.setProperty('opacity','1','important');
+  }
+  if(video&&header&&header.nextElementSibling!==video)header.insertAdjacentElement('afterend',video);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});
+ else arrange();
+})();
 </script>
 
 <script>
