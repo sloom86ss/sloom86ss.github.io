@@ -6,7 +6,7 @@ on:
       - "scripts/fetch_youtube_highlights.py"
       - ".github/workflows/youtube-highlights.yml"
   schedule:
-    - cron: "23 */2 * * *"
+    - cron: "29 */2 * * *"
 permissions:
   contents: write
 concurrency:
