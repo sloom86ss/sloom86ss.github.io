@@ -1986,7 +1986,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
  </div>
 </div><div id="news" hidden aria-hidden="true"></div>
 
-<section id="sloom-video-screen" aria-label="أرشيف وملخصات المباريات" style="display:block;width:100%;max-width:900px;margin:18px auto;padding:14px;border:1px solid #60458a;border-radius:16px;background:linear-gradient(145deg,#171020,#08070d);box-shadow:0 8px 24px #0007"><div class="sloom-summary-screen" aria-live="off"><div class="sloom-archive-loading">جارٍ تجهيز أرشيف الملخصات…</div></div></section>
+<section id="sloom-video-screen" aria-label="أرشيف وملخصات المباريات" style="display:block;width:100%;max-width:900px;margin:18px auto;padding:14px;border:1px solid #60458a;border-radius:16px;background:linear-gradient(145deg,#171020,#08070d);box-shadow:0 8px 24px #0007"><div class="sloom-summary-heading"><div><strong>🎬 أحدث الملخصات والأهداف</strong><small>فيديوهات من القنوات الرسمية ومصادر الملخصات المتاحة</small></div><span>تحديث المحتوى عند توفره</span></div><div class="sloom-summary-screen" aria-live="off"><div class="sloom-archive-loading">جارٍ تجهيز أرشيف الملخصات…</div></div></section>
 
 <footer>© <span id="year"></span> SLOOM FOOTBALL365 — منصة كرة القدم العربية<br>يتم تحديث النتائج تلقائياً عند توفر بيانات المصدر.<br><a href="/seo/leagues/" aria-label="جداول الدوريات ومواعيد المباريات">جداول الدوريات ومواعيد المباريات</a><br><div class="broadcast-disclaimer">سياسة حقوق البث: لا يستضيف SLOOM365 أي بث مباشر ولا يعيد رفع أو تضمين أو إعادة توزيع مباريات أو مقاطع محمية. قد نعرض أسماء القنوات الناقلة بوصفها معلومات رياضية تعريفية وفق البيانات المتاحة من مصادر المباريات، ولا يعني ذكر اسم القناة أننا نملك حقوق بثها أو نمثلها. لا يستضيف SLOOM365 بثاً مباشراً ولا يعيد رفع أو تضمين أو إعادة توزيع المباريات أو المقاطع المحمية. روابط المشاهدة — إن توفرت — تقتصر على المواقع الرسمية للناقلين أو أصحاب الحقوق بعد التحقق منها؛ ولا ننشر روابط بث غير رسمية. قد تختلف القنوات حسب الدولة وحقوق النقل، لذا يُرجى الرجوع إلى الناقل للتأكد من جدول البث.</div></footer>
 </main>
@@ -3515,5 +3515,28 @@ body .sloom-bottom-nav a{background:#f1f5f9!important;color:#45617c!important;bo
 body .sloom-bottom-nav a.active{background:#246db2!important;color:#fff!important;border-color:#246db2!important;box-shadow:none!important}
 @media(max-width:760px){body .wrap{padding:9px 9px 94px!important}body .sloom-header-top{flex-wrap:wrap!important}body .sloom-header-nav{width:100%!important;display:flex!important;overflow-x:auto!important}body .sloom-header-nav a{flex:1 0 auto!important}}
 </style>
+
+<style id="sloom365-final-layout-summary-ticker-fix">
+#tickerTrack.ticker-track,#tickerTrack.ticker-loop-ready,#newsTicker .ticker-track{animation-duration:600s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important}
+.sloom-match-marquee-track{animation-duration:360s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important}
+#tickerTrack.ticker-track,.sloom-match-marquee-track{will-change:transform}
+.sloom-category-strip,.sloom-quick-grid{display:none!important}
+#sloom-video-screen{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:980px!important;margin:12px auto 18px!important;padding:12px!important;border:1px solid #604276!important;border-radius:16px!important;background:linear-gradient(145deg,#171020,#09070e)!important;box-shadow:0 7px 22px #0005!important}
+#sloom-video-screen .sloom-summary-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin:0 0 11px!important;padding:0 2px 10px!important;border-bottom:1px solid #49345d!important;color:#f0d58a!important}
+#sloom-video-screen .sloom-summary-heading strong{display:block!important;font-size:17px!important;font-weight:900!important}
+#sloom-video-screen .sloom-summary-heading small{display:block!important;margin-top:4px!important;color:#c4b3d2!important;font-size:11px!important}
+#sloom-video-screen .sloom-summary-heading>span{color:#cdb9dc!important;font-size:10px!important;text-align:left!important}
+#sloom-video-screen .sloom-archive-ui{display:grid!important;grid-template-columns:1fr!important;gap:9px!important}
+#sloom-video-screen .sloom-archive-controls{display:none!important}
+#sloom-video-screen .sloom-archive-player{display:block!important;position:relative!important;width:100%!important;min-height:190px!important;aspect-ratio:16/9!important;overflow:hidden!important;border:1px solid #49305f!important;border-radius:12px!important;background:#050308!important}
+#sloom-video-screen .sloom-archive-player.is-empty{display:grid!important;place-items:center!important;min-height:150px!important;aspect-ratio:auto!important;padding:18px!important;color:#d8c4e9!important;background:#100b18!important;text-align:center!important}
+#sloom-video-screen .sloom-archive-player iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;border:0!important}
+#sloom-video-screen .sloom-summary-screen{display:block!important;visibility:visible!important;width:100%!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;overflow:visible!important;background:transparent!important}
+#newsTicker{margin:9px 0 8px!important}.sloom-match-marquee{margin:0 0 10px!important}
+.upcoming-board,.stats,.arabic-league-nav,.leagues,.watch-guide,.standings-section,.teams-directory{margin-top:12px!important}
+.section-head{margin-top:17px!important;margin-bottom:9px!important}.league{margin-bottom:10px!important;border-radius:14px!important}.match{padding:11px 0 5px!important}
+@media(max-width:520px){#sloom-video-screen{padding:9px!important;margin:9px auto 13px!important}#sloom-video-screen .sloom-summary-heading{align-items:flex-start!important}#sloom-video-screen .sloom-summary-heading strong{font-size:15px!important}#sloom-video-screen .sloom-summary-heading>span{max-width:100px!important}}
+</style>
+
 </body>
 </html>
