@@ -172,31 +172,37 @@
       player.textContent='سيبدأ تشغيل الملخص تلقائياً عند ظهور شاشة الملخصات.';
       return;
     }
-    const iframe=document.createElement('iframe');
-    iframe.id='sloomArchiveIframe';
-    const playerOrigin=new URL(url).origin;
-    activeFailureHandler=(event)=>{
-      if(event.origin!==playerOrigin||event.source!==iframe.contentWindow)return;
-      let message;
-      try{message=typeof event.data==='string'?JSON.parse(event.data):event.data;}catch(e){return;}
-      if(!message||message.type!=='scorebat-playback-failed')return;
-      if(!['provider-error','timeout'].includes(message.reason))return;
-      window.removeEventListener('message',activeFailureHandler);
-      activeFailureHandler=null;
-      if(iframe.isConnected){
-        iframe.remove();
-        player.textContent='تعذّر تشغيل الفيديو حالياً.';
-      }
-    };
-    window.addEventListener('message',activeFailureHandler);
-    iframe.src=url;
-    iframe.title=video.title||'ملخص المباراة';
-    iframe.allow='fullscreen; picture-in-picture';
-    iframe.allowFullscreen=true;
-    iframe.loading='eager';
-    iframe.referrerPolicy='strict-origin-when-cross-origin';
-    iframe.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block';
-    player.appendChild(iframe);
+    player.textContent='سيبدأ تشغيل الملخص تلقائياً بعد اختبار استقرار الصفحة…';
+    // Diagnostic isolation: keep the page running without a third-party video frame
+    // during the first 20 seconds. If Chrome still blanks, the iframe is not the trigger.
+    window.setTimeout(()=>{
+      if(sequence!==playSequence||!player.isConnected)return;
+      const iframe=document.createElement('iframe');
+      iframe.id='sloomArchiveIframe';
+      const playerOrigin=new URL(url).origin;
+      activeFailureHandler=(event)=>{
+        if(event.origin!==playerOrigin||event.source!==iframe.contentWindow)return;
+        let message;
+        try{message=typeof event.data==='string'?JSON.parse(event.data):event.data;}catch(e){return;}
+        if(!message||message.type!=='scorebat-playback-failed')return;
+        if(!['provider-error','timeout'].includes(message.reason))return;
+        window.removeEventListener('message',activeFailureHandler);
+        activeFailureHandler=null;
+        if(iframe.isConnected){
+          iframe.remove();
+          player.textContent='تعذّر تشغيل الفيديو حالياً.';
+        }
+      };
+      window.addEventListener('message',activeFailureHandler);
+      iframe.src=url;
+      iframe.title=video.title||'ملخص المباراة';
+      iframe.allow='fullscreen; picture-in-picture';
+      iframe.allowFullscreen=true;
+      iframe.loading='eager';
+      iframe.referrerPolicy='strict-origin-when-cross-origin';
+      iframe.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block';
+      player.appendChild(iframe);
+    },20000);
 
   }
 
