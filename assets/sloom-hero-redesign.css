@@ -108,3 +108,25 @@ body{background:var(--sloom-hero-bg);color:#fff;overflow-x:hidden}
  #sloom-header-actions{order:initial!important;flex:0 0 auto!important;margin:0!important}
  .sloom-header-nav#sloomMainMenu{top:calc(100% + 6px)!important;right:8px!important;left:8px!important;width:auto!important}
 }
+
+/* Recolor the existing components to the approved black/purple palette. */
+:root{--bg:#0b0714!important;--surface:#161026!important;--surface2:#211735!important;--line:#302348!important;--muted:#a89ab8!important;--text:#fff!important;--lime:#b47aff!important;--lime2:#8a2be2!important;--red:#ef4444!important;--radius:16px!important}
+body{background:radial-gradient(ellipse at 50% -15%,#211337 0,transparent 48%),var(--bg)!important;color:#fff!important}
+.wrap,main.wrap{padding:0 0 48px!important}
+.sloom-main-match-area{padding:14px 14px 4px;max-width:1040px;margin:0 auto}
+.sloom-main-match-area>.section-head{margin:4px 0 8px}
+.sloom-main-match-area .arabic-league-nav{margin:8px 0 12px}
+.sloom-main-match-area .leagues{margin-top:10px}
+.sloom-main-match-area .league-title{color:#f5eaff}
+.sloom-main-match-area .match-status{color:#cbb6e6}
+.sloom-main-match-area .match-status.is-halftime{color:#f3d58a}
+.sloom-main-match-area .live{color:#ff6876}
+.sloom-standings-section{margin-top:18px}
+@media(max-width:380px){
+ .sloom-header-top{gap:5px!important;padding:7px 6px!important}
+ .sloom-header-top .brand h1{font-size:.78rem!important}
+ .sloom-header-top .brand small{font-size:.5rem!important}
+ .sloom-header-weather{padding:4px 5px;font-size:.65rem}
+ #sloom-header-actions button{font-size:.55rem!important;padding:5px 5px!important}
+ .sloom-menu-toggle{width:38px!important;flex-basis:38px!important}
+}
