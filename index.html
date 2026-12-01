@@ -1884,13 +1884,16 @@ a{accent-color:#b77aff}
 <script id="sloom365-section-order">
 (()=> {
  const arrange=()=>{
-  const archive=document.getElementById('sloom-video-screen');
-  const ticker=document.getElementById('newsTicker');
   const header=document.querySelector('.sloom-header-top');
+  const ticker=document.getElementById('newsTicker');
+  const matchTicker=document.querySelector('.sloom-match-marquee');
+  const archive=document.getElementById('sloom-video-screen');
+  /* Put both news strips immediately below the header, ahead of the video archive. */
+  if(header&&ticker)header.insertAdjacentElement('afterend',ticker);
+  if(ticker&&matchTicker)ticker.insertAdjacentElement('afterend',matchTicker);
+  else if(header&&matchTicker)header.insertAdjacentElement('afterend',matchTicker);
+  if(matchTicker&&archive)matchTicker.insertAdjacentElement('afterend',archive);
   if(archive){
-   /* The display/archive belongs immediately after the breaking-news ticker. */
-   if(ticker) ticker.insertAdjacentElement('afterend',archive);
-   else if(header) header.insertAdjacentElement('afterend',archive);
    archive.style.setProperty('display','block','important');
    archive.style.setProperty('visibility','visible','important');
    archive.style.setProperty('opacity','1','important');
@@ -3221,5 +3224,10 @@ footer{border-color:#3b2a4c!important}
 @media(max-width:520px){#sloom-video-screen{padding:9px!important}#sloom-video-screen .sloom-archive-controls{grid-template-columns:1fr}#sloom-video-screen .sloom-archive-controls label{font-size:11px}}
 </style>
 
+
+<style id="sloom365-remove-archive-dropdowns">
+/* Remove the two archive selectors shown in the user's screenshot; keep the video player. */
+#sloom-video-screen .sloom-archive-controls{display:none!important;}
+</style>
 </body>
 </html>
