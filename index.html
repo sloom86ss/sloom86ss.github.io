@@ -2459,7 +2459,7 @@ function clearSiteError(){
  alertBox.replaceChildren();
 }
 function checkDataErrors(d){const errors=[];if(Array.isArray(d.news_errors))errors.push(...d.news_errors);Object.values(d.leagues||{}).forEach(l=>{if(l?.stale)errors.push('بيانات قديمة: '+(l.name||'إحدى البطولات'));if(Array.isArray(l?.errors))errors.push(...l.errors.map(x=>(l.name||'مصدر رياضي')+': '+x))});if(errors.length){const unique=[...new Set(errors)].slice(0,3);showSiteError('تم رصد '+errors.length+' مشكلة في جلب البيانات. '+unique.join(' · '));}else clearSiteError()}
-window.addEventListener('error',e=>{const where=e.filename?(' — '+e.filename.split('/').pop()+':'+(e.lineno||0)+':'+(e.colno||0)):'';showSiteError('حدث خطأ JavaScript في الصفحة: '+(e.message||'خطأ غير معروف')+where);});
+window.addEventListener('error',e=>{const message=String(e.message||'');if(message==='Script error.'||message==='Script error')return;const where=e.filename?(' — '+e.filename.split('/').pop()+':'+(e.lineno||0)+':'+(e.colno||0)):'';showSiteError('حدث خطأ JavaScript في الصفحة: '+(message||'خطأ غير معروف')+where);});
 window.addEventListener('unhandledrejection',e=>showSiteError('تعذر إكمال إحدى العمليات: '+String(e.reason?.message||e.reason||'خطأ غير معروف')));
 async function load(){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();checkDataErrors(d);const nextSportsData=d.leagues||d;Object.values(nextSportsData).forEach(league=>(league.matches||[]).forEach(match=>{if(match.status==='in'&&!match.clock_received_at)match.clock_received_at=league.live_checked_at||league.updated_at||d.generated_at||new Date().toISOString()}));notifySloomScoreChanges(sportsData,nextSportsData);dataGeneratedAt=d.generated_at||d.news_sources_updated_at||null;sportsData=nextSportsData;sportsData.news_sources=d.news_sources||[];render();tickSloomClocks()}catch(e){showSiteError('تعذر تحميل بيانات المباريات والأخبار. '+(e.message||'تحقق من اتصال الموقع بمصدر البيانات')+' — سنعيد المحاولة تلقائياً.');document.getElementById('leagues').innerHTML='<div class="empty">تعذر تحميل البيانات حالياً. حاول تحديث الصفحة بعد قليل.</div>';console.error(e)}}
 
@@ -3239,5 +3239,43 @@ footer{border-color:#3b2a4c!important}
 #sloom-video-screen .sloom-archive-player{margin-bottom:0!important}
 #sloom-video-screen .sloom-summary-screen{padding-bottom:0!important;margin-bottom:0!important}
 </style>
+
+<style id="sloom365-layout-polish-dec2026">
+/* Clean mobile hierarchy and comfortable ticker speed */
+#newsTicker{position:relative!important;top:auto!important;z-index:5!important;min-height:64px!important;padding:10px 12px!important;gap:10px!important;margin:10px 0 9px!important;box-shadow:0 5px 18px #0005!important}
+#newsTicker .ticker-track{animation-duration:54s!important;animation-timing-function:linear!important;animation-play-state:running!important;gap:42px!important}
+#newsTicker .ticker-track span{font-size:13px!important;line-height:1.8!important}
+#newsTicker .ticker-track small{font-size:11px!important}
+#newsTicker:active .ticker-track,#newsTicker:focus-within .ticker-track{animation-play-state:paused!important}
+.sloom-match-marquee{margin-top:0!important;margin-bottom:12px!important;border:1px solid #49345d!important;border-radius:13px!important;background:linear-gradient(100deg,#100b17,#21132d,#100b17)!important;box-shadow:0 5px 16px #0005!important}
+.sloom-match-marquee-track{animation-duration:58s!important;animation-timing-function:linear!important}
+.sloom-match-marquee:active .sloom-match-marquee-track{animation-play-state:paused!important}
+.sloom-match-ticker-item{font-size:13px!important}
+.sloom-category-strip{margin:10px 0 15px!important}
+#sloom-video-screen{margin:12px auto 16px!important;padding:11px!important;border:1px solid #72518b!important;background:linear-gradient(145deg,#1b1027,#0b0810)!important;box-shadow:0 8px 24px #0006!important}
+#sloom-video-screen .sloom-archive-player.is-empty{display:grid!important;place-items:center!important;min-height:54px!important;height:auto!important;aspect-ratio:auto!important;padding:12px!important;background:linear-gradient(120deg,#171020,#100b17)!important;border:1px dashed #684b7d!important;color:#cdb9dc!important;font-size:12px!important;line-height:1.8!important}
+#sloom-video-screen .sloom-archive-player:has(iframe){aspect-ratio:16/9!important;min-height:0!important;padding:0!important}
+#sloom-video-screen .sloom-archive-player iframe{aspect-ratio:16/9!important}
+.site-error-alert{margin:8px 0 12px!important}
+.site-error-alert:not(.visible){display:none!important}
+.section-head{gap:10px}
+.league,.news-card,.stat{box-shadow:0 5px 16px #0003}
+.league{padding:14px!important}
+.match{padding:13px 0 4px!important}
+.match-meta{line-height:1.8!important}
+@media(max-width:520px){
+ #newsTicker{grid-template-columns:auto minmax(0,1fr)!important;min-height:58px!important;padding:9px!important}
+ #newsTicker .ticker-label{font-size:11px!important;padding:6px 8px!important}
+ #newsTicker .ticker-track{gap:34px!important}
+ #newsTicker .ticker-track span{font-size:12px!important}
+ .sloom-match-marquee{height:50px!important;margin-inline:0!important;padding-inline:10px!important}
+ #sloom-video-screen{padding:9px!important;border-radius:14px!important}
+ .league{border-radius:15px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #newsTicker .ticker-track,.sloom-match-marquee-track{animation:none!important}
+}
+</style>
+
 </body>
 </html>
