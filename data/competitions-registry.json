@@ -1,0 +1,1689 @@
+{
+  "schema_version": 1,
+  "generated_from": "bot.py FEEDS",
+  "generated_at": "2026-11-29",
+  "total_competitions": 168,
+  "coverage_note": "Configured feeds are not proof of successful live coverage. Verify each source's returned events and freshness before marking active.",
+  "competitions": [
+    {
+      "id": "soccer/eng.1",
+      "name_ar": "الدوري الإنجليزي الممتاز",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/eng.1",
+      "backup_source": "OpenLigaDB",
+      "backup_coverage": "supported_for_safe_fixtures_only",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/esp.1",
+      "name_ar": "الدوري الإسباني",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/esp.1",
+      "backup_source": "OpenLigaDB",
+      "backup_coverage": "supported_for_safe_fixtures_only",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ita.1",
+      "name_ar": "الدوري الإيطالي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ita.1",
+      "backup_source": "OpenLigaDB",
+      "backup_coverage": "supported_for_safe_fixtures_only",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ger.1",
+      "name_ar": "الدوري الألماني",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ger.1",
+      "backup_source": "OpenLigaDB",
+      "backup_coverage": "supported_for_safe_fixtures_only",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fra.1",
+      "name_ar": "الدوري الفرنسي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fra.1",
+      "backup_source": "OpenLigaDB",
+      "backup_coverage": "supported_for_safe_fixtures_only",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ksa.1",
+      "name_ar": "دوري روشن السعودي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ksa.1",
+      "backup_source": "OpenLigaDB",
+      "backup_coverage": "supported_for_safe_fixtures_only",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ksa.kings.cup",
+      "name_ar": "كأس خادم الحرمين الشريفين",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ksa.kings.cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/afc.champions",
+      "name_ar": "دوري أبطال آسيا للنخبة",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/afc.champions",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/afc.cup",
+      "name_ar": "دوري أبطال آسيا 2",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/afc.cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/caf.champions",
+      "name_ar": "دوري أبطال أفريقيا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/caf.champions",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/caf.confed",
+      "name_ar": "كأس الكونفدرالية الأفريقية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/caf.confed",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/caf.nations",
+      "name_ar": "كأس أمم أفريقيا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/caf.nations",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/por.1",
+      "name_ar": "الدوري البرتغالي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/por.1",
+      "backup_source": "OpenLigaDB",
+      "backup_coverage": "supported_for_safe_fixtures_only",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ned.1",
+      "name_ar": "الدوري الهولندي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ned.1",
+      "backup_source": "OpenLigaDB",
+      "backup_coverage": "supported_for_safe_fixtures_only",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/bra.1",
+      "name_ar": "الدوري البرازيلي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/bra.1",
+      "backup_source": "OpenLigaDB",
+      "backup_coverage": "supported_for_safe_fixtures_only",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/arg.1",
+      "name_ar": "الدوري الأرجنتيني",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/arg.1",
+      "backup_source": "OpenLigaDB",
+      "backup_coverage": "supported_for_safe_fixtures_only",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/uefa.champions",
+      "name_ar": "دوري أبطال أوروبا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/uefa.champions",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/uefa.europa",
+      "name_ar": "الدوري الأوروبي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/uefa.europa",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.world",
+      "name_ar": "كأس العالم",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.world",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/usa.1",
+      "name_ar": "الدوري الأمريكي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/usa.1",
+      "backup_source": "OpenLigaDB",
+      "backup_coverage": "supported_for_safe_fixtures_only",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/uefa.europa.conf",
+      "name_ar": "دوري المؤتمر الأوروبي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/uefa.europa.conf",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/tur.1",
+      "name_ar": "الدوري التركي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/tur.1",
+      "backup_source": "OpenLigaDB",
+      "backup_coverage": "supported_for_safe_fixtures_only",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/sco.1",
+      "name_ar": "الدوري الاسكتلندي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/sco.1",
+      "backup_source": "OpenLigaDB",
+      "backup_coverage": "supported_for_safe_fixtures_only",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/jpn.1",
+      "name_ar": "الدوري الياباني",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/jpn.1",
+      "backup_source": "OpenLigaDB",
+      "backup_coverage": "supported_for_safe_fixtures_only",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/mex.1",
+      "name_ar": "الدوري المكسيكي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/mex.1",
+      "backup_source": "OpenLigaDB",
+      "backup_coverage": "supported_for_safe_fixtures_only",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.wwc",
+      "name_ar": "كأس العالم للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.wwc",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.world.u20",
+      "name_ar": "كأس العالم تحت 20 سنة",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.world.u20",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.world.u17",
+      "name_ar": "كأس العالم تحت 17 سنة",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.world.u17",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.wworld.u17",
+      "name_ar": "كأس العالم للسيدات تحت 17 سنة",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.wworld.u17",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.cwc",
+      "name_ar": "كأس العالم للأندية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.cwc",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.friendly",
+      "name_ar": "مباريات دولية ودية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.friendly",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.friendly.w",
+      "name_ar": "مباريات ودية للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.friendly.w",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.worldq",
+      "name_ar": "تصفيات كأس العالم",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.worldq",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.worldq.uefa",
+      "name_ar": "تصفيات كأس العالم أوروبا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.worldq.uefa",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.worldq.caf",
+      "name_ar": "تصفيات كأس العالم أفريقيا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.worldq.caf",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.worldq.afc",
+      "name_ar": "تصفيات كأس العالم آسيا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.worldq.afc",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.worldq.concacaf",
+      "name_ar": "تصفيات كأس العالم كونكاكاف",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.worldq.concacaf",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.worldq.conmebol",
+      "name_ar": "تصفيات كأس العالم أمريكا الجنوبية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.worldq.conmebol",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.worldq.ofc",
+      "name_ar": "تصفيات كأس العالم أوقيانوسيا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.worldq.ofc",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/uefa.champions_qual",
+      "name_ar": "تصفيات دوري أبطال أوروبا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/uefa.champions_qual",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/uefa.europa_qual",
+      "name_ar": "تصفيات الدوري الأوروبي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/uefa.europa_qual",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/uefa.europa.conf_qual",
+      "name_ar": "تصفيات دوري المؤتمر الأوروبي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/uefa.europa.conf_qual",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/uefa.super_cup",
+      "name_ar": "السوبر الأوروبي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/uefa.super_cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/uefa.wchampions",
+      "name_ar": "دوري أبطال أوروبا للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/uefa.wchampions",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/uefa.euro",
+      "name_ar": "بطولة أمم أوروبا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/uefa.euro",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/uefa.euroq",
+      "name_ar": "تصفيات أمم أوروبا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/uefa.euroq",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/uefa.weuro",
+      "name_ar": "بطولة أمم أوروبا للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/uefa.weuro",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/uefa.euro_u21",
+      "name_ar": "أمم أوروبا تحت 21 سنة",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/uefa.euro_u21",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/uefa.euro.u19",
+      "name_ar": "أمم أوروبا تحت 19 سنة",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/uefa.euro.u19",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/uefa.nations",
+      "name_ar": "دوري الأمم الأوروبية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/uefa.nations",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/uefa.w.nations",
+      "name_ar": "دوري الأمم الأوروبية للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/uefa.w.nations",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/eng.2",
+      "name_ar": "التشامبيونشيب الإنجليزي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/eng.2",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/eng.3",
+      "name_ar": "الدوري الإنجليزي الدرجة الأولى",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/eng.3",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/eng.4",
+      "name_ar": "الدوري الإنجليزي الدرجة الثانية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/eng.4",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/eng.5",
+      "name_ar": "الدوري الوطني الإنجليزي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/eng.5",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/eng.fa",
+      "name_ar": "كأس الاتحاد الإنجليزي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/eng.fa",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/eng.league_cup",
+      "name_ar": "كأس الرابطة الإنجليزية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/eng.league_cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/eng.trophy",
+      "name_ar": "كأس الرابطة للأندية الإنجليزية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/eng.trophy",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/eng.w.1",
+      "name_ar": "الدوري الإنجليزي للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/eng.w.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/esp.2",
+      "name_ar": "الدرجة الثانية الإسبانية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/esp.2",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/esp.copa_del_rey",
+      "name_ar": "كأس ملك إسبانيا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/esp.copa_del_rey",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/esp.super_cup",
+      "name_ar": "السوبر الإسباني",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/esp.super_cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/esp.w.1",
+      "name_ar": "الدوري الإسباني للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/esp.w.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ger.2",
+      "name_ar": "الدوري الألماني الدرجة الثانية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ger.2",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ger.dfb_pokal",
+      "name_ar": "كأس ألمانيا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ger.dfb_pokal",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ger.super_cup",
+      "name_ar": "السوبر الألماني",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ger.super_cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ita.2",
+      "name_ar": "الدوري الإيطالي الدرجة الثانية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ita.2",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ita.coppa_italia",
+      "name_ar": "كأس إيطاليا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ita.coppa_italia",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ita.super_cup",
+      "name_ar": "السوبر الإيطالي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ita.super_cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fra.2",
+      "name_ar": "الدوري الفرنسي الدرجة الثانية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fra.2",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fra.coupe_de_france",
+      "name_ar": "كأس فرنسا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fra.coupe_de_france",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fra.w.1",
+      "name_ar": "الدوري الفرنسي للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fra.w.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ned.2",
+      "name_ar": "الدوري الهولندي الدرجة الثانية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ned.2",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ned.cup",
+      "name_ar": "كأس هولندا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ned.cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/bel.1",
+      "name_ar": "الدوري البلجيكي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/bel.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/aut.1",
+      "name_ar": "الدوري النمساوي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/aut.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/gre.1",
+      "name_ar": "الدوري اليوناني",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/gre.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/den.1",
+      "name_ar": "الدوري الدنماركي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/den.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/nor.1",
+      "name_ar": "الدوري النرويجي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/nor.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/swe.1",
+      "name_ar": "الدوري السويدي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/swe.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/irl.1",
+      "name_ar": "الدوري الأيرلندي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/irl.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/rus.1",
+      "name_ar": "الدوري الروسي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/rus.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/usa.open",
+      "name_ar": "كأس الولايات المتحدة",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/usa.open",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/usa.nwsl",
+      "name_ar": "الدوري الأمريكي للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/usa.nwsl",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/usa.usl.1",
+      "name_ar": "دوري USL الأمريكي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/usa.usl.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/concacaf.champions",
+      "name_ar": "دوري أبطال كونكاكاف",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/concacaf.champions",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/concacaf.leagues.cup",
+      "name_ar": "كأس الدوريات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/concacaf.leagues.cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/concacaf.gold",
+      "name_ar": "الكأس الذهبية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/concacaf.gold",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/concacaf.nations.league",
+      "name_ar": "دوري أمم كونكاكاف",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/concacaf.nations.league",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/mex.2",
+      "name_ar": "الدوري المكسيكي الدرجة الثانية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/mex.2",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/conmebol.libertadores",
+      "name_ar": "كوبا ليبرتادوريس",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/conmebol.libertadores",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/conmebol.sudamericana",
+      "name_ar": "كوبا سود أمريكانا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/conmebol.sudamericana",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/conmebol.recopa",
+      "name_ar": "ريكوبا أمريكا الجنوبية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/conmebol.recopa",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/conmebol.america",
+      "name_ar": "كوبا أمريكا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/conmebol.america",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/arg.copa",
+      "name_ar": "كأس الأرجنتين",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/arg.copa",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/bra.2",
+      "name_ar": "الدوري البرازيلي الدرجة الثانية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/bra.2",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/bra.copa_do_brazil",
+      "name_ar": "كأس البرازيل",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/bra.copa_do_brazil",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/chi.1",
+      "name_ar": "الدوري التشيلي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/chi.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/col.1",
+      "name_ar": "الدوري الكولومبي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/col.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/par.1",
+      "name_ar": "الدوري الباراغواياني",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/par.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/per.1",
+      "name_ar": "الدوري البيروفي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/per.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/uru.1",
+      "name_ar": "الدوري الأوروغواياني",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/uru.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ecu.1",
+      "name_ar": "الدوري الإكوادوري",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ecu.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/rsa.1",
+      "name_ar": "الدوري الجنوب أفريقي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/rsa.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/nga.1",
+      "name_ar": "الدوري النيجيري",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/nga.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/gha.1",
+      "name_ar": "الدوري الغاني",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/gha.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/afc.asian.cup",
+      "name_ar": "كأس آسيا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/afc.asian.cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/chn.1",
+      "name_ar": "الدوري الصيني",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/chn.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ind.1",
+      "name_ar": "الدوري الهندي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ind.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/tha.1",
+      "name_ar": "الدوري التايلاندي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/tha.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/mys.1",
+      "name_ar": "الدوري الماليزي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/mys.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/idn.1",
+      "name_ar": "الدوري الإندونيسي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/idn.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/sgp.1",
+      "name_ar": "الدوري السنغافوري",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/sgp.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/aus.1",
+      "name_ar": "الدوري الأسترالي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/aus.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/club.friendly",
+      "name_ar": "مباريات ودية للأندية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/club.friendly",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.friendly_u21",
+      "name_ar": "مباريات دولية تحت 21 سنة",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.friendly_u21",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.u20.friendly",
+      "name_ar": "مباريات دولية تحت 20 سنة",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.u20.friendly",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.shebelieves",
+      "name_ar": "بطولة شي بيليفز للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.shebelieves",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.w.champions_cup",
+      "name_ar": "كأس أبطال العالم للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.w.champions_cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.intercontinental_cup",
+      "name_ar": "كأس القارات للأندية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.intercontinental_cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.olympics",
+      "name_ar": "كرة القدم الأولمبية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.olympics",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.w.olympics",
+      "name_ar": "كرة القدم الأولمبية للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.w.olympics",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.wwcq.ply",
+      "name_ar": "ملحق تصفيات كأس العالم للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.wwcq.ply",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/fifa.wworldq.uefa",
+      "name_ar": "تصفيات كأس العالم للسيدات أوروبا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/fifa.wworldq.uefa",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/uefa.euro_u21_qual",
+      "name_ar": "تصفيات أمم أوروبا تحت 21 سنة",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/uefa.euro_u21_qual",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/eng.charity",
+      "name_ar": "درع الاتحاد الإنجليزي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/eng.charity",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/eng.asia_trophy",
+      "name_ar": "كأس آسيا للدوري الإنجليزي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/eng.asia_trophy",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/eng.w.fa",
+      "name_ar": "كأس الاتحاد الإنجليزي للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/eng.w.fa",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/eng.w.charity",
+      "name_ar": "درع الاتحاد الإنجليزي للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/eng.w.charity",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/esp.joan_gamper",
+      "name_ar": "كأس خوان جامبر",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/esp.joan_gamper",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/esp.copa_de_la_reina",
+      "name_ar": "كأس ملكة إسبانيا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/esp.copa_de_la_reina",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ger.playoff.relegation",
+      "name_ar": "ملحق الصعود والهبوط الألماني",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ger.playoff.relegation",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ger.2.promotion.relegation",
+      "name_ar": "ملحق الدرجة الثانية الألمانية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ger.2.promotion.relegation",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ned.3",
+      "name_ar": "الدوري الهولندي الدرجة الثالثة",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ned.3",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ned.supercup",
+      "name_ar": "السوبر الهولندي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ned.supercup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ned.w.1",
+      "name_ar": "الدوري الهولندي للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ned.w.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ned.w.knvb_cup",
+      "name_ar": "كأس هولندا للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ned.w.knvb_cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/sco.2",
+      "name_ar": "الدوري الاسكتلندي الدرجة الثانية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/sco.2",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/sco.3",
+      "name_ar": "الدوري الاسكتلندي الدرجة الثالثة",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/sco.3",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/sco.4",
+      "name_ar": "الدوري الاسكتلندي الدرجة الرابعة",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/sco.4",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/sco.tennents",
+      "name_ar": "كأس اسكتلندا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/sco.tennents",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/sco.cis",
+      "name_ar": "كأس الرابطة الاسكتلندية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/sco.cis",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/sco.challenge",
+      "name_ar": "كأس التحدي الاسكتلندي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/sco.challenge",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/por.taca.portugal",
+      "name_ar": "كأس البرتغال",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/por.taca.portugal",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/cyp.1",
+      "name_ar": "الدوري القبرصي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/cyp.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/usa.nwsl.cup",
+      "name_ar": "كأس الدوري الأمريكي للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/usa.nwsl.cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/usa.nwsl.summer.cup",
+      "name_ar": "كأس الصيف الأمريكي المكسيكي للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/usa.nwsl.summer.cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/usa.usl.l1",
+      "name_ar": "دوري USL الأمريكي الدرجة الأولى",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/usa.usl.l1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/usa.w.usl.1",
+      "name_ar": "الدوري الأمريكي للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/usa.w.usl.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/usa.ncaa.m.1",
+      "name_ar": "دوري الجامعات الأمريكي للرجال",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/usa.ncaa.m.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/usa.ncaa.w.1",
+      "name_ar": "دوري الجامعات الأمريكي للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/usa.ncaa.w.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/concacaf.w.gold",
+      "name_ar": "الكأس الذهبية للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/concacaf.w.gold",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/concacaf.w.champions_cup",
+      "name_ar": "دوري أبطال كونكاكاف للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/concacaf.w.champions_cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/campeones.cup",
+      "name_ar": "كأس كامبيونيس",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/campeones.cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/can.w.nsl",
+      "name_ar": "الدوري الكندي للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/can.w.nsl",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/mex.campeon",
+      "name_ar": "كأس أبطال المكسيك",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/mex.campeon",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/mex.supercopa",
+      "name_ar": "السوبر المكسيكي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/mex.supercopa",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/conmebol.america_qual",
+      "name_ar": "تصفيات كوبا أمريكا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/conmebol.america_qual",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/conmebol.america.femenina",
+      "name_ar": "كوبا أمريكا للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/conmebol.america.femenina",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/global.finalissima",
+      "name_ar": "فيناليسيما",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/global.finalissima",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/bol.1",
+      "name_ar": "الدوري البوليفي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/bol.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/ven.1",
+      "name_ar": "الدوري الفنزويلي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/ven.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/caf.nations_qual",
+      "name_ar": "تصفيات كأس أمم أفريقيا",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/caf.nations_qual",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/aus.w.1",
+      "name_ar": "الدوري الأسترالي للسيدات",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/aus.w.1",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/nonfifa",
+      "name_ar": "مباريات المنتخبات غير الأعضاء في FIFA",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/nonfifa",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/friendly.emirates_cup",
+      "name_ar": "كأس الإمارات الودية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/friendly.emirates_cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/global.champs_cup",
+      "name_ar": "كأس الأبطال الدولية",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/global.champs_cup",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    },
+    {
+      "id": "soccer/generic.ussf",
+      "name_ar": "مباريات الاتحاد الأمريكي",
+      "sport": "football",
+      "primary_source": "ESPN",
+      "primary_feed": "soccer/generic.ussf",
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
+    }
+  ]
+}

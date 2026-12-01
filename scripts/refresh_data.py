@@ -22,7 +22,7 @@ DATA_FILE = ROOT / "data.json"
 UTC = dt.timezone.utc
 NOW = dt.datetime.now(UTC)
 NOW_ISO = NOW.isoformat(timespec="seconds").replace("+00:00", "Z")
-DATE_RANGE = f"{(NOW.date()-dt.timedelta(days=1)):%Y%m%d}-{(NOW.date()+dt.timedelta(days=2)):%Y%m%d}"
+DATE_KEYS = [(NOW.date()+dt.timedelta(days=offset)).strftime("%Y%m%d") for offset in (-1, 0, 1, 2)]
 BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 LEAGUES = {
     "soccer/eng.1": "eng.1", "soccer/esp.1": "esp.1", "soccer/ita.1": "ita.1",
@@ -33,9 +33,300 @@ LEAGUES = {
     "soccer/por.1": "por.1", "soccer/ned.1": "ned.1", "soccer/uefa.champions": "uefa.champions",
     "soccer/uefa.europa": "uefa.europa", "soccer/arg.1": "arg.1", "soccer/bra.1": "bra.1",
     "soccer/fifa.world": "fifa.world", "soccer/usa.1": "usa.1",
-    "soccer/uefa.conference": "uefa.conference", "soccer/tur.1": "tur.1",
+    "soccer/tur.1": "tur.1",
     "soccer/sco.1": "sco.1", "soccer/jpn.1": "jpn.1", "soccer/mex.1": "mex.1",
+    "soccer/fifa.wwc": "fifa.wwc",
+    "soccer/fifa.world.u20": "fifa.world.u20",
+    "soccer/fifa.world.u17": "fifa.world.u17",
+    "soccer/fifa.wworld.u17": "fifa.wworld.u17",
+    "soccer/fifa.cwc": "fifa.cwc",
+    "soccer/fifa.friendly": "fifa.friendly",
+    "soccer/fifa.friendly.w": "fifa.friendly.w",
+    "soccer/fifa.worldq": "fifa.worldq",
+    "soccer/fifa.worldq.uefa": "fifa.worldq.uefa",
+    "soccer/fifa.worldq.caf": "fifa.worldq.caf",
+    "soccer/fifa.worldq.afc": "fifa.worldq.afc",
+    "soccer/fifa.worldq.concacaf": "fifa.worldq.concacaf",
+    "soccer/fifa.worldq.conmebol": "fifa.worldq.conmebol",
+    "soccer/uefa.champions_qual": "uefa.champions_qual",
+    "soccer/uefa.europa_qual": "uefa.europa_qual",
+    "soccer/uefa.europa.conf": "uefa.europa.conf",
+    "soccer/uefa.europa.conf_qual": "uefa.europa.conf_qual",
+    "soccer/uefa.super_cup": "uefa.super_cup",
+    "soccer/uefa.wchampions": "uefa.wchampions",
+    "soccer/uefa.euro": "uefa.euro",
+    "soccer/uefa.euroq": "uefa.euroq",
+    "soccer/uefa.weuro": "uefa.weuro",
+    "soccer/uefa.euro_u21": "uefa.euro_u21",
+    "soccer/uefa.euro.u19": "uefa.euro.u19",
+    "soccer/uefa.nations": "uefa.nations",
+    "soccer/uefa.w.nations": "uefa.w.nations",
+    "soccer/eng.2": "eng.2",
+    "soccer/eng.3": "eng.3",
+    "soccer/eng.4": "eng.4",
+    "soccer/eng.5": "eng.5",
+    "soccer/eng.fa": "eng.fa",
+    "soccer/eng.league_cup": "eng.league_cup",
+    "soccer/eng.trophy": "eng.trophy",
+    "soccer/eng.w.1": "eng.w.1",
+    "soccer/esp.2": "esp.2",
+    "soccer/esp.copa_del_rey": "esp.copa_del_rey",
+    "soccer/esp.super_cup": "esp.super_cup",
+    "soccer/esp.w.1": "esp.w.1",
+    "soccer/ger.2": "ger.2",
+    "soccer/ger.dfb_pokal": "ger.dfb_pokal",
+    "soccer/ger.super_cup": "ger.super_cup",
+    "soccer/ita.2": "ita.2",
+    "soccer/ita.coppa_italia": "ita.coppa_italia",
+    "soccer/ita.super_cup": "ita.super_cup",
+    "soccer/fra.2": "fra.2",
+    "soccer/fra.coupe_de_france": "fra.coupe_de_france",
+    "soccer/fra.w.1": "fra.w.1",
+    "soccer/ned.2": "ned.2",
+    "soccer/ned.cup": "ned.cup",
+    "soccer/bel.1": "bel.1",
+    "soccer/aut.1": "aut.1",
+    "soccer/gre.1": "gre.1",
+    "soccer/den.1": "den.1",
+    "soccer/nor.1": "nor.1",
+    "soccer/swe.1": "swe.1",
+    "soccer/irl.1": "irl.1",
+    "soccer/rus.1": "rus.1",
+    "soccer/usa.open": "usa.open",
+    "soccer/usa.nwsl": "usa.nwsl",
+    "soccer/usa.usl.1": "usa.usl.1",
+    "soccer/concacaf.champions": "concacaf.champions",
+    "soccer/concacaf.leagues.cup": "concacaf.leagues.cup",
+    "soccer/concacaf.gold": "concacaf.gold",
+    "soccer/concacaf.nations.league": "concacaf.nations.league",
+    "soccer/mex.2": "mex.2",
+    "soccer/conmebol.libertadores": "conmebol.libertadores",
+    "soccer/conmebol.sudamericana": "conmebol.sudamericana",
+    "soccer/conmebol.recopa": "conmebol.recopa",
+    "soccer/conmebol.america": "conmebol.america",
+    "soccer/arg.copa": "arg.copa",
+    "soccer/bra.2": "bra.2",
+    "soccer/bra.copa_do_brazil": "bra.copa_do_brazil",
+    "soccer/chi.1": "chi.1",
+    "soccer/col.1": "col.1",
+    "soccer/par.1": "par.1",
+    "soccer/per.1": "per.1",
+    "soccer/uru.1": "uru.1",
+    "soccer/ecu.1": "ecu.1",
+    "soccer/rsa.1": "rsa.1",
+    "soccer/nga.1": "nga.1",
+    "soccer/gha.1": "gha.1",
+    "soccer/afc.asian.cup": "afc.asian.cup",
+    "soccer/chn.1": "chn.1",
+    "soccer/ind.1": "ind.1",
+    "soccer/tha.1": "tha.1",
+    "soccer/mys.1": "mys.1",
+    "soccer/idn.1": "idn.1",
+    "soccer/sgp.1": "sgp.1",
+    "soccer/aus.1": "aus.1",
+    "soccer/club.friendly": "club.friendly",
+    "soccer/fifa.friendly_u21": "fifa.friendly_u21",
+    "soccer/fifa.u20.friendly": "fifa.u20.friendly",
+    "soccer/fifa.shebelieves": "fifa.shebelieves",
+    "soccer/fifa.w.champions_cup": "fifa.w.champions_cup",
+    "soccer/fifa.intercontinental_cup": "fifa.intercontinental_cup",
+    "soccer/fifa.olympics": "fifa.olympics",
+    "soccer/fifa.w.olympics": "fifa.w.olympics",
+    "soccer/fifa.worldq.ofc": "fifa.worldq.ofc",
+    "soccer/fifa.wwcq.ply": "fifa.wwcq.ply",
+    "soccer/fifa.wworldq.uefa": "fifa.wworldq.uefa",
+    "soccer/uefa.euro_u21_qual": "uefa.euro_u21_qual",
+    "soccer/eng.charity": "eng.charity",
+    "soccer/eng.asia_trophy": "eng.asia_trophy",
+    "soccer/eng.w.fa": "eng.w.fa",
+    "soccer/eng.w.charity": "eng.w.charity",
+    "soccer/esp.joan_gamper": "esp.joan_gamper",
+    "soccer/esp.copa_de_la_reina": "esp.copa_de_la_reina",
+    "soccer/ger.playoff.relegation": "ger.playoff.relegation",
+    "soccer/ger.2.promotion.relegation": "ger.2.promotion.relegation",
+    "soccer/ned.3": "ned.3",
+    "soccer/ned.supercup": "ned.supercup",
+    "soccer/ned.w.1": "ned.w.1",
+    "soccer/ned.w.knvb_cup": "ned.w.knvb_cup",
+    "soccer/sco.2": "sco.2",
+    "soccer/sco.3": "sco.3",
+    "soccer/sco.4": "sco.4",
+    "soccer/sco.tennents": "sco.tennents",
+    "soccer/sco.cis": "sco.cis",
+    "soccer/sco.challenge": "sco.challenge",
+    "soccer/por.taca.portugal": "por.taca.portugal",
+    "soccer/cyp.1": "cyp.1",
+    "soccer/usa.nwsl.cup": "usa.nwsl.cup",
+    "soccer/usa.nwsl.summer.cup": "usa.nwsl.summer.cup",
+    "soccer/usa.usl.l1": "usa.usl.l1",
+    "soccer/usa.w.usl.1": "usa.w.usl.1",
+    "soccer/usa.ncaa.m.1": "usa.ncaa.m.1",
+    "soccer/usa.ncaa.w.1": "usa.ncaa.w.1",
+    "soccer/concacaf.w.gold": "concacaf.w.gold",
+    "soccer/concacaf.w.champions_cup": "concacaf.w.champions_cup",
+    "soccer/campeones.cup": "campeones.cup",
+    "soccer/can.w.nsl": "can.w.nsl",
+    "soccer/mex.campeon": "mex.campeon",
+    "soccer/mex.supercopa": "mex.supercopa",
+    "soccer/conmebol.america_qual": "conmebol.america_qual",
+    "soccer/conmebol.america.femenina": "conmebol.america.femenina",
+    "soccer/global.finalissima": "global.finalissima",
+    "soccer/bol.1": "bol.1",
+    "soccer/ven.1": "ven.1",
+    "soccer/caf.nations_qual": "caf.nations_qual",
+    "soccer/aus.w.1": "aus.w.1",
+    "soccer/nonfifa": "nonfifa",
+    "soccer/friendly.emirates_cup": "friendly.emirates_cup",
+    "soccer/global.champs_cup": "global.champs_cup",
+    "soccer/generic.ussf": "generic.ussf",
 }
+LEAGUE_NAMES = {
+    "fifa.wwc": "كأس العالم للسيدات",
+    "fifa.world.u20": "كأس العالم تحت 20 سنة",
+    "fifa.world.u17": "كأس العالم تحت 17 سنة",
+    "fifa.wworld.u17": "كأس العالم للسيدات تحت 17 سنة",
+    "fifa.cwc": "كأس العالم للأندية",
+    "fifa.friendly": "مباريات دولية ودية",
+    "fifa.friendly.w": "مباريات ودية للسيدات",
+    "fifa.worldq": "تصفيات كأس العالم",
+    "fifa.worldq.uefa": "تصفيات كأس العالم أوروبا",
+    "fifa.worldq.caf": "تصفيات كأس العالم أفريقيا",
+    "fifa.worldq.afc": "تصفيات كأس العالم آسيا",
+    "fifa.worldq.concacaf": "تصفيات كأس العالم كونكاكاف",
+    "fifa.worldq.conmebol": "تصفيات كأس العالم أمريكا الجنوبية",
+    "uefa.champions_qual": "تصفيات دوري أبطال أوروبا",
+    "uefa.europa_qual": "تصفيات الدوري الأوروبي",
+    "uefa.europa.conf": "دوري المؤتمر الأوروبي",
+    "uefa.europa.conf_qual": "تصفيات دوري المؤتمر الأوروبي",
+    "uefa.super_cup": "السوبر الأوروبي",
+    "uefa.wchampions": "دوري أبطال أوروبا للسيدات",
+    "uefa.euro": "بطولة أمم أوروبا",
+    "uefa.euroq": "تصفيات أمم أوروبا",
+    "uefa.weuro": "بطولة أمم أوروبا للسيدات",
+    "uefa.euro_u21": "أمم أوروبا تحت 21 سنة",
+    "uefa.euro.u19": "أمم أوروبا تحت 19 سنة",
+    "uefa.nations": "دوري الأمم الأوروبية",
+    "uefa.w.nations": "دوري الأمم الأوروبية للسيدات",
+    "eng.2": "التشامبيونشيب الإنجليزي",
+    "eng.3": "الدوري الإنجليزي الدرجة الأولى",
+    "eng.4": "الدوري الإنجليزي الدرجة الثانية",
+    "eng.5": "الدوري الوطني الإنجليزي",
+    "eng.fa": "كأس الاتحاد الإنجليزي",
+    "eng.league_cup": "كأس الرابطة الإنجليزية",
+    "eng.trophy": "كأس الرابطة للأندية الإنجليزية",
+    "eng.w.1": "الدوري الإنجليزي للسيدات",
+    "esp.2": "الدرجة الثانية الإسبانية",
+    "esp.copa_del_rey": "كأس ملك إسبانيا",
+    "esp.super_cup": "السوبر الإسباني",
+    "esp.w.1": "الدوري الإسباني للسيدات",
+    "ger.2": "الدوري الألماني الدرجة الثانية",
+    "ger.dfb_pokal": "كأس ألمانيا",
+    "ger.super_cup": "السوبر الألماني",
+    "ita.2": "الدوري الإيطالي الدرجة الثانية",
+    "ita.coppa_italia": "كأس إيطاليا",
+    "ita.super_cup": "السوبر الإيطالي",
+    "fra.2": "الدوري الفرنسي الدرجة الثانية",
+    "fra.coupe_de_france": "كأس فرنسا",
+    "fra.w.1": "الدوري الفرنسي للسيدات",
+    "ned.2": "الدوري الهولندي الدرجة الثانية",
+    "ned.cup": "كأس هولندا",
+    "bel.1": "الدوري البلجيكي",
+    "aut.1": "الدوري النمساوي",
+    "gre.1": "الدوري اليوناني",
+    "den.1": "الدوري الدنماركي",
+    "nor.1": "الدوري النرويجي",
+    "swe.1": "الدوري السويدي",
+    "irl.1": "الدوري الأيرلندي",
+    "rus.1": "الدوري الروسي",
+    "usa.open": "كأس الولايات المتحدة",
+    "usa.nwsl": "الدوري الأمريكي للسيدات",
+    "usa.usl.1": "دوري USL الأمريكي",
+    "concacaf.champions": "دوري أبطال كونكاكاف",
+    "concacaf.leagues.cup": "كأس الدوريات",
+    "concacaf.gold": "الكأس الذهبية",
+    "concacaf.nations.league": "دوري أمم كونكاكاف",
+    "mex.2": "الدوري المكسيكي الدرجة الثانية",
+    "conmebol.libertadores": "كوبا ليبرتادوريس",
+    "conmebol.sudamericana": "كوبا سود أمريكانا",
+    "conmebol.recopa": "ريكوبا أمريكا الجنوبية",
+    "conmebol.america": "كوبا أمريكا",
+    "arg.copa": "كأس الأرجنتين",
+    "bra.2": "الدوري البرازيلي الدرجة الثانية",
+    "bra.copa_do_brazil": "كأس البرازيل",
+    "chi.1": "الدوري التشيلي",
+    "col.1": "الدوري الكولومبي",
+    "par.1": "الدوري الباراغواياني",
+    "per.1": "الدوري البيروفي",
+    "uru.1": "الدوري الأوروغواياني",
+    "ecu.1": "الدوري الإكوادوري",
+    "rsa.1": "الدوري الجنوب أفريقي",
+    "nga.1": "الدوري النيجيري",
+    "gha.1": "الدوري الغاني",
+    "afc.asian.cup": "كأس آسيا",
+    "chn.1": "الدوري الصيني",
+    "ind.1": "الدوري الهندي",
+    "tha.1": "الدوري التايلاندي",
+    "mys.1": "الدوري الماليزي",
+    "idn.1": "الدوري الإندونيسي",
+    "sgp.1": "الدوري السنغافوري",
+    "aus.1": "الدوري الأسترالي",
+    "club.friendly": "مباريات ودية للأندية",
+    "fifa.friendly_u21": "مباريات دولية تحت 21 سنة",
+    "fifa.u20.friendly": "مباريات دولية تحت 20 سنة",
+    "fifa.shebelieves": "بطولة شي بيليفز للسيدات",
+    "fifa.w.champions_cup": "كأس أبطال العالم للسيدات",
+    "fifa.intercontinental_cup": "كأس القارات للأندية",
+    "fifa.olympics": "كرة القدم الأولمبية",
+    "fifa.w.olympics": "كرة القدم الأولمبية للسيدات",
+    "fifa.worldq.ofc": "تصفيات كأس العالم أوقيانوسيا",
+    "fifa.wwcq.ply": "ملحق تصفيات كأس العالم للسيدات",
+    "fifa.wworldq.uefa": "تصفيات كأس العالم للسيدات أوروبا",
+    "uefa.euro_u21_qual": "تصفيات أمم أوروبا تحت 21 سنة",
+    "eng.charity": "درع الاتحاد الإنجليزي",
+    "eng.asia_trophy": "كأس آسيا للدوري الإنجليزي",
+    "eng.w.fa": "كأس الاتحاد الإنجليزي للسيدات",
+    "eng.w.charity": "درع الاتحاد الإنجليزي للسيدات",
+    "esp.joan_gamper": "كأس خوان جامبر",
+    "esp.copa_de_la_reina": "كأس ملكة إسبانيا",
+    "ger.playoff.relegation": "ملحق الصعود والهبوط الألماني",
+    "ger.2.promotion.relegation": "ملحق الدرجة الثانية الألمانية",
+    "ned.3": "الدوري الهولندي الدرجة الثالثة",
+    "ned.supercup": "السوبر الهولندي",
+    "ned.w.1": "الدوري الهولندي للسيدات",
+    "ned.w.knvb_cup": "كأس هولندا للسيدات",
+    "sco.2": "الدوري الاسكتلندي الدرجة الثانية",
+    "sco.3": "الدوري الاسكتلندي الدرجة الثالثة",
+    "sco.4": "الدوري الاسكتلندي الدرجة الرابعة",
+    "sco.tennents": "كأس اسكتلندا",
+    "sco.cis": "كأس الرابطة الاسكتلندية",
+    "sco.challenge": "كأس التحدي الاسكتلندي",
+    "por.taca.portugal": "كأس البرتغال",
+    "cyp.1": "الدوري القبرصي",
+    "usa.nwsl.cup": "كأس الدوري الأمريكي للسيدات",
+    "usa.nwsl.summer.cup": "كأس الصيف الأمريكي المكسيكي للسيدات",
+    "usa.usl.l1": "دوري USL الأمريكي الدرجة الأولى",
+    "usa.w.usl.1": "الدوري الأمريكي للسيدات",
+    "usa.ncaa.m.1": "دوري الجامعات الأمريكي للرجال",
+    "usa.ncaa.w.1": "دوري الجامعات الأمريكي للسيدات",
+    "concacaf.w.gold": "الكأس الذهبية للسيدات",
+    "concacaf.w.champions_cup": "دوري أبطال كونكاكاف للسيدات",
+    "campeones.cup": "كأس كامبيونيس",
+    "can.w.nsl": "الدوري الكندي للسيدات",
+    "mex.campeon": "كأس أبطال المكسيك",
+    "mex.supercopa": "السوبر المكسيكي",
+    "conmebol.america_qual": "تصفيات كوبا أمريكا",
+    "conmebol.america.femenina": "كوبا أمريكا للسيدات",
+    "global.finalissima": "فيناليسيما",
+    "bol.1": "الدوري البوليفي",
+    "ven.1": "الدوري الفنزويلي",
+    "caf.nations_qual": "تصفيات كأس أمم أفريقيا",
+    "aus.w.1": "الدوري الأسترالي للسيدات",
+    "nonfifa": "مباريات المنتخبات غير الأعضاء في FIFA",
+    "friendly.emirates_cup": "كأس الإمارات الودية",
+    "global.champs_cup": "كأس الأبطال الدولية",
+    "generic.ussf": "مباريات الاتحاد الأمريكي",
+}
+
 TRUSTED_RSS = [
     ("BBC Sport", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("The Guardian", "https://www.theguardian.com/football/rss"),
@@ -217,12 +508,46 @@ def main():
     errors = []
     for key, slug in LEAGUES.items():
         previous = dict(leagues.get(key) or {})
-        league_name = previous.get("name") or key
+        league_name = previous.get("name") or LEAGUE_NAMES.get(slug, key)
         base_url = f"{BASE}/{urllib.parse.quote(slug, safe='.')}"
         try:
-            scoreboard = fetch_json(base_url + "/scoreboard?" + urllib.parse.urlencode({"dates": DATE_RANGE, "limit": 100}))
-            events = scoreboard.get("events") or []
+            # Query one calendar day at a time. ESPN rejects some multi-day
+            # date ranges for selected competitions (notably UEFA Conference League).
+            day_events = {}
+            successful_days = []
+            failed_days = []
+            date_fallback_used = False
+            for day in DATE_KEYS:
+                try:
+                    scoreboard = fetch_json(base_url + "/scoreboard?" + urllib.parse.urlencode({"dates": day, "limit": 100}))
+                except urllib.error.HTTPError as day_error:
+                    if day_error.code == 400 and not date_fallback_used:
+                        date_fallback_used = True
+                        try:
+                            # Retry once without the optional date filter for feeds that reject it.
+                            scoreboard = fetch_json(base_url + "/scoreboard?" + urllib.parse.urlencode({"limit": 100}))
+                            successful_days.append(day + " (provider default fallback)")
+                        except Exception as fallback_error:
+                            failed_days.append((day, "HTTP 400; default scoreboard fallback failed: " + str(fallback_error)))
+                            continue
+                    else:
+                        failed_days.append((day, str(day_error)))
+                        continue
+                except Exception as day_error:
+                    failed_days.append((day, str(day_error)))
+                    continue
+                else:
+                    successful_days.append(day)
+                for event in scoreboard.get("events") or []:
+                    if isinstance(event, dict) and event.get("id"):
+                        day_events[str(event["id"])] = event
+            if not successful_days:
+                details = "; ".join(f"scoreboard[{day}]: {message}" for day, message in failed_days)
+                raise RuntimeError(f"all {len(DATE_KEYS)} date requests failed: {details}")
+            events = list(day_events.values())
             matches = [m for m in (event_match(e, league_name) for e in events) if m]
+            if failed_days:
+                errors.append(f"{key} scoreboard partial: {len(successful_days)}/{len(DATE_KEYS)} date requests succeeded")
             previous["matches"] = sorted(matches, key=lambda x: x.get("date") or "")
             # Keep the site's Arabic competition label; ESPN's provider label is often English.
             previous["name"] = league_name
@@ -231,13 +556,15 @@ def main():
             previous["stale"] = False
             successful += 1
             try:
-                teams = parse_teams(fetch_json(base_url + "/teams?limit=100"))
+                teams = parse_teams(fetch_json(base_url + "/teams?limit=100")) if previous.get("teams") else []
                 if teams:
                     previous["teams"] = teams
             except Exception as exc:
                 errors.append(f"{key} teams: {exc}")
             try:
-                table = parse_standings(fetch_json(base_url + "/standings"))
+                # ESPN soccer standings are served from /apis/v2/, not /apis/site/v2/ used by scoreboard/teams.
+                standings_url = f"https://site.api.espn.com/apis/v2/sports/soccer/{urllib.parse.quote(slug, safe='.')}/standings"
+                table = parse_standings(fetch_json(standings_url)) if previous.get("standings") else []
                 if table:
                     previous["standings"] = table
             except Exception as exc:
