@@ -171,3 +171,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 #sloom-video-screen .sloom-archive-source{display:flex!important;align-items:center!important;justify-content:center!important;width:fit-content;max-width:100%;min-height:40px;margin:2px auto 0;padding:8px 14px;border:1px solid #8c6ab0;border-radius:10px;background:linear-gradient(135deg,#2b193d,#171020);color:#f3dcff!important;font:800 12px Cairo,Arial,sans-serif;text-align:center;text-decoration:none!important}
 #sloom-video-screen .sloom-archive-source[hidden]{display:none!important}
 #sloom-video-screen .sloom-archive-source:focus-visible{outline:2px solid #e8c77d;outline-offset:3px}
+
+/* SLOOM365 video + text highlights ticker */
+#newsTicker .sloom-highlight-ticker-item{display:inline-flex!important;align-items:center!important;flex:none!important;white-space:nowrap!important}
+#newsTicker .sloom-highlight-ticker-link{display:inline-flex!important;align-items:center!important;gap:6px!important;padding:5px 9px!important;border:1px solid rgba(232,199,125,.45)!important;border-radius:9px!important;background:linear-gradient(110deg,#21142d,#120d1b)!important;color:#f4dfad!important;font:800 12px Cairo,Arial,sans-serif!important;text-decoration:none!important}
+#newsTicker .sloom-highlight-ticker-link:focus-visible{outline:2px solid #e8c77d!important;outline-offset:3px!important}
+@media(max-width:520px){#newsTicker .sloom-highlight-ticker-link{font-size:11px!important;padding:5px 7px!important}}
