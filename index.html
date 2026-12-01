@@ -1787,6 +1787,11 @@ main.wrap{padding-bottom:calc(230px + env(safe-area-inset-bottom,0px))!important
 .sloom-bottom-nav:not(.sloom-header-nav){bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important}
 @media(max-width:520px){.upcoming-board-team span,.live-board-team span{font-size:clamp(14px,4vw,16px)!important}.upcoming-board-card,.live-board-card{padding:13px 11px!important}.upcoming-board-teams,.live-board-teams{gap:5px!important}.upcoming-board-team img,.live-board-team img{width:27px!important;height:27px!important;flex-basis:27px!important}}
 </style>
+
+<style id="sloom-match-watch-entry-mobile">
+.upcoming-board-card .sloom-match-watch-button,.live-board-card .sloom-match-watch-button{width:100%;min-height:44px;margin:12px 0 0;padding:10px 12px;border:1px solid #bd8be5;border-radius:11px;background:linear-gradient(120deg,#54217c,#8e42bd);color:#fff;font:900 13px Cairo,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 14px #8e42bd22}
+.upcoming-board-card .sloom-match-watch-button:focus-visible,.live-board-card .sloom-match-watch-button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
 </head>
 <body><main class="wrap">
 
@@ -2315,8 +2320,12 @@ function renderLive(){
   card.innerHTML='<div class="live-board-league">'+esc(league.name||'بطولة')+'</div><div class="live-board-teams"><div class="live-board-team">'+(h.logo?'<img loading="lazy" src="'+esc(h.logo)+'" alt="">':'')+'<span>'+esc(arTeam(h.name))+'</span></div><div class="live-board-score">'+esc(score)+'</div><div class="live-board-team">'+(a.logo?'<img loading="lazy" src="'+esc(a.logo)+'" alt="">':'')+'<span>'+esc(arTeam(a.name))+'</span></div></div><div class="live-board-meta"><span class="live-board-now">'+(sloomIsHalftime(match)?'استراحة بين الشوطين':'● مباشر الآن')+'</span><span class="live-board-minute'+(sloomIsHalftime(match)?' is-halftime':'')+'" data-sloom-minute-id="'+esc(match.id||'')+'">'+(sloomIsHalftime(match)?'استراحة بين الشوطين':'⏱ '+esc(minute))+'</span></div>';
   if(verifiedBroadcastName(match)){const channel=document.createElement('div');channel.className='live-board-broadcast';channel.innerHTML='<b>📺 القناة:</b> '+esc(verifiedBroadcastName(match));card.appendChild(channel)}
   const officialLink=broadcastLinkMarkup(match);if(officialLink){const wrap=document.createElement('div');wrap.innerHTML=officialLink;card.appendChild(wrap)}
+  const matchInfo={league:league.name||'بطولة',leagueKey:Object.keys(sportsData).find(k=>sportsData[k]===league)||'',match};
+  const watchButton=document.createElement('button');watchButton.type='button';watchButton.className='sloom-match-watch-button';watchButton.textContent='📺 شاشة المباراة والناقلين الرسميين';
+  watchButton.addEventListener('click',e=>{e.stopPropagation();if(typeof window.openSloomLiveMatchPage==='function')window.openSloomLiveMatchPage(matchInfo);else openMatchModal(matchInfo);});
+  card.appendChild(watchButton);
   card.style.cursor='pointer';
-  card.addEventListener('click',e=>{if(e.target.closest('a,button,summary'))return;openMatchModal({league:league.name||'بطولة',leagueKey:Object.keys(sportsData).find(k=>sportsData[k]===league)||'',match});});
+  card.addEventListener('click',e=>{if(e.target.closest('a,button,summary'))return;openMatchModal(matchInfo);});
   list.appendChild(card);
  });
 }
@@ -2344,8 +2353,12 @@ function renderUpcoming(){
   card.innerHTML='<div class="upcoming-board-league">'+esc(league.name||'بطولة')+'</div><div class="upcoming-board-teams"><div class="upcoming-board-team">'+(h.logo?'<img loading="lazy" src="'+esc(h.logo)+'" alt="">':'')+'<span>'+esc(arTeam(h.name||'الفريق الأول'))+'</span></div><div class="live-board-score">VS</div><div class="upcoming-board-team">'+(a.logo?'<img loading="lazy" src="'+esc(a.logo)+'" alt="">':'')+'<span>'+esc(arTeam(a.name||'الفريق الثاني'))+'</span></div></div><div class="upcoming-board-time"><strong>'+label+'</strong><span>'+esc(when)+' · بتوقيت عُمان</span></div>';
   if(verifiedBroadcastName(match)){const channel=document.createElement('div');channel.className='upcoming-board-broadcast';channel.innerHTML='<b>📺 القناة:</b> '+esc(verifiedBroadcastName(match));card.appendChild(channel)}
   const officialLink=broadcastLinkMarkup(match);if(officialLink){const wrap=document.createElement('div');wrap.innerHTML=officialLink;card.appendChild(wrap)}
+  const matchInfo={league:league.name||'بطولة',leagueKey:Object.keys(sportsData).find(k=>sportsData[k]===league)||'',match};
+  const watchButton=document.createElement('button');watchButton.type='button';watchButton.className='sloom-match-watch-button';watchButton.textContent='📺 فتح شاشة المباراة والناقلين';
+  watchButton.addEventListener('click',e=>{e.stopPropagation();if(typeof window.openSloomLiveMatchPage==='function')window.openSloomLiveMatchPage(matchInfo);else openMatchModal(matchInfo);});
+  card.appendChild(watchButton);
   card.style.cursor='pointer';
-  card.addEventListener('click',e=>{if(e.target.closest('a,button,summary'))return;openMatchModal({league:league.name||'بطولة',leagueKey:Object.keys(sportsData).find(k=>sportsData[k]===league)||'',match});});
+  card.addEventListener('click',e=>{if(e.target.closest('a,button,summary'))return;openMatchModal(matchInfo);});
   list.appendChild(card);
  });
 }
