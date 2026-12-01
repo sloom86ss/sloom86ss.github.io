@@ -413,7 +413,8 @@ function render(){
  const visibleGames=dayGames.length?dayGames:upcoming;shown++;
  const card=document.createElement('section');card.className='league';
  const heading=dayGames.length?dayGames.length+' مباراة':upcoming.length?'أقرب المباريات القادمة':'لا توجد مباراة في هذا اليوم';
- card.innerHTML='<div class="league-title"><b>'+esc(league.name||key)+'</b><span>'+heading+'</span></div>';
+ const staleLabel=league.stale?'<span class="sloom-data-stale" title="'+esc(league.live_refresh_error||'تعذر التحقق من آخر تحديث')+'">⚠ بيانات غير مؤكدة التحديث</span>':'';
+ card.innerHTML='<div class="league-title"><b>'+esc(league.name||key)+'</b><span>'+heading+'</span>'+staleLabel+'</div>';
  visibleGames.forEach(g=>{const home=g.home||{},away=g.away||{};const kickoff=Date.parse(g.date||g.time||''),nearKickoff=g.status==='pre'&&Number.isFinite(kickoff)&&kickoff>Date.now()&&kickoff<=Date.now()+12*60*60*1000;
  const state=g.status==='in'?(sloomIsHalftime(g)?'<span class="match-status is-halftime" data-sloom-minute-id="'+esc(g.id||'')+'">استراحة بين الشوطين</span>':'<span class="live" data-sloom-minute-id="'+esc(g.id||'')+'">● مباشر '+esc(sloomMatchMinute(g))+'</span>'):g.status==='post'?'<span class="match-status">انتهت</span>':nearKickoff?'<span class="match-status">⏳ بعد قليل</span>':'<span class="match-status">لم تبدأ</span>';const score=g.status==='pre'?'— : —':esc(home.score??'—')+' : '+esc(away.score??'—');const dt=g.date||g.time;let when='';if(dt){const d=new Date(dt);if(!Number.isNaN(d.getTime()))when=new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(d)+' · بتوقيت عُمان'}
  const m=document.createElement('div');m.className='match';
@@ -782,6 +783,7 @@ async function refreshLiveScores(){
  if(!targets.length)return;
  const previous=JSON.parse(JSON.stringify(sportsData));
  let liveDataChanged=false;
+ let freshnessChanged=false;
  const results=await Promise.allSettled(targets.map(async([key,league])=>{
   const beforeMatches=JSON.stringify(league.matches||[]);
   // ESPN scoreboard date-range requests are unreliable; query each calendar day separately.
@@ -856,10 +858,17 @@ async function refreshLiveScores(){
   return {league:key,merged};
  }));
  results.forEach((result,index)=>{
-  if(result.status==='rejected')console.warn('[SLOOM365 live refresh]',targets[index][0],result.reason?.message||result.reason);
+  const [key]=targets[index];
+  const league=sportsData[key];
+  if(result.status==='rejected'){
+   const reason=String(result.reason?.message||result.reason||'تعذر التحقق من مصدر النتائج');
+   if(league&&!league.stale){league.stale=true;freshnessChanged=true;}
+   if(league&&league.live_refresh_error!==reason){league.live_refresh_error=reason;freshnessChanged=true;}
+   console.warn('[SLOOM365 live refresh]',key,reason);
+  }
  });
  notifySloomScoreChanges(previous,sportsData);
- if(liveDataChanged){render();tickSloomClocks();}
+ if(liveDataChanged||freshnessChanged){render();tickSloomClocks();}
  }finally{sloomLiveRefreshInFlight=false;}
 }
 
@@ -1450,6 +1459,10 @@ button:active,.filter:active,.arabic-league-nav button:active{transform:scale(.9
 .full-standings-table .standing-team img{width:23px!important;height:23px!important;object-fit:contain!important;flex:0 0 auto!important;padding:2px!important;border-radius:50%!important;background:#f5f7f2!important}
 @media(max-width:520px){.club-modal{padding:8px!important}.club-dialog{max-height:94dvh!important;padding:12px!important;border-radius:15px!important}.club-modal-head{top:-12px!important;margin:-12px -12px 12px!important;padding:11px 12px!important;grid-template-columns:40px minmax(0,1fr) auto!important;gap:8px!important}.club-modal-head>img{width:38px!important;height:38px!important}.club-close{min-height:35px!important;padding:6px 8px!important;font-size:11px!important}.club-facts{gap:7px!important}.club-fact{padding:10px!important}.club-fact b{font-size:12px!important}.club-fact:first-child b{font-size:18px!important}}
 
+
+/* Accuracy-first: make stale source data visibly distinct from verified live updates. */
+.sloom-data-stale{display:inline-flex;align-items:center;gap:5px;margin-inline-start:8px;padding:4px 8px;border:1px solid rgba(255,174,74,.42);border-radius:999px;color:#ffc078;background:rgba(180,95,20,.12);font-size:11px;font-weight:800;white-space:nowrap}
+@media(max-width:600px){.sloom-data-stale{font-size:10px;padding:3px 6px}}
 </style>
 </body>
 </html>
