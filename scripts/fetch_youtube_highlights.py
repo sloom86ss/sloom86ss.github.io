@@ -19,7 +19,10 @@ SOURCES = [
     {"league":"دوري نجوم العراق","channel_id":"UCdMps09znjEUMG4TbMy5-mg","channel":"Iraq Stars League","country":"Iraq"},
     {"league":"الدوري التايلندي","channel_id":"UCHTEwXoFZY8BZTGskr53zSQ","channel":"Thai League Official","country":"Thailand"},
     {"league":"كرة القدم العمانية","channel_id":"UCjOs-BaLOUBB8cZLVb_o1JA","channel":"OmanFA","country":"Oman"},
-    {"league":"الدوري الأرجنتيني","channel_id":"UCJmCVoUfCBQb9lcfXIS8nXQ","channel":"Liga Profesional de Fútbol de la AFA","country":"Argentina"}
+    {"league":"الدوري الأرجنتيني","channel_id":"UCJmCVoUfCBQb9lcfXIS8nXQ","channel":"Liga Profesional de Fútbol de la AFA","country":"Argentina"},
+    {"league":"دوري نجوم قطر","channel_id":"UC55yDKHTJcYllsWMSlYMWrg","channel":"Qatar Stars League","country":"Qatar"},
+    {"league":"الدوري الياباني","channel_id":"UCmQp6ZaAejJKKkXc_Y_lh1A","channel":"J.LEAGUE International","country":"Japan"},
+    {"league":"كرة القدم البرازيلية الرسمية","channel_id":"UCdQuDaRww5NkKpQQ1BJBWww","channel":"Confederação Brasileira de Futebol","country":"Brazil"}
 ]
 NS = {"atom":"http://www.w3.org/2005/Atom","yt":"http://www.youtube.com/xml/schemas/2015","media":"http://search.yahoo.com/mrss/"}
 KEYWORDS = re.compile(r"highlight|highlights|goal|goals|match|ملخص|أهداف|اهداف|هدف|مباراة|لقاء|حصاد|جولة|نتيجة", re.I)
