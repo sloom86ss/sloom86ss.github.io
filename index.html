@@ -3275,6 +3275,10 @@ footer{border-color:#3b2a4c!important}
 #standingsSection .scoreaxis-widget{width:100%;min-width:300px;min-height:220px}
 #standingsSection .scoreaxis-credit{padding:7px 10px;text-align:center;color:#c9a8e8;font-size:10px}
 #standingsSection .scoreaxis-credit a{color:#e2c7ff;text-decoration:underline}
+#standingsSection .sloom-scoreaxis-builder-help{margin-top:12px;padding:12px;border:1px dashed #8962a9;border-radius:12px;background:#130d1c;color:#eee4f6;line-height:1.65}
+#standingsSection .sloom-scoreaxis-builder-help strong{color:#f3d58b}
+#standingsSection .sloom-scoreaxis-builder-help p{margin:6px 0;font-size:13px}
+#standingsSection .sloom-scoreaxis-builder-help a{display:inline-block;margin-top:5px;padding:7px 11px;border-radius:9px;background:#38204e;color:#fff;text-decoration:none;font-weight:700}
 #standingsSection .sloom-live-standings-panel{margin-top:14px;padding:12px;border:1px solid #563277;border-radius:16px;background:linear-gradient(145deg,#171020,#0e0915)}
 #standingsSection .sloom-live-standings-panel .league{margin:10px 0;padding:10px;border:1px solid #39264d;border-radius:12px;background:#100b18}
 #standingsSection .sloom-live-standings-panel .league-title{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#f3d58b}
@@ -3326,6 +3330,10 @@ footer{border-color:#3b2a4c!important}
    link.innerHTML='<span class="sloom-arab-league-flag">'+league.flag+'</span><span class="sloom-arab-league-name">'+league.name+'</span><span class="sloom-arab-league-source">'+league.source+'</span><span class="sloom-arab-league-arrow">عرض الجدول ↗</span>';
    leagueGrid.appendChild(link);
   });
+  const builderHelp=document.createElement('div');
+  builderHelp.className='sloom-scoreaxis-builder-help';
+  builderHelp.innerHTML='<strong>🛠️ إضافة جداول مباشرة للدوريات</strong><p>لإظهار جدول كل دوري داخل سلوم كورة، نحتاج كود التضمين الرسمي الخاص به. اختر البطولة من منشئ ScoreAxis، واجعل اللغة عربية والعرض والارتفاع تلقائيين، ثم أضف الكود المعتمد.</p><a href="https://www.scoreaxis.com/widgets/football/league-tables-widget/" target="_blank" rel="noopener noreferrer">فتح منشئ جداول ScoreAxis ↗</a>';
+  leaguePanel.appendChild(builderHelp);
   host.appendChild(leaguePanel);
   const livePanel=document.createElement('section');
   livePanel.className='sloom-live-standings-panel';
