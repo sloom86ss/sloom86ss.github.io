@@ -215,9 +215,11 @@
   const header=document.querySelector('.sloom-header-top');
   const ticker=document.getElementById('newsTicker');
   const matchTicker=document.querySelector('.sloom-match-marquee');
-  /* Keep both tickers below the header; the archive remains after news in page flow. */
+  const featured=document.getElementById('sloomFeaturedMatch');
+  /* Keep the match ticker below the hero screen and featured-match strip. */
   if(header&&ticker)header.insertAdjacentElement('afterend',ticker);
-  if(ticker&&matchTicker)ticker.insertAdjacentElement('afterend',matchTicker);
+  if(featured&&matchTicker)featured.insertAdjacentElement('afterend',matchTicker);
+  else if(ticker&&matchTicker)ticker.insertAdjacentElement('afterend',matchTicker);
   else if(header&&matchTicker)header.insertAdjacentElement('afterend',matchTicker);
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});
