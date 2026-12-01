@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "purpose": "Official football live-broadcast discovery. This directory is not a stream relay and does not imply rights to embed or redistribute video.",
+  "checked_at": "2026-11-29",
+  "rules": [
+    "Only list a fixture when an official competition, federation or rights-holder confirms the broadcaster for the viewer's territory.",
+    "Use discovery directories such as Football4Free only to find candidate broadcasters; verify the exact fixture and territory with the broadcaster or rights-holder.",
+    "Prefer an official embedded player only when the rights-holder permits embedding; otherwise open the official broadcaster page.",
+    "Never label highlights, replays, schedules or audio as a live video stream.",
+    "Never mark a paid service as free. Clearly label registration, subscription, price and geographic restrictions when confirmed.",
+    "Treat provider/platform availability separately from rights to a specific match.",
+    "Refresh competition-specific broadcaster references by season; do not reuse expired rights information."
+  ],
+  "providers": [
+    {
+      "id": "fifa-plus",
+      "name": "FIFA+ on DAZN",
+      "kind": "official_free_selected_live",
+      "url": "https://www.dazn.com/fifaplus",
+      "territory": "available_in_many_countries_subject_to_rights_and_exceptions",
+      "coverage": "Selected live matches from FIFA member associations and competitions, plus selected replays and highlights; not every fixture. Confirm exact event and Oman availability in DAZN.",
+      "embed": "only_if_official_player_allows",
+      "status": "verified_platform"
+    },
+    {
+      "id": "dazn",
+      "name": "DAZN",
+      "kind": "official_broadcaster_platform",
+      "url": "https://www.dazn.com/",
+      "territory": "varies_by_country_and_competition",
+      "coverage": "Official platform; premium rights and free FIFA+ content must be distinguished per event.",
+      "embed": "only_if_official_player_allows",
+      "status": "verified_platform"
+    },
+    {
+      "id": "uefa-tv",
+      "name": "UEFA.tv",
+      "kind": "official_free_selected_live",
+      "url": "https://www.uefa.tv/",
+      "territory": "geo_restricted",
+      "coverage": "Selected youth, women's and futsal matches and selected content; do not assume flagship competitions are live here.",
+      "embed": "only_if_official_player_allows",
+      "status": "verified_platform"
+    },
+    {
+      "id": "uefa-where-to-watch-ucl-2026-27",
+      "name": "UEFA Champions League — Where to Watch 2026/27",
+      "kind": "official_broadcaster_locator",
+      "url": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partne/",
+      "territory": "select_country_and_competition",
+      "coverage": "Official 2026/27 Champions League broadcaster directory. Confirm match, territory and current schedule.",
+      "embed": "no_stream_locator_only",
+      "status": "official_current_locator"
+    },
+    {
+      "id": "uefa-european-qualifiers-2026",
+      "name": "UEFA European Qualifiers 2026 — Where to Watch",
+      "kind": "official_broadcaster_locator",
+      "url": "https://www.uefa.com/european-qualifiers/news/0297-1d50aec36707-ef3eda9c5141-1000--where-to-watch-the-european-qualifiers-for-the-2026-fifa/",
+      "territory": "select_country_and_competition",
+      "coverage": "Official territory list identifies beIN connect for Oman for the listed European Qualifiers fixtures; not a universal rights statement for other competitions.",
+      "embed": "no_stream_locator_only",
+      "status": "official_competition_locator"
+    },
+    {
+      "id": "bein-connect",
+      "name": "beIN connect",
+      "kind": "official_broadcaster_paid_or_subscription",
+      "url": "https://www.bein.com/",
+      "territory": "Oman_and_other_rights_territories_only_when_confirmed",
+      "coverage": "Use only for competitions and fixtures for which beIN rights are confirmed in the viewer's territory. Mark paid or subscription where applicable.",
+      "embed": "only_if_official_player_allows",
+      "status": "territory_competition_specific"
+    },
+    {
+      "id": "football4free",
+      "name": "Football4Free",
+      "kind": "rights_discovery_directory",
+      "url": "https://www.football4free.com/en/",
+      "territory": "varies_by_country",
+      "coverage": "Discovery directory for free legal streams and broadcasters. Treat as a discovery lead; independently confirm exact fixture and territory with the broadcaster before publishing.",
+      "embed": "no_stream_directory_only",
+      "status": "discovery_only"
+    },
+    {
+      "id": "oman-sports-tv",
+      "name": "Oman Sports TV",
+      "kind": "official_local_broadcaster_candidate",
+      "url": "https://www.youtube.com/@OmanSportsTV",
+      "territory": "Oman",
+      "coverage": "Local official channel candidate for Oman football coverage. Add a fixture only after confirming the channel is the rights holder and that the exact live event is scheduled.",
+      "embed": "only_if_official_player_allows",
+      "status": "candidate_requires_fixture_verification"
+    }
+  ],
+  "fallback_policy": "If no verified free stream exists for the exact match and territory, show the official broadcaster information if confirmed and clearly label any paid or subscription option. If no rights-holder is confirmed, show 'لا يوجد بث رسمي مؤكد لهذه المباراة في بلدك حالياً'. Never insert unofficial stream URLs."
+}
