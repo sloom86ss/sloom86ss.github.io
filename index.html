@@ -3289,11 +3289,30 @@ footer{border-color:#3b2a4c!important}
   script.src='https://widgets.scoreaxis.com/api/football/league-table/62322c053617da0b83221cc6?widgetId=1et7mx51dfw3&lang=ar&highlightTeamId=62321b15adaf4b2bd73de814&highlightTeamColor=%23ff0000&teamLogo=1&tableLines=1&homeAway=1&header=1&position=1&goals=1&gamesCount=1&diff=1&winCount=1&drawCount=1&loseCount=1&lastGames=1&points=1&teamsLimit=all&links=1&noFollowLinks=0&font=heebo&fontSize=21&rowDensity=100&widgetWidth=auto&widgetHeight=auto&bodyColor=%23ffffff&textColor=%23141416&linkColor=%23141416&borderColor=%23ff0000&tabColor=%23000000';
   script.onerror=()=>{host.querySelector('.scoreaxis-frame').insertAdjacentHTML('beforeend','<p class="empty">تعذر تحميل جدول ScoreAxis حالياً. حاول تحديث الصفحة لاحقاً.</p>');};
   widget.appendChild(script);
-  const fallback=document.createElement('section');
-  fallback.className='scoreaxis-frame sloom-saudi-fallback';
-  fallback.style.marginTop='14px';
-  fallback.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong style="color:#f0d7ff;font-size:16px">🇸🇦 الدوري السعودي للمحترفين</strong><a href="https://goltiki.com/en/competitions/saudi-pro-league" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#d4af37;color:#171020;padding:9px 14px;border-radius:10px;font-weight:700;text-decoration:none">عرض جدول الترتيب</a></div><p style="color:#c9b8d6;font-size:12px;margin:9px 0 0">مصدر خارجي بديل لجدول الدوري السعودي. قد يتأخر تحديث المصدر؛ افتح الجدول للتحقق من آخر تحديث.</p>';
-  host.appendChild(fallback);
+  const arabLeagues=[
+   {flag:'🇸🇦',name:'دوري روشن السعودي',url:'https://www.footlivescores.com/ar/saudi-pro-league/',source:'FootLiveScores'},
+   {flag:'🇶🇦',name:'دوري نجوم قطر',url:'https://www.footlivescores.com/ar/qatar-stars-league/',source:'FootLiveScores'},
+   {flag:'🇴🇲',name:'الدوري العُماني',url:'https://www.365scores.com/ar/football/league/professional-league-5480/standings',source:'365Scores'},
+   {flag:'🇮🇶',name:'دوري نجوم العراق',url:'https://iraqstarsleague.com/en/standings',source:'Iraq Stars League'},
+   {flag:'🇰🇼',name:'الدوري الكويتي الممتاز',url:'https://www.btolat.com/league/standings/1284/premier-league',source:'بطولات'},
+   {flag:'🇦🇪',name:'دوري المحترفين الإماراتي',url:'https://www.footlivescores.com/ar/uae-pro-league/',source:'FootLiveScores'},
+   {flag:'🇲🇦',name:'البطولة الاحترافية المغربية',url:'https://www.footlivescores.com/ar/botola-pro-maroc/',source:'FootLiveScores'}
+  ];
+  const leaguePanel=document.createElement('section');
+  leaguePanel.className='scoreaxis-frame sloom-arab-leagues';
+  leaguePanel.style.marginTop='14px';
+  leaguePanel.innerHTML='<div class="sloom-arab-leagues-head"><strong>🌍 الدوريات العربية</strong><span>جداول الترتيب الخارجية</span></div><div class="sloom-arab-leagues-grid"></div><p class="sloom-arab-leagues-note">تُفتح الجداول من مزوّديها مباشرةً. يختلف توقيت التحديث حسب كل مصدر.</p>';
+  const leagueGrid=leaguePanel.querySelector('.sloom-arab-leagues-grid');
+  arabLeagues.forEach(league=>{
+   const link=document.createElement('a');
+   link.className='sloom-arab-league-link';
+   link.href=league.url;
+   link.target='_blank';
+   link.rel='noopener noreferrer';
+   link.innerHTML='<span class="sloom-arab-league-flag">'+league.flag+'</span><span class="sloom-arab-league-name">'+league.name+'</span><span class="sloom-arab-league-source">'+league.source+'</span><span class="sloom-arab-league-arrow">عرض الجدول ↗</span>';
+   leagueGrid.appendChild(link);
+  });
+  host.appendChild(leaguePanel);
  };
  window.renderStandings=mount;
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
