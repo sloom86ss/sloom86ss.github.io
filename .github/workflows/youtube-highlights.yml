@@ -25,5 +25,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/youtube-highlights.json
-          git diff --cached --quiet || git commit -m "Refresh official YouTube football highlights"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh official YouTube football highlights"
+          fi
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            echo "Push attempt $attempt failed; retrying after refreshing main"
+            sleep $((attempt * 3))
+          done
+          exit 1
