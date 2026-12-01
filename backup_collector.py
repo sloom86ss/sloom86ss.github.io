@@ -148,7 +148,7 @@ def main():
     except Exception as exc:
         print("OpenLigaDB discovery unavailable:", str(exc)[:180])
         data["backup_source_status"] = {"provider": "OpenLigaDB", "checked_at": iso(now()), "status": "unavailable", "error": str(exc)[:180]}
-        DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return
 
     if not isinstance(available, list):

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "description": "سجل روابط المشاهدة الخارجية الخاصة بكل مباراة. لا تضف إلا روابط الناقلين أو المنصات التي تم التحقق من حقوق إتاحتها للمستخدمين في البلد المعني.",
+  "externalLinksGuide": {
+    "matchId": "معرّف المباراة كما يصل من مصدر النتائج",
+    "externalLinks": [
+      {
+        "slot": "primary",
+        "providerName": "اسم الناقل أو الموقع الأصلي",
+        "url": "https://example.com/match",
+        "description": "وصف مختصر وتوضيح التوفر الجغرافي",
+        "authorized": true
+      },
+      {
+        "slot": "backup1",
+        "providerName": "اسم الناقل أو الموقع البديل الأول",
+        "url": "https://example.com/backup-one",
+        "description": "رابط احتياطي معتمد",
+        "authorized": true
+      },
+      {
+        "slot": "backup2",
+        "providerName": "اسم الناقل أو الموقع البديل الثاني",
+        "url": "https://example.com/backup-two",
+        "description": "رابط احتياطي معتمد",
+        "authorized": true
+      }
+    ]
+  },
+  "matches": []
+}
