@@ -853,6 +853,7 @@ async function refreshLiveScores(){
   if(JSON.stringify(league.matches)!==beforeMatches)liveDataChanged=true;
   league.updated_at=new Date().toISOString();
   league.live_checked_at=league.updated_at;
+  if(league.stale||league.live_refresh_error)freshnessChanged=true;
   league.live_refresh_error='';
   league.stale=false;
   return {league:key,merged};
