@@ -133,7 +133,7 @@
       const allowedYouTube=['youtube-nocookie.com','www.youtube-nocookie.com','youtube.com','www.youtube.com','youtu.be','www.youtu.be'];
       if(allowedScoreBat.includes(u.hostname))return u.href;
       if(allowedYouTube.includes(u.hostname)){
-        if(u.hostname.includes('youtu.be'))return 'https://www.youtube-nocookie.com/embed/'+u.pathname.replace(/^\\//,'');
+        if(u.hostname.includes('youtu.be'))return 'https://www.youtube-nocookie.com/embed/'+u.pathname.replace(/^\//,'');
         if(u.pathname.startsWith('/embed/'))return 'https://www.youtube-nocookie.com'+u.pathname;
       }
       return null;
