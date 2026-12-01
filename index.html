@@ -3090,10 +3090,10 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
 </style>
 
 
-<link rel="stylesheet" href="./assets/scorebat-archive.css?v=1">
+<link rel="stylesheet" href="./assets/scorebat-archive.css?v=2">
 <link rel="stylesheet" href="./assets/sloom-live-player.css?v=8">
 <script src="./assets/sloom-live-player.js?v=18" defer></script>
-<script src="./assets/scorebat-archive.js?v=3" defer></script>
+<script src="./assets/scorebat-archive.js?v=4" defer></script>
 
 <script id="sloom-official-broadcaster-directory">
 (()=> {
@@ -3174,6 +3174,33 @@ footer{border-color:#3b2a4c!important}
 .sloom-header-top>nav.sloom-bottom-nav.sloom-header-nav a{background:#1a1025!important;border-color:#604276!important}
 .sloom-header-top>nav.sloom-bottom-nav.sloom-header-nav a.active{background:linear-gradient(120deg,#692ba0,#a653d4)!important;border-color:#d0a0f2!important}
 @media(max-width:520px){.team{font-size:12px!important}.standing-team span{font-size:12px!important}}
+</style>
+
+
+<style id="sloom365-summary-archive-visibility-fix">
+/* Restore the complete archive UI: controls above a responsive video frame. */
+#sloom-video-screen{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ height:auto!important;min-height:0!important;overflow:visible!important;
+ padding:12px!important;border:1px solid #60458a!important;border-radius:16px!important;
+ background:linear-gradient(145deg,#171020,#08070d)!important;
+}
+#sloom-video-screen>.section-head{display:flex!important;visibility:visible!important;margin:0 0 12px!important}
+#sloom-video-screen .sloom-summary-screen{
+ display:block!important;visibility:visible!important;width:100%!important;
+ height:auto!important;min-height:0!important;aspect-ratio:auto!important;
+ overflow:visible!important;padding:0!important;margin:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+}
+#sloom-video-screen .sloom-archive-ui{display:grid!important;grid-template-columns:1fr;gap:10px;width:100%;color:#fbf7ff;font-family:Cairo,Arial,sans-serif}
+#sloom-video-screen .sloom-archive-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+#sloom-video-screen .sloom-archive-controls label{display:grid;gap:5px;min-width:0;color:#e8c77d;font-size:12px;font-weight:800}
+#sloom-video-screen .sloom-archive-controls select{width:100%;min-width:0;min-height:42px;padding:8px 10px;border:1px solid #68458a;border-radius:10px;background:#171020;color:#fff;font:700 12px Cairo,Arial,sans-serif}
+#sloom-video-screen .sloom-archive-player{display:block!important;position:relative!important;width:100%!important;min-height:170px;aspect-ratio:16/9!important;overflow:hidden!important;border:1px solid #49305f;border-radius:12px;background:#050308;color:#d8c4e9;text-align:center}
+#sloom-video-screen .sloom-archive-player>span{display:grid;place-items:center;min-height:170px;padding:16px;font-size:13px}
+#sloom-video-screen .sloom-archive-player iframe{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:auto!important;border:0!important}
+#sloom-video-screen .sloom-archive-count{color:#c8b4dc;font-size:11px;line-height:1.8;text-align:center}
+@media(max-width:520px){#sloom-video-screen{padding:9px!important}#sloom-video-screen .sloom-archive-controls{grid-template-columns:1fr}#sloom-video-screen .sloom-archive-controls label{font-size:11px}}
 </style>
 
 </body>
