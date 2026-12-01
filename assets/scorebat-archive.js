@@ -8,6 +8,13 @@
   const videoSelect=root.querySelector('#sloomArchiveVideo');
   const player=root.querySelector('#sloomArchivePlayer');
   const count=root.querySelector('#sloomArchiveCount');
+  const sourceLink=document.createElement('a');
+  sourceLink.className='sloom-archive-source';
+  sourceLink.target='_blank';
+  sourceLink.rel='noopener noreferrer';
+  sourceLink.textContent='فتح صفحة الملخص الأصلية في ScoreBat';
+  sourceLink.hidden=true;
+  player.insertAdjacentElement('afterend',sourceLink);
   let matches=[];
   let playSequence=0;
   let activeFailureHandler=null;
@@ -25,7 +32,7 @@
       src=doc.querySelector('iframe')?.getAttribute('src')||'';
       if(!src && /^https:\/\//i.test(embed))src=embed;
     }
-    const path=src.match(/^https:\/\/www?\.scorebat\.com(\/embed\/v\/[^?#]+)/i);
+    const path=src.match(/^https:\/\/(?:www\.)?scorebat\.com(\/embed\/v\/[^?#]+)/i);
     return path?path[1]:String(video?.title||'');
   }
 
@@ -91,6 +98,9 @@
     const url=getVideoUrl(video);
     if(activeFailureHandler){window.removeEventListener('message',activeFailureHandler);activeFailureHandler=null;}
     player.replaceChildren();
+    const source=String(match.source_url||'').trim();
+    try{const sourceUrl=new URL(source);sourceLink.href=sourceUrl.protocol==='https:'&&['scorebat.com','www.scorebat.com'].includes(sourceUrl.hostname)?sourceUrl.href:'';}catch{sourceLink.removeAttribute('href');}
+    sourceLink.hidden=!sourceLink.href;
     if(!url){player.textContent='رابط الفيديو غير متاح من المصدر حالياً';return;}
     const iframe=document.createElement('iframe');
     iframe.id='sloomArchiveIframe';
@@ -105,7 +115,7 @@
       activeFailureHandler=null;
       if(iframe.isConnected){
         iframe.remove();
-        player.textContent='هذا الملخص غير متاح للتشغيل حالياً من المصدر.';
+        player.textContent='تعذّر تشغيل الفيديو المضمّن. يمكنك فتح صفحة الملخص الأصلية من الرابط أسفل المشغّل.';
       }
     };
     window.addEventListener('message',activeFailureHandler);
@@ -137,7 +147,8 @@
   fetch('./data/scorebat-highlights.json?ts='+Date.now(),{cache:'no-store'})
     .then(response=>{if(!response.ok)throw new Error('archive unavailable');return response.json();})
     .then(data=>{
-      matches=deduplicateMatches(data.response);
+      const feed=Array.isArray(data)?data:(Array.isArray(data.response)?data.response:[]);
+      matches=deduplicateMatches(feed);
       matches.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
       matchSelect.replaceChildren();
       matches.forEach((match,index)=>{
@@ -154,10 +165,14 @@
         :'غير محدد';
       count.textContent='أرشيف ScoreBat: '+matches.length+' مباراة متاحة — آخر تحديث: '+updatedText;
       if(matches.length){matchSelect.value='0';fillVideos();}
-      else player.textContent='سيظهر الأرشيف هنا بعد أول مزامنة للمباريات';
+      else {player.textContent='لا توجد ملخصات في آخر مزامنة للمصدر.';sourceLink.hidden=true;}
     })
     .catch(()=>{
       matchSelect.innerHTML='<option>الأرشيف غير متاح حالياً</option>';
+      videoSelect.innerHTML='<option>لا توجد قائمة ملخصات</option>';
+      videoSelect.disabled=true;
+      count.textContent='تعذّر الاتصال بملف أرشيف الملخصات.';
+      sourceLink.hidden=true;
       player.textContent='تعذر تحميل الأرشيف. حاول لاحقاً.';
     });
 
