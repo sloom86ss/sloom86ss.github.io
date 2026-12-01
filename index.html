@@ -3289,6 +3289,11 @@ footer{border-color:#3b2a4c!important}
   script.src='https://widgets.scoreaxis.com/api/football/league-table/62322c053617da0b83221cc6?widgetId=1et7mx51dfw3&lang=ar&highlightTeamId=62321b15adaf4b2bd73de814&highlightTeamColor=%23ff0000&teamLogo=1&tableLines=1&homeAway=1&header=1&position=1&goals=1&gamesCount=1&diff=1&winCount=1&drawCount=1&loseCount=1&lastGames=1&points=1&teamsLimit=all&links=1&noFollowLinks=0&font=heebo&fontSize=21&rowDensity=100&widgetWidth=auto&widgetHeight=auto&bodyColor=%23ffffff&textColor=%23141416&linkColor=%23141416&borderColor=%23ff0000&tabColor=%23000000';
   script.onerror=()=>{host.querySelector('.scoreaxis-frame').insertAdjacentHTML('beforeend','<p class="empty">تعذر تحميل جدول ScoreAxis حالياً. حاول تحديث الصفحة لاحقاً.</p>');};
   widget.appendChild(script);
+  const fallback=document.createElement('section');
+  fallback.className='scoreaxis-frame sloom-saudi-fallback';
+  fallback.style.marginTop='14px';
+  fallback.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong style="color:#f0d7ff;font-size:16px">🇸🇦 الدوري السعودي للمحترفين</strong><a href="https://goltiki.com/en/competitions/saudi-pro-league" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#d4af37;color:#171020;padding:9px 14px;border-radius:10px;font-weight:700;text-decoration:none">عرض جدول الترتيب</a></div><p style="color:#c9b8d6;font-size:12px;margin:9px 0 0">مصدر خارجي بديل لجدول الدوري السعودي. قد يتأخر تحديث المصدر؛ افتح الجدول للتحقق من آخر تحديث.</p>';
+  host.appendChild(fallback);
  };
  window.renderStandings=mount;
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
