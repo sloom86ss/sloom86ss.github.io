@@ -108,7 +108,8 @@
  <div class="sloom-brand-stack"><div class="brand"><img class="sloom-logo-animated" src="assets/sloom360-logo.svg" alt="سلوم كورة 365 | SLOOM KORA 365" style="width:40px;height:40px;max-width:12vw;object-fit:contain;flex:none"><div><h1>سلوم كورة 365</h1><small>SLOOM FOOTBALL365</small></div></div>
  </div>
  
- <nav class="sloom-header-nav" aria-label="القائمة الرئيسية">
+ <button class="sloom-menu-toggle" id="sloomMenuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sloomMainMenu"><span></span><span></span><span></span></button>
+ <nav class="sloom-header-nav" id="sloomMainMenu" aria-label="القائمة الرئيسية">
   <a href="#home">الرئيسية</a>
   <a href="#matches">مباريات اليوم</a>
   <a href="#news">الأخبار</a>
@@ -1463,5 +1464,24 @@ button:active,.filter:active,.arabic-league-nav button:active{transform:scale(.9
 .sloom-data-stale{display:inline-flex;align-items:center;gap:5px;margin-inline-start:8px;padding:4px 8px;border:1px solid rgba(255,174,74,.42);border-radius:999px;color:#ffc078;background:rgba(180,95,20,.12);font-size:11px;font-weight:800;white-space:nowrap}
 @media(max-width:600px){.sloom-data-stale{font-size:10px;padding:3px 6px}}
 </style>
+
+<style id="sloom-hamburger-navigation-v1">
+.sloom-header-top{position:relative!important}
+.sloom-menu-toggle{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:5px!important;width:44px!important;height:42px!important;flex:0 0 44px!important;padding:8px!important;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--surface2)!important;order:2!important}
+.sloom-menu-toggle span{display:block!important;width:22px!important;height:2px!important;border-radius:2px!important;background:var(--lime)!important;transition:transform .2s ease,opacity .2s ease}
+.sloom-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.sloom-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.sloom-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.sloom-header-nav#sloomMainMenu{display:none!important;position:absolute!important;z-index:10050!important;top:calc(100% + 8px)!important;right:0!important;left:auto!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;width:min(88vw,330px)!important;max-width:330px!important;padding:12px!important;border:1px solid var(--line)!important;border-radius:14px!important;background:#101510!important;box-shadow:0 16px 42px #000b!important}
+.sloom-header-nav#sloomMainMenu.is-open{display:flex!important}
+.sloom-header-nav#sloomMainMenu a{display:flex!important;justify-content:flex-start!important;flex:none!important;width:100%!important;min-height:44px!important;padding:10px 13px!important;border:1px solid var(--line)!important;border-radius:9px!important;background:#171e18!important;color:var(--text)!important;font-size:13px!important}
+.sloom-header-nav#sloomMainMenu a:hover,.sloom-header-nav#sloomMainMenu a:focus{background:var(--lime)!important;color:#10150b!important}
+.sloom-category-strip{display:none!important}
+@media(max-width:600px){.sloom-header-top{flex-wrap:nowrap!important}.sloom-header-top .brand{width:auto!important;flex:1 1 auto!important}.sloom-header-nav#sloomMainMenu{top:calc(100% + 6px)!important}}
+</style>
+<script id="sloom-hamburger-navigation-v1-js">
+(()=>{const init=()=>{const btn=document.getElementById('sloomMenuToggle'),menu=document.getElementById('sloomMainMenu');if(!btn||!menu||btn.dataset.bound)return;btn.dataset.bound='1';const close=()=>{menu.classList.remove('is-open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','فتح القائمة')};btn.addEventListener('click',()=>{const open=!menu.classList.contains('is-open');menu.classList.toggle('is-open',open);btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة')});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!btn.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();
+</script>
+
 </body>
 </html>
