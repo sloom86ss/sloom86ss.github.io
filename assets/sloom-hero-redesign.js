@@ -2,6 +2,7 @@
 (()=>{
  'use strict';
  const $=id=>document.getElementById(id);
+ let selectedMatch=null;
  const syncWeather=()=>{
   const icon=$('sloomWeatherIcon'),temp=$('sloomWeatherTemp');
   if(icon&&$('sloomHeaderWeatherIcon'))$('sloomHeaderWeatherIcon').textContent=icon.textContent||'🌤️';
@@ -17,7 +18,8 @@
   const root=$('leagues'),previewHost=document.querySelector('.sloom-hero-content'),bar=$('sloomFeaturedMatch'),hint=$('sloomHeroHint');
   if(!root||!previewHost||!bar)return;
   const matches=[...root.querySelectorAll('.league .match')];
-  const chosen=matches.find(node=>node.querySelector('.live'))||matches[0];
+  if(selectedMatch&&!root.contains(selectedMatch))selectedMatch=null;
+  const chosen=selectedMatch||matches.find(node=>node.querySelector('.live'))||matches[0];
   let old=previewHost.querySelector('.sloom-hero-match-preview');
   if(!chosen){
    if(old)old.remove();
@@ -45,6 +47,16 @@
   aiClose?.addEventListener('click',()=>{if(aiModal)aiModal.hidden=true;});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&aiModal)aiModal.hidden=true;});
   const leagues=$('leagues');
+  if(leagues){
+   leagues.addEventListener('click',event=>{
+    const match=event.target.closest('.match');
+    if(!match||!leagues.contains(match))return;
+    selectedMatch=match;
+    updateHero();
+    const hint=$('sloomHeroHint');
+    if(hint)hint.textContent='تم اختيار هذه المباراة — تفاصيلها معروضة هنا، ويمكنك فتح البطاقة للمزيد';
+   });
+  }
   if(leagues&&'MutationObserver'in window){
    const observer=new MutationObserver(updateHero);
    observer.observe(leagues,{childList:true,subtree:true,characterData:true});
