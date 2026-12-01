@@ -1885,11 +1885,12 @@ a{accent-color:#b77aff}
 (()=> {
  const arrange=()=>{
   const archive=document.getElementById('sloom-video-screen');
+  const ticker=document.getElementById('newsTicker');
   const header=document.querySelector('.sloom-header-top');
-  const video=document.querySelector('.sloom-video-feature');
-  if(video&&header&&header.nextElementSibling!==video)header.insertAdjacentElement('afterend',video);
   if(archive){
-   if(header)header.insertAdjacentElement('afterend',archive);
+   /* The display/archive belongs immediately after the breaking-news ticker. */
+   if(ticker) ticker.insertAdjacentElement('afterend',archive);
+   else if(header) header.insertAdjacentElement('afterend',archive);
    archive.style.setProperty('display','block','important');
    archive.style.setProperty('visibility','visible','important');
    archive.style.setProperty('opacity','1','important');
