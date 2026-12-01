@@ -1400,6 +1400,41 @@ button:active,.filter:active,.arabic-league-nav button:active{transform:scale(.9
 @media(min-width:760px){.sloom-header-nav{flex:1 1 auto!important;width:auto!important;order:2!important;justify-content:center!important}.sloom-header-top{flex-wrap:nowrap!important}#sloom-header-actions{order:3!important}.upcoming-board-list{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:520px){.wrap,main.wrap{width:calc(100% - 18px)!important;padding-top:8px!important}.sloom-header-top .brand{width:100%!important;justify-content:center!important}.sloom-header-nav{gap:5px!important}.sloom-header-nav a{min-height:36px!important;padding:7px 9px!important;font-size:10px!important}.stats{gap:6px!important}.stat b{font-size:17px!important}.upcoming-board,.standings-section,.watch-guide,#sloom-video-screen{padding:10px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* SLOOM365 precision match display refinement */
+#matches{scroll-margin-top:18px}
+.section-head#matches{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:22px 0 10px!important;padding:14px 16px!important;border:1px solid #2b3a2c!important;border-right:4px solid #c8ff24!important;border-radius:12px!important;background:linear-gradient(110deg,#131b13,#0b100c)!important}
+.section-head#matches h3{margin:0!important;color:#f5f8f2!important;font-size:clamp(17px,4vw,22px)!important;font-weight:900!important}
+#dayFilters{display:flex!important;gap:8px!important;flex-wrap:nowrap!important;overflow-x:auto!important;padding:4px 1px 10px!important;scrollbar-width:none}
+#dayFilters .filter{flex:1 0 82px!important;min-height:42px!important;border:1px solid #344333!important;border-radius:10px!important;background:#121a13!important;color:#dce8d8!important;font-weight:800!important}
+#dayFilters .filter.active{background:#c8ff24!important;border-color:#c8ff24!important;color:#11170b!important;box-shadow:0 4px 14px #c8ff2428!important}
+#leagues{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;align-items:start!important}
+#leagues>.league{min-width:0!important;overflow:hidden!important;padding:0!important;border:1px solid #29372b!important;border-radius:15px!important;background:linear-gradient(155deg,#121a13,#0b100c)!important;box-shadow:0 8px 24px #0005!important}
+#leagues .league-title{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:12px 14px!important;background:#192319!important;border-bottom:1px solid #2a382b!important}
+#leagues .league-title b{color:#d7ff67!important;font-size:14px!important;font-weight:900!important}
+#leagues .league-title span{color:#a9b7a7!important;font-size:11px!important;white-space:nowrap!important}
+#leagues .match{position:relative!important;display:block!important;margin:10px!important;padding:13px 12px!important;border:1px solid #2b382c!important;border-radius:12px!important;background:#101710!important;color:#f4f7f1!important;transition:border-color .18s ease,transform .18s ease,background .18s ease!important;outline:none!important}
+#leagues .match:hover,#leagues .match:focus-visible{border-color:#a8df12!important;background:#151f15!important;transform:translateY(-1px)!important}
+#leagues .match:has(.live){border-color:#5d7926!important;background:linear-gradient(135deg,#172116,#101710)!important;box-shadow:inset 3px 0 #c8ff24!important}
+#leagues .teams{direction:rtl!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:8px!important;min-height:76px!important}
+#leagues .team{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-width:0!important;text-align:center!important;color:#edf3e9!important;font-size:12px!important;font-weight:800!important;line-height:1.35!important}
+#leagues .team img{display:block!important;width:36px!important;height:36px!important;max-width:36px!important;object-fit:contain!important;border-radius:50%!important;background:#f7f8f4!important;padding:3px!important}
+#leagues .team span{display:-webkit-box!important;max-width:100%!important;overflow:hidden!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow-wrap:anywhere!important}
+#leagues .score{direction:ltr!important;min-width:76px!important;padding:7px 10px!important;border:1px solid #344333!important;border-radius:10px!important;background:#080d09!important;color:#f7fbf3!important;font-size:clamp(19px,3vw,25px)!important;font-weight:950!important;font-variant-numeric:tabular-nums!important;text-align:center!important;white-space:nowrap!important}
+#leagues .match-meta{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;margin-top:9px!important;color:#aeb9ad!important;font-size:11px!important;font-weight:700!important;text-align:center!important}
+#leagues .match-meta.match-time{padding-top:8px!important;border-top:1px solid #263127!important;color:#b8c3b6!important;font-size:10px!important;line-height:1.6!important}
+#leagues .live,#leagues .match-status{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:25px!important;padding:4px 10px!important;border:1px solid #3b493b!important;border-radius:999px!important;background:#202a20!important;color:#dce8d8!important;font-size:11px!important;font-weight:900!important}
+#leagues .live{border-color:#7d9d26!important;background:#263516!important;color:#d9ff72!important}
+#leagues .match-status.is-halftime{border-color:#806b2a!important;background:#302817!important;color:#ffe39a!important}
+#leagues .standings{margin:10px!important;padding:10px!important;border:1px solid #2a382b!important;border-radius:11px!important;background:#0c120d!important;color:#dce6d8!important;font-size:11px!important}
+#leagues .standings>b{display:block!important;margin-bottom:7px!important;color:#c8ff24!important}
+#leagues .standings>div{display:grid!important;grid-template-columns:24px minmax(0,1fr) auto!important;gap:8px!important;padding:6px 2px!important;border-top:1px solid #202a21!important}
+#leagues .standings>div span:last-child{color:#d7ff67!important;font-weight:800!important}
+#leagues .empty{grid-column:1/-1!important;padding:22px!important;border:1px dashed #354334!important;border-radius:12px!important;background:#101710!important;color:#b9c5b6!important;text-align:center!important}
+@media(max-width:760px){#leagues{grid-template-columns:1fr!important;gap:11px!important}#leagues .match{margin:8px!important;padding:12px 10px!important}#leagues .teams{min-height:72px!important}#leagues .team{font-size:12px!important}#leagues .team img{width:34px!important;height:34px!important}#leagues .score{min-width:72px!important;font-size:22px!important}}
+@media(min-width:761px) and (max-width:980px){#leagues{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(prefers-reduced-motion:reduce){#leagues .match{transition:none!important}}
+
 </style>
 </body>
 </html>
