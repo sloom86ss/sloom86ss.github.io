@@ -1,7 +1,13 @@
 name: Refresh SLOOM360 football data (manual fallback)
 
 on:
+  schedule:
+    - cron: "*/5 * * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - "scripts/refresh_data.py"
+      - ".github/workflows/refresh-football-data.yml"
 
 permissions:
   contents: write

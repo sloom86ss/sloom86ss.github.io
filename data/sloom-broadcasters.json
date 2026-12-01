@@ -1,0 +1,4673 @@
+{
+  "version": 1,
+  "description": "دليل إرشادي لحقوق البث الرسمية حسب البلد والبطولة ضمن فترة التغطية المستهدفة 2026–2031. فترة التغطية لا تعني أن كل عقد حقوق يمتد حتى 2031؛ تُعرض تواريخ العقود المؤكدة فقط من المصادر الرسمية، ولا تُفترض حقوق مستقبلية. لا يحتوي الدليل روابط بث أو تضمين. حالة المجانية غير مؤكدة إلا إذا نص المصدر الرسمي عليها صراحة.",
+  "lastVerified": "2026-11-29",
+  "entries": [
+    {
+      "id": "pl-de",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "صفقة حقوق مباشرة لمواسم 2025/26–2027/28. لم يثبت أن المشاهدة مجانية؛ تحقق من الباقات والتوفر لدى الناقل.",
+      "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "scheduleLabel": "جدول Sky الرسمي لمواعيد مباريات الدوري الإنجليزي والقناة الناقلة",
+      "watchLinks": [
+        {
+          "label": "Sky Deutschland — منصة المشاهدة",
+          "url": "https://www.sky.de/"
+        },
+        {
+          "label": "Premier League — قائمة الحقوق الرسمية 2025–28",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
+        }
+      ],
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-mena",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA",
+      "broadcasters": [
+        "beIN SPORTS",
+        "TOD"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "beIN صاحب الحقوق الحصرية لجميع مباريات الدوري في 24 دولة بمنطقة MENA حتى نهاية موسم 2027/28. TOD يوفر المشاهدة الرقمية للمشتركين؛ المجانية غير مؤكدة.",
+      "officialRightsUrl": "https://www.beinmediagroup.com/article/bein-media-group-extends-exclusive-broadcast-rights-of-the-premier-league-across-mena-until-2028/",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS — الموقع الرسمي",
+          "url": "https://www.bein.com/"
+        },
+        {
+          "label": "TOD — المشاهدة الرقمية",
+          "url": "https://www.tod.tv/"
+        }
+      ],
+      "season": "2025/26–2027/28",
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "ucl-de",
+      "competition": "دوري أبطال أوروبا",
+      "competitionKey": "uefa.champions",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "DAZN",
+        "Amazon Prime Video"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "الناقلان الرسميان للمباريات في ألمانيا لموسم 2026/27. لا يعني ذلك أن كل المباريات متاحة ضمن اشتراك واحد أو مجاناً.",
+      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-final-tv-broadcast/",
+      "scheduleLinks": [
+        {
+          "label": "جدول DAZN للأحداث القادمة (حتى 14 يوماً)",
+          "url": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan"
+        },
+        {
+          "label": "جدول مباريات Prime Video المختارة في دوري الأبطال",
+          "url": "https://www.aboutamazon.com/news/entertainment/champions-league-prime-video-how-to-watch-schedule"
+        }
+      ],
+      "watchLinks": [
+        {
+          "label": "DAZN Deutschland",
+          "url": "https://www.dazn.com/de-DE/home"
+        },
+        {
+          "label": "Prime Video Deutschland",
+          "url": "https://www.amazon.de/gp/video/storefront/"
+        }
+      ],
+      "priority": 6,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "ucl-de-zdf",
+      "competition": "دوري أبطال أوروبا",
+      "competitionKey": "uefa.champions",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "ZDF"
+      ],
+      "rights": "ملخصات فقط",
+      "freeStatus": "free-highlights",
+      "accessNote": "حقوق الملخصات فقط؛ لا تعرض ZDF كخيار لمشاهدة المباراة كاملة مباشرة.",
+      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-final-tv-broadcast/",
+      "scheduleUrl": "https://www.zdf.de/sport",
+      "scheduleLabel": "برنامج ZDF الرياضي — تحقق من مواعيد الملخصات فقط",
+      "priority": 6,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "ucl-mena",
+      "competition": "دوري أبطال أوروبا",
+      "competitionKey": "uefa.champions",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA",
+      "broadcasters": [
+        "beIN SPORTS"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "الناقل الرسمي للبطولة في منطقة الشرق الأوسط وشمال أفريقيا؛ تحقق من توفر المباراة والاشتراك في بلدك.",
+      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-final-tv-broadcast/",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS — المنصة الرسمية",
+          "url": "https://www.bein.com/"
+        }
+      ],
+      "priority": 6,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "bundesliga-de",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "Sky Deutschland",
+        "DAZN",
+        "SAT.1"
+      ],
+      "rights": "مباريات مباشرة؛ SAT.1 لمباريات مختارة",
+      "freeStatus": "free-selected",
+      "accessNote": "Sky ينقل مباريات الجمعة والسبت الفردية، وDAZN مؤتمرات السبت ومباريات الأحد. SAT.1 لديه باقة مباريات مختارة مجانية فقط؛ تحقق من المباراة المحددة في الجدول الرسمي.",
+      "officialRightsUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "scheduleLabel": "جدول البوندسليغا الرسمي للقنوات الناقلة",
+      "watchLinks": [
+        {
+          "label": "Sky Deutschland",
+          "url": "https://www.sky.de/"
+        },
+        {
+          "label": "DAZN Deutschland",
+          "url": "https://www.dazn.com/de-DE/home"
+        },
+        {
+          "label": "SAT.1 / Joyn — البث المجاني المختار",
+          "url": "https://www.joyn.de/"
+        }
+      ],
+      "priority": 4,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "seriea-de",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "DAZN صاحب الحقوق الحصرية في ألمانيا والنمسا وسويسرا حتى نهاية موسم 2028/29. المشاهدة ضمن باقات DAZN المدفوعة؛ المباريات التحضيرية المجانية لا تعني أن مباريات الدوري مجانية.",
+      "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlangert-serie-a-rechte-dach-bis-2029/",
+      "season": "2026/27–2028/29",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)",
+      "watchLinks": [
+        {
+          "label": "DAZN Deutschland",
+          "url": "https://www.dazn.com/de-DE/home"
+        }
+      ],
+      "priority": 3,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "laliga-de",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "DAZN صاحب الحقوق الحصرية في ألمانيا والنمسا وبلجيكا، ومعها سويسرا ابتداءً من 2026/27، حتى 2031. تحقق من الباقة المطلوبة في بلدك.",
+      "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlangert-mit-laliga-fur-die-saisons-2026-bis-2031-in-deutschland-osterreich-und-belgien-sowie-nun-auch-wieder-in-der-schweiz/",
+      "season": "2026/27–2030/31",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)",
+      "watchLinks": [
+        {
+          "label": "DAZN Deutschland",
+          "url": "https://www.dazn.com/de-DE/home"
+        },
+        {
+          "label": "LALIGA — دليل الناقلين الرسمي 2026/27",
+          "url": "https://www.laliga.com/en-GB/where-to-watch-laliga-easports"
+        }
+      ],
+      "priority": 2,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "europa-de",
+      "competition": "الدوري الأوروبي UEFA",
+      "competitionKey": "uefa.europa",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "RTL",
+        "NITRO",
+        "RTL+",
+        "Sky"
+      ],
+      "rights": "مباريات مباشرة حسب توزيع كل مباراة",
+      "freeStatus": "unknown",
+      "accessNote": "الناقلون الرسميون في ألمانيا؛ القناة أو الخدمة تختلف من مباراة لأخرى. افحص جدول الناقل قبل المباراة ولا تفترض أن جميع المباريات متاحة مجاناً.",
+      "officialRightsUrl": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-uefa-europa-league-tv-broadcast-partners-li/",
+      "season": "2026/27",
+      "scheduleLinks": [
+        {
+          "label": "جدول Sky لمباريات الدوري الأوروبي المختارة",
+          "url": "https://www.sky.de/sport/fussball/uefa-europa-league-uefa-conference-league/sendeplan"
+        },
+        {
+          "label": "صفحة RTL+ الرسمية لمباريات الدوري الأوروبي ومواعيدها",
+          "url": "https://plus.rtl.de/uefa-europa-league-p_10491"
+        }
+      ],
+      "watchLinks": [
+        {
+          "label": "RTL+",
+          "url": "https://plus.rtl.de/"
+        },
+        {
+          "label": "Sky Deutschland",
+          "url": "https://www.sky.de/"
+        }
+      ],
+      "priority": 7,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "europa-it",
+      "competition": "الدوري الأوروبي UEFA",
+      "competitionKey": "uefa.europa",
+      "territory": "إيطاليا",
+      "territoryCode": "IT",
+      "broadcasters": [
+        "Sky"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "Sky هو الشريك الناقل المذكور لإيطاليا في قائمة UEFA لموسم 2026/27. تحقق من المباراة والباقات لدى الناقل.",
+      "officialRightsUrl": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-uefa-europa-league-tv-broadcast-partners-li/",
+      "season": "2026/27",
+      "priority": 7,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "europa-es",
+      "competition": "الدوري الأوروبي UEFA",
+      "competitionKey": "uefa.europa",
+      "territory": "إسبانيا",
+      "territoryCode": "ES",
+      "broadcasters": [
+        "Telefónica"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "Telefónica هي الشريك الناقل المذكور لإسبانيا في قائمة UEFA لموسم 2026/27. تحقق من توفر المباراة والباقات.",
+      "officialRightsUrl": "https://www.uefa.com/uefaeuropaleague/news/028d-1ae6d62165d6-69b17b354deb-1000--where-to-watch-the-uefa-europa-league-tv-broadcast-partners-li/",
+      "season": "2026/27",
+      "priority": 7,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "seriea-at",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "النمسا",
+      "territoryCode": "AT",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "DAZN صاحب الحقوق الحصرية في منطقة DACH حتى نهاية موسم 2028/29. تحقق من الباقة المطلوبة في بلدك.",
+      "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlaengert-serie-a-rechte-dach-bis-2029/",
+      "season": "2026/27–2028/29",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)",
+      "priority": 3,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "seriea-ch",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "سويسرا",
+      "territoryCode": "CH",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "DAZN صاحب الحقوق الحصرية في منطقة DACH حتى نهاية موسم 2028/29. تحقق من الباقة المطلوبة في بلدك.",
+      "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlaengert-serie-a-rechte-dach-bis-2029/",
+      "season": "2026/27–2028/29",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)",
+      "priority": 3,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "laliga-at",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "النمسا",
+      "territoryCode": "AT",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "DAZN صاحب الحقوق في النمسا حتى 2031. تحقق من الباقة المطلوبة.",
+      "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlangert-mit-laliga-fur-die-saisons-2026-bis-2031-in-deutschland-osterreich-und-belgien-sowie-nun-auch-wieder-in-der-schweiz/",
+      "season": "2026/27–2030/31",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)",
+      "watchLinks": [
+        {
+          "label": "LALIGA — دليل الناقلين الرسمي 2026/27",
+          "url": "https://www.laliga.com/en-GB/where-to-watch-laliga-easports"
+        }
+      ],
+      "priority": 2,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "laliga-ch",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "سويسرا",
+      "territoryCode": "CH",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "DAZN يعود صاحب الحقوق في سويسرا ابتداءً من موسم 2026/27 وحتى 2031. تحقق من الباقة المطلوبة.",
+      "officialRightsUrl": "https://dazngroup.com/press-room/dazn-verlangert-mit-laliga-fur-die-saisons-2026-bis-2031-in-deutschland-osterreich-und-belgien-sowie-nun-auch-wieder-in-der-schweiz/",
+      "season": "2026/27–2030/31",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)",
+      "watchLinks": [
+        {
+          "label": "LALIGA — دليل الناقلين الرسمي 2026/27",
+          "url": "https://www.laliga.com/en-GB/where-to-watch-laliga-easports"
+        }
+      ],
+      "priority": 2,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "ligue1-de",
+      "competition": "الدوري الفرنسي",
+      "competitionKey": "fra.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "مباريات الدوري مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "LFP Media تؤكد DAZN ضمن شركاء بث الدوري الفرنسي في ألمانيا والنمسا وسويسرا لموسم 2026/27. تحقق من الباقة وتوفر المباراة.",
+      "officialRightsUrl": "https://www.lfp.fr/article/la-ligue-1-mc-donald-s-accelere-son-developpement-international-avec-de-nouveaux-accords-de-diffusion-strategiques",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)",
+      "watchLinks": [
+        {
+          "label": "DAZN Deutschland",
+          "url": "https://www.dazn.com/de-DE/home"
+        },
+        {
+          "label": "Ligue 1 — دليل الناقلين الدوليين الرسمي",
+          "url": "https://ligue1.com/en/international-broadcasters"
+        }
+      ],
+      "priority": 5,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "ligue1-mena",
+      "competition": "الدوري الفرنسي",
+      "competitionKey": "fra.1",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA",
+      "broadcasters": [
+        "beIN SPORTS",
+        "TOD"
+      ],
+      "rights": "مباريات مباشرة؛ أربع مباريات على الأقل في كل جولة وفق الاتفاق الإقليمي",
+      "freeStatus": "unknown",
+      "accessNote": "تمديد الحقوق الحصرية لـ beIN في MENA حتى نهاية موسم 2028/29؛ يشمل الاتفاق أربع مباريات مباشرة على الأقل في كل جولة.",
+      "officialRightsUrl": "https://www.beinsports.com/en-mena/football/ligue-1/articles/bein-media-group-extends-long-term-deal-for-ligue-1-ligue-2-2024-08-16",
+      "season": "2024/25–2028/29",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS — الموقع الرسمي",
+          "url": "https://www.bein.com/"
+        },
+        {
+          "label": "TOD — المشاهدة الرقمية",
+          "url": "https://www.tod.tv/"
+        }
+      ],
+      "priority": 5,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "dfbpokal-de-free",
+      "competition": "كأس ألمانيا DFB-Pokal",
+      "competitionKey": "ger.dfb_pokal",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "ARD",
+        "ZDF",
+        "RTL"
+      ],
+      "rights": "مباريات مختارة مباشرة مجاناً؛ 15 مباراة على الأقل في الموسم",
+      "freeStatus": "free-selected",
+      "accessNote": "للمواسم 2026/27 إلى 2029/30: ARD وZDF وRTL يتقاسمون بث 15 مباراة على الأقل في الموسم مجاناً عبر التلفزيون المفتوح، مع ملخصات لجميع المباريات. Sky ينقل المباريات الـ63 كاملة باشتراك. تحقق من جدول كل مباراة لمعرفة القناة والموعد.",
+      "officialRightsUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/tv-partner",
+      "season": "2026/27–2029/30",
+      "scheduleUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/tv-partner",
+      "scheduleLabel": "معلومات DFB الرسمية ومواعيد جولات الكأس؛ راجع المباريات المجانية المختارة",
+      "watchLinks": [
+        {
+          "label": "ARD Mediathek — البث والملخصات",
+          "url": "https://www.ardmediathek.de/"
+        },
+        {
+          "label": "ZDF — البث والملخصات",
+          "url": "https://www.zdf.de/"
+        },
+        {
+          "label": "RTL+ — مباريات مختارة",
+          "url": "https://plus.rtl.de/"
+        },
+        {
+          "label": "صفحة شركاء البث الرسمية من DFB",
+          "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/tv-partner"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "ARD Mediathek — مباريات مجانية مختارة",
+          "url": "https://www.ardmediathek.de/"
+        },
+        {
+          "label": "ZDF — مباريات مجانية مختارة",
+          "url": "https://www.zdf.de/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "dfbpokal-de-pay",
+      "competition": "كأس ألمانيا DFB-Pokal",
+      "competitionKey": "ger.dfb_pokal",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "rights": "جميع مباريات البطولة مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "Sky ينقل المباريات الـ63 كاملة عبر خدمة مدفوعة؛ البث المجاني متاح لمباريات مختارة عبر شركاء البث المجاني.",
+      "officialRightsUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/tv-partner",
+      "season": "2026/27–2029/30",
+      "scheduleUrl": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/wettbewerbsinformationen",
+      "scheduleLabel": "معلومات DFB الرسمية ومواعيد جولات الكأس؛ راجع المباريات المجانية المختارة",
+      "watchLinks": [
+        {
+          "label": "Sky Deutschland",
+          "url": "https://www.sky.de/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "coppaitalia-it",
+      "competition": "كأس إيطاليا Coppa Italia",
+      "competitionKey": "ita.coppa_italia",
+      "territory": "إيطاليا",
+      "territoryCode": "IT",
+      "broadcasters": [
+        "Mediaset",
+        "Italia 1",
+        "Mediaset Infinity",
+        "SportMediaset.it"
+      ],
+      "rights": "جميع مباريات البطولة مباشرة ومجاناً داخل إيطاليا عبر القنوات والمنصات المذكورة",
+      "freeStatus": "free-all",
+      "accessNote": "أعلنت Mediaset امتلاك الحقوق الحصرية لجميع مباريات موسم 2026/27 بالبث التلفزيوني المفتوح والبث المباشر عبر منصاتها. التوفر خارج إيطاليا قد يكون مقيداً جغرافياً.",
+      "officialRightsUrl": "https://mediasetinfinity.mediaset.it/news/mediasetinfinity/coppaitalia/coppa-italia-come-vedere-fiorentina-pisa-e-genoa-sudtirol_SE000000001529_t4L1ehddpuh47V3Pt9CYx8c",
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "Mediaset Infinity — البث الرسمي",
+          "url": "https://www.mediasetplay.mediaset.it/"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "Mediaset Infinity — البث المجاني",
+          "url": "https://www.mediasetplay.mediaset.it/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "spl-mena",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "ksa.1",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA",
+      "broadcasters": [
+        "ثمانية"
+      ],
+      "rights": "حقوق حصرية للمسابقات السعودية في MENA",
+      "freeStatus": "unknown",
+      "accessNote": "عقد حقوق نهائي لمدة ستة مواسم من 2025/26 إلى 2030/31، ويشمل عُمان ضمن منطقة MENA. لا تفترض المجانية؛ راجع شروط منصة ثمانية وجدولها.",
+      "officialRightsUrl": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details?anCat=1&anId=93325&locale=en",
+      "season": "2025/26–2030/31",
+      "watchUrl": "https://thmanyah.com/",
+      "watchGuideUrl": "https://ask.thmanyah.com/en/thmanyah-packages-and-subscription-method",
+      "scheduleLinks": [
+        {
+          "label": "تفاصيل الخطة المجانية لمشاهدة مباريات كرة القدم عبر تطبيق ثمانية",
+          "url": "https://ask.thmanyah.com/en/thmanyah-packages-and-subscription-method"
+        },
+        {
+          "label": "القنوات الفضائية المجانية ثمانية وتغطية عربسات بدر 8",
+          "url": "https://ask.thmanyah.com/en/what-are-the-thamanyah-satellite-channels"
+        }
+      ],
+      "watchLinks": [
+        {
+          "label": "ثمانية — المنصة الرسمية",
+          "url": "https://thmanyahplatform.com/"
+        },
+        {
+          "label": "رابطة الدوري السعودي — أين تشاهد",
+          "url": "https://www.spl.com.sa/en/news/where-to-watch"
+        }
+      ],
+      "scheduleUrl": "https://www.spl.com.sa/en/news/where-to-watch",
+      "scheduleLabel": "دليل الناقلين الرسمي من رابطة الدوري السعودي",
+      "priority": 8,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "spl-global-selected",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "ksa.1",
+      "territory": "المملكة المتحدة، أيرلندا، السويد، النرويج، الدنمارك، فنلندا، آيسلندا، كندا، نيوزيلندا، صربيا، كوريا الجنوبية، مالطا، البوسنة والهرسك، الجبل الأسود، قبرص، اليونان",
+      "territoryCode": "INTL-16",
+      "broadcasters": [
+        "قنوات الدوري السعودي الرسمية المباشرة وشركاء التوزيع المعتمدون"
+      ],
+      "rights": "توزيع مباشر للمباريات عبر نموذج دولي مملوك للرابطة في 16 سوقاً",
+      "freeStatus": "unknown",
+      "accessNote": "أعلنت الرابطة الأسواق الـ16 المحددة. الوصول يتم عبر نموذج توزيع مباشر وشركاء معتمدين؛ لا نعتبره مجانياً تلقائياً، وقد تكون بعض المشاهدات مدفوعة أو ممولة إعلانياً.",
+      "officialRightsUrl": "https://www.spl.com.sa/en",
+      "season": "2026/27",
+      "priority": 8,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "afconq-mena",
+      "competition": "تصفيات كأس أمم أفريقيا 2027",
+      "competitionKey": "africa.cup_of_nations_qual",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA",
+      "broadcasters": [
+        "beIN SPORTS"
+      ],
+      "rights": "بث التصفيات في المنطقة",
+      "freeStatus": "unknown",
+      "accessNote": "أكد CAF بث مباريات الجولتين الأولى والثانية في سبتمبر/أكتوبر 2026 عبر beIN SPORTS. لا يُستنتج من هذا أن كل مباريات البطولة مجانية.",
+      "officialRightsUrl": "https://www.cafonline.com/afcon2025/news/totalenergies-caf-africa-cup-of-nations-pamoja-2027-where-to-watch-matchday-1-of-the-qualifiers/",
+      "season": "تصفيات 2027",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS — الموقع الرسمي",
+          "url": "https://www.beinsports.com/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "afconq-ssa-fta",
+      "competition": "تصفيات كأس أمم أفريقيا 2027",
+      "competitionKey": "africa.cup_of_nations_qual",
+      "territory": "دول أفريقية مختارة",
+      "territoryCode": "SSA-SELECTED",
+      "broadcasters": [
+        "RTI (ساحل العاج)",
+        "RTNC (الكونغو الديمقراطية)",
+        "CRTV (الكاميرون)",
+        "Botswana TV (بوتسوانا)",
+        "SABC (جنوب أفريقيا)",
+        "Azam TV (شرق أفريقيا)",
+        "SNRT (المغرب)",
+        "OnTime Sports (مصر)",
+        "RBS (رواندا)"
+      ],
+      "rights": "مباريات مختارة عبر قنوات مجانية مفتوحة",
+      "freeStatus": "free-selected",
+      "accessNote": "أعلن CAF هذه القنوات ضمن شركاء البث المجاني لمباريات مختارة من التصفيات في سبتمبر/أكتوبر 2026. لا يعني ذلك بث جميع المباريات أو استمرار نفس التوزيع لكل جولة.",
+      "officialRightsUrl": "https://www.cafonline.com/afcon2025/news/totalenergies-caf-africa-cup-of-nations-pamoja-2027-where-to-watch-matchday-1-of-the-qualifiers/",
+      "season": "تصفيات 2027",
+      "watchLinks": [
+        {
+          "label": "CAF TV — القناة الرسمية، وقد تُطبق قيود حقوق حسب البلد",
+          "url": "https://www.youtube.com/@CAF_TV"
+        },
+        {
+          "label": "تأكيد CAF الرسمي لناقلي الجولة الأولى",
+          "url": "https://www.cafonline.com/afcon2025/news/totalenergies-caf-africa-cup-of-nations-pamoja-2027-where-to-watch-matchday-1-of-the-qualifiers/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "afconq-fr-ssa",
+      "competition": "تصفيات كأس أمم أفريقيا 2027",
+      "competitionKey": "africa.cup_of_nations_qual",
+      "territory": "أكثر من 30 دولة ناطقة بالفرنسية في أفريقيا جنوب الصحراء",
+      "territoryCode": "SSA-FR",
+      "broadcasters": [
+        "CANAL+"
+      ],
+      "rights": "بث التصفيات باللغة الفرنسية",
+      "freeStatus": "unknown",
+      "accessNote": "أكد CAF شراكة CANAL+ في أكثر من 30 دولة ناطقة بالفرنسية في أفريقيا جنوب الصحراء؛ لا يوجد تأكيد رسمي بأن الخدمة مجانية.",
+      "officialRightsUrl": "https://www.cafonline.com/afcon2025/news/totalenergies-caf-africa-cup-of-nations-pamoja-2027-where-to-watch-matchday-1-of-the-qualifiers/",
+      "season": "تصفيات 2027",
+      "watchLinks": [
+        {
+          "label": "CANAL+ — الموقع الرسمي",
+          "url": "https://www.canalplus.com/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "afc-mongolia-mnb",
+      "competition": "بطولات الاتحاد الآسيوي (كأس آسيا ودوري أبطال آسيا وغيرها)",
+      "competitionKey": "afc",
+      "territory": "منغوليا",
+      "territoryCode": "MN",
+      "broadcasters": [
+        "MNB – Mongolian National Broadcaster"
+      ],
+      "rights": "بث مباشر مجاني عبر القنوات والمنصات الرقمية المجانية",
+      "freeStatus": "free-all",
+      "accessNote": "أعلن الاتحاد الآسيوي شراكة لثلاثة مواسم تشمل بطولات المنتخبات والأندية والشباب والنساء والصالات، مع بث مجاني مفتوح في منغوليا حتى موسم 2028/29. هذا الاستحقاق خاص بمنغوليا.",
+      "officialRightsUrl": "https://www.the-afc.com/en/more/afc_news.html/news/mnb-becomes-home-afc-football-mongolia-until-202829",
+      "season": "2026/27–2028/29",
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "kleague-world-free",
+      "competition": "الدوري الكوري الجنوبي K League 1",
+      "competitionKey": "kor.1",
+      "territory": "أوروبا وأفريقيا والأمريكتان ومناطق دولية غير مباعة الحقوق",
+      "territoryCode": "INTL-NON-SOLD",
+      "broadcasters": [
+        "K League TV – المنصة الرسمية للدوري"
+      ],
+      "rights": "جميع مباريات K League متاحة دولياً عبر منصة الدوري في المناطق غير المشمولة باتفاقيات ناقلين محليين",
+      "freeStatus": "free-all",
+      "accessNote": "منصة K League TV الرسمية موجهة للمشاهدين خارج كوريا الجنوبية وتعرض مباريات K League ومحتوى الفيديو. أعلن الدوري عند إطلاقها أنها مجانية دون رسوم؛ تحقق من التسجيل والتوفر الحالي في بلدك قبل المباراة، فقد تتغير شروط الوصول والحقوق المحلية.",
+      "officialRightsUrl": "https://www.kleague.com/schedule.do",
+      "watchUrl": "https://tv.kleague.com/en-int/page/k-league-1",
+      "season": "2026",
+      "watchLinks": [
+        {
+          "label": "K League TV — البث الرسمي",
+          "url": "https://tv.kleague.com/en-int/page/k-league-1"
+        },
+        {
+          "label": "إعلان K League الرسمي عن منصة K League TV",
+          "url": "https://www.kleague.com/news_view.do?orderBy=seq&page=1&seq=8886&viewOption="
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "K League TV — البث الرسمي المجاني",
+          "url": "https://tv.kleague.com/en-int/page/k-league-1"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "jleague-intl-youtube",
+      "competition": "الدوري الياباني J1 League",
+      "competitionKey": "jpn.1",
+      "territory": "عالمي – باستثناء اليابان والدول التي بيعت فيها الحقوق",
+      "territoryCode": "INTL-NON-SOLD",
+      "broadcasters": [
+        "J.LEAGUE International – YouTube"
+      ],
+      "rights": "حتى أربع مباريات مختارة من J1 League مباشرة كل أسبوع مباريات مع تعليق إنجليزي",
+      "freeStatus": "free-selected",
+      "accessNote": "تبث القناة الرسمية J.LEAGUE International حتى 4 مباريات من J1 أسبوعياً بتعليق إنجليزي في 2026/27، باستثناء اليابان ومناطق الحقوق المباعة. راجع صفحة Where to Watch الرسمية لمعرفة الناقل المحلي في بلدك؛ البث المجاني لا يشمل كل المباريات.",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16008",
+      "watchUrl": "https://www.youtube.com/@JLEAGUEInternational",
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "J.LEAGUE International — بث مجاني مختار",
+          "url": "https://www.youtube.com/@JLEAGUEInternational/streams"
+        },
+        {
+          "label": "جدول وحقوق البث الرسمية لرابطة J.LEAGUE",
+          "url": "https://www.jleague.jp/en/where-to-watch/"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "J.LEAGUE International — بث مجاني مختار",
+          "url": "https://www.youtube.com/@JLEAGUEInternational/streams"
+        }
+      ],
+      "priority": 15,
+      "commentaryLanguages": [
+        "الإنجليزية"
+      ],
+      "commentaryNote": "تؤكد رابطة J.LEAGUE تعليقاً إنجليزياً للبث الدولي المختار؛ حتى أربع مباريات أسبوعياً فقط، باستثناء اليابان ومناطق الحقوق المباعة. لا تفترض وجود تعليق عربي."
+    },
+    {
+      "id": "fifa-plus-de",
+      "competition": "مباريات مختارة من اتحادات FIFA حول العالم",
+      "competitionKey": "fifa.plus",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "FIFA+ على DAZN"
+      ],
+      "rights": "مباريات مباشرة مختارة من أكثر من 270 بطولة واتحاداً وطنياً عبر منصة FIFA+ المجانية",
+      "freeStatus": "free-selected",
+      "accessNote": "FIFA+ على DAZN مجاني مع التسجيل، ويعرض مباريات مختارة من اتحادات وطنية وبطولات مختلفة. ليس ناقلاً مضموناً للدوريات الكبرى أو لكل مباراة؛ افحص جدول FIFA+ للمباراة المحددة. الخدمة متاحة في ألمانيا.",
+      "officialRightsUrl": "https://inside.fifa.com/de/media-releases/fifa-plus-dazn-wichtiger-schritt-zum-global-home-of-football",
+      "watchUrl": "https://www.dazn.com/fifaplus",
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "FIFA+ على DAZN — المحتوى المجاني",
+          "url": "https://www.dazn.com/fifaplus"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "fifa-plus-mena",
+      "competition": "مباريات مختارة من اتحادات FIFA حول العالم",
+      "competitionKey": "fifa.plus",
+      "territory": "دول مختارة في الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA-SELECTED",
+      "broadcasters": [
+        "FIFA+ على DAZN"
+      ],
+      "rights": "مباريات مباشرة مختارة من اتحادات وطنية وبطولات متعددة",
+      "freeStatus": "free-selected",
+      "accessNote": "FIFA+ على DAZN مجاني مع التسجيل في أكثر من 200 دولة، لكن التوفر والمحتوى يختلفان حسب البلد والحقوق، وبعض الدول مستثناة. هذا السجل لا يضمن التوفر في جميع دول المنطقة؛ تحقق من ظهور الخدمة والمباراة في DAZN قبل موعدها.",
+      "officialRightsUrl": "https://inside.fifa.com/de/media-releases/fifa-plus-dazn-wichtiger-schritt-zum-global-home-of-football",
+      "watchUrl": "https://www.dazn.com/fifaplus",
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "FIFA+ على DAZN — المحتوى المجاني",
+          "url": "https://www.dazn.com/fifaplus"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "brasileirao-br-cazetv",
+      "competition": "الدوري البرازيلي الدرجة الأولى",
+      "competitionKey": "bra.1",
+      "territory": "البرازيل",
+      "territoryCode": "BR",
+      "broadcasters": [
+        "CazéTV على YouTube"
+      ],
+      "rights": "مباراة واحدة في كل جولة؛ 38 مباراة في الموسم",
+      "freeStatus": "free-selected",
+      "accessNote": "قناة CazéTV هي وجهة البث الرسمية للمباريات المختارة في البرازيل وفق اتفاقات البث المعلنة؛ لا تفترض أن جميع مباريات الدوري مجانية أو متاحة خارج البرازيل. تحقق من جدول القناة وقيود المنطقة.",
+      "watchUrl": "https://www.youtube.com/@CazeTV",
+      "officialRightsUrl": "https://blog.youtube/intl/pt-br/news-and-events/brasileirao-youtube-cazetv-2025/",
+      "season": "2025–2027",
+      "watchLinks": [
+        {
+          "label": "قناة CazéTV الرسمية على YouTube",
+          "url": "https://www.youtube.com/@CazeTV/streams"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "CazéTV — مباريات مجانية مختارة",
+          "url": "https://www.youtube.com/@CazeTV/streams"
+        }
+      ],
+      "priority": 16,
+      "commentaryLanguages": [],
+      "commentaryNote": "المصدر المجاني المحدد يخص مباريات مختارة داخل البرازيل؛ لغة التعليق للمباراة المحددة غير مؤكدة."
+    },
+    {
+      "id": "laliga-de-free-dazn",
+      "competition": "الدوريات الأوروبية المختارة – يتضمن الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "DAZN Free"
+      ],
+      "rights": "مباريات مختارة أسبوعياً من LALIGA وSerie A وLigue 1 وSaudi Pro League بحسب جدول DAZN المجاني",
+      "freeStatus": "free-selected",
+      "accessNote": "يوفر DAZN في ألمانيا محتوى مجانياً أسبوعياً يشمل مباريات مباشرة مختارة من LALIGA وSerie A وLigue 1 والدوري السعودي، دون اشتراك مدفوع مع حساب مجاني. المباراة والدوري المتاحان يتغيران حسب البرنامج؛ لا يوجد ضمان لمباراة من كل دوري أسبوعياً.",
+      "watchUrl": "https://www.dazn.com/de-DE/home",
+      "officialRightsUrl": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)",
+      "watchLinks": [
+        {
+          "label": "DAZN Free — المباريات المجانية المختارة",
+          "url": "https://www.dazn.com/de-DE/home"
+        },
+        {
+          "label": "شروط ومباريات DAZN المجانية الرسمية",
+          "url": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "DAZN Free — المباريات المجانية المختارة",
+          "url": "https://www.dazn.com/de-DE/home"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "bundesliga-de-sat1-free",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "SAT.1",
+        "Joyn"
+      ],
+      "rights": "مباريات مختارة مباشرة مجاناً كل موسم، تشمل افتتاح الموسم ومواعيد مختارة قبل وبعد التوقف الشتوي ومباريات الملحق",
+      "freeStatus": "free-selected",
+      "accessNote": "حزمة البث المجاني تشمل مباريات محددة فقط وليست جميع مباريات البوندسليغا. تحقق من جدول SAT.1/Joyn للمباراة المحددة.",
+      "watchUrl": "https://www.joyn.de/",
+      "officialRightsUrl": "https://www.prosiebensat1.com/en/newsroom/goaaaaal-prosiebensat1-secures-live-rights-to-bundesliga-football-until2029-469185",
+      "season": "حتى 2028/29",
+      "watchLinks": [
+        {
+          "label": "Joyn / SAT.1 — المباريات المجانية المختارة",
+          "url": "https://www.joyn.de/"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "Joyn / SAT.1 — مباريات مختارة مجاناً",
+          "url": "https://www.joyn.de/"
+        }
+      ],
+      "priority": 4,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "bundesliga2-de-rtl-free",
+      "competition": "دوري الدرجة الثانية الألماني",
+      "competitionKey": "ger.2",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "RTL",
+        "NITRO"
+      ],
+      "rights": "المباراة الرئيسية مساء السبت في كل جولة؛ 33 مباراة في الموسم حتى 2028/29",
+      "freeStatus": "free-selected",
+      "accessNote": "يبث RTL أو NITRO مباراة القمة مساء السبت مجاناً في ألمانيا. يعلن RTL جدول المباراة والقناة أسبوعياً؛ لا يشمل ذلك بقية مباريات الجولة.",
+      "watchUrl": "https://www.rtl.de/",
+      "officialRightsUrl": "https://media.rtl.com/pressemappe/Fussball-Wettbewerbe-bei-RTL-Deutschland/",
+      "season": "2026/27–2028/29",
+      "watchLinks": [
+        {
+          "label": "RTL — مباراة السبت المجانية",
+          "url": "https://www.rtl.de/"
+        },
+        {
+          "label": "RTL+ — منصة RTL",
+          "url": "https://plus.rtl.de/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "3liga-de-ard-free",
+      "competition": "الدوري الألماني الدرجة الثالثة",
+      "competitionKey": "ger.3",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "ARD",
+        "القنوات الإقليمية الألمانية Dritte Programme"
+      ],
+      "rights": "68 مباراة مباشرة مجانية في موسم 2026/27؛ حتى مباراتين في نهاية الأسبوع",
+      "freeStatus": "free-selected",
+      "accessNote": "في موسم 2026/27 تُعرض 68 مباراة مجاناً عبر ARD والقنوات الإقليمية التابعة لها. للحقوق الجديدة من 2027/28 إلى 2030/31، أكد DFB استمرار بث 380 مباراة على MagentaSport مع بقاء 38 مباراة على الأقل مجانية عبر شركاء Free-TV؛ لا تفترض أن رقم 68 يستمر في المواسم اللاحقة.",
+      "watchUrl": "https://www.ardmediathek.de/",
+      "officialRightsUrl": "https://www.dfb.de/news/waldhof-mannheim-und-fortuna-duesseldorf-eroeffnen-saison-in-der-3-liga",
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "ARD Mediathek — البث المجاني المختار",
+          "url": "https://www.ardmediathek.de/"
+        },
+        {
+          "label": "إعلان DFB الرسمي عن حقوق 2027/28–2030/31",
+          "url": "https://www.dfb.de/news/medienrechte-der-3-liga-fuer-die-spielzeiten-2027/2028-bis-2030/2031-vergeben/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "seriea-de-dazn-free",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "DAZN Free"
+      ],
+      "rights": "مباريات مباشرة مختارة أسبوعياً ضمن العرض المجاني لـDAZN؛ توفرها حسب جدول DAZN",
+      "freeStatus": "free-selected",
+      "accessNote": "يوفر DAZN في ألمانيا مباريات مباشرة مختارة أسبوعياً من هذه البطولة ضمن العرض المجاني، دون اشتراك مدفوع. يتطلب الحساب المجاني في بعض الحالات. ليست كل مباريات البطولة مجانية؛ تحقق من علامة المحتوى المجاني في جدول DAZN.",
+      "watchUrl": "https://www.dazn.com/de-DE/home",
+      "officialRightsUrl": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)",
+      "watchLinks": [
+        {
+          "label": "DAZN Free — المباريات المجانية المختارة",
+          "url": "https://www.dazn.com/de-DE/home"
+        },
+        {
+          "label": "شروط ومباريات DAZN المجانية الرسمية",
+          "url": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "DAZN Free — المباريات المجانية المختارة",
+          "url": "https://www.dazn.com/de-DE/home"
+        }
+      ],
+      "priority": 3,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "ligue1-de-dazn-free",
+      "competition": "الدوري الفرنسي",
+      "competitionKey": "fra.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "DAZN Free"
+      ],
+      "rights": "مباريات مباشرة مختارة أسبوعياً ضمن العرض المجاني لـDAZN؛ توفرها حسب جدول DAZN",
+      "freeStatus": "free-selected",
+      "accessNote": "يوفر DAZN في ألمانيا مباريات مباشرة مختارة أسبوعياً من هذه البطولة ضمن العرض المجاني، دون اشتراك مدفوع. يتطلب الحساب المجاني في بعض الحالات. ليست كل مباريات البطولة مجانية؛ تحقق من علامة المحتوى المجاني في جدول DAZN.",
+      "watchUrl": "https://www.dazn.com/de-DE/home",
+      "officialRightsUrl": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.dazn.com/de-DE/help/articles/16176654360733-navigieren-im-dazn-programmplan",
+      "scheduleLabel": "جدول DAZN الرسمي للأحداث القادمة (حتى 14 يوماً؛ المجاني يقتصر على المحتوى المحدد مجاناً)",
+      "watchLinks": [
+        {
+          "label": "DAZN Free — المباريات المجانية المختارة",
+          "url": "https://www.dazn.com/de-DE/home"
+        },
+        {
+          "label": "شروط ومباريات DAZN المجانية الرسمية",
+          "url": "https://www.dazn.com/de-DE/help/articles/16738769256733-free-angebot"
+        },
+        {
+          "label": "Ligue 1 — دليل الناقلين الدوليين الرسمي",
+          "url": "https://ligue1.com/en/international-broadcasters"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "DAZN Free — المباريات المجانية المختارة",
+          "url": "https://www.dazn.com/de-DE/home"
+        }
+      ],
+      "priority": 5,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "jleague-j1-international-youtube-2026",
+      "competition": "الدوري الياباني J1",
+      "competitionKey": "jpn.1",
+      "territory": "دولي — باستثناء اليابان ومناطق الحقوق المباعة",
+      "territoryCode": "INTL-EXCEPT-RIGHTS",
+      "broadcasters": [
+        "J.LEAGUE International على YouTube"
+      ],
+      "rights": "حتى 4 مباريات مختارة من J1 في كل جولة أسبوعية؛ تعليق إنجليزي",
+      "freeStatus": "free-selected",
+      "accessNote": "تبث القناة الرسمية J.LEAGUE International حتى 4 مباريات من J1 أسبوعياً بتعليق إنجليزي في 2026/27، باستثناء اليابان ومناطق الحقوق المباعة. راجع صفحة Where to Watch الرسمية لمعرفة الناقل المحلي في بلدك؛ البث المجاني لا يشمل كل المباريات.",
+      "watchUrl": "https://www.youtube.com/@JLEAGUEInternational/streams",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16008",
+      "watchGuideUrl": "https://www.jleague.jp/en/where-to-watch/",
+      "watchLinks": [
+        {
+          "label": "جدول وحقوق البث الرسمية لرابطة J.LEAGUE",
+          "url": "https://www.jleague.jp/en/where-to-watch/"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "J.LEAGUE International — بث مجاني مختار",
+          "url": "https://www.youtube.com/@JLEAGUEInternational/streams"
+        }
+      ],
+      "priority": 15,
+      "commentaryLanguages": [
+        "الإنجليزية"
+      ],
+      "commentaryNote": "تؤكد رابطة J.LEAGUE تعليقاً إنجليزياً للبث الدولي المختار؛ حتى أربع مباريات أسبوعياً فقط، باستثناء اليابان ومناطق الحقوق المباعة. لا تفترض وجود تعليق عربي."
+    },
+    {
+      "id": "jleague-j1-de-2026",
+      "competition": "الدوري الياباني J1",
+      "competitionKey": "jpn.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "J.LEAGUE International على YouTube"
+      ],
+      "rights": "حتى 4 مباريات مختارة من J1 في كل جولة أسبوعية؛ تعليق إنجليزي",
+      "freeStatus": "free-selected",
+      "accessNote": "تبث القناة الرسمية J.LEAGUE International حتى 4 مباريات من J1 أسبوعياً بتعليق إنجليزي في 2026/27، باستثناء اليابان ومناطق الحقوق المباعة. راجع صفحة Where to Watch الرسمية لمعرفة الناقل المحلي في بلدك؛ البث المجاني لا يشمل كل المباريات.",
+      "watchUrl": "https://www.youtube.com/@JLEAGUEInternational/streams",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16008",
+      "watchGuideUrl": "https://www.jleague.jp/en/where-to-watch/",
+      "watchLinks": [
+        {
+          "label": "J.LEAGUE International — بث مجاني مختار",
+          "url": "https://www.youtube.com/@JLEAGUEInternational/streams"
+        },
+        {
+          "label": "جدول وحقوق البث الرسمية لرابطة J.LEAGUE",
+          "url": "https://www.jleague.jp/en/where-to-watch/"
+        }
+      ],
+      "priority": 15,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "competition": "دوري الشباب الأوروبي UEFA Youth League",
+      "competitionKey": "uefa.youth",
+      "broadcasters": [
+        "UEFA.tv"
+      ],
+      "rights": "مباريات مختارة مباشرة مجاناً",
+      "freeStatus": "free-selected",
+      "accessNote": "تؤكد UEFA أن مباريات مختارة من دوري الشباب تُبث مباشرة مجاناً على UEFA.tv في جميع المناطق. ليست كل المباريات متاحة؛ افحص التقويم المباشر وتأكد من توفر اللقاء في منطقتك. قد يتطلب التسجيل المجاني بحساب MyUEFA.",
+      "officialRightsUrl": "https://www.uefa.com/news-media/news/0253-0d0486752771-231f0dccf347-1000--where-to-watch-the-uefa-youth-league/",
+      "watchUrl": "https://www.uefa.tv/",
+      "scheduleUrl": "https://www.uefa.tv/schedule",
+      "scheduleLabel": "تقويم UEFA.tv للمباريات المباشرة المتاحة",
+      "id": "uefa-youth-de",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "watchLinks": [
+        {
+          "label": "UEFA.tv — البث المباشر المجاني المختار",
+          "url": "https://www.uefa.tv/"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "UEFA.tv — البث المباشر المجاني المختار",
+          "url": "https://www.uefa.tv/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "competition": "دوري الشباب الأوروبي UEFA Youth League",
+      "competitionKey": "uefa.youth",
+      "broadcasters": [
+        "UEFA.tv"
+      ],
+      "rights": "مباريات مختارة مباشرة مجاناً",
+      "freeStatus": "free-selected",
+      "accessNote": "تؤكد UEFA أن مباريات مختارة من دوري الشباب تُبث مباشرة مجاناً على UEFA.tv في جميع المناطق. ليست كل المباريات متاحة؛ افحص التقويم المباشر وتأكد من توفر اللقاء في منطقتك. قد يتطلب التسجيل المجاني بحساب MyUEFA.",
+      "officialRightsUrl": "https://www.uefa.com/news-media/news/0253-0d0486752771-231f0dccf347-1000--where-to-watch-the-uefa-youth-league/",
+      "watchUrl": "https://www.uefa.tv/",
+      "scheduleUrl": "https://www.uefa.tv/schedule",
+      "scheduleLabel": "تقويم UEFA.tv للمباريات المباشرة المتاحة",
+      "id": "uefa-youth-mena",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA",
+      "watchLinks": [
+        {
+          "label": "UEFA.tv — البث المباشر المجاني المختار",
+          "url": "https://www.uefa.tv/"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "UEFA.tv — البث المباشر المجاني المختار",
+          "url": "https://www.uefa.tv/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "competition": "دوري الشباب الأوروبي UEFA Youth League",
+      "competitionKey": "uefa.youth",
+      "broadcasters": [
+        "UEFA.tv"
+      ],
+      "rights": "مباريات مختارة مباشرة مجاناً",
+      "freeStatus": "free-selected",
+      "accessNote": "تؤكد UEFA أن مباريات مختارة من دوري الشباب تُبث مباشرة مجاناً على UEFA.tv في جميع المناطق. ليست كل المباريات متاحة؛ افحص التقويم المباشر وتأكد من توفر اللقاء في منطقتك. قد يتطلب التسجيل المجاني بحساب MyUEFA.",
+      "officialRightsUrl": "https://www.uefa.com/news-media/news/0253-0d0486752771-231f0dccf347-1000--where-to-watch-the-uefa-youth-league/",
+      "watchUrl": "https://www.uefa.tv/",
+      "scheduleUrl": "https://www.uefa.tv/schedule",
+      "scheduleLabel": "تقويم UEFA.tv للمباريات المباشرة المتاحة",
+      "id": "uefa-youth-world",
+      "territory": "بقية دول العالم",
+      "territoryCode": "INTL",
+      "watchLinks": [
+        {
+          "label": "UEFA.tv — البث المباشر المجاني المختار",
+          "url": "https://www.uefa.tv/"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "UEFA.tv — البث المباشر المجاني المختار",
+          "url": "https://www.uefa.tv/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-ng-sportytv",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "نيجيريا",
+      "territoryCode": "NG",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ],
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "seriea-ng-sportytv",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "نيجيريا",
+      "territoryCode": "NG",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ],
+      "priority": 3,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "bundesliga-ng-sportytv",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "نيجيريا",
+      "territoryCode": "NG",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ],
+      "priority": 4,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-gh-sportytv",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "غانا",
+      "territoryCode": "GH",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ],
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "seriea-gh-sportytv",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "غانا",
+      "territoryCode": "GH",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ],
+      "priority": 3,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "bundesliga-gh-sportytv",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "غانا",
+      "territoryCode": "GH",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ],
+      "priority": 4,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-za-sportytv",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "جنوب أفريقيا",
+      "territoryCode": "ZA",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ],
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "seriea-za-sportytv",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "جنوب أفريقيا",
+      "territoryCode": "ZA",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ],
+      "priority": 3,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "bundesliga-za-sportytv",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "جنوب أفريقيا",
+      "territoryCode": "ZA",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ],
+      "priority": 4,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-ke-sportytv",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "كينيا",
+      "territoryCode": "KE",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ],
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "seriea-ke-sportytv",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "كينيا",
+      "territoryCode": "KE",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ],
+      "priority": 3,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "bundesliga-ke-sportytv",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "كينيا",
+      "territoryCode": "KE",
+      "broadcasters": [
+        "SportyTV"
+      ],
+      "rights": "بث مجاني عبر قناة SportyTV للمباريات التي يدرجها جدول القناة",
+      "freeStatus": "free-selected",
+      "accessNote": "SportyTV قناة رياضية مجانية مفتوحة على مدار الساعة ومتاحة عبر البث الأرضي/الفضائي والمنصات الرقمية في هذه الدولة. يذكر الناقل رسمياً امتلاكه حقوق هذه البطولة؛ لكن عدد المباريات والقنوات والمنصات يختلف حسب الجدول والتوزيع المحلي، لذلك لا يعني هذا أن جميع مباريات البطولة متاحة مجاناً.",
+      "officialRightsUrl": "https://sporty.com/about-us/index.html",
+      "watchLinks": [
+        {
+          "label": "SportyTV — الموقع الرسمي",
+          "url": "https://sporty.com/"
+        },
+        {
+          "label": "تفاصيل التغطية والحقوق الرسمية",
+          "url": "https://sporty.com/about-us/index.html"
+        }
+      ],
+      "season": "تغطية SportyTV الحالية — تحقق من جدول المباراة",
+      "freeWatchLinks": [
+        {
+          "label": "SportyTV — البث الرسمي المجاني",
+          "url": "https://sporty.com/"
+        }
+      ],
+      "priority": 4,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-fr",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "فرنسا",
+      "territoryCode": "FR",
+      "broadcasters": [
+        "CANAL+"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "حقوق بث مباشر 2025/26–2027/28 وفق قائمة الدوري الرسمية؛ تحقق من جدول القناة.",
+      "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "CANAL+ — الموقع الرسمي",
+          "url": "https://www.canalplus.com/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
+        }
+      ],
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-it",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "إيطاليا",
+      "territoryCode": "IT",
+      "broadcasters": [
+        "Sky Italia"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "حقوق بث مباشر 2025/26–2027/28 وفق قائمة الدوري الرسمية؛ تحقق من جدول القناة.",
+      "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "Sky Italia — الموقع الرسمي",
+          "url": "https://www.sky.it/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
+        }
+      ],
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-es",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "إسبانيا",
+      "territoryCode": "ES",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "حقوق بث مباشر 2025/26–2027/28 وفق قائمة الدوري الرسمية؛ تحقق من جدول القناة.",
+      "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/es-ES/home"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
+        }
+      ],
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-uk",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "المملكة المتحدة",
+      "territoryCode": "GB",
+      "broadcasters": [
+        "Sky Sports",
+        "TNT Sports"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "حقوق البث المباشر لموسم 2026/27 عبر Sky Sports وTNT Sports؛ BBC Sport للملخصات.",
+      "officialRightsUrl": "https://www.premierleague.com/en/about/faq/broadcast",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "Sky Sports — الموقع الرسمي",
+          "url": "https://www.skysports.com/football"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.premierleague.com/en/about/faq/broadcast"
+        },
+        {
+          "label": "Premier League — قائمة الحقوق الرسمية 2025–28",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
+        }
+      ],
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-us",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "الولايات المتحدة",
+      "territoryCode": "US",
+      "broadcasters": [
+        "NBC Sports"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "الناقل الرسمي في الولايات المتحدة وفق دورة الحقوق 2025/26–2027/28.",
+      "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "NBC Sports — الموقع الرسمي",
+          "url": "https://www.nbcsports.com/soccer"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
+        }
+      ],
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-br",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "البرازيل",
+      "territoryCode": "BR",
+      "broadcasters": [
+        "ESPN"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "الناقل الرسمي في البرازيل وفق دورة الحقوق 2025/26–2027/28.",
+      "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "ESPN — الموقع الرسمي",
+          "url": "https://www.espn.com.br/futebol/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
+        }
+      ],
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-ca",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "كندا",
+      "territoryCode": "CA",
+      "broadcasters": [
+        "Fubo"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "الناقل الرسمي في كندا وفق دورة الحقوق 2025/26–2027/28.",
+      "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "Fubo — الموقع الرسمي",
+          "url": "https://www.fubo.tv/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
+        }
+      ],
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-ssa",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "أفريقيا جنوب الصحراء",
+      "territoryCode": "SSA",
+      "broadcasters": [
+        "SuperSport"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "الناقل الإقليمي الرسمي؛ القنوات وتوزيع المباريات يختلفان حسب الدولة.",
+      "officialRightsUrl": "https://www.premierleague.com/ar/media/broadcasters",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "SuperSport — الموقع الرسمي",
+          "url": "https://supersport.com/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.premierleague.com/ar/media/broadcasters"
+        }
+      ],
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "laliga-fr",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "فرنسا",
+      "territoryCode": "FR",
+      "broadcasters": [
+        "DAZN",
+        "Disney+"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "اتفاق 2026/27–2028/29؛ DAZN وDisney+ يوزعان المباريات العشر لكل جولة.",
+      "officialRightsUrl": "https://www.laliga.com/noticias/disney-y-dazn-nuevos-hogares-de-laliga-ea-sports-en-francia",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/fr-FR/home"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.laliga.com/noticias/disney-y-dazn-nuevos-hogares-de-laliga-ea-sports-en-francia"
+        },
+        {
+          "label": "LALIGA — دليل الناقلين الرسمي 2026/27",
+          "url": "https://www.laliga.com/en-GB/where-to-watch-laliga-easports"
+        }
+      ],
+      "priority": 2,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "laliga-us",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "الولايات المتحدة",
+      "territoryCode": "US",
+      "broadcasters": [
+        "ESPN+",
+        "ESPN Deportes",
+        "ABC",
+        "ESPN",
+        "ESPN2"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "ESPN يعرض جميع مباريات الموسم 2026/27 على منصاته، مع مباريات مختارة على قنوات ESPN وABC.",
+      "officialRightsUrl": "https://www.laliga.com/en-GB/news/laliga-returns-to-espn-on-august-15-for-the-2026-27-season-after-leading-all-leagues-with-24-players-represented-in-the-world-cup-final",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "ESPN+ — الموقع الرسمي",
+          "url": "https://www.espn.com/soccer/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.laliga.com/en-GB/news/laliga-returns-to-espn-on-august-15-for-the-2026-27-season-after-leading-all-leagues-with-24-players-represented-in-the-world-cup-final"
+        },
+        {
+          "label": "LALIGA — دليل الناقلين الرسمي 2026/27",
+          "url": "https://www.laliga.com/en-GB/where-to-watch-laliga-easports"
+        }
+      ],
+      "priority": 2,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "seriea-it",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "إيطاليا",
+      "territoryCode": "IT",
+      "broadcasters": [
+        "DAZN",
+        "Sky Italia"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "DAZN وSky Italia يظهران كمرخصين في جدول برمجة الدوري 2026/27؛ يختلف توزيع كل مباراة.",
+      "officialRightsUrl": "https://images.legaseriea.it/image/private/fl_attachment/prd/czailts3apyt3kuxjran.pdf",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/it-IT/home"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://images.legaseriea.it/image/private/fl_attachment/prd/czailts3apyt3kuxjran.pdf"
+        }
+      ],
+      "priority": 3,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "seriea-us-es",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "الولايات المتحدة — تعليق إسباني",
+      "territoryCode": "US",
+      "broadcasters": [
+        "Telemundo",
+        "Universo",
+        "Peacock",
+        "Telemundo Deportes Ahora"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "حقوق حصرية باللغة الإسبانية من 2026/27 إلى 2028/29؛ هذا السجل لا يحدد حقوق التعليق الإنجليزي.",
+      "officialRightsUrl": "https://en.legaseriea.it/serie-a/news/telemundo-acquires-exclusive-u-s-spanish-language-rights-to-the-serie-a-championship-coppa-italia-and-supercoppa-italiana",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "Telemundo — الموقع الرسمي",
+          "url": "https://www.telemundo.com/deportes"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://en.legaseriea.it/serie-a/news/telemundo-acquires-exclusive-u-s-spanish-language-rights-to-the-serie-a-championship-coppa-italia-and-supercoppa-italiana"
+        }
+      ],
+      "priority": 3,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "ligue1-fr",
+      "competition": "الدوري الفرنسي",
+      "competitionKey": "fra.1",
+      "territory": "فرنسا",
+      "territoryCode": "FR",
+      "broadcasters": [
+        "Ligue 1+"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "منصة Ligue 1+ تعرض جميع مباريات الدوري الفرنسي 2026/27 حصرياً داخل فرنسا.",
+      "officialRightsUrl": "https://ligue1.com/fr/articles/l1_article_5623",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "Ligue 1+ — الموقع الرسمي",
+          "url": "https://plus.ligue1.com/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://ligue1.com/fr/articles/l1_article_5623"
+        },
+        {
+          "label": "Ligue 1 — دليل الناقلين الدوليين الرسمي",
+          "url": "https://ligue1.com/en/international-broadcasters"
+        }
+      ],
+      "priority": 5,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "ligue1-uk-ie",
+      "competition": "الدوري الفرنسي",
+      "competitionKey": "fra.1",
+      "territory": "المملكة المتحدة وأيرلندا",
+      "territoryCode": "GB-IE",
+      "broadcasters": [
+        "Ligue 1+"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "منصة Ligue 1+ متاحة للمقيمين في المملكة المتحدة وأيرلندا؛ تطبق قيود حجب مباريات السبت.",
+      "officialRightsUrl": "https://ligue1.com/en/legal/cg-l1plus",
+      "season": "2026/27 — وفق المصدر الرسمي المدرج",
+      "watchLinks": [
+        {
+          "label": "Ligue 1+ — الموقع الرسمي",
+          "url": "https://en.ligue1plus.fr/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://ligue1.com/en/legal/cg-l1plus"
+        },
+        {
+          "label": "Ligue 1 — دليل الناقلين الدوليين الرسمي",
+          "url": "https://ligue1.com/en/international-broadcasters"
+        }
+      ],
+      "priority": 5,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "spl-es",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "sau.1",
+      "territory": "إسبانيا",
+      "territoryCode": "ES",
+      "broadcasters": [
+        "Movistar+"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "أدرجت الرابطة Movistar+ ضمن شركاء البث في إسبانيا؛ تحقق من الجدول الحالي.",
+      "officialRightsUrl": "https://www.spl.com.sa/en/index",
+      "season": "2026/27 — راجع جدول الرابطة",
+      "watchLinks": [
+        {
+          "label": "Movistar+ — الموقع الرسمي",
+          "url": "https://www.movistarplus.es/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.spl.com.sa/en/index"
+        }
+      ],
+      "priority": 8,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "spl-fr",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "sau.1",
+      "territory": "فرنسا",
+      "territoryCode": "FR",
+      "broadcasters": [
+        "DAZN",
+        "ZackNani"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "دليل الرابطة يسرد DAZN وZackNani في فرنسا؛ راجع توفر المباراة في جدول كل ناقل.",
+      "officialRightsUrl": "https://www.spl.com.sa/en/news/where-to-watch",
+      "season": "2026/27 — راجع جدول الرابطة",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/fr-FR/home"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.spl.com.sa/en/news/where-to-watch"
+        },
+        {
+          "label": "ZackNani — المنصة الرسمية",
+          "url": "https://www.zacknani.com/"
+        }
+      ],
+      "priority": 8,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "spl-it",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "sau.1",
+      "territory": "إيطاليا",
+      "territoryCode": "IT",
+      "broadcasters": [
+        "Como TV",
+        "Sportitalia"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "دليل الرابطة يسرد Como TV وSportitalia في إيطاليا؛ تحقق من المباراة.",
+      "officialRightsUrl": "https://www.spl.com.sa/en/news/where-to-watch",
+      "season": "2026/27 — راجع جدول الرابطة",
+      "watchLinks": [
+        {
+          "label": "Como TV — الموقع الرسمي",
+          "url": "https://www.sportitalia.com/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.spl.com.sa/en/news/where-to-watch"
+        },
+        {
+          "label": "Como TV — الموقع الرسمي",
+          "url": "https://www.comotv.com/"
+        }
+      ],
+      "priority": 8,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "spl-dach",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "sau.1",
+      "territory": "ألمانيا والنمسا وسويسرا",
+      "territoryCode": "DACH",
+      "broadcasters": [
+        "DAZN",
+        "Sportdigital"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "دليل الرابطة يسرد DAZN وSportdigital لهذه الدول الثلاث.",
+      "officialRightsUrl": "https://www.spl.com.sa/en/news/where-to-watch",
+      "season": "2026/27 — راجع جدول الرابطة",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.sportdigital.de/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.spl.com.sa/en/news/where-to-watch"
+        },
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/"
+        }
+      ],
+      "priority": 8,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "spl-uk-ca",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "sau.1",
+      "territory": "المملكة المتحدة وكندا ودول مختارة",
+      "territoryCode": "INTL-16",
+      "broadcasters": [
+        "قناة الدوري السعودي الرسمية على YouTube",
+        "OneFootball"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "الدليل الرسمي يسرد القناة الرسمية وOneFootball في أسواق مختارة؛ لا يعني أن كل مباراة متاحة على كل منصة.",
+      "officialRightsUrl": "https://www.spl.com.sa/en/news/where-to-watch",
+      "season": "2026/27 — راجع جدول الرابطة",
+      "watchLinks": [
+        {
+          "label": "قناة الدوري السعودي الرسمية على YouTube — الموقع الرسمي",
+          "url": "https://www.youtube.com/@SaudiProLeague"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.spl.com.sa/en/news/where-to-watch"
+        },
+        {
+          "label": "OneFootball — الموقع الرسمي",
+          "url": "https://onefootball.com/"
+        }
+      ],
+      "priority": 8,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "spl-india",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "sau.1",
+      "territory": "الهند وبنغلاديش وسريلانكا ونيبال",
+      "territoryCode": "SOUTH-ASIA",
+      "broadcasters": [
+        "FanCode"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "شريك البث المدرج من الرابطة لأسواق جنوب آسيا المذكورة.",
+      "officialRightsUrl": "https://www.spl.com.sa/en/news/where-to-watch",
+      "season": "2026/27 — راجع جدول الرابطة",
+      "watchLinks": [
+        {
+          "label": "FanCode — الموقع الرسمي",
+          "url": "https://www.fancode.com/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.spl.com.sa/en/news/where-to-watch"
+        }
+      ],
+      "priority": 8,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "spl-asia",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "sau.1",
+      "territory": "شرق وجنوب شرق آسيا",
+      "territoryCode": "ASIA-SPOTV",
+      "broadcasters": [
+        "SPOTV"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "شريك البث المدرج في اليابان وإندونيسيا وتايلاند وماليزيا وسنغافورة والفلبين وفيتنام وغيرها.",
+      "officialRightsUrl": "https://www.spl.com.sa/en/news/where-to-watch",
+      "season": "2026/27 — راجع جدول الرابطة",
+      "watchLinks": [
+        {
+          "label": "SPOTV — الموقع الرسمي",
+          "url": "https://www.spotvnow.com/"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.spl.com.sa/en/news/where-to-watch"
+        }
+      ],
+      "priority": 8,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "spl-americas",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "sau.1",
+      "territory": "الأمريكتان والكاريبي",
+      "territoryCode": "AMERICAS",
+      "broadcasters": [
+        "FOX Sports"
+      ],
+      "freeStatus": "unknown",
+      "rights": "حقوق بث مرخصة — ليست دليلاً على المجانية",
+      "accessNote": "FOX Sports مدرج في الولايات المتحدة والكاريبي والمكسيك وأمريكا اللاتينية وأمريكا الوسطى.",
+      "officialRightsUrl": "https://www.spl.com.sa/en/news/where-to-watch",
+      "season": "2026/27 — راجع جدول الرابطة",
+      "watchLinks": [
+        {
+          "label": "FOX Sports — الموقع الرسمي",
+          "url": "https://www.foxsports.com/soccer"
+        },
+        {
+          "label": "مصدر الحقوق الرسمي",
+          "url": "https://www.spl.com.sa/en/news/where-to-watch"
+        }
+      ],
+      "priority": 8,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "eredivisie-de",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "ألمانيا",
+      "territoryCode": "DE",
+      "broadcasters": [
+        "Sport Digital"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "Sport Digital — الموقع الرسمي",
+          "url": "https://sportdigital.de/"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27",
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "eredivisie-fr",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "فرنسا",
+      "territoryCode": "FR",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/fr-FR/home"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27",
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "eredivisie-es",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "إسبانيا",
+      "territoryCode": "ES",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/es-ES/home"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27",
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "eredivisie-it",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "إيطاليا",
+      "territoryCode": "IT",
+      "broadcasters": [
+        "Mola TV"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "Mola TV — الموقع الرسمي",
+          "url": "https://mola.tv/"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27",
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "eredivisie-sa",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "السعودية",
+      "territoryCode": "SA",
+      "broadcasters": [
+        "Dubai Sports"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "Dubai Sports — الموقع الرسمي",
+          "url": "https://www.dubaisports.ae/"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27",
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "eredivisie-us",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "الولايات المتحدة",
+      "territoryCode": "US",
+      "broadcasters": [
+        "ESPN"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "ESPN — الموقع الرسمي",
+          "url": "https://www.espn.com/soccer/"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27",
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "eredivisie-in",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "الهند",
+      "territoryCode": "IN",
+      "broadcasters": [
+        "Discovery+"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "Discovery+ — الموقع الرسمي",
+          "url": "https://www.discoveryplus.com/"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27",
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "eredivisie-za",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "جنوب أفريقيا",
+      "territoryCode": "ZA",
+      "broadcasters": [
+        "ESPN Africa"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "ESPN Africa — الموقع الرسمي",
+          "url": "https://www.espn.com/"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27",
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "eredivisie-br",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "البرازيل",
+      "territoryCode": "BR",
+      "broadcasters": [
+        "ESPN"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "ESPN — الموقع الرسمي",
+          "url": "https://www.espn.com.br/futebol/"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27",
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "eredivisie-ca",
+      "competition": "الدوري الهولندي Eredivisie",
+      "competitionKey": "ned.1",
+      "territory": "كندا",
+      "territoryCode": "CA",
+      "broadcasters": [
+        "Rogers"
+      ],
+      "rights": "حقوق بث رسمية للموسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الناقلين الرسمية للدوري الهولندي لموسم 2026/27. لا تفترض المجانية؛ تحقق من جدول الناقل وتوفر المباراة في هذا البلد.",
+      "officialRightsUrl": "https://eredivisie.com/broadcasters/",
+      "watchLinks": [
+        {
+          "label": "Rogers — الموقع الرسمي",
+          "url": "https://www.rogers.com/"
+        },
+        {
+          "label": "Eredivisie — قائمة الناقلين الرسمية 2026/27",
+          "url": "https://eredivisie.com/broadcasters/"
+        }
+      ],
+      "season": "2026/27",
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "primeira-it",
+      "competition": "الدوري البرتغالي Primeira Liga",
+      "competitionKey": "por.1",
+      "territory": "إيطاليا",
+      "territoryCode": "IT",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "3 مباريات مختارة في كل جولة — اتفاق دولي 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "اتفاق SPORTFIVE الرسمي يمنح DAZN حقوق بث ثلاث مباريات مختارة في كل جولة بهذه الأسواق، مع تعليق إنجليزي؛ لا يشمل ذلك كل مباريات الجولة.",
+      "officialRightsUrl": "https://sportfive.com/press-media/sportfive-brokers-multi-territory-liga-portugal-rights-agreement-with-dazn",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/"
+        },
+        {
+          "label": "SPORTFIVE — إعلان حقوق Liga Portugal",
+          "url": "https://sportfive.com/press-media/sportfive-brokers-multi-territory-liga-portugal-rights-agreement-with-dazn"
+        }
+      ],
+      "season": "2026/27",
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "primeira-be",
+      "competition": "الدوري البرتغالي Primeira Liga",
+      "competitionKey": "por.1",
+      "territory": "بلجيكا",
+      "territoryCode": "BE",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "3 مباريات مختارة في كل جولة — اتفاق دولي 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "اتفاق SPORTFIVE الرسمي يمنح DAZN حقوق بث ثلاث مباريات مختارة في كل جولة بهذه الأسواق، مع تعليق إنجليزي؛ لا يشمل ذلك كل مباريات الجولة.",
+      "officialRightsUrl": "https://sportfive.com/press-media/sportfive-brokers-multi-territory-liga-portugal-rights-agreement-with-dazn",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/"
+        },
+        {
+          "label": "SPORTFIVE — إعلان حقوق Liga Portugal",
+          "url": "https://sportfive.com/press-media/sportfive-brokers-multi-territory-liga-portugal-rights-agreement-with-dazn"
+        }
+      ],
+      "season": "2026/27",
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "primeira-es",
+      "competition": "الدوري البرتغالي Primeira Liga",
+      "competitionKey": "por.1",
+      "territory": "إسبانيا",
+      "territoryCode": "ES",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "3 مباريات مختارة في كل جولة — اتفاق دولي 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "اتفاق SPORTFIVE الرسمي يمنح DAZN حقوق بث ثلاث مباريات مختارة في كل جولة بهذه الأسواق، مع تعليق إنجليزي؛ لا يشمل ذلك كل مباريات الجولة.",
+      "officialRightsUrl": "https://sportfive.com/press-media/sportfive-brokers-multi-territory-liga-portugal-rights-agreement-with-dazn",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/"
+        },
+        {
+          "label": "SPORTFIVE — إعلان حقوق Liga Portugal",
+          "url": "https://sportfive.com/press-media/sportfive-brokers-multi-territory-liga-portugal-rights-agreement-with-dazn"
+        }
+      ],
+      "season": "2026/27",
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "primeira-jp",
+      "competition": "الدوري البرتغالي Primeira Liga",
+      "competitionKey": "por.1",
+      "territory": "اليابان",
+      "territoryCode": "JP",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "3 مباريات مختارة في كل جولة — اتفاق دولي 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "اتفاق SPORTFIVE الرسمي يمنح DAZN حقوق بث ثلاث مباريات مختارة في كل جولة بهذه الأسواق، مع تعليق إنجليزي؛ لا يشمل ذلك كل مباريات الجولة.",
+      "officialRightsUrl": "https://sportfive.com/press-media/sportfive-brokers-multi-territory-liga-portugal-rights-agreement-with-dazn",
+      "watchLinks": [
+        {
+          "label": "DAZN — الموقع الرسمي",
+          "url": "https://www.dazn.com/"
+        },
+        {
+          "label": "SPORTFIVE — إعلان حقوق Liga Portugal",
+          "url": "https://sportfive.com/press-media/sportfive-brokers-multi-territory-liga-portugal-rights-agreement-with-dazn"
+        }
+      ],
+      "season": "2026/27",
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "superlig-tr",
+      "competition": "الدوري التركي الممتاز Süper Lig",
+      "competitionKey": "tur.1",
+      "territory": "تركيا",
+      "territoryCode": "TR",
+      "broadcasters": [
+        "beIN SPORTS"
+      ],
+      "rights": "الحقوق المحلية حتى نهاية موسم 2026/27؛ مناقصة الدورة التالية مقررة 30 نوفمبر 2026",
+      "freeStatus": "unknown",
+      "accessNote": "أكد الاتحاد التركي أن beIN SPORTS هي الناقل المحلي في موسم 2026/27. أعلن TFF أن مناقصة حقوق المواسم الخمسة ابتداءً من 2027/28 ستقام في 30 نوفمبر 2026؛ لا نعمم الحقوق بعد هذا التاريخ قبل إعلان النتيجة.",
+      "officialRightsUrl": "https://www.tff.org/Default.aspx?ftxtId=52055&pageId=285",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS Türkiye",
+          "url": "https://www.beinsports.com.tr/"
+        },
+        {
+          "label": "TFF — إعلان مناقصة الحقوق الجديدة",
+          "url": "https://www.tff.org/default.aspx?ftxtID=52055&pageID=687"
+        }
+      ],
+      "season": "2026/27",
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "jupiler-be",
+      "competition": "الدوري البلجيكي الممتاز Jupiler Pro League",
+      "competitionKey": "bel.1",
+      "territory": "بلجيكا",
+      "territoryCode": "BE",
+      "broadcasters": [
+        "DAZN",
+        "Proximus Pickx",
+        "Orange"
+      ],
+      "rights": "DAZN صاحب الحقوق؛ التوزيع عبر Proximus وOrange في دورة 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "أكدت رابطة الدوري البلجيكي أن DAZN صاحب الحقوق، وأن مباريات الدوري متاحة عبر باقات Proximus وOrange خلال موسم 2026/27. الخدمة ليست مجانية تلقائياً.",
+      "officialRightsUrl": "https://www.proleague.be/nieuws/dazn-volgend-seizoen-beschikbaar-voor-proximus-en-orange-klanten",
+      "watchLinks": [
+        {
+          "label": "DAZN Belgium",
+          "url": "https://www.dazn.com/en-BE/home"
+        },
+        {
+          "label": "Proximus Pickx",
+          "url": "https://www.proximus.be/pickx"
+        },
+        {
+          "label": "إعلان رابطة الدوري البلجيكي",
+          "url": "https://www.proleague.be/nieuws/dazn-volgend-seizoen-beschikbaar-voor-proximus-en-orange-klanten"
+        }
+      ],
+      "season": "2026/27",
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "primera-nacional-lpfplay",
+      "competition": "الدوري الأرجنتيني الدرجة الثانية Primera Nacional",
+      "competitionKey": "arg.2",
+      "territory": "عالمي — حسب توفر المنصة",
+      "territoryCode": "INTL",
+      "broadcasters": [
+        "LPF PLAY"
+      ],
+      "rights": "المنصة الرسمية للاتحاد الأرجنتيني؛ بث جميع المباريات",
+      "freeStatus": "unknown",
+      "accessNote": "أعلنت AFA أن جميع مباريات Primera Nacional وPrimera B تعرض عبر LPF PLAY. البث كان مجانياً في أول جولتين، ثم تطلب التسجيل، وأصبحت المباريات المباشرة تتطلب اشتراكاً شهرياً وفق مراحل الإطلاق؛ لا نصنفه مجانياً حالياً.",
+      "officialRightsUrl": "https://www.afa.com.ar/Futbol/posts/transmision-de-la-primera-nacional-y-la-primera-b",
+      "watchLinks": [
+        {
+          "label": "LPF PLAY — منصة AFA الرسمية",
+          "url": "https://www.lpfplay.com/"
+        },
+        {
+          "label": "AFA — تفاصيل البث",
+          "url": "https://www.afa.com.ar/Futbol/posts/transmision-de-la-primera-nacional-y-la-primera-b"
+        }
+      ],
+      "season": "2026",
+      "priority": 18,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "primera-b-lpfplay",
+      "competition": "الدوري الأرجنتيني Primera B Metropolitana",
+      "competitionKey": "arg.3",
+      "territory": "عالمي — حسب توفر المنصة",
+      "territoryCode": "INTL",
+      "broadcasters": [
+        "LPF PLAY"
+      ],
+      "rights": "المنصة الرسمية للاتحاد الأرجنتيني؛ بث جميع المباريات",
+      "freeStatus": "unknown",
+      "accessNote": "أعلنت AFA أن جميع مباريات Primera B تعرض عبر LPF PLAY. البث كان مجانياً في أول جولتين، ثم تطلب التسجيل، وأصبحت المباريات المباشرة تتطلب اشتراكاً شهرياً وفق مراحل الإطلاق؛ لا نصنفه مجانياً حالياً.",
+      "officialRightsUrl": "https://www.afa.com.ar/Futbol/posts/transmision-de-la-primera-nacional-y-la-primera-b",
+      "watchLinks": [
+        {
+          "label": "LPF PLAY — منصة AFA الرسمية",
+          "url": "https://www.lpfplay.com/"
+        },
+        {
+          "label": "AFA — تفاصيل البث",
+          "url": "https://www.afa.com.ar/Futbol/posts/transmision-de-la-primera-nacional-y-la-primera-b"
+        }
+      ],
+      "season": "2026",
+      "priority": 19,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "scottish-premiership-uk",
+      "competition": "الدوري الاسكتلندي الممتاز",
+      "competitionKey": "sco.1",
+      "territory": "المملكة المتحدة",
+      "territoryCode": "GB",
+      "broadcasters": [
+        "Sky Sports",
+        "Premier Sports"
+      ],
+      "rights": "مباريات مباشرة مختارة",
+      "freeStatus": "unknown",
+      "accessNote": "حقوق موسم 2026/27: Sky Sports يعرض حتى 60 مباراة مباشرة، وPremier Sports حتى 22 مباراة. لا يعني ذلك أن جميع مباريات الموسم متاحة على قناة واحدة؛ تحقق من جدول المباراة.",
+      "officialRightsUrl": "https://spfl.co.uk/news/fixtures-qa-51267",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.skygroup.sky/en-gb/article/how-to-watch-the-2026-27-scottish-premiership-season-on-sky-sports",
+      "scheduleLabel": "إعلان Sky الرسمي عن جدول وحقوق الدوري الاسكتلندي 2026/27",
+      "watchLinks": [
+        {
+          "label": "Sky Sports — منصة المشاهدة",
+          "url": "https://www.skysports.com/"
+        },
+        {
+          "label": "Premier Sports — منصة المشاهدة",
+          "url": "https://www.premiersports.com/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "swiss-super-league-ch",
+      "competition": "الدوري السويسري الممتاز",
+      "competitionKey": "sui.1",
+      "territory": "سويسرا",
+      "territoryCode": "CH",
+      "broadcasters": [
+        "blue Sport",
+        "SRG SSR (SRF/RTS/RSI)"
+      ],
+      "rights": "جميع المباريات على blue Sport؛ مباراة واحدة من كل جولة على التلفزيون المجاني",
+      "freeStatus": "free-selected",
+      "accessNote": "حقوق 2025/26–2029/30: blue Sport ينقل جميع مباريات الدوري باشتراك، بينما تعرض قنوات SRG مباراة واحدة من كل جولة مجاناً في المناطق اللغوية السويسرية. تحقق من اختيار الجولة والقناة.",
+      "officialRightsUrl": "https://sfl.ch/de/tv-rechte-tv-situation",
+      "season": "2026/27–2029/30",
+      "scheduleUrl": "https://sfl.ch/de/tv-rechte-tv-situation",
+      "scheduleLabel": "صفحة رابطة الدوري السويسري الرسمية لحقوق البث",
+      "watchLinks": [
+        {
+          "label": "blue Sport — البث الرسمي",
+          "url": "https://www.blueplus.ch/"
+        },
+        {
+          "label": "SRF Sport — البث والبرامج",
+          "url": "https://www.srf.ch/sport"
+        },
+        {
+          "label": "RTS Sport",
+          "url": "https://www.rts.ch/sport/"
+        },
+        {
+          "label": "RSI Sport",
+          "url": "https://www.rsi.ch/sport/"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "SRF Sport — مباريات مجانية مختارة",
+          "url": "https://www.srf.ch/sport"
+        },
+        {
+          "label": "RTS Sport — مباريات مجانية مختارة",
+          "url": "https://www.rts.ch/sport/"
+        },
+        {
+          "label": "RSI Sport — مباريات مجانية مختارة",
+          "url": "https://www.rsi.ch/sport/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "austrian-bundesliga-at",
+      "competition": "الدوري النمساوي الممتاز",
+      "competitionKey": "aut.1",
+      "territory": "النمسا",
+      "territoryCode": "AT",
+      "broadcasters": [
+        "Sky Sport Austria",
+        "ORF"
+      ],
+      "rights": "جميع المباريات على Sky؛ أربع مباريات مباشرة بالموسم على ORF",
+      "freeStatus": "free-selected",
+      "accessNote": "حقوق 2026/27: Sky ينقل المباريات الـ195 مباشرة باشتراك، وORF لديه أربع مباريات مباشرة بالموسم مجاناً بشكل مشترك، إضافة إلى الملخصات. لا تعتبر بقية مباريات الدوري مجانية.",
+      "officialRightsUrl": "https://www.oefbl.at/de/news/artikel/verlaengerung-der-partnerschaft-zwischen-der-bundesliga-und-sky-oesterreich",
+      "season": "2026/27–2030/31",
+      "scheduleUrl": "https://sport.orf.at/",
+      "scheduleLabel": "جدول ORF الرسمي؛ تحقق من المباريات الأربع المجانية",
+      "watchLinks": [
+        {
+          "label": "Sky Sport Austria",
+          "url": "https://www.sky.at/"
+        },
+        {
+          "label": "ORF ON — البث المجاني",
+          "url": "https://on.orf.at/"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "ORF ON — مباريات مجانية مختارة",
+          "url": "https://on.orf.at/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "mls-global-apple-2026",
+      "competition": "الدوري الأمريكي MLS",
+      "competitionKey": "usa.1",
+      "territory": "أكثر من 100 دولة ومنطقة (بحسب توفر الخدمة)",
+      "territoryCode": "GLOBAL",
+      "broadcasters": [
+        "Apple TV"
+      ],
+      "rights": "جميع مباريات الموسم العادي 2026",
+      "freeStatus": "unknown",
+      "accessNote": "أعلنت MLS أن مباريات الموسم العادي الـ510 لعام 2026 متاحة عبر Apple TV في أكثر من 100 دولة ومنطقة. يتطلب الوصول اشتراك Apple TV، وقد يختلف توفر الخدمة حسب البلد؛ لا تُصنف المباريات كمجانية.",
+      "officialRightsUrl": "https://www.mlssoccer.com/news/mls-announces-2026-regular-season-schedule",
+      "season": "2026",
+      "scheduleUrl": "https://www.mlssoccer.com/schedule/",
+      "scheduleLabel": "جدول MLS الرسمي لمباريات الموسم",
+      "watchLinks": [
+        {
+          "label": "Apple TV — منصة المشاهدة",
+          "url": "https://tv.apple.com/"
+        },
+        {
+          "label": "MLS — الجدول الرسمي",
+          "url": "https://www.mlssoccer.com/schedule/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "argentina-primera-lpf",
+      "competition": "الدوري الأرجنتيني الممتاز",
+      "competitionKey": "arg.1",
+      "territory": "الأرجنتين",
+      "territoryCode": "AR",
+      "broadcasters": [
+        "LPF PLAY",
+        "TNT Sports",
+        "ESPN Premium"
+      ],
+      "rights": "جميع المباريات عبر LPF PLAY؛ ومباريات مختارة عبر TNT Sports وESPN",
+      "freeStatus": "unknown",
+      "accessNote": "تذكر رابطة الدوري أن جميع مباريات البطولة متاحة عبر LPF PLAY، مع 4 إلى 6 مباريات في كل جولة على TNT Sports و/أو ESPN. خطة LPF PLAY المجانية لا تعني أن كل المباريات المباشرة مجانية؛ راجع الخطة وجدول المباراة.",
+      "officialRightsUrl": "https://www.ligaprofesional.ar/?p=78247",
+      "season": "2026",
+      "scheduleUrl": "https://www.ligaprofesional.ar/",
+      "scheduleLabel": "رابطة الدوري الأرجنتيني — الجدول والإعلانات الرسمية",
+      "watchLinks": [
+        {
+          "label": "LPF PLAY — منصة الاتحاد الأرجنتيني",
+          "url": "https://www.lpfplay.com/"
+        },
+        {
+          "label": "TNT Sports Argentina",
+          "url": "https://www.tntsports.com.ar/"
+        },
+        {
+          "label": "ESPN Argentina",
+          "url": "https://www.espn.com.ar/"
+        }
+      ],
+      "priority": 17,
+      "commentaryLanguages": [],
+      "commentaryNote": "لا يوجد حالياً إثبات أن المباريات المباشرة مجانية؛ لغة التعليق لا تعرض إلا بعد تأكيد الناقل للمباراة."
+    },
+    {
+      "id": "brasileirao-serie-a-br-2026",
+      "competition": "الدوري البرازيلي الدرجة الأولى",
+      "competitionKey": "bra.1",
+      "territory": "البرازيل",
+      "territoryCode": "BR",
+      "broadcasters": [
+        "TV Globo",
+        "Record",
+        "SporTV",
+        "Amazon",
+        "CazéTV",
+        "GE TV",
+        "Premiere"
+      ],
+      "rights": "مباريات مباشرة موزعة بين القنوات والمنصات؛ التوزيع يختلف حسب المباراة",
+      "freeStatus": "free-selected",
+      "accessNote": "أعلنت CBF قائمة شركاء بث موسم 2026، وتشمل قنوات مفتوحة ومنصات رقمية وخدمات مدفوعة. بعض المباريات المختارة متاحة مجاناً عبر القنوات المفتوحة أو القنوات الرقمية المجانية؛ تحقق من جدول كل مباراة ولا تفترض أن كل الجولات مجانية.",
+      "officialRightsUrl": "https://www.cbf.com.br/futebol-brasileiro/noticias/undefined/abc-fc-x-csa/cbf-fecha-parceria-de-transmissao-com-o-uol",
+      "season": "2026",
+      "scheduleUrl": "https://www.cbf.com.br/futebol-brasileiro/competicoes/campeonato-brasileiro-serie-a",
+      "scheduleLabel": "CBF — جدول ومباريات الدوري البرازيلي الرسمي",
+      "watchLinks": [
+        {
+          "label": "CBF — الاتحاد البرازيلي",
+          "url": "https://www.cbf.com.br/"
+        },
+        {
+          "label": "GE TV",
+          "url": "https://ge.globo.com/"
+        },
+        {
+          "label": "CazéTV",
+          "url": "https://www.youtube.com/@CazeTV"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "CazéTV — مباريات مجانية مختارة",
+          "url": "https://www.youtube.com/@CazeTV/streams"
+        }
+      ],
+      "priority": 16,
+      "commentaryLanguages": [],
+      "commentaryNote": "توجد مباريات مختارة عبر قنوات مجانية داخل البرازيل؛ تحقق من الناقل والمباراة والمنطقة. لغة التعليق غير مؤكدة حتى إعلان جدول المباراة."
+    },
+    {
+      "id": "liga-mx-us-televisa-2026",
+      "competition": "الدوري المكسيكي Liga MX",
+      "competitionKey": "mex.1",
+      "territory": "الولايات المتحدة",
+      "territoryCode": "US",
+      "broadcasters": [
+        "TelevisaUnivision",
+        "TUDN",
+        "ViX"
+      ],
+      "rights": "مباريات مختارة لأندية Liga MX عبر منصات TelevisaUnivision",
+      "freeStatus": "unknown",
+      "accessNote": "أعلنت TelevisaUnivision تغطية مباريات أندية مختارة من Liga MX وLiga MX Femenil عبر منصاتها في موسم 2026/27. هذا ليس دليلاً على امتلاكها جميع مباريات الدوري؛ تحقق من النادي والمباراة والمنصة قبل العرض.",
+      "officialRightsUrl": "https://corporate.televisaunivision.com/press/2026/05/12/televisaunivision-announces-expansive-sports-portfolio-for-2026-27/",
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "TUDN",
+          "url": "https://www.tudn.com/"
+        },
+        {
+          "label": "ViX",
+          "url": "https://vix.com/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-gr",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "اليونان",
+      "territoryCode": "GR",
+      "broadcasters": [
+        "Nova"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "قائمة الحقوق الرسمية للدوري الإنجليزي لمواسم 2025/26–2027/28 تذكر IMG مع إعادة الترخيص إلى Nova في اليونان. تحقق من جدول Nova للمباراة المحددة؛ لا توجد هنا إفادة بأن البث مجاني.",
+      "officialRightsUrl": "https://www.premierleague.com/es/news/3703577/premier-league-broadcast-deals-for-2025-2028/",
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "Nova Greece",
+          "url": "https://www.nova.gr/"
+        },
+        {
+          "label": "Premier League — حقوق البث الرسمية",
+          "url": "https://www.premierleague.com/es/news/3703577/premier-league-broadcast-deals-for-2025-2028/"
+        }
+      ],
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "laliga-ssa-dazn-2026",
+      "competition": "الدوري الإسباني LaLiga",
+      "competitionKey": "esp.1",
+      "territory": "أفريقيا جنوب الصحراء — 48 سوقاً",
+      "territoryCode": "SSA",
+      "broadcasters": [
+        "DAZN"
+      ],
+      "rights": "جميع مباريات LaLiga EA SPORTS — 380 مباراة في الموسم",
+      "freeStatus": "unknown",
+      "accessNote": "أعلنت LaLiga حصول DAZN على الحقوق في 48 سوقاً بجنوب الصحراء حتى نهاية موسم 2028/29، مع البث المباشر والطلب اللاحق والتعليق الإنجليزي والإسباني. يتطلب الوصول اشتراك DAZN وفق تفاصيل الخدمة المحلية.",
+      "officialRightsUrl": "https://www.laliga.com/en-US/news/dazn-expands-its-global-footprint-in-sub-saharan-africa-bringing-every-laliga-ea-sports-match-to-fans-in-the-region-through-2029",
+      "season": "2026/27–2028/29",
+      "scheduleUrl": "https://www.laliga.com/en-GB/laliga-easports/calendar",
+      "scheduleLabel": "LaLiga — الجدول الرسمي",
+      "watchLinks": [
+        {
+          "label": "DAZN — المشاهدة الرسمية",
+          "url": "https://www.dazn.com/"
+        }
+      ],
+      "priority": 2,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "bundesliga-th-ais-2026",
+      "competition": "الدوري الألماني Bundesliga",
+      "competitionKey": "ger.1",
+      "territory": "تايلاند",
+      "territoryCode": "TH",
+      "broadcasters": [
+        "AIS PLAY"
+      ],
+      "rights": "جميع مباريات الدوري التسع في كل جولة",
+      "freeStatus": "unknown",
+      "accessNote": "AIS هي الناقل الحصري في تايلاند لثلاثة مواسم من 2026/27 إلى 2028/29، وتذكر إعلانها توفر المباريات التسع في كل جولة. لم يثبت أن البث مجاني؛ تحقق من باقة AIS PLAY المحلية.",
+      "officialRightsUrl": "https://www.ais.th/en/about-us/pr-news/bundesliga",
+      "season": "2026/27–2028/29",
+      "scheduleUrl": "https://www.bundesliga.com/en/bundesliga/matchday",
+      "scheduleLabel": "Bundesliga — جدول المباريات الرسمي",
+      "watchLinks": [
+        {
+          "label": "AIS PLAY — المنصة الرسمية",
+          "url": "https://aisplay.ais.co.th/"
+        }
+      ],
+      "priority": 4,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "psl-ssa-supersport-2026",
+      "competition": "الدوري الجنوب أفريقي الممتاز Betway Premiership",
+      "competitionKey": "rsa.1",
+      "territory": "أفريقيا جنوب الصحراء",
+      "territoryCode": "SSA",
+      "broadcasters": [
+        "SuperSport",
+        "DStv"
+      ],
+      "rights": "مباريات الدوري مباشرة عبر SuperSport على DStv",
+      "freeStatus": "unknown",
+      "accessNote": "أكدت رابطة الدوري الجنوب أفريقي تمديد اتفاق حقوق البث مع CANAL+ لبث مسابقات PSL مباشرة عبر SuperSport على DStv في أنحاء أفريقيا جنوب الصحراء. لا يوجد تأكيد بأن المباريات مجانية.",
+      "officialRightsUrl": "https://supersport-legacy-psl-dev-wa-cdgedvbkfydwf5dr.westeurope-01.azurewebsites.net/news/article/5615114-canal-group-announces-extension-of-ps",
+      "season": "2026 وما بعده — مدة التمديد لم تحدد في الإعلان",
+      "scheduleUrl": "https://www.psl.co.za/",
+      "scheduleLabel": "Premier Soccer League — الموقع الرسمي",
+      "watchLinks": [
+        {
+          "label": "SuperSport Football",
+          "url": "https://www.supersport.com/football"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "jleague-j1-th-bg-sports-2026",
+      "competition": "الدوري الياباني J1 League",
+      "competitionKey": "jpn.1",
+      "territory": "تايلاند",
+      "territoryCode": "TH",
+      "broadcasters": [
+        "BG SPORTS"
+      ],
+      "rights": "مباريات J1 وJ2، إضافة إلى مباريات أندية محددة في J3",
+      "freeStatus": "unknown",
+      "accessNote": "تسجل رابطة J.League قناة BG SPORTS على YouTube كناقل رسمي في تايلاند لمباريات J1 وJ2، مع حقوق محددة لبعض أندية J3. لم يحدد الإعلان أن كل المحتوى مجاني؛ افحص القناة وجدول المباراة.",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16008",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.jleague.jp/en/",
+      "scheduleLabel": "J.League — الجدول الرسمي",
+      "watchLinks": [
+        {
+          "label": "BG SPORTS — القناة الرسمية",
+          "url": "https://www.youtube.com/@bgsports-official"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "jleague-j1-china-kball-2026",
+      "competition": "الدوري الياباني J1 League",
+      "competitionKey": "jpn.1",
+      "territory": "الصين",
+      "territoryCode": "CN",
+      "broadcasters": [
+        "K-BALL"
+      ],
+      "rights": "مباريات J1 League",
+      "freeStatus": "unknown",
+      "accessNote": "أدرجت رابطة J.League منصة K-BALL ضمن الناقلين الرسميين في الصين لموسم 2026/27. لا توجد معلومة مؤكدة عن المجانية أو نطاق كل مباراة؛ تحقق من المنصة وجدولها.",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16008",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.jleague.jp/en/",
+      "scheduleLabel": "J.League — الجدول الرسمي",
+      "watchLinks": [
+        {
+          "label": "J.League — الموقع الرسمي",
+          "url": "https://www.jleague.jp/en/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "jleague-j1-br-canalgoat-2026",
+      "competition": "الدوري الياباني J1 League",
+      "competitionKey": "jpn.1",
+      "territory": "البرازيل",
+      "territoryCode": "BR",
+      "broadcasters": [
+        "Canal Zico 10"
+      ],
+      "rights": "جميع مباريات كاشيما أنتلرز في J1 League من الجولة 12 حتى نهاية موسم 2026/27",
+      "freeStatus": "unknown",
+      "accessNote": "تحديث رسمي من J.League بتاريخ 22 أكتوبر 2026: Canal Zico 10 ينقل جميع مباريات كاشيما أنتلرز في J1 League داخل البرازيل فقط. لا يعني ذلك نقل جميع مباريات الدوري. الإعلان لا يثبت مجانية كل مباراة.",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16090",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.jleague.jp/en/",
+      "scheduleLabel": "J.League — الجدول الرسمي",
+      "watchLinks": [
+        {
+          "label": "Canal Zico 10 — القناة الرسمية",
+          "url": "https://www.youtube.com/@CanalZico10"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "jleague-j1-australia-stan-2026",
+      "competition": "الدوري الياباني J1 League",
+      "competitionKey": "jpn.1",
+      "territory": "أستراليا",
+      "territoryCode": "AU",
+      "broadcasters": [
+        "Stan Sport"
+      ],
+      "rights": "مباريات J1 League مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "تدرج رابطة J.League منصة Stan Sport كناقل رسمي في أستراليا لموسم 2026/27. لم يحدد الإعلان المجانية أو نطاق كل مباراة؛ تحقق من جدول Stan Sport.",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16090",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.jleague.jp/en/",
+      "scheduleLabel": "J.League — الجدول الرسمي",
+      "watchLinks": [
+        {
+          "label": "Stan Sport",
+          "url": "https://www.stan.com.au/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "jleague-j1-hk-mytvsuper-2026",
+      "competition": "الدوري الياباني J1 League",
+      "competitionKey": "jpn.1",
+      "territory": "هونغ كونغ",
+      "territoryCode": "HK",
+      "broadcasters": [
+        "MyTV SUPER"
+      ],
+      "rights": "مباريات J1 League مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "تدرج رابطة J.League MyTV SUPER كناقل رسمي في هونغ كونغ لموسم 2026/27. تحقق من جدول المنصة وتوفر المباراة؛ لم يثبت أن البث مجاني.",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16090",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.jleague.jp/en/",
+      "scheduleLabel": "J.League — الجدول الرسمي",
+      "watchLinks": [
+        {
+          "label": "MyTV SUPER",
+          "url": "https://www.mytvsuper.com/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "jleague-j1-vietnam-vtv-2026",
+      "competition": "الدوري الياباني J1 League",
+      "competitionKey": "jpn.1",
+      "territory": "فيتنام",
+      "territoryCode": "VN",
+      "broadcasters": [
+        "VTV"
+      ],
+      "rights": "مباريات J1 League مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "تدرج رابطة J.League شبكة VTV كناقل رسمي في فيتنام لموسم 2026/27. تحقق من جدول القناة أو منصتها لمعرفة المباراة المحددة؛ لا نفترض المجانية.",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16090",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.jleague.jp/en/",
+      "scheduleLabel": "J.League — الجدول الرسمي",
+      "watchLinks": [
+        {
+          "label": "VTV GO",
+          "url": "https://vtvgo.vn/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "jleague-j1-macau-mplus-2026",
+      "competition": "الدوري الياباني J1 League",
+      "competitionKey": "jpn.1",
+      "territory": "ماكاو",
+      "territoryCode": "MO",
+      "broadcasters": [
+        "M Plus"
+      ],
+      "rights": "مباريات J1 League مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "تدرج رابطة J.League منصة M Plus كناقل رسمي في ماكاو لموسم 2026/27. تحقق من جدول المنصة وتوفر المباراة؛ لم يثبت أن البث مجاني.",
+      "officialRightsUrl": "https://www.jleague.jp/corporate/en/pressrelease/article/16090",
+      "season": "2026/27",
+      "scheduleUrl": "https://www.jleague.jp/en/",
+      "scheduleLabel": "J.League — الجدول الرسمي",
+      "watchLinks": [
+        {
+          "label": "M Plus — الموقع الرسمي",
+          "url": "https://www.mplus.com.mo/"
+        }
+      ],
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "laliga-mena-oman",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA",
+      "broadcasters": [
+        "beIN SPORTS",
+        "TOD"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة وحصرياً في MENA",
+      "freeStatus": "unknown",
+      "accessNote": "تمديد حقوق beIN في 23 سوقاً من MENA حتى نهاية موسم 2027/28؛ المشاهدة الرقمية عبر TOD للمشتركين.",
+      "officialRightsUrl": "https://www.laliga.com/en-GB/news/bein-extends-exclusive-laliga-broadcast-rights-across-34-markets-in-mena-and-apac",
+      "season": "2024/25–2027/28",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS — الموقع الرسمي",
+          "url": "https://www.bein.com/"
+        },
+        {
+          "label": "TOD — المشاهدة الرقمية",
+          "url": "https://www.tod.tv/"
+        }
+      ],
+      "priority": 2,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "serie-a-mena-oman",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA",
+      "broadcasters": [
+        "STARZPLAY"
+      ],
+      "rights": "جميع مباريات الدوري الـ380 مباشرة وحصرياً في MENA",
+      "freeStatus": "unknown",
+      "accessNote": "إعلان STARZPLAY الرسمي يؤكد التغطية المباشرة والحصرية لموسم 2026/27 في MENA؛ لا يعني ذلك أن المشاهدة مجانية.",
+      "officialRightsUrl": "https://blog.starzplayarabia.com/en/serie-a-kicks-off-live-and-exclusively-on-starzplay-on-22-august/",
+      "season": "2026/27",
+      "watchLinks": [
+        {
+          "label": "STARZPLAY — صفحة بث الدوري الإيطالي",
+          "url": "https://starzplay.com/channels/seriea"
+        }
+      ],
+      "priority": 3,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "bundesliga-mena-oman",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "الشرق الأوسط وشمال أفريقيا",
+      "territoryCode": "MENA",
+      "broadcasters": [
+        "MBC Action",
+        "MBC",
+        "Shahid"
+      ],
+      "rights": "مباريات مختارة مجانية على MBC Action؛ جميع المباريات عبر Shahid وفق شروط الوصول",
+      "freeStatus": "free-selected",
+      "accessNote": "حقوق MBC الإقليمية تغطي مواسم 2025/26–2027/28. المجانية تخص مباريات مختارة على MBC Action فقط؛ وقد تتطلب المشاهدة الرقمية اشتراكاً أو تخضع للمنطقة.",
+      "officialRightsUrl": "https://www.bundesliga.com/en/bundesliga/info/broadcasters",
+      "season": "2025/26–2027/28",
+      "watchLinks": [
+        {
+          "label": "MBC Shahid — مباريات الدوري الألماني 2026/27",
+          "url": "https://shahid.mbc.net/ar/shows/الدوري-الألماني-الموسم-2026/season-49923461977306-49924023846389"
+        },
+        {
+          "label": "MBC Action — البث الرسمي",
+          "url": "https://shahid.mbc.net/en/livestream/MBC-Action/livechannel-400921"
+        },
+        {
+          "label": "Bundesliga — دليل الناقلين الرسمي",
+          "url": "https://www.bundesliga.com/en/bundesliga/info/broadcasters"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "MBC Action — البث المجاني",
+          "url": "https://shahid.mbc.net/en/livestream/MBC-Action/livechannel-400921"
+        }
+      ],
+      "priority": 4,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-om",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "عُمان",
+      "territoryCode": "OM",
+      "broadcasters": [
+        "beIN SPORTS",
+        "TOD"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة وحصرياً في MENA",
+      "freeStatus": "unknown",
+      "season": "2025/26–2027/28",
+      "accessNote": "حقوق beIN الحصرية في عُمان ضمن 24 دولة في الشرق الأوسط وشمال أفريقيا حتى نهاية موسم 2027/28. TOD منصة البث الرقمي للمشتركين؛ لم يثبت توفر المباريات مجاناً.",
+      "officialRightsUrl": "https://www.beinmediagroup.com/article/bein-media-group-extends-exclusive-broadcast-rights-of-the-premier-league-across-mena-until-2028/",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS — الموقع الرسمي",
+          "url": "https://www.bein.com/"
+        },
+        {
+          "label": "TOD — المشاهدة الرقمية",
+          "url": "https://www.tod.tv/"
+        }
+      ],
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "laliga-om",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "عُمان",
+      "territoryCode": "OM",
+      "broadcasters": [
+        "beIN SPORTS",
+        "TOD"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة وحصرياً في MENA",
+      "freeStatus": "unknown",
+      "season": "2024/25–2027/28",
+      "accessNote": "حقوق beIN الحصرية في عُمان ضمن 23 سوقاً في MENA حتى نهاية موسم 2027/28؛ TOD للمشاهدة الرقمية للمشتركين. تحقق من المباراة والباقة.",
+      "officialRightsUrl": "https://www.laliga.com/en-GB/news/bein-extends-exclusive-laliga-broadcast-rights-across-34-markets-in-mena-and-apac",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS — الموقع الرسمي",
+          "url": "https://www.bein.com/"
+        },
+        {
+          "label": "TOD — المشاهدة الرقمية",
+          "url": "https://www.tod.tv/"
+        }
+      ],
+      "priority": 2,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "serie-a-om",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "عُمان",
+      "territoryCode": "OM",
+      "broadcasters": [
+        "STARZPLAY"
+      ],
+      "rights": "جميع مباريات الدوري الـ380 مباشرة وحصرياً في MENA",
+      "freeStatus": "unknown",
+      "season": "2026/27",
+      "accessNote": "أعلنت STARZPLAY تغطية مباشرة وحصرية لجميع مباريات موسم 2026/27 في منطقة MENA. يتطلب الوصول التحقق من الباقة وتوفر الخدمة في بلدك.",
+      "officialRightsUrl": "https://blog.starzplayarabia.com/en/serie-a-kicks-off-live-and-exclusively-on-starzplay-on-22-august/",
+      "watchLinks": [
+        {
+          "label": "STARZPLAY — صفحة بث الدوري الإيطالي",
+          "url": "https://starzplay.com/channels/seriea"
+        }
+      ],
+      "priority": 3,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "bundesliga-om",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "عُمان",
+      "territoryCode": "OM",
+      "broadcasters": [
+        "MBC Action",
+        "MBC",
+        "Shahid"
+      ],
+      "rights": "مباريات مختارة مجانية على MBC Action؛ جميع المباريات متاحة عبر Shahid وفق شروط الوصول",
+      "freeStatus": "free-selected",
+      "season": "2025/26–2027/28",
+      "accessNote": "اتفاق MBC مع Bundesliga يغطي 2025/26 إلى 2027/28. تُعرض مباريات مختارة مجاناً على MBC Action؛ أما Shahid فقد يعرض بعض الفعاليات مجاناً ويقيّد أخرى بالمنطقة أو الاشتراك. راجع جدول المباراة.",
+      "officialRightsUrl": "https://www.bundesliga.com/en/bundesliga/info/broadcasters",
+      "watchLinks": [
+        {
+          "label": "MBC Shahid — مباريات الدوري الألماني 2026/27",
+          "url": "https://shahid.mbc.net/ar/shows/الدوري-الألماني-الموسم-2026/season-49923461977306-49924023846389"
+        },
+        {
+          "label": "MBC Action — البث الرسمي",
+          "url": "https://shahid.mbc.net/en/livestream/MBC-Action/livechannel-400921"
+        },
+        {
+          "label": "Bundesliga — دليل الناقلين الرسمي",
+          "url": "https://www.bundesliga.com/en/bundesliga/info/broadcasters"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "MBC Action — البث المجاني",
+          "url": "https://shahid.mbc.net/en/livestream/MBC-Action/livechannel-400921"
+        }
+      ],
+      "priority": 4,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "ligue1-om",
+      "competition": "الدوري الفرنسي",
+      "competitionKey": "fra.1",
+      "territory": "عُمان",
+      "territoryCode": "OM",
+      "broadcasters": [
+        "beIN SPORTS",
+        "TOD"
+      ],
+      "rights": "مباريات مباشرة؛ أربع مباريات على الأقل في كل جولة وفق الاتفاق الإقليمي",
+      "freeStatus": "unknown",
+      "season": "2024/25–2028/29",
+      "accessNote": "beIN صاحب الحقوق الحصرية في عُمان ضمن 24 دولة من MENA حتى نهاية موسم 2028/29، مع أربع مباريات مباشرة على الأقل في كل جولة. تحقق من جدول القنوات.",
+      "officialRightsUrl": "https://www.beinsports.com/en-mena/football/ligue-1/articles/bein-media-group-extends-long-term-deal-for-ligue-1-ligue-2-2024-08-16",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS — الموقع الرسمي",
+          "url": "https://www.bein.com/"
+        },
+        {
+          "label": "TOD — المشاهدة الرقمية",
+          "url": "https://www.tod.tv/"
+        }
+      ],
+      "priority": 5,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "spl-om",
+      "competition": "الدوري السعودي للمحترفين",
+      "competitionKey": "sau.1",
+      "territory": "عُمان",
+      "territoryCode": "OM",
+      "broadcasters": [
+        "ثمانية"
+      ],
+      "rights": "حقوق حصرية للمسابقات السعودية في MENA",
+      "freeStatus": "unknown",
+      "season": "2025/26–2030/31",
+      "accessNote": "عقد حقوق نهائي لمدة ستة مواسم من 2025/26 إلى 2030/31، ويشمل عُمان ضمن منطقة MENA. لا تفترض المجانية؛ راجع شروط منصة ثمانية وجدولها.",
+      "officialRightsUrl": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details?anCat=1&anId=93325&locale=en",
+      "watchLinks": [
+        {
+          "label": "ثمانية — المنصة الرسمية",
+          "url": "https://thmanyahplatform.com/"
+        },
+        {
+          "label": "رابطة الدوري السعودي — أين تشاهد",
+          "url": "https://www.spl.com.sa/en/news/where-to-watch"
+        }
+      ],
+      "scheduleUrl": "https://www.spl.com.sa/en/news/where-to-watch",
+      "scheduleLabel": "دليل الناقلين الرسمي من رابطة الدوري السعودي",
+      "priority": 8,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-ae",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "الإمارات",
+      "territoryCode": "AE",
+      "broadcasters": [
+        "beIN SPORTS"
+      ],
+      "rights": "مباريات مباشرة ضمن حقوق الشرق الأوسط وشمال أفريقيا",
+      "freeStatus": "unknown",
+      "accessNote": "تندرج الإمارات ضمن نطاق الشرق الأوسط وشمال أفريقيا لدى beIN وفق قائمة حقوق الدوري الإنجليزي 2025/26–2027/28. تحقق من جدول المباراة وباقة المشاهدة داخل الإمارات؛ لا يعني ذلك أنها مجانية.",
+      "officialRightsUrl": "https://www.premierleague.com/en/media/broadcasters",
+      "season": "2025/26–2027/28",
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "ucl-ae",
+      "competition": "دوري أبطال أوروبا",
+      "competitionKey": "uefa.champions",
+      "territory": "الإمارات",
+      "territoryCode": "AE",
+      "broadcasters": [
+        "beIN SPORTS"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "تذكر UEFA beIN شريكاً لمنطقة الشرق الأوسط وشمال أفريقيا. تحقق من توفر المباراة والباقات داخل الإمارات؛ لم تثبت المجانية.",
+      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-streams/",
+      "season": "2026/27",
+      "priority": 6,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-ge",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "جورجيا",
+      "territoryCode": "GE",
+      "broadcasters": [
+        "Saran Media"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "Saran Media هو صاحب الحقوق المذكور لجورجيا في قائمة الدوري الإنجليزي لمواسم 2025/26–2027/28. تحقق من القناة أو المنصة وتوفر المباراة؛ لم تثبت المجانية.",
+      "officialRightsUrl": "https://www.premierleague.com/en/media/broadcasters",
+      "season": "2025/26–2027/28",
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "ucl-ge",
+      "competition": "دوري أبطال أوروبا",
+      "competitionKey": "uefa.champions",
+      "territory": "جورجيا",
+      "territoryCode": "GE",
+      "broadcasters": [
+        "Setanta",
+        "Silknet"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "تذكر UEFA كلاً من Setanta وSilknet كشريكين ناقلين في جورجيا لموسم 2026/27. تحقق من المباراة والاشتراك والتوفر المحلي؛ لم تثبت المجانية.",
+      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-streams/",
+      "season": "2026/27",
+      "priority": 6,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "laliga-ae",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "الإمارات",
+      "territoryCode": "AE",
+      "broadcasters": [
+        "beIN SPORTS"
+      ],
+      "rights": "مباريات مباشرة",
+      "freeStatus": "unknown",
+      "accessNote": "أكدت LALIGA امتداد حقوق beIN إلى 34 سوقاً في الشرق الأوسط وشمال أفريقيا وآسيا والمحيط الهادئ، وتشمل أسواق MENA. تحقق من الباقة وجدول المباراة داخل الإمارات؛ لم تثبت المجانية.",
+      "officialRightsUrl": "https://www.laliga.com/en-GB/news/bein-extends-exclusive-laliga-broadcast-rights-across-34-markets-in-mena-and-apac",
+      "season": "حتى 2027/28 في MENA",
+      "priority": 2,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "seriea-ae",
+      "competition": "الدوري الإيطالي",
+      "competitionKey": "ita.1",
+      "territory": "الإمارات",
+      "territoryCode": "AE",
+      "broadcasters": [
+        "STARZPLAY"
+      ],
+      "rights": "جميع مباريات الدوري مباشرة حسب إعلان الناقل الإقليمي",
+      "freeStatus": "unknown",
+      "accessNote": "أعلنت STARZPLAY التغطية الحصرية للدوري الإيطالي 2026/27 في منطقة الشرق الأوسط وشمال أفريقيا. تحقق من توفر الخدمة والمباراة والباقة في الإمارات؛ لم تثبت المجانية.",
+      "officialRightsUrl": "https://blog.starzplayarabia.com/en/serie-a-kicks-off-live-and-exclusively-on-starzplay-on-22-august/",
+      "season": "2026/27",
+      "priority": 3,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-az",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "أذربيجان",
+      "territoryCode": "AZ",
+      "broadcasters": [
+        "Saran Media"
+      ],
+      "rights": "حقوق بث مباشر للدوري الإنجليزي",
+      "freeStatus": "unknown",
+      "accessNote": "تدرج رابطة الدوري الإنجليزي Saran Media صاحب الحقوق في أذربيجان لمواسم 2025/26–2027/28. تحقق من المنصة وجدول المباراة محلياً؛ لم تثبت المجانية.",
+      "officialRightsUrl": "https://www.premierleague.com/es/media/broadcasters",
+      "season": "2025/26–2027/28",
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "ucl-az",
+      "competition": "دوري أبطال أوروبا",
+      "competitionKey": "uefa.champions",
+      "territory": "أذربيجان",
+      "territoryCode": "AZ",
+      "broadcasters": [
+        "CBC Sport",
+        "TVNet",
+        "İctimai TV"
+      ],
+      "rights": "شركاء بث رسميون لدوري أبطال أوروبا",
+      "freeStatus": "unknown",
+      "accessNote": "تسجل UEFA هذه القنوات شركاء بث في أذربيجان لموسم 2026/27. توزيع المباريات والتوفر الرقمي يختلف حسب اللقاء؛ لم تثبت مجانية كل مباراة.",
+      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-channels-live-streams/",
+      "season": "2026/27",
+      "priority": 6,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "pl-am",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "competitionKey": "eng.1",
+      "territory": "أرمينيا",
+      "territoryCode": "AM",
+      "broadcasters": [
+        "Saran Media"
+      ],
+      "rights": "حقوق بث مباشر للدوري الإنجليزي",
+      "freeStatus": "unknown",
+      "accessNote": "تدرج رابطة الدوري الإنجليزي Saran Media صاحب الحقوق في أرمينيا لمواسم 2025/26–2027/28. تحقق من المنصة وجدول المباراة محلياً؛ لم تثبت المجانية.",
+      "officialRightsUrl": "https://www.premierleague.com/es/media/broadcasters",
+      "season": "2025/26–2027/28",
+      "priority": 1,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "ucl-am",
+      "competition": "دوري أبطال أوروبا",
+      "competitionKey": "uefa.champions",
+      "territory": "أرمينيا",
+      "territoryCode": "AM",
+      "broadcasters": [
+        "Fast Media"
+      ],
+      "rights": "شريك بث رسمي لدوري أبطال أوروبا",
+      "freeStatus": "unknown",
+      "accessNote": "تسجل UEFA Fast Media شريك البث في أرمينيا لموسم 2026/27. تحقق من المنصة وتوفر المباراة؛ لم تثبت المجانية.",
+      "officialRightsUrl": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-channels-live-streams/",
+      "season": "2026/27",
+      "priority": 6,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "laliga-ge",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "جورجيا",
+      "territoryCode": "GE",
+      "broadcasters": [
+        "Setanta Sports",
+        "Silknet"
+      ],
+      "rights": "مباريات مباشرة حسب جدول الناقل المحلي",
+      "freeStatus": "unknown",
+      "accessNote": "دليل بث مباراة رسمي لموسم 2026/27 يذكر Setanta Sports وSilknet لجورجيا. تحقق من جدول المباراة والباقات لدى الناقل؛ المجانية غير مؤكدة.",
+      "officialRightsUrl": "https://www.athletic-club.eus/en/news/2026/11/04/where-to-watch-ca-osasuna-vs-athletic-club-laliga-2026-27-md12/",
+      "watchLinks": [
+        {
+          "label": "Setanta Sports — المنصة الرسمية",
+          "url": "https://setantasports.com/"
+        },
+        {
+          "label": "Silknet — الموقع الرسمي",
+          "url": "https://silknet.com/"
+        }
+      ],
+      "priority": 2,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "laliga-az",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "أذربيجان",
+      "territoryCode": "AZ",
+      "broadcasters": [
+        "Setanta Sports",
+        "Sport TV",
+        "Az TV"
+      ],
+      "rights": "مباريات مباشرة حسب جدول الناقل المحلي",
+      "freeStatus": "unknown",
+      "accessNote": "دليل بث مباراة رسمي لموسم 2026/27 يذكر Setanta Sports وSport TV وAz TV لأذربيجان. تحقق من جدول المباراة؛ لا يعني ذكر القنوات أن كل مباراة متاحة على كل قناة أو مجاناً.",
+      "officialRightsUrl": "https://www.athletic-club.eus/en/news/2026/11/04/where-to-watch-ca-osasuna-vs-athletic-club-laliga-2026-27-md12/",
+      "watchLinks": [
+        {
+          "label": "Setanta Sports — المنصة الرسمية",
+          "url": "https://setantasports.com/"
+        },
+        {
+          "label": "AzTV — الموقع الرسمي",
+          "url": "https://aztv.az/"
+        }
+      ],
+      "priority": 2,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "laliga-am",
+      "competition": "الدوري الإسباني",
+      "competitionKey": "esp.1",
+      "territory": "أرمينيا",
+      "territoryCode": "AM",
+      "broadcasters": [
+        "Setanta Sports",
+        "Fast Media"
+      ],
+      "rights": "مباريات مباشرة حسب جدول الناقل المحلي",
+      "freeStatus": "unknown",
+      "accessNote": "دليل بث مباراة رسمي لموسم 2026/27 يذكر Setanta Sports وFast Media لأرمينيا. تحقق من جدول المباراة والباقات لدى الناقل؛ المجانية غير مؤكدة.",
+      "officialRightsUrl": "https://www.athletic-club.eus/en/news/2026/11/04/where-to-watch-ca-osasuna-vs-athletic-club-laliga-2026-27-md12/",
+      "watchLinks": [
+        {
+          "label": "Setanta Sports — المنصة الرسمية",
+          "url": "https://setantasports.com/"
+        }
+      ],
+      "priority": 2,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "ligue1-ae",
+      "competition": "الدوري الفرنسي",
+      "competitionKey": "fra.1",
+      "territory": "الإمارات",
+      "territoryCode": "AE",
+      "broadcasters": [
+        "beIN SPORTS",
+        "TOD"
+      ],
+      "rights": "أربع مباريات مباشرة على الأقل أسبوعياً وفق اتفاق beIN لمواسم 2024/25–2028/29",
+      "freeStatus": "unknown",
+      "accessNote": "beIN صاحب الحقوق الحصرية في الإمارات ضمن اتفاق MENA حتى نهاية موسم 2028/29. الاتفاق يضمن أربع مباريات مباشرة على الأقل أسبوعياً؛ تحقق من جدول المباراة والباقات. المجانية غير مؤكدة.",
+      "officialRightsUrl": "https://www.beinsports.com/en-mena/football/ligue-1/articles/bein-media-group-extends-long-term-deal-for-ligue-1-ligue-2-2024-08-16",
+      "watchLinks": [
+        {
+          "label": "beIN SPORTS — المنصة الرسمية",
+          "url": "https://www.bein.com/"
+        },
+        {
+          "label": "TOD — البث الرقمي",
+          "url": "https://www.tod.tv/"
+        }
+      ],
+      "priority": 5,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "bundesliga-ge",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "جورجيا",
+      "territoryCode": "GE",
+      "broadcasters": [
+        "Setanta Sports"
+      ],
+      "rights": "مباريات مباشرة حتى نهاية موسم 2028/29",
+      "freeStatus": "unknown",
+      "accessNote": "تمديد حقوق Bundesliga International مع Setanta Sports في هذا البلد حتى نهاية موسم 2028/29. المشاهدة عبر المنصة أو القنوات حسب الباقة المحلية؛ المجانية غير مؤكدة.",
+      "officialRightsUrl": "https://www.arunfoot.com/bundesliga-international-setanta-sports-extends-partnership-across-eurasian-territories/",
+      "watchLinks": [
+        {
+          "label": "Setanta Sports — المنصة الرسمية",
+          "url": "https://setantasports.com/"
+        },
+        {
+          "label": "Bundesliga — دليل الناقلين",
+          "url": "https://www.bundesliga.com/en/bundesliga/info/broadcasters"
+        }
+      ],
+      "priority": 4,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "bundesliga-az",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "أذربيجان",
+      "territoryCode": "AZ",
+      "broadcasters": [
+        "Setanta Sports"
+      ],
+      "rights": "مباريات مباشرة حتى نهاية موسم 2028/29",
+      "freeStatus": "unknown",
+      "accessNote": "تمديد حقوق Bundesliga International مع Setanta Sports في هذا البلد حتى نهاية موسم 2028/29. المشاهدة عبر المنصة أو القنوات حسب الباقة المحلية؛ المجانية غير مؤكدة.",
+      "officialRightsUrl": "https://www.arunfoot.com/bundesliga-international-setanta-sports-extends-partnership-across-eurasian-territories/",
+      "watchLinks": [
+        {
+          "label": "Setanta Sports — المنصة الرسمية",
+          "url": "https://setantasports.com/"
+        },
+        {
+          "label": "Bundesliga — دليل الناقلين",
+          "url": "https://www.bundesliga.com/en/bundesliga/info/broadcasters"
+        }
+      ],
+      "priority": 4,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "bundesliga-am",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "أرمينيا",
+      "territoryCode": "AM",
+      "broadcasters": [
+        "Setanta Sports"
+      ],
+      "rights": "مباريات مباشرة حتى نهاية موسم 2028/29",
+      "freeStatus": "unknown",
+      "accessNote": "تمديد حقوق Bundesliga International مع Setanta Sports في هذا البلد حتى نهاية موسم 2028/29. المشاهدة عبر المنصة أو القنوات حسب الباقة المحلية؛ المجانية غير مؤكدة.",
+      "officialRightsUrl": "https://www.arunfoot.com/bundesliga-international-setanta-sports-extends-partnership-across-eurasian-territories/",
+      "watchLinks": [
+        {
+          "label": "Setanta Sports — المنصة الرسمية",
+          "url": "https://setantasports.com/"
+        },
+        {
+          "label": "Bundesliga — دليل الناقلين",
+          "url": "https://www.bundesliga.com/en/bundesliga/info/broadcasters"
+        }
+      ],
+      "priority": 4,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "ligue1-am",
+      "competition": "الدوري الفرنسي",
+      "competitionKey": "fra.1",
+      "territory": "أرمينيا",
+      "territoryCode": "AM",
+      "broadcasters": [
+        "Vivaro Media LLC"
+      ],
+      "rights": "مباريات مباشرة وفق جدول الناقل المحلي",
+      "freeStatus": "unknown",
+      "accessNote": "صفحة الناقلين الدوليين الرسمية لـLFP تسمي Vivaro Media LLC لأرمينيا. تحقق من جدول المباريات والباقات؛ المجانية غير مؤكدة.",
+      "officialRightsUrl": "https://www.sta.lfp.fr/international-broadcasters",
+      "watchLinks": [
+        {
+          "label": "Vivaro — الموقع الرسمي",
+          "url": "https://vivaro.media/"
+        },
+        {
+          "label": "LFP — دليل الناقلين الدوليين",
+          "url": "https://www.sta.lfp.fr/international-broadcasters"
+        }
+      ],
+      "priority": 5,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "azerbaijan-premier-league-idman-free",
+      "competition": "الدوري الأذربيجاني الممتاز",
+      "competitionKey": "aze.premier",
+      "territory": "أذربيجان",
+      "territoryCode": "AZ",
+      "broadcasters": [
+        "İdman TV"
+      ],
+      "rights": "مباراة واحدة مباشرة من كل جولة على İdman TV، بالتوازي مع CBC Sport",
+      "freeStatus": "free-selected",
+      "season": "2025/26–2026/27",
+      "accessNote": "أعلنت رابطة كرة القدم الأذربيجانية بث مباراة واحدة من كل جولة مباشرة على İdman TV. القناة مفتوحة مجاناً داخل أذربيجان؛ تحقق من توفر المشغل خارج البلد لأن البث قد يكون مقيداً جغرافياً.",
+      "officialRightsUrl": "https://idmantv.az/az/news/90027259/misli-premyer-liqasinin-her-turundan-bir-qarsilasma-idman-tv-vasitesile-de-canli-yayimlanacaq",
+      "freeWatchLinks": [
+        {
+          "label": "İdman TV — البث الرسمي",
+          "url": "https://www.idmantv.az/az/"
+        }
+      ],
+      "scheduleUrl": "https://idmantv.az/en/program",
+      "scheduleLabel": "جدول برامج İdman TV الرسمي",
+      "priority": 20,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "bundesliga-uae-mbc-action-free",
+      "competition": "الدوري الألماني",
+      "competitionKey": "ger.1",
+      "territory": "الإمارات",
+      "territoryCode": "AE",
+      "broadcasters": [
+        "MBC Action",
+        "MBC",
+        "Shahid"
+      ],
+      "rights": "مباريات مختارة مجانية على MBC Action؛ جميع المباريات متاحة عبر Shahid وفق شروط الوصول",
+      "freeStatus": "free-selected",
+      "season": "2025/26–2027/28",
+      "accessNote": "حقوق MBC الإقليمية تشمل الإمارات. تُعرض مباريات مختارة مجاناً على MBC Action؛ تحقق من جدول المباراة وتوفر البث في بلدك.",
+      "officialRightsUrl": "https://www.bundesliga.com/en/bundesliga/info/broadcasters",
+      "watchLinks": [
+        {
+          "label": "MBC Shahid — مباريات الدوري الألماني 2026/27",
+          "url": "https://shahid.mbc.net/ar/shows/الدوري-الألماني-الموسم-2026/season-49923461977306-49924023846389"
+        },
+        {
+          "label": "MBC Action — البث الرسمي",
+          "url": "https://shahid.mbc.net/en/livestream/MBC-Action/livechannel-400921"
+        },
+        {
+          "label": "Bundesliga — دليل الناقلين الرسمي",
+          "url": "https://www.bundesliga.com/en/bundesliga/info/broadcasters"
+        }
+      ],
+      "freeWatchLinks": [
+        {
+          "label": "MBC Action — البث المجاني",
+          "url": "https://shahid.mbc.net/en/livestream/MBC-Action/livechannel-400921"
+        }
+      ],
+      "priority": 4,
+      "commentaryLanguages": [],
+      "commentaryNote": "لغة التعليق للبث المجاني غير مؤكدة؛ يجب التحقق منها من صفحة المباراة لدى الناقل قبل عرضها."
+    },
+    {
+      "id": "league-qat-1",
+      "competition": "الدوري القطري",
+      "competitionKey": "qat.1",
+      "territory": "قطر",
+      "territoryCode": "QA",
+      "broadcasters": [
+        "قنوات الكأس الرياضية"
+      ],
+      "rights": "الناقل المضيف للدوري؛ حالة الإتاحة المجانية تختلف حسب المباراة والقناة",
+      "freeStatus": "unknown",
+      "accessNote": "تؤكد رابطة نجوم قطر أن جميع مباريات الدوري تُبث عبر الناقل المضيف قنوات الكأس. لم نعتمد رابطاً مجانياً قبل التحقق من المباراة والقناة المحددتين.",
+      "priority": 9,
+      "commentaryLanguages": [],
+      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل.",
+      "officialRightsUrl": "https://www.qsl.qa/en/about",
+      "watchLinks": [
+        {
+          "label": "قنوات الكأس — الموقع الرسمي",
+          "url": "https://www.alkass.net/"
+        }
+      ]
+    },
+    {
+      "id": "league-oma-1",
+      "competition": "الدوري العماني",
+      "competitionKey": "oma.1",
+      "territory": "سلطنة عُمان",
+      "territoryCode": "OM",
+      "broadcasters": [
+        "عُمان الرياضية",
+        "AYN TV"
+      ],
+      "rights": "تغطية محلية؛ يلزم تأكيد المباراة في جدول البث",
+      "freeStatus": "unknown",
+      "accessNote": "تظهر منصة AYN الرسمية برامج دوري جندال للموسم 2026/27، كما تسجل أدلة البرامج عُمان الرياضية وAYN لبعض المباريات. لا نعتمد بثاً مجانياً لكل مباراة قبل مطابقة جدولها.",
+      "priority": 10,
+      "commentaryLanguages": [],
+      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل.",
+      "officialRightsUrl": "https://ayn.om/live/159",
+      "watchLinks": [
+        {
+          "label": "AYN TV — البث المباشر الرسمي",
+          "url": "https://ayn.om/live/159"
+        }
+      ]
+    },
+    {
+      "id": "league-kuw-1",
+      "competition": "الدوري الكويتي",
+      "competitionKey": "kuw.1",
+      "territory": "الكويت",
+      "territoryCode": "KW",
+      "broadcasters": [
+        "KTV Sports",
+        "الكويت الرياضية 2"
+      ],
+      "rights": "ناقلون محليون مرصودون؛ المجانية غير مثبتة",
+      "freeStatus": "unknown",
+      "accessNote": "تظهر سجلات البث KTV Sports والكويت الرياضية 2 ضمن ناقلي مباريات الدوري، لكن لا يوجد تأكيد رسمي كافٍ هنا بأن المباراة المحددة مجانية أو متاحة خارج الكويت.",
+      "priority": 11,
+      "commentaryLanguages": [],
+      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل."
+    },
+    {
+      "id": "league-irq-1",
+      "competition": "الدوري العراقي",
+      "competitionKey": "irq.1",
+      "territory": "العراق",
+      "territoryCode": "IQ",
+      "broadcasters": [
+        "قناة عشتار",
+        "العراقية الرياضية",
+        "Iraqi Sport HD",
+        "المنصة"
+      ],
+      "rights": "حقوق وتغطية محلية؛ يلزم تأكيد جدول كل مباراة",
+      "freeStatus": "unknown",
+      "accessNote": "أفادت تقارير في أكتوبر 2026 باستمرار عشتار ناقلاً حصرياً للدوري بعد اتفاق جديد، كما تظهر قنوات عراقية ومنصة رقمية في قوائم المباريات. لم يتم إثبات المجانية أو التوفر خارج العراق.",
+      "priority": 12,
+      "commentaryLanguages": [],
+      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل.",
+      "officialRightsUrl": "https://www.shafaq.com/en/sport/Broadcast-deal-restores-Iraq-Stars-League-coverage"
+    },
+    {
+      "id": "league-mar-1",
+      "competition": "الدوري المغربي",
+      "competitionKey": "mar.1",
+      "territory": "المغرب",
+      "territoryCode": "MA",
+      "broadcasters": [
+        "Arryadia / SNRT"
+      ],
+      "rights": "تغطية مباشرة متعددة الوسائط؛ المباراة والقناة تحددان من جدول SNRT",
+      "freeStatus": "unknown",
+      "accessNote": "تثبت وثيقة SNRT الرسمية لموسم 2025/26 تغطية 240 مباراة مباشرة وتدفقاً رقمياً عبر تطبيق وموقع Botola. لم نثبت أن كل مباراة مجانية أو أن رابط البث يعمل خارج نطاق الحقوق؛ تحقق من جدول Arryadia/SNRT للمباراة.",
+      "priority": 13,
+      "commentaryLanguages": [],
+      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل.",
+      "officialRightsUrl": "https://www.regiesnrt.ma/sites/default/files/snrt/regie/offres/Offre%20Botola%20Pro%202025-2026.pdf",
+      "watchLinks": [
+        {
+          "label": "Arryadia — القناة الرياضية المغربية",
+          "url": "https://arryadia.snrt.ma/"
+        },
+        {
+          "label": "SNRT Live",
+          "url": "https://snrtlive.ma/"
+        }
+      ]
+    },
+    {
+      "id": "league-tha-1",
+      "competition": "الدوري التايلاندي",
+      "competitionKey": "tha.1",
+      "territory": "تايلاند",
+      "territoryCode": "TH",
+      "broadcasters": [
+        "AIS PLAY",
+        "MONOMAX"
+      ],
+      "rights": "حقوق حصرية للدوري التايلاندي 2025/26–2028/29",
+      "freeStatus": "unknown",
+      "accessNote": "الحقوق الحصرية لدى تحالف AIS–GULF–JAS حتى 2028/29. قوائم موسم 2026/27 تشير إلى AIS PLAY وMONOMAX؛ باقات المشاهدة مدفوعة، ولم نعتمد بثاً مجانياً لمباراة كاملة.",
+      "priority": 14,
+      "commentaryLanguages": [],
+      "commentaryNote": "العربية والإنجليزية قيد التحقق؛ لا تُعرض لغة تعليق قبل تأكيدها من الناقل.",
+      "officialRightsUrl": "https://www.gulf.co.th/en/newsroom/news-and-activities/470/gulf-ais-and-jas-secure-exclusive-thai-league-broadcast-rights-to-elevate-thai-football-globally",
+      "watchLinks": [
+        {
+          "label": "AIS PLAY — معلومات الدوري",
+          "url": "https://www.ais.th/en/consumers/entertainment/sport/thai-league-1"
+        }
+      ]
+    }
+  ],
+  "matchOverrides": [
+    {
+      "matchId": "401879225",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Nottingham Forest",
+      "away": "Chelsea",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Premier League",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401879227",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Leeds United",
+      "away": "Coventry City",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport 08",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401879226",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Manchester United",
+      "away": "Brentford",
+      "broadcasters": [
+        "Sky Deutschland",
+        "RTL+"
+      ],
+      "channel": "Sky Sport Premier League; RTL+",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401878752",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Ipswich Town",
+      "away": "Aston Villa",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Premier League",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401879229",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Everton",
+      "away": "Liverpool",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Premier League",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401879231",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Brighton & Hove Albion",
+      "away": "Newcastle United",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport 06",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401879230",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Crystal Palace",
+      "away": "Hull City",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport 08",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401879228",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Fulham",
+      "away": "AFC Bournemouth",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport 07",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401879224",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Sunderland",
+      "away": "Tottenham Hotspur",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Premier League (Goal Rush selection)",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401878753",
+      "territoryCode": "DE",
+      "competitionKey": "eng.1",
+      "status": "verified",
+      "home": "Arsenal",
+      "away": "Manchester City",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Premier League; Sky Sport Top Event",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/premier-league-live-auf-sky-fussball-uebertragung-im-tv-stream/12543485/35311",
+      "scheduleUrl": "https://www.sky.de/sport/fussball/premier-league/sendeplan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401884720",
+      "territoryCode": "DE",
+      "competitionKey": "ger.1",
+      "status": "verified",
+      "home": "Werder Bremen",
+      "away": "Borussia Mönchengladbach",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Bundesliga",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/bundesliga-heute-live-auf-sky-sport-uebertragung-des-1-spieltags/12385049/34943",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401884721",
+      "territoryCode": "DE",
+      "competitionKey": "ger.1",
+      "status": "verified",
+      "home": "FC Cologne",
+      "away": "SV Elversberg",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Bundesliga 3",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401884722",
+      "territoryCode": "DE",
+      "competitionKey": "ger.1",
+      "status": "verified",
+      "home": "Hamburg SV",
+      "away": "Bayern Munich",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Bundesliga 1; Sky Sport Top Event",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/bundesliga-heute-live-auf-sky-sport-uebertragung-des-1-spieltags/12385049/34943",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401884723",
+      "territoryCode": "DE",
+      "competitionKey": "ger.1",
+      "status": "verified",
+      "home": "Mainz",
+      "away": "1. FC Union Berlin",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Bundesliga 2",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/bundesliga-heute-live-auf-sky-sport-uebertragung-des-1-spieltags/12385049/34943",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401884719",
+      "territoryCode": "DE",
+      "competitionKey": "ger.1",
+      "status": "verified",
+      "home": "SC Paderborn 07",
+      "away": "Schalke 04",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Bundesliga 4",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/bundesliga-heute-live-auf-sky-sport-uebertragung-des-1-spieltags/12385049/34943",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401884726",
+      "territoryCode": "DE",
+      "competitionKey": "ger.1",
+      "status": "verified",
+      "home": "VfB Stuttgart",
+      "away": "Eintracht Frankfurt",
+      "broadcasters": [
+        "Sky Deutschland"
+      ],
+      "channel": "Sky Sport Bundesliga 1; Sky Sport Top Event",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://sport.sky.de/fussball/artikel/bundesliga-heute-live-auf-sky-sport-uebertragung-des-1-spieltags/12385049/34943",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401884724",
+      "territoryCode": "DE",
+      "competitionKey": "ger.1",
+      "status": "verified",
+      "home": "SC Freiburg",
+      "away": "RB Leipzig",
+      "broadcasters": [
+        "DAZN Deutschland"
+      ],
+      "channel": "DAZN",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401884725",
+      "territoryCode": "DE",
+      "competitionKey": "ger.1",
+      "status": "verified",
+      "home": "TSG Hoffenheim",
+      "away": "FC Augsburg",
+      "broadcasters": [
+        "DAZN Deutschland"
+      ],
+      "channel": "DAZN",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    },
+    {
+      "matchId": "401884727",
+      "territoryCode": "DE",
+      "competitionKey": "ger.1",
+      "status": "verified",
+      "home": "Borussia Dortmund",
+      "away": "Bayer Leverkusen",
+      "broadcasters": [
+        "DAZN Deutschland"
+      ],
+      "channel": "DAZN",
+      "freeStatus": "unknown",
+      "verifiedAt": "2026-11-28",
+      "sourceUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "scheduleUrl": "https://www.bundesliga.com/de/bundesliga/info/tv-plan",
+      "verificationNote": "تمت مطابقة الفريقين والموعد مع جدول الناقل/الدوري الرسمي لألمانيا. هذا يثبت الناقل المعلن فقط ولا يثبت أن المباراة مجانية."
+    }
+  ],
+  "coverageWindow": {
+    "from": "2026-01-01",
+    "to": "2031-12-31",
+    "label": "2026–2031",
+    "note": "هذه فترة التغطية المستهدفة للدليل فقط؛ لا تعني أن عقود حقوق البث لكل بطولة أو بلد مضمونة حتى 2031. يجب تسجيل تاريخ بداية ونهاية كل عقد من مصدر رسمي، وترك السنوات غير المؤكدة بحالة pending."
+  },
+  "utc4Markets": [
+    {
+      "name": "عُمان",
+      "code": "OM",
+      "tz": "Asia/Muscat"
+    },
+    {
+      "name": "الإمارات",
+      "code": "AE",
+      "tz": "Asia/Dubai"
+    },
+    {
+      "name": "جورجيا",
+      "code": "GE",
+      "tz": "Asia/Tbilisi"
+    },
+    {
+      "name": "أرمينيا",
+      "code": "AM",
+      "tz": "Asia/Yerevan"
+    },
+    {
+      "name": "أذربيجان",
+      "code": "AZ",
+      "tz": "Asia/Baku"
+    },
+    {
+      "name": "موريشيوس",
+      "code": "MU",
+      "tz": "Indian/Mauritius"
+    },
+    {
+      "name": "سيشل",
+      "code": "SC",
+      "tz": "Indian/Mahe"
+    },
+    {
+      "name": "ريونيون",
+      "code": "RE",
+      "tz": "Indian/Reunion"
+    },
+    {
+      "name": "روسيا — مناطق UTC+4",
+      "code": "RU-SAM",
+      "tz": "Europe/Samara",
+      "note": "سامارا، ساراتوف، أوليانوفسك، أستراخان"
+    }
+  ],
+  "displayPolicy": {
+    "priorityOrder": "الدوريات الأوروبية الكبرى، ثم السعودي والقطري والعماني والكويتي والعراقي والمغربي والتايلاندي والياباني، ثم البرازيلي والأرجنتيني، ثم بقية الدوريات العالمية",
+    "freeOnly": true,
+    "commentaryLanguages": [
+      "العربية",
+      "الإنجليزية"
+    ],
+    "commentaryRule": "لا تعرض لغة التعليق إلا إذا أكدها الناقل رسمياً للمباراة المحددة",
+    "referenceTimezone": "Asia/Muscat",
+    "regionalLeagues": [
+      "الدوري القطري",
+      "الدوري العماني",
+      "الدوري الكويتي",
+      "الدوري العراقي",
+      "الدوري المغربي",
+      "الدوري التايلاندي",
+      "الدوري الياباني J1",
+      "الدوري السعودي للمحترفين",
+      "الدوري البرازيلي الدرجة الأولى",
+      "الدوري الأرجنتيني الممتاز"
+    ],
+    "southAmericanLeagues": [
+      "الدوري البرازيلي الدرجة الأولى",
+      "الدوري الأرجنتيني الممتاز",
+      "الدوري الأرجنتيني الدرجة الثانية Primera Nacional",
+      "الدوري الأرجنتيني Primera B Metropolitana"
+    ]
+  }
+}
