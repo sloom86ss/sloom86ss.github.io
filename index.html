@@ -110,13 +110,14 @@
  
  <button class="sloom-menu-toggle" id="sloomMenuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sloomMainMenu"><span></span><span></span><span></span></button>
  <nav class="sloom-header-nav" id="sloomMainMenu" aria-label="القائمة الرئيسية">
-  <a href="#home">الرئيسية</a>
-  <a href="#matches">مباريات اليوم</a>
-  <a href="#news">الأخبار</a>
-  <a href="#standingsTables">البطولات والترتيب</a>
-  <a href="#sloom-video-screen">الفيديوهات</a>
-  <a href="#analysis">آراء وتحليلات</a>
- </nav>
+   <a href="#home">الرئيسية</a>
+   <a href="#matches">مباريات اليوم</a>
+   <a href="#liveBoard">المباريات القادمة</a>
+   <a href="#sloom-live-standings">البطولات والترتيب</a>
+   <a href="#teamsDirectory">الأندية</a>
+   <a href="#news">الأخبار</a>
+   <a href="#sloom-video-screen">الأرشيف والملخصات</a>
+  </nav>
 <div id="sloom-header-actions" aria-label="التنبيهات وتثبيت التطبيق">
  <button id="sloom-header-install" type="button">📲 تنزيل التطبيق</button>
  <button id="sloom-header-notify" type="button">🔔 تفعيل التنبيهات</button>
@@ -169,7 +170,7 @@
 <div class="leagues" id="leagues"><div class="empty">جارٍ تحميل النتائج الرياضية…</div></div>
 
 <div class="section-head"><h3>🏟️ دليل الأندية</h3><small id="teamCount">من البطولات المدعومة</small></div><input class="team-search" id="teamSearch" placeholder="ابحث عن نادٍ..." autocomplete="off"><div class="teams-directory" id="teamsDirectory"><div class="empty">جارٍ تحميل الأندية…</div></div><section class="club-modal" id="clubModal" role="dialog" aria-modal="true" aria-labelledby="clubModalTitle"><div class="club-dialog"><div id="clubModalBody" class="club-loading">جارٍ تحميل معلومات النادي…</div></div></section>
-<div class="section-head news-section-head"><h3>📰 آخر الأخبار</h3><small class="news-source-note">أخبار من مصادر موثوقة</small>
+<div class="section-head news-section-head" id="news"><h3>📰 آخر الأخبار</h3><small class="news-source-note">أخبار من مصادر موثوقة</small>
  <div class="install-app-slot" aria-label="إعدادات التطبيق والطقس">
   <button id="installApp" type="button" class="install-app-button" aria-label="تثبيت تطبيق SLOOM365" aria-describedby="installAppHelp">📲 تثبيت التطبيق</button>
   <button id="enableNotifications" type="button" class="install-app-button notification-app-button" aria-label="تفعيل إشعارات الأهداف والأخبار" aria-describedby="notificationHelp">🔔 الإشعارات</button>
@@ -181,7 +182,7 @@
   <p id="installAppHelp" class="install-app-help" role="status" aria-live="polite"></p>
   <p id="notificationHelp" class="install-app-help" role="status" aria-live="polite"></p>
  </div>
-</div><div id="news" hidden aria-hidden="true"></div>
+</div>
 
 <section id="sloom-video-screen" aria-label="أرشيف وملخصات المباريات" style="display:block;width:100%;max-width:900px;margin:18px auto;padding:14px;border:1px solid #60458a;border-radius:16px;background:linear-gradient(145deg,#171020,#08070d);box-shadow:0 8px 24px #0007"><div class="sloom-summary-heading"><div><strong>🎬 أحدث الملخصات والأهداف</strong><small>فيديوهات من القنوات الرسمية ومصادر الملخصات المتاحة</small></div><span>تحديث المحتوى عند توفره</span></div><div class="sloom-summary-screen" aria-live="off"><div class="sloom-archive-loading">جارٍ تجهيز أرشيف الملخصات…</div></div></section>
 
