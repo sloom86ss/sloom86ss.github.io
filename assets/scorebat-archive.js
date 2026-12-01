@@ -116,11 +116,17 @@
     }
     try{
       const u=new URL(src);
-      if(u.protocol!=='https:'||!['scorebat.com','www.scorebat.com'].includes(u.hostname))return null;
-      return u.href;
+      if(u.protocol!=='https:')return null;
+      const allowedScoreBat=['scorebat.com','www.scorebat.com'];
+      const allowedYouTube=['youtube-nocookie.com','www.youtube-nocookie.com','youtube.com','www.youtube.com','youtu.be','www.youtu.be'];
+      if(allowedScoreBat.includes(u.hostname))return u.href;
+      if(allowedYouTube.includes(u.hostname)){
+        if(u.hostname.includes('youtu.be'))return 'https://www.youtube-nocookie.com/embed/'+u.pathname.replace(/^\\//,'');
+        if(u.pathname.startsWith('/embed/'))return 'https://www.youtube-nocookie.com'+u.pathname;
+      }
+      return null;
     }catch(e){return null;}
   }
-
 
   function advanceVideo(){
     const matchIndex=Number(matchSelect.value);
