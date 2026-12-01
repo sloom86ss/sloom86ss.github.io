@@ -18,9 +18,10 @@ SOURCES = [
     {"league":"دوري روشن السعودي","channel_id":"UCqXAWrjSgLb0EPa_icPt-pw","channel":"Saudi Pro League","country":"Saudi Arabia"},
     {"league":"دوري نجوم العراق","channel_id":"UCdMps09znjEUMG4TbMy5-mg","channel":"Iraq Stars League","country":"Iraq"},
     {"league":"الدوري التايلندي","channel_id":"UCHTEwXoFZY8BZTGskr53zSQ","channel":"Thai League Official","country":"Thailand"},
-    {"league":"كرة القدم العمانية","channel_id":"UCjOs-BaLOUBB8cZLVb_o1JA","channel":"OmanFA","country":"Oman"}
+    {"league":"كرة القدم العمانية","channel_id":"UCjOs-BaLOUBB8cZLVb_o1JA","channel":"OmanFA","country":"Oman"},
+    {"league":"الدوري الأرجنتيني","channel_id":"UCJmCVoUfCBQb9lcfXIS8nXQ","channel":"Liga Profesional de Fútbol de la AFA","country":"Argentina"}
 ]
-NS = {"atom":"http://www.w3.org/2005/Atom","yt":"http://www.youtube.com/xml/schemas/2015"}
+NS = {"atom":"http://www.w3.org/2005/Atom","yt":"http://www.youtube.com/xml/schemas/2015","media":"http://search.yahoo.com/mrss/"}
 KEYWORDS = re.compile(r"highlight|highlights|goal|goals|match|ملخص|أهداف|اهداف|هدف|مباراة|لقاء|حصاد|جولة|نتيجة", re.I)
 OUT = Path("data/youtube-highlights.json")
 
@@ -34,8 +35,10 @@ def fetch(source):
         title = (entry.findtext("atom:title", default="", namespaces=NS) or "").strip()
         video_id = (entry.findtext("yt:videoId", default="", namespaces=NS) or "").strip()
         published = (entry.findtext("atom:published", default="", namespaces=NS) or "").strip()
+        description = (entry.findtext("media:group/media:description", default="", namespaces=NS) or entry.findtext("atom:summary", default="", namespaces=NS) or "").strip()
         if not video_id or not title or not KEYWORDS.search(title):
             continue
+        summary = re.sub(r"\s+", " ", description).strip() or title
         entries.append({
             "video_id": video_id,
             "title": title,
@@ -44,7 +47,7 @@ def fetch(source):
             "source": source["channel"],
             "source_url": "https://www.youtube.com/watch?v=" + video_id,
             "embed_url": "https://www.youtube-nocookie.com/embed/" + video_id,
-            "summary_text": "ملخص نصي مختصر: " + title,
+            "summary_text": "ملخص نصي: " + summary[:420],
             "country": source["country"]
         })
     return entries
