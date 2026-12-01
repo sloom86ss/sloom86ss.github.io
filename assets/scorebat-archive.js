@@ -31,7 +31,7 @@
       link.className='sloom-highlight-ticker-link';
       link.href='#sloom-video-screen';
       link.dataset.matchIndex=String(index);
-      link.textContent='🎬 ملخص فيديو ونص: '+(match.title||'مباراة')+' — '+(match.competition||'دوري عالمي');
+      link.textContent='🎬 '+(match.summary_text||('ملخص: '+(match.title||'مباراة')))+' — '+(match.competition||'دوري عالمي');
       link.setAttribute('aria-label','افتح ملخص المباراة '+(match.title||''));
       item.appendChild(link);
       track.appendChild(item);
@@ -190,30 +190,43 @@
     else player.textContent='لا توجد فيديوهات متاحة لهذه المباراة';
   }
 
-  fetch('./data/scorebat-highlights.json?ts='+Date.now(),{cache:'no-store'})
-    .then(response=>{if(!response.ok)throw new Error('archive unavailable');return response.json();})
-    .then(data=>{
-      const feed=Array.isArray(data)?data:(Array.isArray(data.response)?data.response:[]);
-      matches=deduplicateMatches(feed);
-      matches.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
-      matchSelect.replaceChildren();
-      matches.forEach((match,index)=>{
-        const option=document.createElement('option');
-        option.value=String(index);
-        const date=match.date?new Date(match.date):null;
-        const dateText=date&&!Number.isNaN(date.getTime())?' — '+date.toLocaleDateString('ar',{year:'numeric',month:'short',day:'numeric'}):'';
-        option.textContent=(match.title||'مباراة')+' — '+(match.competition||'')+dateText;
-        matchSelect.appendChild(option);
-      });
-      if(matches.length){matchSelect.value='0';fillVideos();observeHighlightsTicker();}
-      else {player.textContent='لا توجد ملخصات متاحة حالياً.';}
-    })
-    .catch(()=>{
-      matchSelect.innerHTML='<option>الأرشيف غير متاح حالياً</option>';
-      videoSelect.innerHTML='<option>لا توجد قائمة ملخصات</option>';
-      videoSelect.disabled=true;
-      player.textContent='تعذر تحميل الأرشيف. حاول لاحقاً.';
+  Promise.allSettled([
+    fetch('./data/scorebat-highlights.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{response:[]}),
+    fetch('./data/youtube-highlights.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{response:[]})
+  ]).then(results=>{
+    const scorebat=results[0].status==='fulfilled'?results[0].value:{response:[]};
+    const youtube=results[1].status==='fulfilled'?results[1].value:{response:[]};
+    const scorebatFeed=Array.isArray(scorebat)?scorebat:(Array.isArray(scorebat.response)?scorebat.response:[]);
+    const youtubeFeed=Array.isArray(youtube.response)?youtube.response:[];
+    const officialMatches=youtubeFeed.map(item=>({
+      video_id:'youtube:'+item.video_id,
+      title:item.title,
+      competition:item.competition,
+      date:item.date,
+      source:item.source,
+      summary_text:item.summary_text||('ملخص نصي مختصر: '+(item.title||'')),
+      source_url:item.source_url,
+      videos:[{title:'ملخص فيديو — '+(item.source||'قناة رسمية'),url:item.embed_url||('https://www.youtube-nocookie.com/embed/'+item.video_id)}]
+    }));
+    matches=deduplicateMatches([...scorebatFeed,...officialMatches]);
+    matches.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+    matchSelect.replaceChildren();
+    matches.forEach((match,index)=>{
+      const option=document.createElement('option');
+      option.value=String(index);
+      const date=match.date?new Date(match.date):null;
+      const dateText=date&&!Number.isNaN(date.getTime())?' — '+date.toLocaleDateString('ar',{year:'numeric',month:'short',day:'numeric'}):'';
+      option.textContent=(match.title||'مباراة')+' — '+(match.competition||'')+dateText;
+      matchSelect.appendChild(option);
     });
+    if(matches.length){matchSelect.value='0';fillVideos();observeHighlightsTicker();}
+    else {player.textContent='لا توجد ملخصات متاحة حالياً.';}
+  }).catch(()=>{
+    matchSelect.innerHTML='<option>الأرشيف غير متاح حالياً</option>';
+    videoSelect.innerHTML='<option>لا توجد قائمة ملخصات</option>';
+    videoSelect.disabled=true;
+    player.textContent='تعذر تحميل الأرشيف. حاول لاحقاً.';
+  });
 
   matchSelect.addEventListener('change',fillVideos);
   videoSelect.addEventListener('change',showVideo);
