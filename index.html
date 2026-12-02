@@ -541,7 +541,7 @@ async function loadMatchEvents(details,leagueKey,eventId){
    let detail=description||names.join('، ')||'تفصيل الحدث غير متاح';
    if(goal){const scorerName=arName(scorer)||names[0]||'غير محدد في المصدر';const helpers=[...new Set([...assist,assistName].filter(n=>n&&n!==scorerName))];detail='مسجل الهدف: '+scorerName+(helpers.length?' · صناعة الهدف: '+helpers.join('، '):' · لم يحدد المصدر صانع الهدف');}
    else if(names.length)detail=names.join('، ')+(description?' · '+description:'');
-   rows.push({label:goal?'⚽ هدف':red?'🟥 بطاقة حمراء':yellow?'🟨 بطاقة صفراء':'🔄 تبديل',detail,minute:e.clock?.displayValue||e.time?.displayValue||e.minute||e.clock||'—',team:teamName(e.team)});
+   rows.push({label:goal?'⚽ هدف':red?'🟥 بطاقة حمراء':yellow?'🟨 بطاقة صفراء':'🔄 تبديل',detail,minute:e.clock?.displayValue||e.clock?.value||e.time?.displayValue||e.time?.value||e.minute?.displayValue||e.minute||(typeof e.clock==='string'?e.clock:'—'),team:teamName(e.team)});
   });
   const sections=[];
   const eventsHtml=rows.length?'<h4>⚽ مسجلو الأهداف وصُنّاعها والأحداث</h4>'+rows.map(x=>'<div class="event-row"><b>'+esc(x.label+' · '+x.detail)+(x.team?' · '+esc(x.team):'')+'</b><small>'+esc(String(x.minute))+'</small></div>').join(''):'<div class="match-tab-empty">لا توجد أحداث مسجلة أو لم يحدّث المصدر بياناتها بعد.</div>';
@@ -586,7 +586,8 @@ async function loadMatchEvents(details,leagueKey,eventId){
     if(label&&left!==undefined&&right!==undefined)statsRows.push({label,left:String(left),right:String(right)});
    });
   }
-  const statsHtml=statsRows.length?'<div class="match-stats-grid">'+statsRows.map(x=>'<div class="match-stat-row"><b>'+esc(x.left)+'</b><div><div>'+esc(x.label)+'</div><div class="match-stat-track"><span style="width:50%"></span><span style="width:50%"></span></div></div><b>'+esc(x.right)+'</b></div>').join('')+'</div>':'<div class="match-tab-empty">إحصائيات المباراة التفصيلية غير متاحة من المصدر حالياً.</div>';
+  const statNumber=value=>{const raw=String(value??'').trim().replace(/,/g,'');if(!/^-?\d+(?:\.\d+)?%?$/.test(raw))return null;const number=Number(raw.replace('%',''));return Number.isFinite(number)?Math.max(0,number):null;};
+  const statsHtml=statsRows.length?'<div class="match-stats-grid">'+statsRows.map(x=>{const leftNumber=statNumber(x.left),rightNumber=statNumber(x.right),total=(leftNumber??0)+(rightNumber??0),leftWidth=leftNumber===null||rightNumber===null?null:total>0?Math.round(leftNumber/total*100):50,rightWidth=leftWidth===null?null:100-leftWidth;const track=leftWidth===null?'':'<div class="match-stat-track" role="img" aria-label="مقارنة '+esc(x.label)+'"><span style="--stat-width:'+leftWidth+'%"></span><span style="--stat-width:'+rightWidth+'%"></span></div>';return '<div class="match-stat-row"><b>'+esc(x.left)+'</b><div><div>'+esc(x.label)+'</div>'+track+'</div><b>'+esc(x.right)+'</b></div>';}).join('')+'</div>':'<div class="match-tab-empty">إحصائيات المباراة التفصيلية غير متاحة من المصدر حالياً.</div>';
   const liveHtml='<div class="match-tab-empty">'+(data.header?.competitions?.[0]?.status?.type?.detail||data.header?.competitions?.[0]?.status?.type?.description||'حالة المباراة')+'<br>يتم تحديث حالة المباراة حسب البيانات المتوفرة من المصدر.</div>';
   const competitors=data.header?.competitions?.[0]?.competitors||[];
   const matchTeams=competitors.map(c=>c.team?.displayName||c.team?.name||'').filter(Boolean).join(' × ')||'الفريقان';
@@ -1559,6 +1560,10 @@ button:active,.filter:active,.arabic-league-nav button:active{transform:scale(.9
 .lineup-player-pos{color:#c5a6dc!important}
 .lineup-substitutes{border-top:1px solid #49345f!important;color:#d7c5e6!important}
 .match-detail-body .match-stat-track span:first-child{background:#9b4de5!important}
+.match-detail-body .match-stat-track span{flex:0 0 auto!important;width:var(--stat-width,50%)!important}
+.match-detail-body .match-stat-track span:last-child{background:#60417c!important}
+.match-detail-body .match-stat-track span:first-child{background:#b56af0!important}
+
 .match-detail-body .match-stat-track span:last-child{background:#60417c!important}
 @media(max-width:520px){
  .match-tabs{gap:4px!important}
