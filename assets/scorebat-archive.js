@@ -22,6 +22,7 @@
   });
   root.querySelector('.sloom-archive-controls')?.appendChild(autoplayButton);
   let matches=[];
+  let pendingMatchRequest=null;
   let playSequence=0;
   let activeFailureHandler=null;
   let tickerObserver=null;
@@ -272,7 +273,7 @@
       option.textContent=(match.title||'مباراة')+' — '+(match.competition||'')+dateText;
       matchSelect.appendChild(option);
     });
-    if(matches.length){matchSelect.value='0';fillVideos();observeHighlightsTicker();}
+    if(matches.length){matchSelect.value='0';fillVideos();observeHighlightsTicker();if(pendingMatchRequest)window.sloomOpenHighlightsForMatch(pendingMatchRequest.homeName,pendingMatchRequest.awayName);}
     else {player.classList.add('is-empty');player.textContent='لا توجد ملخصات متاحة حالياً.';}
   }).catch(()=>{
     matchSelect.innerHTML='<option>الأرشيف غير متاح حالياً</option>';
@@ -283,18 +284,30 @@
 
 
   window.sloomOpenHighlightsForMatch=(homeName,awayName)=>{
-    const normalize=value=>String(value||'').toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
+    pendingMatchRequest={homeName,awayName};
+    if(!matches.length)return false;
+    const normalize=value=>String(value||'').toLocaleLowerCase().normalize('NFD')
+      .replace(/[\u0300-\u036f]/g,'')
+      .replace(/\b(fc|cf|afc|sc|club|football club)\b/g,' ')
+      .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
     const home=normalize(homeName),away=normalize(awayName);
-    if(home&&away){
-      const index=matches.findIndex(match=>{
-        const title=normalize([match.title,match.homeTeam,match.awayTeam,match.home?.name,match.away?.name].filter(Boolean).join(' '));
-        return title.includes(home)&&title.includes(away);
-      });
-      if(index>=0){matchSelect.value=String(index);fillVideos();return true;}
+    if(!home||!away)return false;
+    const index=matches.findIndex(match=>{
+      const title=normalize([match.title,match.summary_text,match.homeTeam,match.awayTeam,match.home?.name,match.away?.name].filter(Boolean).join(' '));
+      return (title.includes(home)&&title.includes(away));
+    });
+    if(index>=0){
+      matchSelect.value=String(index);
+      fillVideos();
+      pendingMatchRequest=null;
+      const note=root.querySelector('.sloom-archive-match-note');
+      if(note)note.textContent='تم العثور على ملخص المباراة المختارة.';
+      return true;
     }
+    const note=root.querySelector('.sloom-archive-match-note');
+    if(note)note.textContent='لم نعثر على ملخص مطابق لهذه المباراة في الأرشيف الحالي؛ يمكنك اختيار ملخص آخر من القائمة.';
     return false;
   };
-
   matchSelect.addEventListener('change',fillVideos);
   videoSelect.addEventListener('change',showVideo);
 })();
