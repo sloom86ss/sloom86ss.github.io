@@ -188,3 +188,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 #sloom-video-screen .sloom-archive-player{overflow:hidden!important;min-height:160px!important;border:1px solid #70439a!important;border-radius:13px!important;background:#080611!important;box-shadow:0 0 18px #8b35df33!important}
 #sloom-video-screen .sloom-archive-player iframe{display:block!important;width:100%!important;aspect-ratio:16/9!important;min-height:190px!important;border:0!important}
 @media(max-width:420px){#sloom-video-screen .sloom-archive-controls{grid-template-columns:1fr!important}#sloom-video-screen .sloom-archive-player iframe{min-height:180px!important}}
+
+#sloom-video-screen .sloom-archive-match-note{min-height:0;margin:0 0 9px;padding:0 3px;color:#d7b9ef;font:700 11px/1.7 Cairo,Arial,sans-serif}
+#sloom-video-screen .sloom-archive-match-note:empty{display:none}
+#sloom-video-screen .sloom-archive-match-note:not(:empty){padding:8px 10px;border:1px solid #61447c;border-radius:9px;background:#171126}
