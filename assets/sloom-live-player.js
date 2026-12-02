@@ -275,11 +275,16 @@
     if(!latest)return false;
     currentMatchInfo={...currentMatchInfo,match:latest,league:latestLeague||currentMatchInfo.league,leagueKey:latestKey||currentMatchInfo.leagueKey};
     const home=latest.home||{},away=latest.away||{};
+    setTeam(overlay.querySelector('.sloom-live-page__home'),home);
+    setTeam(overlay.querySelector('.sloom-live-page__away'),away);
     overlay.querySelector('.sloom-live-page__score').textContent=text(home.score??'—')+' : '+text(away.score??'—');
+    overlay.querySelector('.sloom-live-page__competition').textContent=text(currentMatchInfo.league||'مباراة');
     const statusNode=overlay.querySelector('.sloom-live-page__live');
     const detail=[latest.status_short,latest.status_detail,latest.detail,latest.clock].filter(Boolean).join(' ').toLowerCase();
     const halftime=/half\s*[- ]?time|halftime|\bht\b|interval|استراحة|بين الشوطين/i.test(detail);
-    const statusLabel=latest.status==='in'?(halftime?'● استراحة بين الشوطين':'● مباشر'+(latest.clock?' · '+text(latest.clock):'')):latest.status==='post'?'● انتهت':'◷ لم تبدأ';
+    const postponed=/postpon|cancel|abandon|تأجيل|ملغاة|إلغاء/i.test(detail);
+    const suspended=/suspend|delay|توقف|معلقة/i.test(detail);
+    const statusLabel=latest.status==='in'?(halftime?'● استراحة بين الشوطين':'● مباشر'+(latest.clock?' · '+text(latest.clock):'')):latest.status==='post'?'● انتهت':postponed?'◷ مؤجلة أو ملغاة':suspended?'◷ متوقفة مؤقتاً':'◷ لم تبدأ';
     statusNode.textContent=statusLabel;
     statusNode.classList.toggle('is-upcoming',latest.status!=='in'&&latest.status!=='post');
     statusNode.classList.toggle('is-ended',latest.status==='post');
