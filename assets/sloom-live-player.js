@@ -262,5 +262,38 @@
     });
     root.querySelector('.sloom-live-page__player').innerHTML='<div class="sloom-live-page__empty"><b>اختر طريقة المشاهدة</b><span>قد يعمل المصدر داخل سلوم أو يفتح صفحة الناقل الرسمي حسب شروطه.</span></div>';
   }
+  window.updateSloomLiveMatchData=(leagues)=>{
+    if(!overlay||overlay.hidden||!currentMatchInfo)return false;
+    const currentId=matchKey(currentMatchInfo);
+    if(!currentId)return false;
+    let latest=null,latestLeague='',latestKey='';
+    Object.entries(leagues||{}).some(([key,league])=>{
+      const found=(league?.matches||[]).find(item=>text(item.id)===currentId);
+      if(found){latest=found;latestLeague=league.name||key;latestKey=key;return true;}
+      return false;
+    });
+    if(!latest)return false;
+    currentMatchInfo={...currentMatchInfo,match:latest,league:latestLeague||currentMatchInfo.league,leagueKey:latestKey||currentMatchInfo.leagueKey};
+    const home=latest.home||{},away=latest.away||{};
+    overlay.querySelector('.sloom-live-page__score').textContent=text(home.score??'—')+' : '+text(away.score??'—');
+    const statusNode=overlay.querySelector('.sloom-live-page__live');
+    const detail=[latest.status_short,latest.status_detail,latest.detail,latest.clock].filter(Boolean).join(' ').toLowerCase();
+    const halftime=/half\s*[- ]?time|halftime|\bht\b|interval|استراحة|بين الشوطين/i.test(detail);
+    const statusLabel=latest.status==='in'?(halftime?'● استراحة بين الشوطين':'● مباشر'+(latest.clock?' · '+text(latest.clock):'')):latest.status==='post'?'● انتهت':'◷ لم تبدأ';
+    statusNode.textContent=statusLabel;
+    statusNode.classList.toggle('is-upcoming',latest.status!=='in'&&latest.status!=='post');
+    statusNode.classList.toggle('is-ended',latest.status==='post');
+    const kickoff=latest.date||latest.time;
+    let kickoffLabel='موعد المباراة غير متاح';
+    if(kickoff){const parsed=new Date(kickoff);if(!Number.isNaN(parsed.getTime()))kickoffLabel=new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(parsed)+' · توقيت عُمان';}
+    const meta=overlay.querySelector('.sloom-live-page__match-meta');
+    meta.textContent=kickoffLabel+(latest.id?' · رقم المباراة: '+text(latest.id):'');
+    const broadcast=overlay.querySelector('.sloom-live-page__broadcast');
+    const broadcastName=text(latest.broadcast||'').trim();
+    broadcast.hidden=!broadcastName;
+    broadcast.textContent=broadcastName?'القنوات المذكورة في بيانات المباراة: '+broadcastName+' — قد تختلف حسب بلد المشاهد ولا تعني توفر بث مجاني.':'';
+    updateExternalAvailability(overlay,latest);
+    return true;
+  };
   window.openSloomLiveMatchPage=open;window.closeSloomLiveMatchPage=closePage;
 })();
