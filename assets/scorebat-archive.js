@@ -299,7 +299,17 @@
 
   }
 
+  function cancelPendingPlayback(){
+    playSequence++;
+    if(autoplayTimer){window.clearTimeout(autoplayTimer);autoplayTimer=null;}
+    if(activeFailureHandler){
+      window.removeEventListener('message',activeFailureHandler);
+      activeFailureHandler=null;
+    }
+  }
+
   function fillVideos(){
+    cancelPendingPlayback();
     const match=matches[Number(matchSelect.value)];
     videoSelect.replaceChildren();
     (match?.videos||[]).forEach((video,index)=>{
@@ -310,7 +320,7 @@
     });
     videoSelect.disabled=!match?.videos?.length;
     if(match?.videos?.length){videoSelect.value='0';showVideo();}
-    else {player.classList.add('is-empty');player.textContent='لا توجد فيديوهات متاحة لهذه المباراة حالياً.';}
+    else {player.replaceChildren();player.classList.add('is-empty');player.textContent='لا توجد فيديوهات متاحة لهذه المباراة حالياً.';}
   }
 
   Promise.allSettled([
