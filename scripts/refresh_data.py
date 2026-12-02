@@ -505,7 +505,7 @@ LEADER_COMPETITIONS = {
 }
 
 def parse_leaders(payload, slug):
-    """Keep only ESPN-ranked goals and assists; never derive player totals from match scores."""
+    """Normalize ESPN leader rows across flat and nested athlete response shapes."""
     categories = payload.get("categories") or []
     result = {"competition": slug, "season": payload.get("season") or {}, "updated_at": NOW_ISO}
     for category in categories:
@@ -521,22 +521,46 @@ def parse_leaders(payload, slug):
             continue
         rows = []
         for item in category.get("leaders") or []:
-            if not isinstance(item, dict) or not clean(item.get("name")):
+            if not isinstance(item, dict):
                 continue
-            team = item.get("team") or {}
+            athlete = item.get("athlete") or item.get("player") or item
+            if not isinstance(athlete, dict):
+                continue
+            name = clean(athlete.get("fullName") or athlete.get("displayName") or athlete.get("name") or item.get("name"))
+            if not name:
+                continue
+            team = item.get("team") or athlete.get("team") or {}
+            if not isinstance(team, dict):
+                team = {}
+            stats = item.get("statistics") or {}
+            raw_value = item.get("value", item.get("displayValue"))
+            if raw_value is None and isinstance(stats, dict):
+                raw_value = stats.get(key) or stats.get("total")
             try:
-                value = float(item.get("value"))
+                value = float(str(raw_value).replace(",", "").strip())
             except (TypeError, ValueError):
                 continue
+            headshot = athlete.get("headshot") or {}
+            photos = athlete.get("photos") or []
+            photo_url = headshot.get("href") if isinstance(headshot, dict) else ""
+            if not photo_url and photos and isinstance(photos[0], dict):
+                photo_url = photos[0].get("href") or photos[0].get("url")
+            team_logos = team.get("logos") or []
+            team_logo = team_logos[0].get("href") if team_logos and isinstance(team_logos[0], dict) else ""
+            appearances = item.get("matches") or item.get("appearances")
+            if appearances is None and isinstance(stats, dict):
+                appearances = stats.get("appearances") or stats.get("gamesPlayed")
             rows.append({
-                "rank": item.get("rank"),
-                "athlete_id": str(item.get("athlete_id") or ""),
-                "name": clean(item.get("name")),
-                "team": clean(team.get("name")),
-                "team_id": str(team.get("team_id") or ""),
-                "matches": item.get("matches"),
+                "rank": item.get("rank") or item.get("ranking"),
+                "athlete_id": str(athlete.get("id") or item.get("athlete_id") or ""),
+                "name": name,
+                "photo": photo_url if isinstance(photo_url, str) and photo_url.startswith("https://") else "",
+                "team": clean(team.get("displayName") or team.get("name")),
+                "team_id": str(team.get("id") or team.get("team_id") or ""),
+                "team_logo": team_logo if isinstance(team_logo, str) and team_logo.startswith("https://") else "",
+                "matches": appearances,
                 "value": value,
-                "display_value": clean(item.get("display_value")),
+                "display_value": clean(item.get("displayValue") or raw_value),
             })
         result[key] = rows
     return result if result.get("goals") or result.get("assists") else None
