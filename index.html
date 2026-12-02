@@ -544,7 +544,9 @@ async function loadMatchEvents(details,leagueKey,eventId){
    rows.push({label:goal?'⚽ هدف':red?'🟥 بطاقة حمراء':yellow?'🟨 بطاقة صفراء':'🔄 تبديل',detail,minute:e.clock?.displayValue||e.clock?.value||e.time?.displayValue||e.time?.value||e.minute?.displayValue||e.minute||(typeof e.clock==='string'?e.clock:'—'),team:teamName(e.team)});
   });
   const sections=[];
-  const eventsHtml=rows.length?'<h4>⚽ مسجلو الأهداف وصُنّاعها والأحداث</h4>'+rows.map(x=>'<div class="event-row"><b>'+esc(x.label+' · '+x.detail)+(x.team?' · '+esc(x.team):'')+'</b><small>'+esc(String(x.minute))+'</small></div>').join(''):'<div class="match-tab-empty">لا توجد أحداث مسجلة أو لم يحدّث المصدر بياناتها بعد.</div>';
+  const minuteOrder=value=>{const match=String(value??'').match(/(\d{1,3})(?:\s*\+\s*(\d{1,2}))?/);return match?Number(match[1])*100+Number(match[2]||0):null;};
+  rows.sort((a,b)=>{const am=minuteOrder(a.minute),bm=minuteOrder(b.minute);if(am===null&&bm===null)return 0;if(am===null)return 1;if(bm===null)return -1;return am-bm;});
+  const eventsHtml=rows.length?'<h4>⚽ أحداث المباراة بالترتيب الزمني</h4><div class="match-event-timeline">'+rows.map(x=>'<article class="match-event-card"><span class="match-event-minute">'+esc(String(x.minute))+'</span><div class="match-event-copy"><b>'+esc(x.label)+'</b><span>'+esc(x.detail)+'</span>'+(x.team?'<small>'+esc(x.team)+'</small>':'')+'</div></article>').join('')+'</div>':'<div class="match-tab-empty">لا توجد أحداث مسجلة أو لم يحدّث المصدر بياناتها بعد.</div>';
   const rosterGroups=Array.isArray(data.rosters)?data.rosters:[];
   const arabizePlayer=n=>{const value=String(n||'').trim();return Object.prototype.hasOwnProperty.call(arabicNames,value)?arabicNames[value]:(/[\u0600-\u06FF]/.test(value)?value:transliteratePlayer(value))};
   const roleGroup=p=>{const a=person(p),raw=p.position??a.position??p.positions?.[0]??a.positions?.[0]??p.type??'';const abbr=String(raw?.abbreviation||p.positionAbbreviation||a.positionAbbreviation||'').trim().toUpperCase();if(abbr==='G'||abbr==='GK')return 0;if(abbr==='D')return 1;if(abbr==='M')return 2;if(abbr==='F')return 3;const pos=[raw?.abbreviation,raw?.displayName,raw?.name,raw?.shortName,typeof raw==='string'?raw:'',p.positionName,a.positionName].filter(Boolean).join(' ').toLowerCase().trim();if(/\b(gk|goalkeeper|goalie|goal keeper)\b|حارس/.test(pos))return 0;if(/\b(cb|lb|rb|lwb|rwb|df|defender|defence|defense|back)\b|ظهير|دفاع/.test(pos))return 1;if(/\b(dm|cdm|cm|am|cam|lm|rm|mf|midfielder|midfield)\b|وسط/.test(pos))return 2;if(/\b(fw|st|cf|lw|rw|forward|striker|winger|attacker)\b|مهاجم|هجوم/.test(pos))return 3;return 2};
@@ -1562,6 +1564,14 @@ button:active,.filter:active,.arabic-league-nav button:active{transform:scale(.9
 .match-detail-body .match-stat-track span:first-child{background:#9b4de5!important}
 .match-detail-body .match-stat-track span{flex:0 0 auto!important;width:var(--stat-width,50%)!important}
 .match-detail-body .match-stat-track span:last-child{background:#60417c!important}
+.match-event-timeline{display:grid;gap:8px;margin:10px 0}
+.match-event-card{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:start;padding:10px;border:1px solid #49345f;border-radius:11px;background:linear-gradient(145deg,#211936,#151024)}
+.match-event-minute{display:grid;place-items:center;min-height:34px;padding:4px;border:1px solid #8052a6;border-radius:8px;background:#302044;color:#edceff;font:900 12px Cairo,Arial,sans-serif;direction:ltr}
+.match-event-copy{display:grid;gap:4px;min-width:0}
+.match-event-copy>b{color:#e3baff;font:900 12px Cairo,Arial,sans-serif}
+.match-event-copy>span{color:#f4ebfb;font:700 12px/1.8 Cairo,Arial,sans-serif;overflow-wrap:anywhere}
+.match-event-copy>small{color:#bfa6d2;font:700 10px Cairo,Arial,sans-serif}
+
 .match-detail-body .match-stat-track span:first-child{background:#b56af0!important}
 
 .match-detail-body .match-stat-track span:last-child{background:#60417c!important}
