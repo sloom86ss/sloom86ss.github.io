@@ -675,10 +675,7 @@ function startSloomAutoMatch(){
 function closeClubModal(){stopSloomAutoMatch();clubModal.classList.remove('open');document.body.style.overflow=''}
 function openMatchModal(info,fromAuto=false){
  const liveMatch=info?.match||{};
- if(!fromAuto&&liveMatch.status==='in'&&typeof window.openSloomLiveMatchPage==='function'){
-  window.openSloomLiveMatchPage(info);
-  return;
- }
+ // Keep match details in the current page; open the watch page only after an explicit button click.
  sloomActiveMatchInfo=info;
  if(!fromAuto){if(sloomAutoMatchTimer){clearInterval(sloomAutoMatchTimer);sloomAutoMatchTimer=null;}}
 
