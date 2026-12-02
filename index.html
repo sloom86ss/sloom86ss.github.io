@@ -722,8 +722,9 @@ function openMatchModal(info,fromAuto=false){
  const home=arTeam(h.name||'الفريق الأول'),away=arTeam(a.name||'الفريق الثاني');
  const score=g.status==='pre'?'لم تبدأ':String(h.score??'—')+' - '+String(a.score??'—');
  const when=g.date||g.time?new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(new Date(g.date||g.time))+' · بتوقيت عُمان':'الوقت غير متاح';
- clubModalBody.innerHTML='<div class="club-modal-head">'+(h.logo?'<img src="'+esc(h.logo)+'" alt="">':'')+'<div><h3 id="clubModalTitle">'+esc(home)+' × '+esc(away)+'</h3><small>'+esc(league)+'</small></div><button class="club-close" data-club-close>إغلاق ✕</button></div><div class="club-facts"><div class="club-fact"><span>النتيجة</span><b>'+esc(score)+'</b></div><div class="club-fact"><span>حالة المباراة</span><b>'+esc(g.status==='in'?(sloomIsHalftime(g)?'استراحة بين الشوطين':'مباشرة'):g.status==='post'?'انتهت':(Date.parse(g.date||g.time||'')>=Date.now()&&Date.parse(g.date||g.time||'')<=Date.now()+12*60*60*1000?'بعد قليل':'لم تبدأ'))+'</b></div><div class="club-fact"><span>الموعد</span><b>'+esc(when)+'</b></div><div class="club-fact"><span>الملعب</span><b>'+esc(g.venue||'غير متوفر')+'</b></div><div class="club-fact"><span>جميع القنوات الناقلة</span><b>'+esc(verifiedBroadcastName(g)||'لم يذكر المصدر قناة ناقلة')+'</b></div></div><button type="button" id="openSloomMatchWatch" class="sloom-match-watch-button">📺 خيارات المشاهدة والناقلين الرسميين</button><div id="matchModalEvents" class="match-detail-body"><div class="event-muted">جارٍ تحميل التشكيلتين والأحداث…</div></div>';
+ clubModalBody.innerHTML='<div class="club-modal-head">'+(h.logo?'<img src="'+esc(h.logo)+'" alt="">':'')+'<div><h3 id="clubModalTitle">'+esc(home)+' × '+esc(away)+'</h3><small>'+esc(league)+'</small></div><button class="club-close" data-club-close>إغلاق ✕</button></div><div class="club-facts"><div class="club-fact"><span>النتيجة</span><b>'+esc(score)+'</b></div><div class="club-fact"><span>حالة المباراة</span><b>'+esc(g.status==='in'?(sloomIsHalftime(g)?'استراحة بين الشوطين':'مباشرة'):g.status==='post'?'انتهت':(Date.parse(g.date||g.time||'')>=Date.now()&&Date.parse(g.date||g.time||'')<=Date.now()+12*60*60*1000?'بعد قليل':'لم تبدأ'))+'</b></div><div class="club-fact"><span>الموعد</span><b>'+esc(when)+'</b></div><div class="club-fact"><span>الملعب</span><b>'+esc(g.venue||'غير متوفر')+'</b></div><div class="club-fact"><span>جميع القنوات الناقلة</span><b>'+esc(verifiedBroadcastName(g)||'لم يذكر المصدر قناة ناقلة')+'</b></div></div><button type="button" id="openSloomMatchWatch" class="sloom-match-watch-button">📺 خيارات المشاهدة والناقلين الرسميين</button><button type="button" id="openSloomMatchHighlights" class="sloom-match-highlights-button">🎬 ملخصات وأهداف المباراة</button><div id="matchModalEvents" class="match-detail-body"><div class="event-muted">جارٍ تحميل التشكيلتين والأحداث…</div></div>';
  document.getElementById('openSloomMatchWatch')?.addEventListener('click',()=>{if(typeof window.openSloomLiveMatchPage==='function')window.openSloomLiveMatchPage(info);});
+ document.getElementById('openSloomMatchHighlights')?.addEventListener('click',()=>{closeClubModal();const archive=document.getElementById('sloom-video-screen');archive?.scrollIntoView({behavior:'smooth',block:'start'});window.setTimeout(()=>window.sloomOpenHighlightsForMatch?.(h.name,a.name),350);});
  clubModal.classList.add('open');document.body.style.overflow='hidden';
  const details=document.createElement('details');details.className='match-details';details.open=true;
  details.innerHTML='<summary>تفاصيل المباراة</summary><div class="match-detail-body"></div>';
@@ -1519,5 +1520,52 @@ button:active,.filter:active,.arabic-league-nav button:active{transform:scale(.9
 </script>
 
 <style id="sloom-hamburger-mobile-layout-v1">@media(max-width:600px){.sloom-header-top{flex-wrap:wrap!important}.sloom-header-top>.sloom-brand-stack{flex:1 1 calc(100% - 58px)!important;min-width:0!important}.sloom-menu-toggle{margin-inline-start:auto!important}.sloom-header-top #sloom-header-actions{order:3!important;flex:1 1 100%!important;justify-content:center!important;margin:5px 0 0!important}}</style>
+
+<style id="sloom-match-detail-purple-v1">
+/* Match details — approved black / violet SLOOM identity */
+.club-modal{background:#05030bdc!important}
+.club-dialog{border:1px solid #70449b!important;background:linear-gradient(155deg,#1b1430,#0b0815)!important;color:#f8f3ff!important;box-shadow:0 24px 90px #000c,0 0 28px #8b35df22!important}
+.club-modal-head{border-bottom:1px solid #493263!important;background:#151027f7!important}
+.club-modal-head h3{color:#f0dcff!important}
+.club-modal-head small{color:#c0add2!important}
+.club-close{border:1px solid #68468a!important;background:#251a39!important;color:#fff!important}
+.club-fact{border:1px solid #49345f!important;background:linear-gradient(145deg,#211936,#151024)!important}
+.club-fact span{color:#bca8d0!important}
+.club-fact b{color:#f7efff!important}
+.club-fact:first-child b{color:#d7a6ff!important}
+.sloom-match-watch-button,.sloom-match-highlights-button{display:block!important;width:100%!important;min-height:45px!important;margin:0 0 9px!important;padding:11px 14px!important;border:1px solid #a76be0!important;border-radius:11px!important;background:linear-gradient(120deg,#6d3199,#32194c)!important;color:#fff!important;font:900 12px Cairo,Arial,sans-serif!important;box-shadow:0 0 14px #8b35df22!important}
+.sloom-match-highlights-button{margin-bottom:14px!important;background:linear-gradient(120deg,#2a2041,#171127)!important;border-color:#68468a!important;color:#e9d4ff!important}
+.match-detail-body{gap:10px!important;color:#f6efff!important}
+.match-detail-body h4{border-bottom:1px solid #4b3563!important;color:#d7a6ff!important}
+.match-detail-body .event-row{border:1px solid #49345f!important;background:#1a142a!important;color:#f1e8fa!important}
+.match-detail-body .event-row small{color:#d6a2ff!important}
+.match-detail-body .event-muted,.match-tab-empty{border:1px dashed #62477b!important;background:#171126!important;color:#c7b6d8!important}
+.match-detail-body .match-stat-row{border:1px solid #49345f!important;background:#171126!important}
+.match-detail-body .match-stat-row>b{color:#e0baff!important}
+.match-detail-body .match-stat-row>div{color:#f0e7f8!important}
+.match-detail-body .match-stat-track{background:#302342!important}
+.match-detail-body .match-stat-track span{background:#9b4de5!important}
+.match-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:12px 0!important}
+.match-tab{min-width:0!important;min-height:42px!important;border:1px solid #49345f!important;border-radius:10px!important;background:#171126!important;color:#c9b5dc!important;font:800 11px Cairo,Arial,sans-serif!important}
+.match-tab.active{border-color:#b77af0!important;background:linear-gradient(135deg,#7339a1,#3b2055)!important;color:#fff!important;box-shadow:0 0 13px #9b4de544!important}
+.match-tab-panel{display:none!important;padding:4px 0!important}
+.match-tab-panel.active{display:block!important}
+.lineup-team{overflow:hidden!important;border:1px solid #49345f!important;border-radius:12px!important;background:#171126!important}
+.lineup-team-head{padding:10px 12px!important;background:#241936!important;color:#f5eaff!important}
+.lineup-team-head small{color:#c8a9e3!important}
+.lineup-pitch{background:linear-gradient(180deg,#211a36,#151027)!important;border:1px solid #4b3563!important;border-radius:10px!important}
+.lineup-player{color:#f3eaff!important}
+.lineup-shirt{background:#63358a!important;color:#fff!important}
+.lineup-player-pos{color:#c5a6dc!important}
+.lineup-substitutes{border-top:1px solid #49345f!important;color:#d7c5e6!important}
+.match-detail-body .match-stat-track span:first-child{background:#9b4de5!important}
+.match-detail-body .match-stat-track span:last-child{background:#60417c!important}
+@media(max-width:520px){
+ .match-tabs{gap:4px!important}
+ .match-tab{font-size:10px!important;padding:6px 2px!important}
+ .club-facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+</style>
+
 </body>
 </html>
