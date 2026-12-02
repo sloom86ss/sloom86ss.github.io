@@ -27,7 +27,7 @@
   let tickerObserver=null;
   let tickerRenderQueued=false;
   let archiveVisible=false;
-  let waitingForVisibility=false;\n  let autoplayEnabled=true;\n  let autoplayTimer=null;
+  let waitingForVisibility=false;
   if('IntersectionObserver' in window){
     const visibilityObserver=new IntersectionObserver(entries=>{
       if(entries.some(entry=>entry.isIntersecting)){
