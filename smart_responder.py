@@ -97,8 +97,21 @@ def diagnose(data):
             len(scoreboard_errors), "؛ ".join(scoreboard_errors[:6])
         ))
 
-    for error in data.get("news_errors") or []:
-        warnings.append("الأخبار: " + str(error))
+    news_success = data.get("news_sources_success_count")
+    news_total = data.get("news_sources_total_count")
+    if data.get("news_fetch_status") == "error" or (
+        isinstance(news_success, int) and news_success == 0 and isinstance(news_total, int) and news_total > 0
+    ):
+        news_errors = data.get("news_errors") or []
+        detail = "؛ ".join(str(item)[:100] for item in news_errors[:4]) if isinstance(news_errors, list) else ""
+        problems.append("تعطلت جميع مصادر الأخبار (%s/%s ناجح): %s" % (
+            news_success if isinstance(news_success, int) else 0,
+            news_total if isinstance(news_total, int) else "?",
+            detail or "لا توجد تفاصيل أخطاء"
+        ))
+    else:
+        for error in data.get("news_errors") or []:
+            warnings.append("الأخبار: " + str(error))
 
     return problems, warnings, age
 
