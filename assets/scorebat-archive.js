@@ -281,6 +281,20 @@
     player.classList.add('is-empty');player.textContent='تعذر تحميل الأرشيف حالياً. حاول لاحقاً.';
   });
 
+
+  window.sloomOpenHighlightsForMatch=(homeName,awayName)=>{
+    const normalize=value=>String(value||'').toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
+    const home=normalize(homeName),away=normalize(awayName);
+    if(home&&away){
+      const index=matches.findIndex(match=>{
+        const title=normalize([match.title,match.homeTeam,match.awayTeam,match.home?.name,match.away?.name].filter(Boolean).join(' '));
+        return title.includes(home)&&title.includes(away);
+      });
+      if(index>=0){matchSelect.value=String(index);fillVideos();return true;}
+    }
+    return false;
+  };
+
   matchSelect.addEventListener('change',fillVideos);
   videoSelect.addEventListener('change',showVideo);
 })();
