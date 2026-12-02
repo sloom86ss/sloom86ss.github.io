@@ -102,8 +102,31 @@ def check_data():
         news = data.get("news_sources", [])
         if not isinstance(news, list):
             return False, "قائمة الأخبار غير صالحة"
-        return True, "JSON سليم؛ %d بطولة؛ %d مباراة؛ %d خبر؛ عمر البيانات %.0f دقيقة" % (
-            len(leagues), match_count, len(news), max(0, age))
+        news_attempt = data.get("news_sources_updated_at")
+        if not news_attempt:
+            return False, "وقت آخر محاولة لتحديث الأخبار مفقود"
+        try:
+            news_stamp = datetime.fromisoformat(news_attempt.replace("Z", "+00:00"))
+            news_age = (datetime.now(timezone.utc) - news_stamp.astimezone(timezone.utc)).total_seconds() / 60
+        except Exception:
+            return False, "وقت تحديث الأخبار غير صالح"
+        max_news_age = int(os.getenv("MAX_NEWS_AGE_MINUTES", "15"))
+        if news_age < -5:
+            return False, "وقت محاولة تحديث الأخبار في المستقبل"
+        if news_age > max_news_age:
+            return False, "مصادر الأخبار لم تُفحص منذ %.0f دقيقة" % news_age
+        success_count = data.get("news_sources_success_count")
+        total_count = data.get("news_sources_total_count")
+        if not isinstance(success_count, int) or not isinstance(total_count, int) or total_count < 1:
+            return False, "بيانات نجاح مصادر الأخبار غير مكتملة"
+        if success_count < 1 or data.get("news_fetch_status") == "error":
+            errors = data.get("news_errors", [])
+            error_summary = "؛ ".join(str(item)[:90] for item in errors[:3]) if isinstance(errors, list) else ""
+            return False, "تعطلت جميع مصادر الأخبار (%d/%d ناجح): %s" % (
+                success_count, total_count, error_summary or "لا توجد تفاصيل أخطاء")
+        partial = "؛ تعثر بعض المصادر (%d/%d ناجح)" % (success_count, total_count) if success_count < total_count else ""
+        return True, "JSON سليم؛ %d بطولة؛ %d مباراة؛ %d خبر؛ الأخبار %d/%d مصدر ناجح؛ عمر البيانات %.0f دقيقة%s" % (
+            len(leagues), match_count, len(news), success_count, total_count, max(0, age), partial)
     except Exception as exc:
         return False, "تعذر قراءة data.json: " + str(exc)[:140]
 
