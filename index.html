@@ -1148,10 +1148,14 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
  }
  const button=$('sloomWeatherGPS');
  const ensureTicker=()=>{
-  const track=document.getElementById('tickerTrack');
-  if(!track)return false;
+  const ticker=document.getElementById('newsTicker');
+  const windowEl=ticker?.querySelector('.ticker-window');
+  if(!ticker||!windowEl)return false;
   if(!$('sloomWeatherTicker')){
-   const item=document.createElement('span');item.id='sloomWeatherTicker';item.className='ticker-weather';item.textContent='🌡️ --°';track.insertBefore(item,track.firstChild);
+   const item=document.createElement('span');
+   item.id='sloomWeatherTicker';item.className='ticker-weather';
+   item.setAttribute('aria-label','درجة الحرارة الحالية');item.textContent='🌡️ --°';
+   ticker.insertBefore(item,windowEl);
   }
   return true;
  };
@@ -1450,6 +1454,10 @@ button{cursor:pointer}
 #newsTicker .ticker-window{flex:1!important;min-width:0!important;overflow:hidden!important}
 #newsTicker .ticker-track{width:max-content!important;animation-duration:68s!important}
 #newsTicker .ticker-track span,#newsTicker .ticker-track b{color:#111!important;font-size:11px!important;font-weight:800!important}
+#newsTicker .ticker-weather{flex:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:54px!important;padding:5px 8px!important;border-radius:7px!important;background:#101510!important;color:var(--lime)!important;font-size:12px!important;font-weight:900!important;white-space:nowrap!important;direction:ltr!important}
+#newsTicker .ticker-window{order:2!important}
+#newsTicker .ticker-weather{order:1!important}
+
 .sloom-match-marquee{height:46px!important;min-height:46px!important;margin:0 0 12px!important;padding:0 10px!important;border:1px solid var(--line)!important;border-radius:9px!important;background:#101510!important}
 .sloom-match-marquee-track{animation-duration:58s!important;gap:28px!important}
 .sloom-match-ticker-item{font-size:11px!important;color:var(--text)!important}
