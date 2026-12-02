@@ -82,7 +82,7 @@
       const leagues=data.leagues||data;
       const now=Date.now();
       const completed=Object.values(leagues).flatMap(league=>(league.matches||[]).map(match=>({...match,leagueName:league.name||match.league||''})))
-        .filter(match=>match.status==='post'&&Number.isFinite(Date.parse(match.date||match.time||''))&&now-Date.parse(match.date||match.time||'')<48*60*60*1000)
+        .filter(match=>{const endedAt=Date.parse(match.date||match.time||'');const age=now-endedAt;return match.status==='post'&&Number.isFinite(endedAt)&&age>=0&&age<48*60*60*1000;})
         .sort((a,b)=>Date.parse(b.date||b.time)-Date.parse(a.date||a.time));
       for(const match of completed){
         const highlight=findOfficialHighlight(match);
