@@ -40,7 +40,23 @@
   copy.removeAttribute('role');copy.removeAttribute('tabindex');
   copy.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
   old.replaceChildren(copy);
-  old.setAttribute('aria-label','لوحة نتيجة المباراة المختارة');
+  old.setAttribute('role','button');
+  old.setAttribute('tabindex','0');
+  old.setAttribute('aria-label','افتح تفاصيل المباراة المختارة');
+  if(!old.dataset.sloomOpenBound){
+   const openSelected=()=>{
+    if(!selectedMatch||!selectedMatch.isConnected)return;
+    selectedMatch.click();
+   };
+   old.addEventListener('click',event=>{
+    if(event.target.closest('a,button'))return;
+    openSelected();
+   });
+   old.addEventListener('keydown',event=>{
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();openSelected();}
+   });
+   old.dataset.sloomOpenBound='1';
+  }
   if(emblem)emblem.hidden=true;
   if(heading)heading.hidden=true;
   if(action){action.hidden=false;action.textContent='عرض كل المباريات';}
