@@ -16,27 +16,41 @@
  };
  const updateHero=()=>{
   const root=$('leagues'),previewHost=document.querySelector('.sloom-hero-content'),bar=$('sloomFeaturedMatch'),hint=$('sloomHeroHint');
+  const liveBadge=document.querySelector('.sloom-hero-live');
   if(!root||!previewHost||!bar)return;
   const matches=[...root.querySelectorAll('.league .match')];
   if(selectedMatch&&!root.contains(selectedMatch))selectedMatch=null;
   const chosen=selectedMatch||matches.find(node=>node.querySelector('.live'))||matches[0];
   let old=previewHost.querySelector('.sloom-hero-match-preview');
+  const emblem=previewHost.querySelector('.sloom-hero-emblem');
+  const heading=previewHost.querySelector('strong');
+  const action=$('sloomHeroSelectMatch');
   if(!chosen){
    if(old)old.remove();
+   if(emblem)emblem.hidden=false;
+   if(heading)heading.hidden=false;
+   if(action)action.hidden=false;
+   if(liveBadge)liveBadge.lastChild.textContent=' مركز المباريات';
    bar.textContent='⚽ لا توجد مباراة مؤكدة في التصنيف الحالي';
    if(hint)hint.textContent='يمكنك استعراض المباريات والنتائج عند توفر بيانات المصدر';
    return;
   }
-  if(!old){old=document.createElement('div');old.className='sloom-hero-match-preview';previewHost.insertBefore(old,$('sloomHeroSelectMatch'));}
+  if(!old){old=document.createElement('div');old.className='sloom-hero-match-preview';previewHost.insertBefore(old,action);}
   const copy=chosen.cloneNode(true);
   copy.removeAttribute('role');copy.removeAttribute('tabindex');
+  copy.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
   old.replaceChildren(copy);
-  old.setAttribute('aria-label','معاينة أبرز مباراة؛ افتح قائمة المباريات للتفاصيل');
+  old.setAttribute('aria-label','لوحة نتيجة المباراة المختارة');
+  if(emblem)emblem.hidden=true;
+  if(heading)heading.hidden=true;
+  if(action){action.hidden=false;action.textContent='عرض كل المباريات';}
   const leagueTitle=chosen.closest('.league')?.querySelector('.league-title b')?.textContent||'مباراة';
-  const teams=chosen.querySelector('.teams')?.textContent?.replace(/\s+/g,' ').trim()||'';
+  const teams=chosen.querySelector('.teams')?.textContent?.replace(/\\s+/g,' ').trim()||'';
   const status=chosen.querySelector('.live,.match-status')?.textContent?.trim()||'';
-  bar.textContent='⭐ '+leagueTitle+' · '+teams+' · '+status;
-  if(hint)hint.textContent=chosen.querySelector('.live')?'توجد مباراة مباشرة الآن — افتح تفاصيلها ومصادر المشاهدة الرسمية':'أبرز مباراة ضمن النتائج المعروضة — اخترها من القائمة للتفاصيل';
+  const isLive=!!chosen.querySelector('.live');
+  if(liveBadge)liveBadge.lastChild.textContent=isLive?' مباشر الآن':' المباراة المختارة';
+  bar.textContent=(isLive?'🔴 مباشر':'⭐ أبرز مباراة')+' · '+leagueTitle+' · '+teams+' · '+status;
+  if(hint)hint.textContent=isLive?'النتيجة المباشرة حسب آخر تحديث متاح — افتح المباراة للتفاصيل':'لوحة المباراة المختارة — اضغط لعرض التفاصيل والإحصائيات';
  };
  const init=()=>{
   watchWeather();
