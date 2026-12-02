@@ -55,6 +55,29 @@ body{background:var(--sloom-hero-bg);color:#fff;overflow-x:hidden}
 .sloom-hero-match-preview{width:min(92%,470px);padding:7px 10px;border:1px solid rgba(216,180,254,.35);border-radius:12px;background:rgba(12,7,21,.78);font-size:.78rem}
 .sloom-hero-match-preview .match{margin:0;padding:0;border:0;background:transparent;box-shadow:none}
 .sloom-hero-match-preview .match-meta{margin-top:3px}
+.sloom-hero-match-preview{
+ cursor:pointer;position:relative;padding:9px 12px;
+ border-color:rgba(216,180,254,.52);
+ box-shadow:0 8px 24px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035);
+ transition:border-color .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.sloom-hero-match-preview:hover{
+ border-color:#c4a0f4;background:rgba(25,14,40,.94);
+ box-shadow:0 10px 28px rgba(0,0,0,.32),0 0 18px rgba(147,51,234,.16);
+}
+.sloom-hero-match-preview:focus-visible{
+ outline:3px solid #e9d5ff;outline-offset:3px;
+}
+.sloom-hero-match-preview .match .teams{align-items:center;gap:8px}
+.sloom-hero-match-preview .match .score{font-size:1.05rem;font-weight:900;min-width:54px}
+.sloom-hero-match-preview .match .live{
+ display:inline-flex;align-items:center;gap:5px;padding:3px 8px;
+ border-radius:20px;background:rgba(239,68,68,.13);font-weight:900;
+}
+.sloom-hero-match-preview .match .match-status{font-weight:800}
+@media(prefers-reduced-motion:reduce){
+ .sloom-hero-match-preview{transition:none}
+}
 .sloom-featured-match-bar{padding:10px 14px;text-align:center;background:#171026;border-bottom:1px solid var(--sloom-hero-border);font-weight:800;font-size:.86rem;color:#e9d5ff}
 .sloom-filter-pills{display:flex;gap:8px;justify-content:center;overflow-x:auto;padding:12px 10px;scrollbar-width:none}
 .sloom-filter-pills .filter{flex:none;padding:7px 16px;border-radius:22px;border:1px solid #34264c;background:#171026;color:#b9accb;font-weight:700}
