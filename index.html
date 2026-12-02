@@ -977,6 +977,7 @@ async function refreshLiveScores(){
   }
  });
  notifySloomScoreChanges(previous,sportsData);
+ window.updateSloomLiveMatchData?.(sportsData);
  if(liveDataChanged||freshnessChanged){render();tickSloomClocks();}
  }finally{sloomLiveRefreshInFlight=false;}
 }
