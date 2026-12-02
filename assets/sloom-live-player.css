@@ -163,4 +163,16 @@
 .sloom-live-page__free-platform-card b{color:#e8d2ff!important}
 .sloom-live-page__free-platform-card span{color:#cdbce0!important}
 .sloom-live-page__free-platform-card a{color:#d9aaff!important}
-\n.sloom-live-page__match-meta{margin:-7px auto 13px;text-align:center;color:#d9c8e8;font:700 11px/1.9 Cairo,Arial,sans-serif;padding:7px 10px;border:1px solid #3e2c54;border-radius:9px;background:#130d1d;max-width:720px}\n
+\n.sloom-live-page__match-meta{margin:-7px auto 13px;text-align:center;color:#d9c8e8;font:700 11px/1.9 Cairo,Arial,sans-serif;padding:7px 10px;border:1px solid #3e2c54;border-radius:9px;background:#130d1d;max-width:720px}\
+.sloom-live-page__facts{display:flex;justify-content:center;margin:-5px auto 12px;padding:9px 12px;max-width:720px;border:1px solid #3e2c54;border-radius:10px;background:linear-gradient(120deg,#171020,#100c18);color:#cbb6df;font:700 11px/1.7 Cairo,Arial,sans-serif}
+.sloom-live-page__venue{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.sloom-live-page__venue span{color:#a995bd}
+.sloom-live-page__venue b{color:#f4eaff}
+.sloom-live-page__events{margin:12px 0 16px;padding:13px;border:1px solid #65458a;border-radius:13px;background:linear-gradient(145deg,#191024,#100a18)}
+.sloom-live-page__events h3{margin:0 0 10px;color:#f5e7ff;font:800 13px Cairo,Arial,sans-serif}
+.sloom-live-page__event-list{list-style:none;display:grid;gap:7px;margin:0;padding:0}
+.sloom-live-page__event-list li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:9px;align-items:center;padding:8px 10px;border:1px solid #3e2c54;border-radius:9px;background:#130d1d;color:#eadcf7;font:600 11px/1.7 Cairo,Arial,sans-serif}
+.sloom-live-page__event-list time{color:#e6c47b;font-weight:900;text-align:center;font-variant-numeric:tabular-nums}
+.sloom-live-page__event-list .is-empty{display:block;text-align:center;color:#b9a9ca;background:transparent;border-style:dashed}
+@media(max-width:380px){.sloom-live-page__events{padding:10px}.sloom-live-page__event-list li{grid-template-columns:40px minmax(0,1fr);gap:6px;padding:7px}}
+n
