@@ -58,7 +58,7 @@
     };
     return map[zone]||'';
   }
-  async function renderBroadcasterGuide(root,info){
+  async function renderBroadcasterGuide(root,info,sequence){
     const country=root.querySelector('.sloom-live-page__country');
     const competition=root.querySelector('.sloom-live-page__competition-select');
     const results=root.querySelector('.sloom-live-page__directory-results');
@@ -68,7 +68,7 @@
     try{
       const response=await fetch(BROADCASTERS_URL,{cache:'no-store'});
       if(!response.ok)throw new Error('directory unavailable');
-      const data=await response.json(),entries=Array.isArray(data.entries)?data.entries:[],matchOverrides=Array.isArray(data.matchOverrides)?data.matchOverrides:[];
+      const data=await response.json();if(root.hidden||sequence!==openSequence)return;const entries=Array.isArray(data.entries)?data.entries:[],matchOverrides=Array.isArray(data.matchOverrides)?data.matchOverrides:[];
       const unique=(field)=>[...new Map(entries.map(x=>[x[field],x[field]])).keys()].filter(Boolean).sort((a,b)=>a.localeCompare(b,'ar'));
       unique('territory').forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;country.appendChild(option);});
       const fillCompetitions=()=>{
@@ -124,16 +124,16 @@
       }
       draw();
       const stamp=root.querySelector('.sloom-live-page__directory-date');if(stamp)stamp.textContent=data.lastVerified?'آخر مراجعة للدليل: '+data.lastVerified:'';
-    }catch(_){results.textContent='تعذر تحميل دليل الناقلين حالياً. حاول لاحقاً.';}
+    }catch(_){if(!root.hidden&&sequence===openSequence)results.textContent='تعذر تحميل دليل الناقلين حالياً. حاول لاحقاً.';}
   }
-  async function renderFreePlatforms(root){
+  async function renderFreePlatforms(root,sequence){
     const list=root.querySelector('.sloom-live-page__free-platform-list');
     if(!list)return;
     list.replaceChildren();
     try{
       const response=await fetch('./data/broadcasts.json',{cache:'no-store'});
       if(!response.ok)throw new Error('free platform directory unavailable');
-      const data=await response.json();
+      const data=await response.json();if(root.hidden||sequence!==openSequence)return;
       const providers=(Array.isArray(data.providers)?data.providers:[]).filter(p=>p&&p.kind==='official_free_selected_live'&&p.status==='verified_platform'&&safeHttps(p.url));
       if(!providers.length){const note=document.createElement('span');note.textContent='لا توجد منصات مجانية موثقة حالياً.';list.appendChild(note);return;}
       providers.forEach(provider=>{
@@ -143,7 +143,7 @@
         const link=document.createElement('a');link.href=safeHttps(provider.url);link.target='_blank';link.rel='noopener noreferrer';link.textContent='افتح المنصة الرسمية ↗';card.appendChild(link);
         list.appendChild(card);
       });
-    }catch(_){const note=document.createElement('span');note.textContent='تعذر تحميل قائمة المنصات الرسمية حالياً.';list.appendChild(note);}
+    }catch(_){if(root.hidden||sequence!==openSequence)return;const note=document.createElement('span');note.textContent='تعذر تحميل قائمة المنصات الرسمية حالياً.';list.appendChild(note);}
   }
   function stopPlayer(){
     if(activeFrame){activeFrame.src='about:blank';activeFrame.remove();activeFrame=null;}
@@ -220,8 +220,8 @@
     broadcast.hidden=!broadcastName;
     broadcast.textContent=broadcastName?'القنوات المذكورة في بيانات المباراة: '+broadcastName+' — قد تختلف حسب بلد المشاهد ولا تعني توفر بث مجاني.':'';
     root.hidden=false;document.body.classList.add('sloom-live-page-open');document.body.style.overflow='hidden';
-    renderBroadcasterGuide(root,info);
-    renderFreePlatforms(root);
+    renderBroadcasterGuide(root,info,sequence);
+    renderFreePlatforms(root,sequence);
     updateExternalAvailability(root,g);
     if(externalWindowTimer)clearInterval(externalWindowTimer);
     externalWindowTimer=setInterval(()=>{if(!root.hidden)updateExternalAvailability(root,g);},15000);
