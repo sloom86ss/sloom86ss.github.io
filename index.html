@@ -577,13 +577,20 @@ async function loadMatchEvents(details,leagueKey,eventId){
    });
   }
   const lineupHtml=rosterHtml.length?'<h4>👕 تشكيلات الفريقين على أرضية الملعب</h4><div class="lineup-section">'+rosterHtml.join('')+'</div>':'<div class="match-tab-empty">لم ينشر المصدر التشكيلة الرسمية لهذه المباراة حتى الآن.</div>';
-  const statsGroups=data.boxscore?.teams||[];
+  const rawStatsGroups=Array.isArray(data.boxscore?.teams)?data.boxscore.teams:[];
+  const competitorsForStats=data.header?.competitions?.[0]?.competitors||[];
+  const teamId=group=>String(group.team?.id||group.teamId||'');
+  const orderedStatsGroups=competitorsForStats.length>=2?competitorsForStats.map(c=>rawStatsGroups.find(g=>teamId(g)===String(c.id||c.team?.id||''))).filter(Boolean):[];
+  const statsGroups=orderedStatsGroups.length>=2?orderedStatsGroups:rawStatsGroups;
   let statsRows=[];
-  const teamStats=statsGroups.map(group=>(group.statistics||[]));
+  const statKey=st=>String(st.name||st.abbreviation||st.label||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+  const teamStats=statsGroups.slice(0,2).map(group=>(Array.isArray(group.statistics)?group.statistics:[]));
+  const statLabels={possession:'الاستحواذ',totalshots:'إجمالي التسديدات',shotsongoal:'التسديدات على المرمى',shotsontarget:'التسديدات على المرمى',corners:'الركنيات',fouls:'الأخطاء',yellowcards:'البطاقات الصفراء',redcards:'البطاقات الحمراء',offsides:'التسلل',saves:'التصديات',totalpasses:'إجمالي التمريرات',accuratepasses:'التمريرات الصحيحة',passingsuccess:'دقة التمرير'};
   if(teamStats.length>=2){
-   teamStats[0].forEach((st,index)=>{
-    const other=teamStats[1].find(x=>(x.name||x.abbreviation||x.label)===(st.name||st.abbreviation||st.label))||teamStats[1][index];
-    const label=st.label||st.name||st.abbreviation||'';
+   teamStats[0].forEach(st=>{
+    const key=statKey(st),other=teamStats[1].find(x=>key&&statKey(x)===key);
+    const rawLabel=st.label||st.name||st.abbreviation||'';
+    const label=statLabels[key]||rawLabel;
     const left=st.displayValue??st.value,right=other?.displayValue??other?.value;
     if(label&&left!==undefined&&right!==undefined)statsRows.push({label,left:String(left),right:String(right)});
    });
