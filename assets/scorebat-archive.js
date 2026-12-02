@@ -6,14 +6,14 @@
   root.innerHTML='<div class="sloom-archive-ui" dir="rtl"><div class="sloom-archive-controls"><label>المباراة الحالية<select id="sloomArchiveMatch"><option>جارٍ تحميل الأرشيف…</option></select></label><label>الملخص<select id="sloomArchiveVideo" disabled><option>جارٍ التحميل</option></select></label></div><div class="sloom-archive-player" id="sloomArchivePlayer"><span>جارٍ تحميل فيديوهات الملخصات…</span></div></div>';
   const matchSelect=root.querySelector('#sloomArchiveMatch');
   const videoSelect=root.querySelector('#sloomArchiveVideo');
-  const player=root.querySelector('#sloomArchivePlayer');
+  const player=root.querySelector('#sloomArchivePlayer');\n  const autoplayButton=document.createElement('button');\n  autoplayButton.type='button';\n  autoplayButton.className='sloom-archive-autoplay';\n  autoplayButton.setAttribute('aria-pressed','true');\n  autoplayButton.textContent='▶ التشغيل التلقائي: مفعّل (بدون صوت)';\n  autoplayButton.addEventListener('click',()=>{\n    autoplayEnabled=!autoplayEnabled;\n    autoplayButton.setAttribute('aria-pressed',String(autoplayEnabled));\n    autoplayButton.textContent=autoplayEnabled?'▶ التشغيل التلقائي: مفعّل (بدون صوت)':'Ⅱ التشغيل التلقائي: متوقف';\n    if(matches.length&&matchSelect.value!=='')showVideo();\n  });\n  root.querySelector('.sloom-archive-controls')?.appendChild(autoplayButton);
   let matches=[];
   let playSequence=0;
   let activeFailureHandler=null;
   let tickerObserver=null;
   let tickerRenderQueued=false;
   let archiveVisible=false;
-  let waitingForVisibility=false;
+  let waitingForVisibility=false;\n  let autoplayEnabled=true;\n  let autoplayTimer=null;
   if('IntersectionObserver' in window){
     const visibilityObserver=new IntersectionObserver(entries=>{
       if(entries.some(entry=>entry.isIntersecting)){
@@ -172,14 +172,23 @@
       player.textContent='سيبدأ تشغيل الملخص تلقائياً عند ظهور شاشة الملخصات.';
       return;
     }
-    player.textContent='سيبدأ تشغيل الملخص تلقائياً بعد اختبار استقرار الصفحة…';
-    // Diagnostic isolation: keep the page running without a third-party video frame
-    // during the first 20 seconds. If Chrome still blanks, the iframe is not the trigger.
-    window.setTimeout(()=>{
+    if(autoplayTimer){window.clearTimeout(autoplayTimer);autoplayTimer=null;}
+    player.textContent=autoplayEnabled?'جارٍ تجهيز الملخص للتشغيل التلقائي الصامت…':'اضغط تشغيل داخل الفيديو لبدء المشاهدة.';
+    // Short, visibility-gated delay protects initial page rendering without a long blank player wait.
+    autoplayTimer=window.setTimeout(()=>{
+      autoplayTimer=null;
       if(sequence!==playSequence||!player.isConnected)return;
       const iframe=document.createElement('iframe');
       iframe.id='sloomArchiveIframe';
-      const playerOrigin=new URL(url).origin;
+      const playerUrl=new URL(url);
+      const isYouTube=/(^|\\.)youtube-nocookie\\.com$/.test(playerUrl.hostname);
+      if(autoplayEnabled){
+        playerUrl.searchParams.set('autoplay','1');
+        if(isYouTube)playerUrl.searchParams.set('mute','1');
+      }else{
+        playerUrl.searchParams.set('autoplay','0');
+      }
+      const playerOrigin=playerUrl.origin;
       activeFailureHandler=(event)=>{
         if(event.origin!==playerOrigin||event.source!==iframe.contentWindow)return;
         let message;
@@ -190,19 +199,19 @@
         activeFailureHandler=null;
         if(iframe.isConnected){
           iframe.remove();
-          player.textContent='تعذّر تشغيل الفيديو حالياً.';
+          player.textContent='تعذّر تشغيل الفيديو حالياً. يمكنك اختيار ملخص آخر.';
         }
       };
       window.addEventListener('message',activeFailureHandler);
-      iframe.src=url;
+      iframe.src=playerUrl.href;
       iframe.title=video.title||'ملخص المباراة';
-      iframe.allow='fullscreen; picture-in-picture';
+      iframe.allow='autoplay; fullscreen; picture-in-picture';
       iframe.allowFullscreen=true;
       iframe.loading='eager';
       iframe.referrerPolicy='strict-origin-when-cross-origin';
       iframe.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block';
       player.appendChild(iframe);
-    },20000);
+    },900);
 
   }
 
