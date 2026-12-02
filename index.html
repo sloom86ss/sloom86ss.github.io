@@ -669,19 +669,8 @@ function sloomMatchIdentity(info){
  return String(g.id||[info?.leagueKey||'',g.home?.name||'',g.away?.name||'',g.date||g.time||''].join('|'));
 }
 function startSloomAutoMatch(){
+ // Keep the selected match stable. Never switch or replace match details automatically.
  if(sloomAutoMatchTimer){clearInterval(sloomAutoMatchTimer);sloomAutoMatchTimer=null;}
- const initialQueue=getSloomLiveMatchQueue();
- if(!sloomActiveMatchInfo||sloomActiveMatchInfo.match?.status!=='in'||initialQueue.length<2)return;
- sloomAutoMatchTimer=setInterval(()=>{
-  if(!clubModal.classList.contains('open')){stopSloomAutoMatch();return;}
-  const queue=getSloomLiveMatchQueue();
-  if(queue.length<2){if(sloomAutoMatchTimer){clearInterval(sloomAutoMatchTimer);sloomAutoMatchTimer=null;}return;}
-  const currentId=sloomMatchIdentity(sloomActiveMatchInfo);
-  const currentIndex=queue.findIndex(item=>sloomMatchIdentity(item)===currentId);
-  const next=queue[(currentIndex<0?0:currentIndex+1)%queue.length];
-  sloomActiveMatchInfo=next;
-  openMatchModal(next,true);
- },10000);
 }
 function closeClubModal(){stopSloomAutoMatch();clubModal.classList.remove('open');document.body.style.overflow=''}
 function openMatchModal(info,fromAuto=false){
