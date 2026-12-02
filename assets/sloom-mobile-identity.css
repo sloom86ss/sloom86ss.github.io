@@ -1,0 +1,74 @@
+/* SLOOM KORA 365 — mobile identity inspired by the approved reference */
+:root{
+ --sloom-ink:#080611;--sloom-night:#100b20;--sloom-panel:#191532;
+ --sloom-panel-2:#24213f;--sloom-violet:#9b4de5;--sloom-violet-soft:#c78bff;
+ --sloom-line:#49316b;--sloom-text:#f8f3ff;--sloom-muted:#a99dbd;
+}
+html{scroll-padding-top:82px}
+body{background:radial-gradient(ellipse at 50% 0%,#21183a 0%,var(--sloom-ink) 48%);color:var(--sloom-text)}
+.sloom-header-top{background:rgba(12,8,24,.96)!important;border-bottom:1px solid #382450!important}
+.sloom-header-top .brand h1{color:#fff}
+.sloom-header-top .brand small{color:#c69aff!important}
+.sloom-menu-toggle{border-color:#8050b4!important;background:#211433!important}
+.sloom-hero-screen{
+ aspect-ratio:16/9;min-height:205px;max-height:420px;border:1px solid #8f4bd0;
+ border-radius:18px;margin:12px 12px 8px;width:calc(100% - 24px);
+ background:radial-gradient(ellipse at 50% 42%,#38225c 0%,#19122f 52%,#0a0715 100%);
+ box-shadow:0 0 0 1px #a75aff55,0 0 22px #8b35df66,inset 0 0 30px #7a39b533;
+}
+.sloom-hero-screen:before{inset:10% 8%;border-color:#d5a8ff22;box-shadow:0 0 0 22px #c084fc0a,0 0 0 45px #c084fc08}
+.sloom-hero-topline,.sloom-hero-bottom{color:#d5c2eb}
+.sloom-hero-live{border-color:#9a4ce0;background:#211331;color:#fff;box-shadow:0 0 14px #9333ea55}
+.sloom-hero-live i{background:#ff496f;box-shadow:0 0 12px #ff496f}
+.sloom-hero-emblem{border-color:#bd7bff;background:linear-gradient(145deg,#542b82,#211237);box-shadow:0 0 25px #9333ea66}
+.sloom-hero-content{gap:7px}
+.sloom-hero-content>strong{font-size:clamp(1rem,4vw,1.35rem)}
+.sloom-hero-play{background:linear-gradient(135deg,#a34bea,#6024a0);border-color:#d7aaff;box-shadow:0 0 20px #923de866}
+.sloom-hero-match-preview{border-color:#9d5cda;background:#100b20e8;box-shadow:0 0 15px #8b35df33}
+.sloom-featured-match-bar{margin:0 12px;padding:10px;border:1px solid #3d2a5d;border-radius:12px;background:#17122b;color:#e8d7ff}
+.sloom-filter-pills{justify-content:flex-start;padding:13px 12px;gap:8px}
+.sloom-filter-pills .filter{border-color:#3e3158;background:#17132a;color:#b5a9c8}
+.sloom-filter-pills .filter.active{border-color:#b56aff;background:#382052;color:#fff;box-shadow:0 0 14px #9b4de555}
+.sloom-main-match-area{padding:8px 12px 16px}
+.sloom-main-match-area>.section-head{margin:8px 0 12px}
+.sloom-main-match-area .section-head h3{color:#fff}
+.sloom-main-match-area .leagues{display:grid;gap:13px}
+.sloom-main-match-area .league,.upcoming-board,.sloom-standings-section{
+ background:linear-gradient(145deg,#1a1735,#141126)!important;border:1px solid #382951!important;
+ border-radius:18px!important;box-shadow:0 8px 24px #0003
+}
+.sloom-main-match-area .league{padding:12px}
+.sloom-main-match-area .league-title{color:#f4eaff}
+.sloom-main-match-area .match{background:#292642!important;border:1px solid #393353!important;border-radius:13px!important}
+.sloom-main-match-area .match .score{background:#17142b!important;color:#f5eaff!important}
+.sloom-main-match-area .match .live,.sloom-main-match-area .live{color:#55e49a}
+.sloom-category-strip{display:none!important}
+.sloom-mobile-bottom-nav{
+ position:fixed;z-index:9990;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+ padding:7px 5px calc(7px + env(safe-area-inset-bottom,0px));background:rgba(13,9,27,.97);
+ border-top:1px solid #51346f;box-shadow:0 -8px 28px #0008;backdrop-filter:blur(16px)
+}
+.sloom-mobile-bottom-nav a,.sloom-mobile-bottom-nav button{
+ min-width:0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+ border:0;border-radius:12px;background:transparent;color:#a99dbd;text-decoration:none;
+ font:700 10px/1.3 Cairo,Arial,sans-serif;cursor:pointer
+}
+.sloom-mobile-bottom-nav .nav-icon{font-size:20px;line-height:1.1}
+.sloom-mobile-bottom-nav .is-active{
+ color:#fff;background:linear-gradient(145deg,#7330a9,#3c1d5c);border:1px solid #bd7bff;
+ box-shadow:0 0 17px #9b4de577
+}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.sloom-ai-fab{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+.sloom-ai-modal{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+@media(min-width:760px){
+ .sloom-mobile-bottom-nav{display:none}
+ body{padding-bottom:0}
+ .sloom-ai-fab{bottom:22px!important}
+}
+@media(max-width:390px){
+ .sloom-header-weather{display:none!important}
+ .sloom-hero-screen{margin-inline:8px;width:calc(100% - 16px);min-height:185px}
+ .sloom-main-match-area{padding-inline:8px}
+ .sloom-mobile-bottom-nav a,.sloom-mobile-bottom-nav button{font-size:9px}
+}
