@@ -104,7 +104,7 @@ def diagnose(data):
     ):
         news_errors = data.get("news_errors") or []
         detail = "؛ ".join(str(item)[:100] for item in news_errors[:4]) if isinstance(news_errors, list) else ""
-        problems.append("تعطلت جميع مصادر الأخبار (%s/%s ناجح): %s" % (
+        warnings.append("الأخبار: تعطلت جميع المصادر (%s/%s ناجح): %s" % (
             news_success if isinstance(news_success, int) else 0,
             news_total if isinstance(news_total, int) else "?",
             detail or "لا توجد تفاصيل أخطاء"
