@@ -1139,8 +1139,16 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
   $('sloomWeatherTemp').textContent=(temp>0?'+':'')+temp+'°';
   $('sloomWeatherPlace').textContent=name;
   $('sloomWeatherDesc').textContent=description+' · المحسوسة '+Math.round(current.apparent_temperature??temp)+'° · الرطوبة '+Math.round(current.relative_humidity_2m??0)+'٪';
+  let attribution=$('sloomWeatherAttribution');
+  if(!attribution){
+   attribution=document.createElement('a');attribution.id='sloomWeatherAttribution';
+   attribution.href='https://open-meteo.com/';attribution.target='_blank';attribution.rel='noopener noreferrer';
+   attribution.textContent='مصدر بيانات الطقس: Open-Meteo';attribution.style.cssText='display:inline-block;margin-inline-start:8px;font-size:10px;color:#b9a0dc;text-decoration:underline';
+   $('sloomWeatherData').appendChild(attribution);
+  }
   ensureTicker(); if($('sloomWeatherTicker'))$('sloomWeatherTicker').textContent='🌡️ '+temp+'°';
-  $('sloomWeatherStatus').textContent='آخر تحديث: '+new Intl.DateTimeFormat('ar-OM',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Muscat'}).format(new Date());
+  const modelTime=current.time?new Date(current.time):null;
+  $('sloomWeatherStatus').textContent='وقت بيانات الطقس: '+(modelTime&&!Number.isNaN(modelTime.getTime())?new Intl.DateTimeFormat('ar-OM',{hour:'2-digit',minute:'2-digit',timeZone:data.timezone||'Asia/Muscat'}).format(modelTime):'غير متاح')+' · تحديث الصفحة لا يعني تحديث نموذج الطقس';
  }
  async function fallbackWeather(message){
   try{await loadWeather(fallback.lat,fallback.lon,fallback.name);$('sloomWeatherStatus').textContent=message||'الطقس الافتراضي: البريمي';}
