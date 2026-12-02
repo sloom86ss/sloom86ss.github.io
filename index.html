@@ -105,6 +105,14 @@
   <script src="./assets/scorebat-archive.js?v=15" defer></script>
   <script src="./assets/sloom-hero-redesign.js?v=1" defer></script>
   <script src="./assets/sloom-mobile-navigation.js?v=1" defer></script>
+
+<style id="sloom-mini-ads-v1">
+.sloom-mini-ad{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% - 24px);max-width:900px;min-height:42px;margin:10px auto;padding:7px 11px;border:1px dashed #80643a;border-radius:10px;background:linear-gradient(110deg,#171020,#100d16);color:#d9c9a4;font-size:12px;box-sizing:border-box}
+.sloom-mini-ad-label{flex:0 0 auto;padding:2px 6px;border:1px solid #8d7445;border-radius:5px;color:#e7c77b;font-size:10px}
+.sloom-mini-ad-content{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c8bdd5}
+@media(max-width:420px){.sloom-mini-ad{min-height:38px;margin:7px auto;padding:6px 9px;font-size:11px}}
+</style>
+
 </head>
 <body><main class="wrap" id="home">
 
@@ -148,6 +156,8 @@
  </div>
  <div class="sloom-hero-bottom"><span>لا يتم تشغيل بث غير موثّق أو روابط غير رسمية</span><span>16:9</span></div>
 </section>
+
+<aside class="sloom-mini-ad" aria-label="مساحة إعلانية" data-ad-slot="top-match"><span class="sloom-mini-ad-label">إعلان</span><span class="sloom-mini-ad-content">مساحة إعلانية صغيرة — عروض وخدمات رياضية</span></aside>
 <div class="sloom-featured-match-bar" id="sloomFeaturedMatch" aria-live="polite">⚽ جارٍ تجهيز أبرز مباريات اليوم…</div>
 <section class="sloom-main-match-area" aria-label="مباريات كرة القدم ونتائجها">
  <div class="section-head" id="matches"><h3>⚽ المباريات والنتائج</h3><small id="dayLabel">كرة القدم العالمية</small></div>
@@ -160,6 +170,8 @@
 </section>
 <!-- أرشيف الملخصات moved below match data and news; never display as the current match. -->
 
+
+<aside class="sloom-mini-ad" aria-label="مساحة إعلانية" data-ad-slot="after-matches"><span class="sloom-mini-ad-label">إعلان</span><span class="sloom-mini-ad-content">مساحة إعلانية صغيرة — ادعم منصة سلوم كورة 365</span></aside>
 <nav class="sloom-category-strip" aria-label="اختصارات الأقسام">
  <a href="#matches"><span>⚽</span><b>المباريات</b></a>
  <a href="#liveBoard"><span>📡</span><b>مباشر</b></a>
