@@ -124,3 +124,42 @@
 .sloom-live-page__match-external-list small{color:#d7b56d;font:800 10px Cairo,Arial,sans-serif}
 .sloom-live-page__match-external-list>span{grid-column:1/-1;color:#b9a9c7;font:600 10px/1.8 Cairo,Arial,sans-serif}
 @media(max-width:520px){.sloom-live-page__match-external-list{grid-template-columns:1fr}}
+
+/* Live match screen — align every control with the approved violet identity */
+.sloom-live-page{background:radial-gradient(ellipse at 50% 0%,#211638 0%,#080611 58%)!important;color:#f8f3ff!important}
+.sloom-live-page__header{border-bottom-color:#493263!important}
+.sloom-live-page__back,.sloom-live-page__highlights{border-color:#9b62c7!important;background:linear-gradient(135deg,#44245f,#21132f)!important;color:#f8efff!important}
+.sloom-live-page__teams{color:#f8f3ff!important}
+.sloom-live-page__competition{color:#d2b7e8!important}
+.sloom-live-page__player{border-color:#9b4de5!important;box-shadow:0 0 20px #8b35df44!important;background:radial-gradient(ellipse at 50% 35%,#302044 0%,#191224 58%,#080611 100%)!important}
+.sloom-live-page__player .sloom-live-page__empty{border-color:#68468a!important;background:linear-gradient(145deg,#211936eb,#100b20f5)!important}
+.sloom-live-page__player .sloom-live-page__empty:before{color:#d7a6ff!important}
+.sloom-live-page__servers h3,.sloom-live-page__directory h3,.sloom-live-page__free-platforms h3{color:#e3c2ff!important}
+.sloom-live-page__server{border-color:#594075!important;background:#1a1329!important;color:#f6ebff!important}
+.sloom-live-page__server small{color:#c8addf!important}
+.sloom-live-page__server.active{background:linear-gradient(120deg,#7135a2,#a653d4)!important;border-color:#d7a6ff!important}
+.sloom-live-page__no-servers{border-color:#654781!important;color:#d5c3e5!important;background:#171126!important}
+.sloom-live-page__notice{color:#bba9cb!important}
+.sloom-live-page__directory{border-color:#60417d!important;background:linear-gradient(145deg,#191329,#100b1c)!important}
+.sloom-live-page__directory-filters label{color:#dfc9f0!important}
+.sloom-live-page__directory-filters select,.sloom-live-page__competition-select{border-color:#68468a!important;background:#100b1c!important;color:#fff!important}
+.sloom-live-page__directory-card{border-color:#4d3764!important;background:#151024!important}
+.sloom-live-page__directory-card b{color:#f1e3ff!important}
+.sloom-live-page__directory-card>span,.sloom-live-page__directory-card small{color:#c9b0df!important}
+.sloom-live-page__external-trigger{border-color:#9b62c7!important;background:linear-gradient(135deg,#44245f,#21132f)!important;color:#fff!important}
+.sloom-live-page__external-panel{background:#171126!important;color:#f7efff!important;border:1px solid #60417d!important}
+.sloom-live-page__external-panel h3{color:#edddfa!important}
+.sloom-live-page__external-panel p{color:#c9b7d9!important}
+.sloom-live-page__external-panel>a{background:#241936!important;border:1px solid #4c3563!important}
+.sloom-live-page__external-panel>a b{color:#f0ddff!important}
+.sloom-live-page__external-panel>a span{color:#cbb9dc!important}
+.sloom-live-page__external-close{color:#fff!important}
+.sloom-live-page__external-countdown{color:#d0bde2!important}
+.sloom-live-page__match-external-list a{border-color:#694887!important;background:#1c142b!important}
+.sloom-live-page__match-external-list b{color:#e6c5ff!important}
+.sloom-live-page__match-external-list span,.sloom-live-page__match-external-list>span{color:#cbb8dc!important}
+.sloom-live-page__free-platforms{border-color:#594075!important;background:linear-gradient(145deg,#1b1530,#100b1c)!important}
+.sloom-live-page__free-platform-card{border-color:#594075!important;background:#151024!important}
+.sloom-live-page__free-platform-card b{color:#e8d2ff!important}
+.sloom-live-page__free-platform-card span{color:#cdbce0!important}
+.sloom-live-page__free-platform-card a{color:#d9aaff!important}
