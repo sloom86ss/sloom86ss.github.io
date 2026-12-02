@@ -326,6 +326,7 @@
       competition:item.competition,
       date:item.date,
       source:item.source,
+      official:true,
       summary_text:item.summary_text||('ملخص نصي مختصر: '+(item.title||'')),
       source_url:item.source_url,
       videos:[{title:'ملخص فيديو — '+(item.source||'قناة رسمية'),url:item.embed_url||('https://www.youtube-nocookie.com/embed/'+item.video_id)}]
