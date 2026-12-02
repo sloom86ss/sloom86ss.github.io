@@ -110,6 +110,10 @@ export async function onRequestPost({ request, env }) {
   const question = cleanText(body?.question, 1000).trim();
   if (!question) return json({ error: "اكتب سؤالاً واضحاً لا يتجاوز 1000 حرف." }, 400);
 
+  const history = Array.isArray(body?.history) ? body.history.slice(-12).map((item) => ({
+    role: item?.role === "model" ? "model" : "user",
+    parts: [{ text: cleanText(item?.text, 1200) }]
+  })).filter((item) => item.parts[0].text) : [];
   const context = safeContext(body?.context || {});
   if (env.TURNSTILE_SECRET_KEY) {
     const token = cleanText(body?.turnstileToken, 2048);
@@ -148,7 +152,7 @@ export async function onRequestPost({ request, env }) {
         signal: controller.signal,
         body: JSON.stringify({
           system_instruction: { parts: [{ text: system }] },
-          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          contents: [...history, { role: "user", parts: [{ text: prompt }] }],
           generationConfig: { temperature: 0.2, maxOutputTokens: 1000 }
         })
       }
