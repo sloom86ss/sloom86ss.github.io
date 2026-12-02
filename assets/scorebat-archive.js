@@ -21,7 +21,140 @@
     if(matches.length&&matchSelect.value!=='')showVideo();
   });
   root.querySelector('.sloom-archive-controls')?.appendChild(autoplayButton);
+  const autoStyle=document.createElement('style');
+  autoStyle.textContent='.sloom-auto-finished-highlight{display:grid;gap:8px;margin:12px 0;padding:13px;border:1px solid #76509a;border-radius:14px;background:linear-gradient(135deg,#211433,#100a19);color:#f8f1ff}.sloom-auto-finished-highlight>b{color:#e7c4ff;font:900 13px Cairo,Arial,sans-serif}.sloom-auto-finished-highlight>strong{font:900 14px/1.8 Cairo,Arial,sans-serif}.sloom-auto-finished-highlight>small{color:#c5afd8;font:700 10px/1.7 Cairo,Arial,sans-serif}.sloom-auto-finished-highlight>button{min-height:42px;border:1px solid #a778d1;border-radius:10px;background:#50316e;color:#fff;font:900 12px Cairo,Arial,sans-serif}';
+  document.head.appendChild(autoStyle);
   let matches=[];
+  let autoHighlightTimer=null;
+  let lastAutoHighlightKey='';
+  function normalizeTeam(value){
+    return String(value||'').toLocaleLowerCase().normalize('NFD')
+      .replace(/[\\u0300-\\u036f]/g,'')
+      .replace(/\\b(fc|cf|afc|sc|club|football club)\\b/g,' ')
+      .replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
+  }
+  function findOfficialHighlight(match){
+    const home=[match?.home?.name,match?.home?.short_name].filter(Boolean).map(normalizeTeam);
+    const away=[match?.away?.name,match?.away?.short_name].filter(Boolean).map(normalizeTeam);
+    if(!home.length||!away.length)return null;
+    return matches.find(item=>{
+      if(!item.official||!Array.isArray(item.videos)||!item.videos.length)return false;
+      const title=normalizeTeam([item.title,item.summary_text,item.homeTeam,item.awayTeam].filter(Boolean).join(' '));
+      return home.some(name=>name.length>2&&title.includes(name))&&away.some(name=>name.length>2&&title.includes(name));
+    })||null;
+  }
+  function renderAutoFinishedHighlight(match,highlight){
+    const hero=document.querySelector('.sloom-hero-screen');
+    if(!hero)return;
+    let card=document.getElementById('sloomAutoFinishedHighlight');
+    if(!card){
+      card=document.createElement('section');
+      card.id='sloomAutoFinishedHighlight';
+      card.className='sloom-auto-finished-highlight';
+      card.setAttribute('aria-live','polite');
+      hero.insertAdjacentElement('afterend',card);
+    }
+    const home=match.home?.name||'الفريق الأول',away=match.away?.name||'الفريق الثاني';
+    const key=String(match.id||'')+'|'+String(highlight.video_id||'');
+    if(lastAutoHighlightKey===key)return;
+    lastAutoHighlightKey=key;
+    card.innerHTML='';
+    const heading=document.createElement('b');
+    heading.textContent='🎬 ملخص المباراة الأخيرة';
+    const teams=document.createElement('strong');
+    teams.textContent=home+'  '+String(match.home?.score??'—')+' : '+String(match.away?.score??'—')+'  '+away;
+    const source=document.createElement('small');
+    source.textContent='المصدر: '+String(highlight.source||'القناة الرسمية')+' — يفتح الملخص من قسم الأرشيف';
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent='▶ مشاهدة الملخص';
+    button.addEventListener('click',()=>{
+      document.getElementById('sloom-video-screen')?.scrollIntoView({behavior:'smooth',block:'start'});
+      window.setTimeout(()=>window.sloomOpenHighlightsForMatch?.(home,away),350);
+    });
+    card.append(heading,teams,source,button);
+  }
+  async function checkRecentlyFinishedMatches(){
+    try{
+      const response=await fetch('./data.json?highlights='+Date.now(),{cache:'no-store'});
+      if(!response.ok)return;
+      const data=await response.json();
+      const leagues=data.leagues||data;
+      const now=Date.now();
+      const completed=Object.values(leagues).flatMap(league=>(league.matches||[]).map(match=>({...match,leagueName:league.name||match.league||''})))
+        .filter(match=>match.status==='post'&&Number.isFinite(Date.parse(match.date||match.time||''))&&now-Date.parse(match.date||match.time||'')<48*60*60*1000)
+        .sort((a,b)=>Date.parse(b.date||b.time)-Date.parse(a.date||a.time));
+      for(const match of completed){
+        const highlight=findOfficialHighlight(match);
+        if(highlight){renderAutoFinishedHighlight(match,highlight);break;}
+      }
+    }catch(_){}
+  }
+  let autoHighlightTimer=null;
+  let lastAutoHighlightKey='';
+  function normalizeTeam(value){
+    return String(value||'').toLocaleLowerCase().normalize('NFD')
+      .replace(/[\\u0300-\\u036f]/g,'')
+      .replace(/\\b(fc|cf|afc|sc|club|football club)\\b/g,' ')
+      .replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
+  }
+  function findOfficialHighlight(match){
+    const home=[match?.home?.name,match?.home?.short_name].filter(Boolean).map(normalizeTeam);
+    const away=[match?.away?.name,match?.away?.short_name].filter(Boolean).map(normalizeTeam);
+    if(!home.length||!away.length)return null;
+    return matches.find(item=>{
+      if(!item.official||!Array.isArray(item.videos)||!item.videos.length)return false;
+      const title=normalizeTeam([item.title,item.summary_text,item.homeTeam,item.awayTeam].filter(Boolean).join(' '));
+      return home.some(name=>name.length>2&&title.includes(name))&&away.some(name=>name.length>2&&title.includes(name));
+    })||null;
+  }
+  function renderAutoFinishedHighlight(match,highlight){
+    const hero=document.querySelector('.sloom-hero-screen');
+    if(!hero)return;
+    let card=document.getElementById('sloomAutoFinishedHighlight');
+    if(!card){
+      card=document.createElement('section');
+      card.id='sloomAutoFinishedHighlight';
+      card.className='sloom-auto-finished-highlight';
+      card.setAttribute('aria-live','polite');
+      hero.insertAdjacentElement('afterend',card);
+    }
+    const home=match.home?.name||'الفريق الأول',away=match.away?.name||'الفريق الثاني';
+    const key=String(match.id||'')+'|'+String(highlight.video_id||'');
+    if(lastAutoHighlightKey===key)return;
+    lastAutoHighlightKey=key;
+    card.innerHTML='';
+    const heading=document.createElement('b');
+    heading.textContent='🎬 ملخص المباراة الأخيرة';
+    const teams=document.createElement('strong');
+    teams.textContent=home+'  '+String(match.home?.score??'—')+' : '+String(match.away?.score??'—')+'  '+away;
+    const source=document.createElement('small');
+    source.textContent='المصدر: '+String(highlight.source||'القناة الرسمية')+' — يفتح الملخص من قسم الأرشيف';
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent='▶ مشاهدة الملخص';
+    button.addEventListener('click',()=>{
+      document.getElementById('sloom-video-screen')?.scrollIntoView({behavior:'smooth',block:'start'});
+      window.setTimeout(()=>window.sloomOpenHighlightsForMatch?.(home,away),350);
+    });
+    card.append(heading,teams,source,button);
+  }
+  async function checkRecentlyFinishedMatches(){
+    try{
+      const response=await fetch('./data.json?highlights='+Date.now(),{cache:'no-store'});
+      if(!response.ok)return;
+      const data=await response.json();
+      const leagues=data.leagues||data;
+      const now=Date.now();
+      const completed=Object.values(leagues).flatMap(league=>(league.matches||[]).map(match=>({...match,leagueName:league.name||match.league||''})))
+        .filter(match=>match.status==='post'&&Number.isFinite(Date.parse(match.date||match.time||''))&&now-Date.parse(match.date||match.time||'')<48*60*60*1000)
+        .sort((a,b)=>Date.parse(b.date||b.time)-Date.parse(a.date||a.time));
+      for(const match of completed){
+        const highlight=findOfficialHighlight(match);
+        if(highlight){renderAutoFinishedHighlight(match,highlight);break;}
+      }
+    }catch(_){}
+  }
   let pendingMatchRequest=null;
   let playSequence=0;
   let activeFailureHandler=null;
@@ -273,7 +406,7 @@
       option.textContent=(match.title||'مباراة')+' — '+(match.competition||'')+dateText;
       matchSelect.appendChild(option);
     });
-    if(matches.length){matchSelect.value='0';fillVideos();observeHighlightsTicker();if(pendingMatchRequest)window.sloomOpenHighlightsForMatch(pendingMatchRequest.homeName,pendingMatchRequest.awayName);}
+    if(matches.length){matchSelect.value='0';fillVideos();observeHighlightsTicker();if(pendingMatchRequest)window.sloomOpenHighlightsForMatch(pendingMatchRequest.homeName,pendingMatchRequest.awayName);}\n    checkRecentlyFinishedMatches();\n    if(autoHighlightTimer)window.clearInterval(autoHighlightTimer);\n    autoHighlightTimer=window.setInterval(checkRecentlyFinishedMatches,90000);
     else {player.classList.add('is-empty');player.textContent='لا توجد ملخصات متاحة حالياً.';}
   }).catch(()=>{
     matchSelect.innerHTML='<option>الأرشيف غير متاح حالياً</option>';
