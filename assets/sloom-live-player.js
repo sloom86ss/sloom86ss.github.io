@@ -6,6 +6,7 @@
   const CONFIG_URL='./data/sloom-live-sources.json';
   const BROADCASTERS_URL='./data/sloom-broadcasters.json';
   let configPromise=null,overlay=null,activeFrame=null,externalWindowTimer=null,currentMatchInfo=null;
+  let openSequence=0;
   const text=(value)=>String(value??'');
   const safeHttps=(value)=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:null;}catch(_){return null;}};
   const matchKey=(info)=>text(info?.match?.id||'').trim();
@@ -151,6 +152,7 @@
   }
   function closePage(){
     if(!overlay||overlay.hidden)return;
+    openSequence++;
     stopPlayer();if(externalWindowTimer){clearInterval(externalWindowTimer);externalWindowTimer=null;}overlay.hidden=true;document.body.classList.remove('sloom-live-page-open');document.body.style.overflow='';
   }
   function playSource(source){
@@ -197,6 +199,7 @@
     }
   }
   async function open(info){
+    const sequence=++openSequence;
     currentMatchInfo=info||null;
     const root=ensureOverlay(),g=info?.match||{},home=g.home||{},away=g.away||{};
     stopPlayer();setTeam(root.querySelector('.sloom-live-page__home'),home);setTeam(root.querySelector('.sloom-live-page__away'),away);
@@ -225,7 +228,7 @@
 
     const list=root.querySelector('.sloom-live-page__server-list');list.replaceChildren();
     root.querySelector('.sloom-live-page__player').innerHTML='<div class="sloom-live-page__empty"><b>جارٍ فحص المصادر</b><span>نعرض فقط روابط الناقلين المصرح بها.</span></div>';
-    const config=await loadConfig();if(root.hidden)return;
+    const config=await loadConfig();if(root.hidden||sequence!==openSequence)return;
     const id=matchKey(info),entry=(Array.isArray(config.matches)?config.matches:[]).find(item=>text(item.matchId)===id);
     const sources=(entry&&Array.isArray(entry.sources)?entry.sources:[]).filter(s=>s&&s.authorized===true&&((s.embeddable===true&&safeHttps(s.embedUrl))||safeHttps(s.officialUrl)));
     const matchExternalList=root.querySelector('.sloom-live-page__match-external-list');
