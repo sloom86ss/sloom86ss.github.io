@@ -261,6 +261,7 @@
     autoplayTimer=window.setTimeout(()=>{
       autoplayTimer=null;
       if(sequence!==playSequence||!player.isConnected)return;
+      if(document.hidden){waitingForVisibility=true;player.textContent='سيُجهّز الملخص عند العودة إلى صفحة الأرشيف.';return;}
       const iframe=document.createElement('iframe');
       iframe.id='sloomArchiveIframe';
       const playerUrl=new URL(url);
@@ -380,6 +381,12 @@
     if(note)note.textContent='لم نعثر على ملخص مطابق لهذه المباراة في الأرشيف الحالي؛ يمكنك اختيار ملخص آخر من القائمة.';
     return false;
   };
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden&&archiveVisible&&waitingForVisibility&&matches.length){
+      waitingForVisibility=false;
+      showVideo();
+    }
+  });
   matchSelect.addEventListener('change',fillVideos);
   videoSelect.addEventListener('change',showVideo);
 })();
