@@ -300,8 +300,8 @@ def fetch_one_rss(source, url):
 
 
 def fetch_rss_news():
-    """Collect independent publisher RSS feeds concurrently to avoid blocking scores."""
-    items, errors = [], []
+    """Collect independent publisher RSS feeds and count reachable feeds, including empty ones."""
+    items, errors, successful_count = [], [], 0
     with ThreadPoolExecutor(max_workers=8) as pool:
         futures = [pool.submit(fetch_one_rss, source, url) for source, url in RSS_FEEDS]
         for future in as_completed(futures):
@@ -310,12 +310,15 @@ def fetch_rss_news():
                 items.extend(feed_items)
                 if error:
                     errors.append(error)
+                else:
+                    # A valid feed with zero recent articles is still a successful source.
+                    successful_count += 1
             except Exception as exc:
                 errors.append("RSS worker: " + str(exc)[:120])
     unique = {}
     for item in items:
         unique[item["link"]] = item
-    return sorted(unique.values(), key=lambda item: item["published"], reverse=True)[:100], errors
+    return sorted(unique.values(), key=lambda item: item["published"], reverse=True)[:100], errors, successful_count
 
 def get_json(url, attempts=3):
     """Fetch ESPN JSON with bounded retries and respectful backoff for rate limits."""
@@ -646,8 +649,13 @@ def main():
         "provider": "ESPN public API",
         "leagues": {}
     }
-    output["news_sources"], output["news_errors"] = fetch_rss_news()
-    output["news_sources_updated_at"] = NOW()
+    output["news_sources"], output["news_errors"], news_success_count = fetch_rss_news()
+    news_attempted_at = NOW()
+    output["news_sources_updated_at"] = news_attempted_at  # Last attempt, not proof of a successful fetch.
+    output["news_sources_success_count"] = news_success_count
+    output["news_sources_total_count"] = len(RSS_FEEDS)
+    output["news_fetch_status"] = "ok" if news_success_count > 0 else "error"
+    output["news_last_success_at"] = news_attempted_at if news_success_count > 0 else previous.get("news_last_success_at")
     success = 0
     with ThreadPoolExecutor(max_workers=8) as pool:
         futures = [pool.submit(fetch_feed, item) for item in FEEDS.items()]
