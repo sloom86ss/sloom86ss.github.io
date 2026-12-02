@@ -1135,6 +1135,8 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
   if(typeof current.temperature_2m!=='number')throw new Error('weather data missing');
   const [icon,description]=weatherCode(Number(current.weather_code));
   const temp=Math.round(current.temperature_2m);
+  const cityTimeZone=data.timezone||'Asia/Muscat';
+  updateCityClock(name,cityTimeZone);
   $('sloomWeatherIcon').textContent=icon;
   $('sloomWeatherTemp').textContent=(temp>0?'+':'')+temp+'°';
   $('sloomWeatherPlace').textContent=name;
@@ -1154,6 +1156,26 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
   try{await loadWeather(fallback.lat,fallback.lon,fallback.name);$('sloomWeatherStatus').textContent=message||'الطقس الافتراضي: البريمي';}
   catch(e){$('sloomWeatherDesc').textContent='تعذر جلب حالة الطقس حالياً';ensureTicker();if($('sloomWeatherTicker'))$('sloomWeatherTicker').textContent='🌤️ تعذر تحديث الطقس حالياً';$('sloomWeatherStatus').textContent='تعذر الطقس';}
  }
+ let activeCityTimeZone='Asia/Muscat',activeCityName=fallback.name;
+ const updateCityClock=(name,zone)=>{
+  activeCityName=name||fallback.name;activeCityTimeZone=zone||'Asia/Muscat';
+  let clock=$('sloomCityClock');
+  if(!clock){
+   clock=document.createElement('div');clock.id='sloomCityClock';
+   clock.setAttribute('role','timer');clock.setAttribute('aria-live','off');
+   clock.style.cssText='display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px;font-size:12px;font-weight:800;color:#f0d58a';
+   $('sloomWeatherData').appendChild(clock);
+  }
+  const update=()=>{
+   try{
+    const time=new Intl.DateTimeFormat('ar-OM',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:activeCityTimeZone}).format(new Date());
+    const zone=new Intl.DateTimeFormat('ar',{timeZone:activeCityTimeZone,timeZoneName:'shortOffset'}).formatToParts(new Date()).find(part=>part.type==='timeZoneName')?.value||'';
+    clock.textContent='🕒 توقيت '+activeCityName+': '+time+' '+zone;
+   }catch(e){clock.textContent='🕒 توقيت المدينة غير متاح حالياً';}
+  };
+  update();
+ };
+ setInterval(()=>{if($('sloomCityClock'))updateCityClock(activeCityName,activeCityTimeZone);},1000);
  const button=$('sloomWeatherGPS');
  const ensureTicker=()=>{
   const ticker=document.getElementById('newsTicker');
