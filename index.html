@@ -128,9 +128,7 @@
 </div>
 
 <script>
-(()=>{const bind=()=>{const install=document.getElementById('installApp'),notify=document.getElementById('enableNotifications'),a=document.getElementById('sloom-header-install'),b=document.getElementById('sloom-header-notify');if(!install||!notify||!a||!b)return false;a.addEventListener('click',()=>install.click());b.addEventListener('click',()=>notify.click());const sync=()=>{a.textContent=install.textContent.includes('مثبت')?'✓ التطبيق مثبت':'📲 تنزيل التطبيق';b.textContent=notify.textContent.includes('مفعّلة')?'🔔 التنبيهات مفعّلة':notify.textContent.includes('محظورة')?'🔔 التنبيهات محظورة':'🔔 تفعيل التنبيهات';};sync();new MutationObserver(sync).observe(install,{childList:true,characterData:true,subtree:true});new MutationObserver(sync).observe(notify,{childList:true,characterData:true,subtree:true});return true;};if(!bind())document.getElementById('leaderboardLeague')?.addEventListener('change',event=>{activeLeaderLeague=event.target.value;renderLeaderboard();});
-document.querySelectorAll('[data-leader-metric]').forEach(button=>button.addEventListener('click',()=>{activeLeaderMetric=button.dataset.leaderMetric;renderLeaderboard();}));
-document.addEventListener('DOMContentLoaded',bind,{once:true});})();
+(()=>{const bind=()=>{const install=document.getElementById('installApp'),notify=document.getElementById('enableNotifications'),a=document.getElementById('sloom-header-install'),b=document.getElementById('sloom-header-notify');if(!install||!notify||!a||!b)return false;a.addEventListener('click',()=>install.click());b.addEventListener('click',()=>notify.click());const sync=()=>{a.textContent=install.textContent.includes('مثبت')?'✓ التطبيق مثبت':'📲 تنزيل التطبيق';b.textContent=notify.textContent.includes('مفعّلة')?'🔔 التنبيهات مفعّلة':notify.textContent.includes('محظورة')?'🔔 التنبيهات محظورة':'🔔 تفعيل التنبيهات';};sync();new MutationObserver(sync).observe(install,{childList:true,characterData:true,subtree:true});new MutationObserver(sync).observe(notify,{childList:true,characterData:true,subtree:true});return true;};if(!bind())document.addEventListener('DOMContentLoaded',bind,{once:true});})();
 </script>
 </header>
 
@@ -246,6 +244,9 @@ document.addEventListener('DOMContentLoaded',bind,{once:true});})();
 
 <script>
 let sportsData={},leaderData={},activeLeaderLeague='eng.1',activeLeaderMetric='goals',activeFilter='all',activeDay='today',activeRegion='all',dataGeneratedAt=null;
+document.addEventListener('change',event=>{if(event.target?.id==='leaderboardLeague'){activeLeaderLeague=event.target.value;renderLeaderboard();}});
+document.addEventListener('click',event=>{const button=event.target?.closest?.('[data-leader-metric]');if(button){activeLeaderMetric=button.dataset.leaderMetric;renderLeaderboard();}});
+
 const SLOOM_ALLOWED_LEAGUES=new Set(['soccer/eng.1','soccer/esp.1','soccer/ger.1','soccer/ita.1','soccer/fra.1','soccer/uefa.champions']);
 function isSloomAllowedLeague(key){return typeof key==='string'&&key.startsWith('soccer/')}
 const labels={football:'كرة القدم',basketball:'كرة السلة',americanfootball:'كرة القدم الأمريكية',hockey:'هوكي',baseball:'بيسبول',other:'رياضات أخرى'};
