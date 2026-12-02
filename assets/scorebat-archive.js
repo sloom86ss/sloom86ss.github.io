@@ -6,7 +6,21 @@
   root.innerHTML='<div class="sloom-archive-ui" dir="rtl"><div class="sloom-archive-controls"><label>المباراة الحالية<select id="sloomArchiveMatch"><option>جارٍ تحميل الأرشيف…</option></select></label><label>الملخص<select id="sloomArchiveVideo" disabled><option>جارٍ التحميل</option></select></label></div><div class="sloom-archive-player" id="sloomArchivePlayer"><span>جارٍ تحميل فيديوهات الملخصات…</span></div></div>';
   const matchSelect=root.querySelector('#sloomArchiveMatch');
   const videoSelect=root.querySelector('#sloomArchiveVideo');
-  const player=root.querySelector('#sloomArchivePlayer');\n  const autoplayButton=document.createElement('button');\n  autoplayButton.type='button';\n  autoplayButton.className='sloom-archive-autoplay';\n  autoplayButton.setAttribute('aria-pressed','true');\n  autoplayButton.textContent='▶ التشغيل التلقائي: مفعّل (بدون صوت)';\n  autoplayButton.addEventListener('click',()=>{\n    autoplayEnabled=!autoplayEnabled;\n    autoplayButton.setAttribute('aria-pressed',String(autoplayEnabled));\n    autoplayButton.textContent=autoplayEnabled?'▶ التشغيل التلقائي: مفعّل (بدون صوت)':'Ⅱ التشغيل التلقائي: متوقف';\n    if(matches.length&&matchSelect.value!=='')showVideo();\n  });\n  root.querySelector('.sloom-archive-controls')?.appendChild(autoplayButton);
+  const player=root.querySelector('#sloomArchivePlayer');
+  let autoplayEnabled=true;
+  let autoplayTimer=null;
+  const autoplayButton=document.createElement('button');
+  autoplayButton.type='button';
+  autoplayButton.className='sloom-archive-autoplay';
+  autoplayButton.setAttribute('aria-pressed','true');
+  autoplayButton.textContent='▶ التشغيل التلقائي: مفعّل (بدون صوت)';
+  autoplayButton.addEventListener('click',()=>{
+    autoplayEnabled=!autoplayEnabled;
+    autoplayButton.setAttribute('aria-pressed',String(autoplayEnabled));
+    autoplayButton.textContent=autoplayEnabled?'▶ التشغيل التلقائي: مفعّل (بدون صوت)':'Ⅱ التشغيل التلقائي: متوقف';
+    if(matches.length&&matchSelect.value!=='')showVideo();
+  });
+  root.querySelector('.sloom-archive-controls')?.appendChild(autoplayButton);
   let matches=[];
   let playSequence=0;
   let activeFailureHandler=null;
