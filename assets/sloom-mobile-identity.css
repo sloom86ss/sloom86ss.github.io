@@ -72,3 +72,29 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
  .sloom-main-match-area{padding-inline:8px}
  .sloom-mobile-bottom-nav a,.sloom-mobile-bottom-nav button{font-size:9px}
 }
+
+/* Match-screen treatment: show real selected fixture data, never a fake video */
+.sloom-hero-screen{border:1px solid #a45be8!important;border-radius:19px!important;box-shadow:0 0 0 1px #b16aff44,0 0 25px #8d39df66,inset 0 0 30px #7a39b533!important;background:radial-gradient(ellipse at 50% 40%,#30204c 0%,#171129 62%,#090611 100%)!important}
+.sloom-hero-content{inset:44px 12px 36px!important;gap:8px!important}
+.sloom-hero-content>p{margin:0!important;color:#d4c3e8!important;font-size:clamp(.66rem,2.3vw,.82rem)!important}
+.sloom-hero-match-preview{display:block!important;width:min(96%,560px)!important;max-width:560px!important;padding:12px 10px!important;border:1px solid #a965e8!important;border-radius:15px!important;background:linear-gradient(145deg,#201a39f5,#100b20f5)!important;box-shadow:0 0 18px #9333ea44,inset 0 0 18px #a855f711!important}
+.sloom-hero-match-preview .match{display:block!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.sloom-hero-match-preview .teams{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:8px!important;min-height:74px!important}
+.sloom-hero-match-preview .team{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:0!important;color:#fff!important;font-size:clamp(.68rem,2.6vw,.92rem)!important;font-weight:900!important;text-align:center!important}
+.sloom-hero-match-preview .team img{display:block!important;width:clamp(28px,8vw,46px)!important;height:clamp(28px,8vw,46px)!important;object-fit:contain!important}
+.sloom-hero-match-preview .team span{max-width:100%!important;overflow-wrap:anywhere!important}
+.sloom-hero-match-preview .score{min-width:75px!important;padding:8px 10px!important;border:1px solid #69428e!important;border-radius:11px!important;background:#0b0816!important;color:#fff!important;font-size:clamp(1.15rem,5vw,1.7rem)!important;font-weight:950!important;direction:ltr!important;text-align:center!important}
+.sloom-hero-match-preview .match-meta{display:flex!important;justify-content:center!important;margin-top:9px!important;color:#d5c5e9!important;font-size:.72rem!important}
+.sloom-hero-match-preview .live{padding:5px 13px!important;border:1px solid #236c4d!important;border-radius:30px!important;background:#123b2a!important;color:#62efa7!important;font-weight:900!important}
+.sloom-hero-match-preview .match-status{padding:5px 13px!important;border:1px solid #59436e!important;border-radius:30px!important;background:#211832!important;color:#e3d4f5!important}
+.sloom-hero-match-preview .match-time{display:none!important}
+.sloom-hero-content>strong[hidden],.sloom-hero-content>.sloom-hero-emblem[hidden],.sloom-hero-play[hidden]{display:none!important}
+.sloom-hero-play{margin-top:2px!important;padding:7px 15px!important;font-size:.78rem!important}
+.sloom-hero-bottom{font-size:.58rem!important}
+@media(max-width:420px){
+ .sloom-hero-content{inset:40px 7px 32px!important;gap:6px!important}
+ .sloom-hero-match-preview{padding:8px 6px!important}
+ .sloom-hero-match-preview .teams{min-height:66px!important;gap:4px!important}
+ .sloom-hero-match-preview .score{min-width:62px!important;padding:7px 6px!important}
+ .sloom-hero-match-preview .team{font-size:.65rem!important}
+}
