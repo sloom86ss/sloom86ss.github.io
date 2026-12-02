@@ -1450,5 +1450,101 @@ button:active,.filter:active,.arabic-league-nav button:active{transform:scale(.9
 .sloom-data-stale{display:inline-flex;align-items:center;gap:5px;margin-inline-start:8px;padding:4px 8px;border:1px solid rgba(255,174,74,.42);border-radius:999px;color:#ffc078;background:rgba(180,95,20,.12);font-size:11px;font-weight:800;white-space:nowrap}
 @media(max-width:600px){.sloom-data-stale{font-size:10px;padding:3px 6px}}
 </style>
+
+<!-- SLOOM365 club-logo spacing and containment fix -->
+<style id="sloom365-club-logo-layout-fix">
+/* Keep every club badge inside its own team column. */
+#leagues .teams,
+.upcoming-board-teams,
+.live-board-teams{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:clamp(5px,1.8vw,12px)!important;
+  min-width:0!important;
+}
+#leagues .team,
+.upcoming-board-team,
+.live-board-team{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  min-width:0!important;
+  max-width:100%!important;
+  text-align:center!important;
+  overflow:hidden!important;
+}
+#leagues .team img,
+.upcoming-board-team img,
+.live-board-team img{
+  display:block!important;
+  width:clamp(27px,7vw,38px)!important;
+  height:clamp(27px,7vw,38px)!important;
+  min-width:clamp(27px,7vw,38px)!important;
+  max-width:clamp(27px,7vw,38px)!important;
+  flex:0 0 clamp(27px,7vw,38px)!important;
+  object-fit:contain!important;
+  padding:2px!important;
+  border-radius:50%!important;
+  background:#f7f8f4!important;
+}
+#leagues .team span,
+.upcoming-board-team span,
+.live-board-team span{
+  display:-webkit-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  overflow-wrap:anywhere!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  line-height:1.35!important;
+}
+#leagues .score,.live-board-score,.upcoming-board-score{
+  min-width:0!important;
+  white-space:nowrap!important;
+  text-align:center!important;
+}
+/* Horizontal ticker: logo and club name travel as one compact unit. */
+.sloom-match-ticker-item{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  white-space:nowrap!important;
+  vertical-align:middle!important;
+}
+.sloom-match-ticker-item img{
+  display:block!important;
+  width:23px!important;
+  height:23px!important;
+  min-width:23px!important;
+  max-width:23px!important;
+  flex:0 0 23px!important;
+  object-fit:contain!important;
+  padding:2px!important;
+  border-radius:50%!important;
+  background:#f7f8f4!important;
+}
+.sloom-match-ticker-item>span{
+  display:inline-block!important;
+  max-width:100px!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+@media(max-width:520px){
+  #leagues .teams,.upcoming-board-teams,.live-board-teams{gap:5px!important}
+  #leagues .team img,.upcoming-board-team img,.live-board-team img{
+    width:30px!important;height:30px!important;min-width:30px!important;
+    max-width:30px!important;flex-basis:30px!important
+  }
+  .sloom-match-ticker-item img{width:21px!important;height:21px!important;min-width:21px!important;max-width:21px!important;flex-basis:21px!important}
+}
+</style>
+
 </body>
 </html>
