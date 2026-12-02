@@ -498,6 +498,49 @@ def parse_rss(source, url):
                       "discovery_source": source, "category": category})
     return items
 
+LEADER_COMPETITIONS = {
+    "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
+    "ned.1", "por.1", "usa.1", "uefa.champions",
+    "uefa.europa", "uefa.europa.conf",
+}
+
+def parse_leaders(payload, slug):
+    """Keep only ESPN-ranked goals and assists; never derive player totals from match scores."""
+    categories = payload.get("categories") or []
+    result = {"competition": slug, "season": payload.get("season") or {}, "updated_at": NOW_ISO}
+    for category in categories:
+        if not isinstance(category, dict):
+            continue
+        category_name = clean(category.get("name") or category.get("display_name")).lower()
+        display_name = clean(category.get("display_name") or category.get("name")).lower()
+        if "goal" in category_name or "goal" in display_name:
+            key = "goals"
+        elif "assist" in category_name or "assist" in display_name:
+            key = "assists"
+        else:
+            continue
+        rows = []
+        for item in category.get("leaders") or []:
+            if not isinstance(item, dict) or not clean(item.get("name")):
+                continue
+            team = item.get("team") or {}
+            try:
+                value = float(item.get("value"))
+            except (TypeError, ValueError):
+                continue
+            rows.append({
+                "rank": item.get("rank"),
+                "athlete_id": str(item.get("athlete_id") or ""),
+                "name": clean(item.get("name")),
+                "team": clean(team.get("name")),
+                "team_id": str(team.get("team_id") or ""),
+                "matches": item.get("matches"),
+                "value": value,
+                "display_value": clean(item.get("display_value")),
+            })
+        result[key] = rows
+    return result if result.get("goals") or result.get("assists") else None
+
 def main():
     if not DATA_FILE.exists():
         raise SystemExit("data.json is missing; refusing to create an incomplete dataset.")
@@ -576,6 +619,23 @@ def main():
             errors.append(f"{key} scoreboard: {exc}")
         time.sleep(0.15)
 
+    # Season leaders are a separate ESPN feed. Preserve the last good table
+    # for a competition if the provider temporarily omits or rejects it.
+    previous_leaders = old.get("leaders") or {}
+    leaders = dict(previous_leaders)
+    for slug in sorted(LEADER_COMPETITIONS):
+        try:
+            url = f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{urllib.parse.quote(slug, safe='.')}/statistics?limit=20"
+            payload = fetch_json(url)
+            parsed = parse_leaders(payload, slug)
+            if parsed:
+                leaders[slug] = parsed
+            else:
+                errors.append(f"{slug} leaders: ESPN returned no ranked goals/assists categories")
+        except Exception as exc:
+            errors.append(f"{slug} leaders: {exc}")
+        time.sleep(0.1)
+
     news = []
     for source, url in TRUSTED_RSS:
         try:
@@ -634,6 +694,7 @@ def main():
     updated["timezone"] = "Asia/Muscat"
     updated["generated_at"] = NOW_ISO
     updated["leagues"] = leagues
+    updated["leaders"] = leaders
     updated["news_sources"] = fresh_news
     updated["news_sources_updated_at"] = NOW_ISO if fresh_news else old.get("news_sources_updated_at")
     updated["news_errors"] = errors[:30]
