@@ -1,0 +1,40 @@
+name: SLOOM mobile render diagnostic
+
+on:
+  push:
+    branches:
+      - diagnostics/mobile-render-check
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mobile-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout diagnostic branch
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test published SLOOM site on a mobile viewport
+        env:
+          SLOOM_URL: https://sloom86ss.github.io/
+        run: node tests/mobile-render-check.cjs
+      - name: Save diagnostic screenshot and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sloom-mobile-render-diagnostic
+          path: |
+            artifacts/sloom-mobile.png
+            artifacts/sloom-mobile-report.json
+          if-no-files-found: ignore
+          retention-days: 7
