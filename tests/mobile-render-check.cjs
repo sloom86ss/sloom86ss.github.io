@@ -19,6 +19,8 @@ const { chromium, devices } = require("playwright");
     reducedMotion: "reduce"
   });
   const page = await context.newPage();
+  // Force the test tab to the intended phone CSS viewport after context creation.
+  await page.setViewportSize({ width: 393, height: 873 });
   const pageErrors = [];
   const consoleErrors = [];
   const failedRequests = [];
@@ -113,7 +115,7 @@ const { chromium, devices } = require("playwright");
         url: location.href,
         readyState: document.readyState,
         visibilityState: document.visibilityState,
-        viewport: { width: innerWidth, height: innerHeight, textLength: viewportText.length, textPreview: viewportText.slice(0, 800) },
+        viewport: { width: innerWidth, height: innerHeight, clientWidth: document.documentElement.clientWidth, clientHeight: document.documentElement.clientHeight, screenWidth: screen.width, screenHeight: screen.height, visualWidth: visualViewport?.width ?? null, visualHeight: visualViewport?.height ?? null, devicePixelRatio, textLength: viewportText.length, textPreview: viewportText.slice(0, 800) },
         bodyTextLength: body?.innerText?.trim().length || 0,
         bodyDisplay: style?.display || null,
         bodyVisibility: style?.visibility || null,
@@ -146,6 +148,9 @@ const { chromium, devices } = require("playwright");
     }
     if (state.bodyDisplay === "none" || state.bodyVisibility === "hidden" || state.bodyOpacity === "0") {
       failures.push("The document body is hidden.");
+    }
+    if (state.viewport.width !== 393 || state.viewport.height !== 873) {
+      failures.push("The browser did not hold the required 393x873 CSS viewport.");
     }
     if (state.viewport.textLength < 20) {
       failures.push("The initial mobile viewport contains almost no visible text.");
