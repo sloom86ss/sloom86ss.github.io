@@ -50,17 +50,65 @@ const { chromium, devices } = require("playwright");
       title: await page.title()
     };
 
-    await page.waitForTimeout(15000);
+    const checkpoints = [];
+    for (const second of [5, 10, 15]) {
+      await page.waitForTimeout(second === 5 ? 5000 : 5000);
+      checkpoints.push(await page.evaluate(() => ({
+        second: Math.round(performance.now() / 1000),
+        url: location.href,
+        readyState: document.readyState,
+        visibilityState: document.visibilityState,
+        height: document.documentElement.scrollHeight,
+        bodyOpacity: getComputedStyle(document.body).opacity,
+        bodyVisibility: getComputedStyle(document.body).visibility
+      })));
+    }
 
     report.after15Seconds = await page.evaluate(() => {
       const body = document.body;
       const main = document.querySelector("main, #app, .wrap");
       const style = body ? getComputedStyle(body) : null;
       const rect = main?.getBoundingClientRect();
+      const visible = el => {
+        const s = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        return s.display !== "none" && s.visibility !== "hidden" &&
+          Number(s.opacity) > 0 && r.width > 0 && r.height > 0;
+      };
+      const candidates = [...document.querySelectorAll(
+        "header, nav, main, main > *, section, article, [id]"
+      )];
+      const visibleElements = candidates.filter(visible).slice(0, 60).map(el => {
+        const r = el.getBoundingClientRect();
+        const s = getComputedStyle(el);
+        return {
+          tag: el.tagName.toLowerCase(),
+          id: el.id || null,
+          className: typeof el.className === "string" ? el.className.slice(0, 120) : null,
+          textLength: (el.innerText || "").trim().length,
+          textPreview: (el.innerText || "").trim().slice(0, 100),
+          top: Math.round(r.top + scrollY),
+          height: Math.round(r.height),
+          display: s.display,
+          visibility: s.visibility,
+          opacity: s.opacity,
+          color: s.color,
+          backgroundColor: s.backgroundColor
+        };
+      });
+      const viewportText = [...document.querySelectorAll("body *")]
+        .filter(el => {
+          const r = el.getBoundingClientRect();
+          return r.bottom > 0 && r.top < innerHeight && visible(el) &&
+            el.children.length === 0 && (el.innerText || el.textContent || "").trim();
+        })
+        .map(el => (el.innerText || el.textContent || "").trim())
+        .join(" ").slice(0, 5000);
       return {
         url: location.href,
         readyState: document.readyState,
         visibilityState: document.visibilityState,
+        viewport: { width: innerWidth, height: innerHeight, textLength: viewportText.length, textPreview: viewportText.slice(0, 800) },
         bodyTextLength: body?.innerText?.trim().length || 0,
         bodyDisplay: style?.display || null,
         bodyVisibility: style?.visibility || null,
@@ -68,12 +116,18 @@ const { chromium, devices } = require("playwright");
         documentHeight: document.documentElement.scrollHeight,
         mainFound: Boolean(main),
         mainVisible: Boolean(rect && rect.width > 0 && rect.height > 0),
-        mainTextLength: main?.innerText?.trim().length || 0
+        mainTextLength: main?.innerText?.trim().length || 0,
+        visibleElements
       };
     });
+    report.checkpoints = checkpoints;
 
     await page.screenshot({
-      path: path.join(outDir, "sloom-mobile.png"),
+      path: path.join(outDir, "sloom-mobile-viewport.png"),
+      fullPage: false
+    });
+    await page.screenshot({
+      path: path.join(outDir, "sloom-mobile-fullpage.png"),
       fullPage: true
     });
 
@@ -87,6 +141,9 @@ const { chromium, devices } = require("playwright");
     }
     if (state.bodyDisplay === "none" || state.bodyVisibility === "hidden" || state.bodyOpacity === "0") {
       failures.push("The document body is hidden.");
+    }
+    if (state.viewport.textLength < 20) {
+      failures.push("The initial mobile viewport contains almost no visible text.");
     }
     if (pageErrors.length) failures.push("Uncaught JavaScript page errors occurred.");
     report.failures = failures;
