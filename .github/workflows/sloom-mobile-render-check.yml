@@ -34,7 +34,8 @@ jobs:
         with:
           name: sloom-mobile-render-diagnostic
           path: |
-            artifacts/sloom-mobile.png
+            artifacts/sloom-mobile-viewport.png
+            artifacts/sloom-mobile-fullpage.png
             artifacts/sloom-mobile-report.json
           if-no-files-found: ignore
           retention-days: 7
