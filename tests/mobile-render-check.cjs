@@ -156,6 +156,39 @@ const { chromium, devices } = require("playwright");
     });
     report.checkpoints = checkpoints;
 
+    // Experimental, test-only containment for the overflowing news ticker.
+    await page.addStyleTag({ content: `
+      #newsTicker {
+        display: flex !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+        contain: layout paint !important;
+        position: relative !important;
+      }
+      #newsTicker .ticker-window {
+        flex: 1 1 0% !important;
+        width: 0 !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        contain: paint !important;
+        position: relative !important;
+      }
+    ` );
+    report.tickerContainmentTest = await page.evaluate(() => ({
+      viewportWidth: visualViewport?.width ?? innerWidth,
+      clientWidth: document.documentElement.clientWidth,
+      htmlScrollWidth: document.documentElement.scrollWidth,
+      bodyScrollWidth: document.body.scrollWidth,
+      bodyRect: (() => { const r=document.body.getBoundingClientRect(); return {left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width)}; })(),
+      tickerRect: (() => { const r=document.querySelector("#newsTicker")?.getBoundingClientRect(); return r ? {left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width)} : null; })(),
+      tickerTrackWidth: document.querySelector("#tickerTrack")?.getBoundingClientRect().width ?? null
+    }));
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: path.join(outDir, "sloom-mobile-ticker-containment-test.png"), fullPage: false });
+
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({
       path: path.join(outDir, "sloom-mobile-viewport.png"),
