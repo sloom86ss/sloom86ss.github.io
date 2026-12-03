@@ -187,6 +187,29 @@ const { chromium, devices } = require("playwright");
       };
     });
     report.checkpoints = checkpoints;
+    report.extendedStability = [];
+    for (const waitMs of [5000, 5000, 5000, 15000]) {
+      await page.waitForTimeout(waitMs);
+      report.extendedStability.push(await page.evaluate(() => ({
+        elapsedSeconds: Math.round(performance.now() / 1000),
+        readyState: document.readyState,
+        visibility: document.visibilityState,
+        bodyTextLength: document.body?.innerText?.trim().length || 0,
+        bodyOpacity: getComputedStyle(document.body).opacity,
+        bodyVisibility: getComputedStyle(document.body).visibility,
+        htmlScrollWidth: document.documentElement.scrollWidth,
+        bodyScrollWidth: document.body.scrollWidth,
+        visualViewportWidth: visualViewport?.width ?? null,
+        serviceWorkerControlled: Boolean(navigator.serviceWorker?.controller),
+        iframeCount: document.querySelectorAll("iframe").length,
+        iframes: [...document.querySelectorAll("iframe")].slice(0, 5).map(frame => {
+          const r = frame.getBoundingClientRect();
+          return {src: frame.src.slice(0, 180), width: Math.round(r.width), height: Math.round(r.height), visibility: getComputedStyle(frame).visibility};
+        }),
+        mainVisible: (() => { const e=document.querySelector("main,.wrap,#home"); if(!e)return false; const r=e.getBoundingClientRect(); return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=="hidden"; })()
+      })));
+    }
+    await page.screenshot({ path: path.join(outDir, "sloom-mobile-45-second-check.png"), fullPage: false });
 
     // Isolate the oversized ticker without changing the published site.
     report.tickerIsolation = await page.evaluate(() => {
