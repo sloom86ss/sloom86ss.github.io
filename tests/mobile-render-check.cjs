@@ -21,10 +21,16 @@ const { chromium, devices } = require("playwright");
   const page = await context.newPage();
   // Test the diagnostic-branch archive script against the published HTML without publishing changes.
   const archiveScript = fs.readFileSync(path.join(process.cwd(), "assets", "scorebat-archive.js"), "utf8");
+  const archiveCss = fs.readFileSync(path.join(process.cwd(), "assets", "scorebat-archive.css"), "utf8");
   await page.route("**/assets/scorebat-archive.js*", route => route.fulfill({
     status: 200,
     contentType: "application/javascript; charset=utf-8",
     body: archiveScript
+  }));
+  await page.route("**/assets/scorebat-archive.css*", route => route.fulfill({
+    status: 200,
+    contentType: "text/css; charset=utf-8",
+    body: archiveCss
   }));
   // Force the test tab to the intended phone CSS viewport after context creation.
   await page.setViewportSize({ width: 393, height: 873 });
@@ -322,6 +328,11 @@ const { chromium, devices } = require("playwright");
       status: 200,
       contentType: "application/javascript; charset=utf-8",
       body: archiveScript
+    }));
+    await cleanPage.route("**/assets/scorebat-archive.css*", route => route.fulfill({
+      status: 200,
+      contentType: "text/css; charset=utf-8",
+      body: archiveCss
     }));
     const cleanPageErrors = [];
     cleanPage.on("pageerror", error => cleanPageErrors.push(error.message));
