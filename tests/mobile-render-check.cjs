@@ -432,6 +432,41 @@ const { chromium, devices } = require("playwright");
       }));
     }
     report.viewportMatrix = viewportMatrix;
+
+    // Android Chrome compositing isolation: disable common GPU/compositor triggers
+    // without changing the production site. Compare page visibility after 10 seconds.
+    await cleanPage.setViewportSize({ width: 393, height: 873 });
+    await cleanPage.addStyleTag({ content: `
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        filter: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        will-change: auto !important;
+        scroll-behavior: auto !important;
+      }
+      [style*="position: fixed"], .sloom-header-nav {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+    ` });
+    await cleanPage.waitForTimeout(10000);
+    report.compositingIsolation = await cleanPage.evaluate(() => ({
+      readyState: document.readyState,
+      visibility: document.visibilityState,
+      bodyTextLength: document.body?.innerText?.trim().length || 0,
+      bodyOpacity: getComputedStyle(document.body).opacity,
+      bodyVisibility: getComputedStyle(document.body).visibility,
+      viewport: { width: innerWidth, height: innerHeight, visualWidth: visualViewport?.width ?? null },
+      htmlScrollWidth: document.documentElement.scrollWidth,
+      bodyScrollWidth: document.body.scrollWidth,
+      serviceWorkerControlled: Boolean(navigator.serviceWorker?.controller),
+      visibleMain: (() => { const e=document.querySelector("main,#home,.wrap"); if(!e)return false; const r=e.getBoundingClientRect(); return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=="hidden"; })(),
+      navTransform: getComputedStyle(document.querySelector(".sloom-header-nav") || document.body).transform
+    }));
+    await cleanPage.screenshot({ path: path.join(outDir, "sloom-mobile-compositing-isolation.png"), fullPage: false });
     await cleanContext.close();
 
     report.failures = failures;
