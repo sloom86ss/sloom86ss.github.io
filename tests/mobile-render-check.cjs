@@ -19,6 +19,13 @@ const { chromium, devices } = require("playwright");
     reducedMotion: "reduce"
   });
   const page = await context.newPage();
+  // Test the diagnostic-branch archive script against the published HTML without publishing changes.
+  const archiveScript = fs.readFileSync(path.join(process.cwd(), "assets", "scorebat-archive.js"), "utf8");
+  await page.route("**/assets/scorebat-archive.js*", route => route.fulfill({
+    status: 200,
+    contentType: "application/javascript; charset=utf-8",
+    body: archiveScript
+  }));
   // Force the test tab to the intended phone CSS viewport after context creation.
   await page.setViewportSize({ width: 393, height: 873 });
   const pageErrors = [];
