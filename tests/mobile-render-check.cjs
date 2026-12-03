@@ -284,6 +284,87 @@ const { chromium, devices } = require("playwright");
       failures.push("The initial mobile viewport contains almost no visible text.");
     }
     if (pageErrors.length) failures.push("Uncaught JavaScript page errors occurred.");
+
+    // Compare a clean mobile context with Service Workers blocked.
+    const cleanContext = await browser.newContext({
+      ...devices["Pixel 7"],
+      viewport: { width: 393, height: 873 },
+      screen: { width: 393, height: 873 },
+      deviceScaleFactor: 2.625,
+      isMobile: true,
+      hasTouch: true,
+      locale: "ar-OM",
+      timezoneId: "Asia/Muscat",
+      reducedMotion: "reduce",
+      serviceWorkers: "block"
+    });
+    const cleanPage = await cleanContext.newPage();
+    await cleanPage.route("**/assets/scorebat-archive.js*", route => route.fulfill({
+      status: 200,
+      contentType: "application/javascript; charset=utf-8",
+      body: archiveScript
+    }));
+    const cleanPageErrors = [];
+    cleanPage.on("pageerror", error => cleanPageErrors.push(error.message));
+    await cleanPage.goto(report.target, { waitUntil: "domcontentloaded", timeout: 45000 });
+    const cleanCheckpoints = [];
+    for (const second of [3, 8, 12]) {
+      await cleanPage.waitForTimeout(second === 3 ? 3000 : second === 8 ? 5000 : 4000);
+      cleanCheckpoints.push(await cleanPage.evaluate(() => ({
+        second: Math.round(performance.now() / 1000),
+        readyState: document.readyState,
+        visibility: document.visibilityState,
+        bodyTextLength: document.body?.innerText?.trim().length || 0,
+        bodyOpacity: getComputedStyle(document.body).opacity,
+        bodyVisibility: getComputedStyle(document.body).visibility,
+        clientWidth: document.documentElement.clientWidth,
+        visualWidth: visualViewport?.width ?? null,
+        innerWidth,
+        htmlScrollWidth: document.documentElement.scrollWidth,
+        bodyScrollWidth: document.body.scrollWidth,
+        serviceWorkerControlled: Boolean(navigator.serviceWorker?.controller),
+        videos: [...document.querySelectorAll("video")].map(v => ({
+          paused: v.paused, readyState: v.readyState, currentTime: v.currentTime,
+          width: v.getBoundingClientRect().width, height: v.getBoundingClientRect().height
+        }))
+      })));
+    }
+    await cleanPage.addStyleTag({ content: `
+      *, *::before, *::after {
+        animation-play-state: paused !important;
+        transition-duration: 0s !important;
+        scroll-behavior: auto !important;
+        caret-color: transparent !important;
+      }
+      video, audio { visibility: hidden !important; }
+      iframe { visibility: hidden !important; }
+    ` });
+    await cleanPage.evaluate(() => {
+      document.querySelectorAll("video,audio").forEach(m => { try { m.pause(); } catch (_) {} });
+      window.scrollTo(0, 0);
+    });
+    await cleanPage.waitForTimeout(5000);
+    report.cleanContextWithoutServiceWorker = {
+      checkpoints: cleanCheckpoints,
+      pageErrors: cleanPageErrors,
+      final: await cleanPage.evaluate(() => ({
+        readyState: document.readyState,
+        visibility: document.visibilityState,
+        bodyTextLength: document.body?.innerText?.trim().length || 0,
+        bodyOpacity: getComputedStyle(document.body).opacity,
+        bodyVisibility: getComputedStyle(document.body).visibility,
+        clientWidth: document.documentElement.clientWidth,
+        visualWidth: visualViewport?.width ?? null,
+        innerWidth,
+        htmlScrollWidth: document.documentElement.scrollWidth,
+        bodyScrollWidth: document.body.scrollWidth,
+        serviceWorkerControlled: Boolean(navigator.serviceWorker?.controller),
+        visibleMain: (() => { const e=document.querySelector("main,#home,.wrap"); if(!e)return false; const r=e.getBoundingClientRect(); return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=="hidden"; })()
+      }))
+    };
+    await cleanPage.screenshot({ path: path.join(outDir, "sloom-mobile-no-sw-motion-paused.png"), fullPage: false });
+    await cleanContext.close();
+
     report.failures = failures;
     report.finishedAt = new Date().toISOString();
 
