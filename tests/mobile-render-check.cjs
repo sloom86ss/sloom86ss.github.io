@@ -115,7 +115,7 @@ const { chromium, devices } = require("playwright");
         url: location.href,
         readyState: document.readyState,
         visibilityState: document.visibilityState,
-        viewport: { width: innerWidth, height: innerHeight, clientWidth: document.documentElement.clientWidth, clientHeight: document.documentElement.clientHeight, screenWidth: screen.width, screenHeight: screen.height, visualWidth: visualViewport?.width ?? null, visualHeight: visualViewport?.height ?? null, devicePixelRatio, textLength: viewportText.length, textPreview: viewportText.slice(0, 800) },
+        viewport: { width: innerWidth, height: innerHeight, clientWidth: document.documentElement.clientWidth, clientHeight: document.documentElement.clientHeight, screenWidth: screen.width, screenHeight: screen.height, visualWidth: visualViewport?.width ?? null, visualHeight: visualViewport?.height ?? null, devicePixelRatio, scrollX, scrollY, scrollWidth: document.documentElement.scrollWidth, bodyWidth: body?.getBoundingClientRect().width ?? null, htmlWidth: document.documentElement.getBoundingClientRect().width, htmlZoom: getComputedStyle(document.documentElement).zoom, bodyZoom: body ? getComputedStyle(body).zoom : null, textLength: viewportText.length, textPreview: viewportText.slice(0, 800) },
         bodyTextLength: body?.innerText?.trim().length || 0,
         bodyDisplay: style?.display || null,
         bodyVisibility: style?.visibility || null,
@@ -129,6 +129,7 @@ const { chromium, devices } = require("playwright");
     });
     report.checkpoints = checkpoints;
 
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({
       path: path.join(outDir, "sloom-mobile-viewport.png"),
       fullPage: false
