@@ -982,7 +982,7 @@ window.addEventListener('appinstalled',()=>{
  if(sloomInstallButton){sloomInstallButton.hidden=false;sloomInstallButton.textContent='✓ التطبيق مثبت';}
  if(sloomInstallHelp)sloomInstallHelp.textContent='تم تثبيت SLOOM365 بنجاح.';
 });
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(error=>console.error('SLOOM 365 offline support:',error)));}
+/* TEMP MOBILE TEST: Service Worker registration paused to isolate the Android blank-screen issue. */
 </script><!-- Removed floating chat launcher shown in the supplied reference video. -->
 
 
