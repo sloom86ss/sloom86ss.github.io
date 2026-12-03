@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#100719">
+<title>فحص التخزين المؤقت | سلوم كورة 365</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#100719;color:#f7f2ff;font-family:Arial,sans-serif;display:grid;place-items:center;padding:20px}.panel{width:min(100%,520px);padding:24px;border:1px solid #60458a;border-radius:18px;background:#1a1125;box-shadow:0 12px 36px #0008}h1{font-size:22px;color:#e6c66d;margin:0 0 12px}p{line-height:1.9;color:#ded5e8}.status{padding:12px;border-radius:10px;background:#0c2117;color:#bdf0c9;line-height:1.8;margin:16px 0}.link{display:inline-block;padding:12px 16px;border-radius:10px;background:#e6c66d;color:#160f20;text-decoration:none;font-weight:800;margin-top:8px}.note{font-size:13px;color:#b9abc8}
+</style>
+</head>
+<body>
+<main class="panel">
+<h1>فحص نسخة التخزين المؤقت — سلوم كورة 365</h1>
+<p>هذه أداة تشخيص مؤقتة. ستزيل تسجيل Service Worker الخاص بهذا الموقع فقط، وتحذف ذاكرة Cache التي يبدأ اسمها بـ <b>sloom365-shell-</b>. لا تحذف بيانات حساباتك أو ملفاتك الشخصية.</p>
+<div id="status" class="status" role="status" aria-live="polite">جارٍ فحص نسخة الموقع المخزنة…</div>
+<p class="note">بعد ظهور رسالة النجاح: أغلق جميع علامات تبويب سلوم كورة، ثم افتح رابط الاختبار التالي في تبويب جديد. هذا الرابط يشغّل الصفحة من دون تسجيل Service Worker أثناء الاختبار.</p>
+<a id="test-link" class="link" href="/?sloom-no-sw=1">فتح اختبار الموقع دون Service Worker</a>
+</main>
+<script>
+(async()=>{
+ const status=document.getElementById('status');
+ try{
+  let removedRegistrations=0,removedCaches=0;
+  if('serviceWorker' in navigator){
+   const registrations=await navigator.serviceWorker.getRegistrations();
+   const own=registrations.filter(reg=>{
+    try{const u=new URL(reg.scope);return u.origin===location.origin&&u.pathname==='/';}catch(_){return false;}
+   });
+   const results=await Promise.all(own.map(reg=>reg.unregister()));
+   removedRegistrations=results.filter(Boolean).length;
+  }
+  if('caches' in window){
+   const keys=await caches.keys();
+   const ownCaches=keys.filter(key=>key.startsWith('sloom365-shell-'));
+   const results=await Promise.all(ownCaches.map(key=>caches.delete(key)));
+   removedCaches=results.filter(Boolean).length;
+  }
+  status.textContent='اكتمل التنظيف: أُلغي تسجيل '+removedRegistrations+' عامل خدمة، وحُذفت '+removedCaches+' ذاكرة تخزين مؤقت خاصة بسلوم كورة.';
+  document.getElementById('test-link').href='/'+(location.search?'?sloom-no-sw=1':'?sloom-no-sw=1');
+ }catch(error){
+  status.textContent='لم يكتمل التنظيف: '+String(error&&error.message||error);
+  status.style.background='#321616';status.style.color='#ffd0d0';
+ }
+})();
+</script>
+</body>
+</html>
