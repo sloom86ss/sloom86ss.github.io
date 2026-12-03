@@ -23,7 +23,7 @@ jobs:
       - name: Install Playwright
         run: npm install --no-save playwright
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
       - name: Test published SLOOM site on a mobile viewport
         env:
           SLOOM_URL: https://sloom86ss.github.io/
