@@ -176,7 +176,7 @@ const { chromium, devices } = require("playwright");
         contain: paint !important;
         position: relative !important;
       }
-    ` );
+    ` });
     report.tickerContainmentTest = await page.evaluate(() => ({
       viewportWidth: visualViewport?.width ?? innerWidth,
       clientWidth: document.documentElement.clientWidth,
