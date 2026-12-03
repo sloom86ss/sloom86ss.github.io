@@ -178,3 +178,45 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 #newsTicker .sloom-highlight-ticker-link{display:inline-flex!important;align-items:center!important;gap:6px!important;padding:5px 9px!important;border:1px solid rgba(232,199,125,.45)!important;border-radius:9px!important;background:linear-gradient(110deg,#21142d,#120d1b)!important;color:#f4dfad!important;font:800 12px Cairo,Arial,sans-serif!important;text-decoration:none!important}
 #newsTicker .sloom-highlight-ticker-link:focus-visible{outline:2px solid #e8c77d!important;outline-offset:3px!important}
 @media(max-width:520px){#newsTicker .sloom-highlight-ticker-link{font-size:11px!important;padding:5px 7px!important}}
+
+
+/* Diagnostic mobile overflow containment: keep archive controls inside the phone viewport. */
+#sloom-video-screen,
+#sloom-video-screen .sloom-summary-screen,
+#sloom-video-screen .sloom-archive-ui,
+#sloom-video-screen .sloom-archive-controls,
+#sloom-video-screen .sloom-archive-player {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+#sloom-video-screen .sloom-archive-controls {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 9px !important;
+  width: 100% !important;
+  overflow: hidden !important;
+}
+#sloom-video-screen .sloom-archive-controls > label {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+#sloom-video-screen .sloom-archive-controls select,
+#sloom-video-screen .sloom-archive-controls option {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#sloom-video-screen .sloom-archive-player,
+#sloom-video-screen .sloom-archive-player iframe {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
