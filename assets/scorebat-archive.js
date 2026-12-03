@@ -25,61 +25,6 @@
     visibilityObserver.observe(document.getElementById('sloom-video-screen')||root);
   }else{archiveVisible=true;}
 
-  function renderHighlightsTicker(){
-    const track=document.getElementById('tickerTrack');
-    if(!track||!matches.length||track.querySelector('.sloom-highlight-ticker-item'))return;
-    const grouped=new Map();
-    matches.forEach((match,index)=>{
-      const league=String(match.competition||'دوريات عالمية').trim();
-      if(!grouped.has(league))grouped.set(league,[]);
-      if(grouped.get(league).length<2)grouped.get(league).push({match,index});
-    });
-    const picks=[...grouped.values()].flat().sort((a,b)=>new Date(b.match.date||0)-new Date(a.match.date||0)).slice(0,30);
-    const created=[];
-    picks.forEach(({match,index})=>{
-      const item=document.createElement('span');
-      item.className='sloom-highlight-ticker-item';
-      const link=document.createElement('a');
-      link.className='sloom-highlight-ticker-link';
-      link.href='#sloom-video-screen';
-      link.dataset.matchIndex=String(index);
-      link.textContent='🎬 '+(match.summary_text||('ملخص: '+(match.title||'مباراة')))+' — '+(match.competition||'دوري عالمي');
-      link.setAttribute('aria-label','افتح ملخص المباراة '+(match.title||''));
-      item.appendChild(link);
-      track.appendChild(item);
-      created.push(item);
-    });
-    created.forEach(node=>track.appendChild(node.cloneNode(true)));
-    track.classList.add('ticker-loop-ready');
-  }
-
-  function observeHighlightsTicker(){
-    const track=document.getElementById('tickerTrack');
-    if(!track||tickerObserver)return;
-    tickerObserver=new MutationObserver(()=>{
-      if(tickerRenderQueued)return;
-      tickerRenderQueued=true;
-      requestAnimationFrame(()=>{
-        tickerRenderQueued=false;
-        renderHighlightsTicker();
-      });
-    });
-    tickerObserver.observe(track,{childList:true});
-    renderHighlightsTicker();
-  }
-
-  document.addEventListener('click',event=>{
-    const link=event.target.closest('.sloom-highlight-ticker-link');
-    if(!link)return;
-    event.preventDefault();
-    const index=Number(link.dataset.matchIndex);
-    if(!Number.isInteger(index)||!matches[index])return;
-    matchSelect.value=String(index);
-    fillVideos();
-    const videoScreen=document.getElementById('sloom-video-screen');
-    videoScreen?.scrollIntoView({behavior:'smooth',block:'start'});
-  });
-
   function getMatchKey(match){
     const id=String(match?.video_id||match?.source_url||'').match(/matchview\/(\d+)/i);
     return id?'match:'+id[1]:[match?.title||'',match?.competition||'',match?.date||''].join('|');
@@ -249,7 +194,7 @@
       option.textContent=(match.title||'مباراة')+' — '+(match.competition||'')+dateText;
       matchSelect.appendChild(option);
     });
-    if(matches.length){matchSelect.value='0';fillVideos();observeHighlightsTicker();}
+    if(matches.length){matchSelect.value='0';fillVideos();}
     else {player.classList.add('is-empty');player.textContent='لا توجد ملخصات متاحة حالياً.';}
   }).catch(()=>{
     matchSelect.innerHTML='<option>الأرشيف غير متاح حالياً</option>';
