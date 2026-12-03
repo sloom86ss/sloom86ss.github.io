@@ -140,7 +140,9 @@ const { chromium, devices } = require("playwright");
         readyState: document.readyState,
         visibilityState: document.visibilityState,
         viewport: { width: innerWidth, height: innerHeight, clientWidth: document.documentElement.clientWidth, clientHeight: document.documentElement.clientHeight, screenWidth: screen.width, screenHeight: screen.height, visualWidth: visualViewport?.width ?? null, visualHeight: visualViewport?.height ?? null, devicePixelRatio, scrollX, scrollY, scrollWidth: document.documentElement.scrollWidth, bodyWidth: body?.getBoundingClientRect().width ?? null, htmlWidth: document.documentElement.getBoundingClientRect().width, htmlZoom: getComputedStyle(document.documentElement).zoom, bodyZoom: body ? getComputedStyle(body).zoom : null, textLength: viewportText.length, textPreview: viewportText.slice(0, 800) },
-        overflowElements,\n        viewportMeta: document.querySelector("meta[name=viewport]")?.content || null,\n        bodyTextLength: body?.innerText?.trim().length || 0,
+        rootMetrics: { htmlScrollWidth: document.documentElement.scrollWidth, bodyScrollWidth: body?.scrollWidth ?? null, bodyClientWidth: body?.clientWidth ?? null, bodyRect: body ? {left: Math.round(body.getBoundingClientRect().left), right: Math.round(body.getBoundingClientRect().right), width: Math.round(body.getBoundingClientRect().width)} : null, rootChildren: [...document.documentElement.children].map(el => { const r=el.getBoundingClientRect(); return {tag:el.tagName,id:el.id||null,className:typeof el.className==="string"?el.className.slice(0,120):null,left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scrollWidth:el.scrollWidth}; }) },
+        overflowElements,
+        viewportMeta: document.querySelector("meta[name=viewport]")?.content || null,\n        bodyTextLength: body?.innerText?.trim().length || 0,
         bodyDisplay: style?.display || null,
         bodyVisibility: style?.visibility || null,
         bodyOpacity: style?.opacity || null,
@@ -174,8 +176,8 @@ const { chromium, devices } = require("playwright");
     if (state.bodyDisplay === "none" || state.bodyVisibility === "hidden" || state.bodyOpacity === "0") {
       failures.push("The document body is hidden.");
     }
-    if (state.viewport.width !== 393 || state.viewport.height !== 873) {
-      failures.push("The browser did not hold the required 393x873 CSS viewport.");
+    if (state.viewport.clientWidth !== 393 || state.viewport.clientHeight !== 873 || state.viewport.visualWidth !== 393 || state.viewport.visualHeight !== 873) {
+      failures.push("The emulated mobile visual/layout viewport is not 393x873 CSS pixels.");
     }
     if (state.viewport.textLength < 20) {
       failures.push("The initial mobile viewport contains almost no visible text.");
