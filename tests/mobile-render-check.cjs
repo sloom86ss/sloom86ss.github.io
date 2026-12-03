@@ -148,6 +148,25 @@ const { chromium, devices } = require("playwright");
         visibilityState: document.visibilityState,
         viewport: { width: innerWidth, height: innerHeight, clientWidth: document.documentElement.clientWidth, clientHeight: document.documentElement.clientHeight, screenWidth: screen.width, screenHeight: screen.height, visualWidth: visualViewport?.width ?? null, visualHeight: visualViewport?.height ?? null, devicePixelRatio, scrollX, scrollY, scrollWidth: document.documentElement.scrollWidth, bodyWidth: body?.getBoundingClientRect().width ?? null, htmlWidth: document.documentElement.getBoundingClientRect().width, htmlZoom: getComputedStyle(document.documentElement).zoom, bodyZoom: body ? getComputedStyle(body).zoom : null, textLength: viewportText.length, textPreview: viewportText.slice(0, 800) },
         rootMetrics: { htmlScrollWidth: document.documentElement.scrollWidth, bodyScrollWidth: body?.scrollWidth ?? null, bodyClientWidth: body?.clientWidth ?? null, bodyRect: body ? {left: Math.round(body.getBoundingClientRect().left), right: Math.round(body.getBoundingClientRect().right), width: Math.round(body.getBoundingClientRect().width)} : null, rootChildren: [...document.documentElement.children].map(el => { const r=el.getBoundingClientRect(); return {tag:el.tagName,id:el.id||null,className:typeof el.className==="string"?el.className.slice(0,120):null,left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scrollWidth:el.scrollWidth}; }) },
+        mainOverflowElements: (() => {
+          const root = document.querySelector("#home, main, .wrap");
+          if (!root) return [];
+          return [...root.querySelectorAll("*")].map(el => {
+            const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+            return {
+              tag: el.tagName.toLowerCase(), id: el.id || null,
+              className: typeof el.className === "string" ? el.className.slice(0, 120) : null,
+              left: Math.round(r.left), right: Math.round(r.right),
+              width: Math.round(r.width), clientWidth: el.clientWidth,
+              scrollWidth: el.scrollWidth, height: Math.round(r.height),
+              position: s.position, whiteSpace: s.whiteSpace,
+              overflowX: s.overflowX, transform: s.transform,
+              text: (el.innerText || "").trim().slice(0, 100)
+            };
+          }).filter(x => x.scrollWidth > x.clientWidth + 4 || x.width > viewportWidth + 4 || x.right > viewportWidth + 4)
+            .sort((a,b) => (b.scrollWidth-b.clientWidth) - (a.scrollWidth-a.clientWidth))
+            .slice(0, 40);
+        })(),
         overflowElements,
         viewportMeta: document.querySelector("meta[name=viewport]")?.content || null,
         bodyTextLength: body?.innerText?.trim().length || 0,
