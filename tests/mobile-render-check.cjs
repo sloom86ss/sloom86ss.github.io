@@ -156,6 +156,44 @@ const { chromium, devices } = require("playwright");
     });
     report.checkpoints = checkpoints;
 
+    // Isolate the oversized ticker without changing the published site.
+    report.tickerIsolation = await page.evaluate(() => {
+      const ticker = document.querySelector("#newsTicker");
+      const track = document.querySelector("#tickerTrack");
+      const before = {
+        scrollX,
+        htmlScrollWidth: document.documentElement.scrollWidth,
+        bodyScrollWidth: document.body.scrollWidth,
+        tickerTrackWidth: track?.getBoundingClientRect().width ?? null,
+        bodyRectLeft: Math.round(document.body.getBoundingClientRect().left)
+      };
+      if (ticker) ticker.style.setProperty("display", "none", "important");
+      window.scrollTo(0, 0);
+      const hidden = {
+        scrollX,
+        htmlScrollWidth: document.documentElement.scrollWidth,
+        bodyScrollWidth: document.body.scrollWidth,
+        bodyRectLeft: Math.round(document.body.getBoundingClientRect().left),
+        bodyTextLength: document.body.innerText.trim().length
+      };
+      if (ticker) ticker.style.removeProperty("display");
+      if (track) {
+        track.style.setProperty("animation", "none", "important");
+        track.style.setProperty("transform", "none", "important");
+      }
+      window.scrollTo(0, 0);
+      const animationDisabled = {
+        scrollX,
+        htmlScrollWidth: document.documentElement.scrollWidth,
+        bodyScrollWidth: document.body.scrollWidth,
+        tickerTrackWidth: track?.getBoundingClientRect().width ?? null,
+        bodyRectLeft: Math.round(document.body.getBoundingClientRect().left)
+      };
+      return { before, tickerHidden: hidden, tickerAnimationDisabled: animationDisabled,
+        serviceWorkerControlled: Boolean(navigator.serviceWorker?.controller),
+        serviceWorkerControllerUrl: navigator.serviceWorker?.controller?.scriptURL ?? null };
+    });
+
     // Experimental, test-only containment for the overflowing news ticker.
     await page.addStyleTag({ content: `
       #newsTicker {
