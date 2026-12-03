@@ -177,6 +177,28 @@ const { chromium, devices } = require("playwright");
         position: relative !important;
       }
     ` });
+    report.rootOverflowContainmentTest = await page.evaluate(() => {
+      document.documentElement.style.setProperty("overflow-x", "hidden", "important");
+      document.body.style.setProperty("overflow-x", "hidden", "important");
+      document.documentElement.style.setProperty("max-width", "100vw", "important");
+      document.body.style.setProperty("max-width", "100vw", "important");
+      window.scrollTo(0, 0);
+      const bodyRect = document.body.getBoundingClientRect();
+      return {
+        innerWidth,
+        visualWidth: visualViewport?.width ?? null,
+        clientWidth: document.documentElement.clientWidth,
+        htmlScrollWidth: document.documentElement.scrollWidth,
+        bodyScrollWidth: document.body.scrollWidth,
+        scrollX,
+        bodyRect: {left: Math.round(bodyRect.left), right: Math.round(bodyRect.right), width: Math.round(bodyRect.width)},
+        tickerTrackWidth: document.querySelector("#tickerTrack")?.getBoundingClientRect().width ?? null,
+        htmlOverflowX: getComputedStyle(document.documentElement).overflowX,
+        bodyOverflowX: getComputedStyle(document.body).overflowX
+      };
+    });
+    await page.screenshot({ path: path.join(outDir, "sloom-mobile-root-overflow-test.png"), fullPage: false });
+
     report.tickerContainmentTest = await page.evaluate(() => ({
       viewportWidth: visualViewport?.width ?? innerWidth,
       clientWidth: document.documentElement.clientWidth,
