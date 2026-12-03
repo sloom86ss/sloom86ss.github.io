@@ -103,6 +103,30 @@ const { chromium, devices } = require("playwright");
           backgroundColor: s.backgroundColor
         };
       });
+      const viewportWidth = visualViewport?.width || document.documentElement.clientWidth || innerWidth;
+      const overflowElements = [...document.querySelectorAll("body *")]
+        .map(el => {
+          const r = el.getBoundingClientRect();
+          const s = getComputedStyle(el);
+          return {
+            tag: el.tagName.toLowerCase(),
+            id: el.id || null,
+            className: typeof el.className === "string" ? el.className.slice(0, 140) : null,
+            left: Math.round(r.left),
+            right: Math.round(r.right),
+            width: Math.round(r.width),
+            scrollWidth: el.scrollWidth,
+            minWidth: s.minWidth,
+            position: s.position,
+            transform: s.transform,
+            overflowX: s.overflowX,
+            text: (el.innerText || "").trim().slice(0, 90)
+          };
+        })
+        .filter(x => x.width > viewportWidth + 2 || x.right > viewportWidth + 2 || x.left < -2)
+        .sort((a, b) => Math.max(b.right - viewportWidth, -b.left, b.width - viewportWidth) -
+                        Math.max(a.right - viewportWidth, -a.left, a.width - viewportWidth))
+        .slice(0, 35);
       const viewportText = [...document.querySelectorAll("body *")]
         .filter(el => {
           const r = el.getBoundingClientRect();
@@ -116,7 +140,7 @@ const { chromium, devices } = require("playwright");
         readyState: document.readyState,
         visibilityState: document.visibilityState,
         viewport: { width: innerWidth, height: innerHeight, clientWidth: document.documentElement.clientWidth, clientHeight: document.documentElement.clientHeight, screenWidth: screen.width, screenHeight: screen.height, visualWidth: visualViewport?.width ?? null, visualHeight: visualViewport?.height ?? null, devicePixelRatio, scrollX, scrollY, scrollWidth: document.documentElement.scrollWidth, bodyWidth: body?.getBoundingClientRect().width ?? null, htmlWidth: document.documentElement.getBoundingClientRect().width, htmlZoom: getComputedStyle(document.documentElement).zoom, bodyZoom: body ? getComputedStyle(body).zoom : null, textLength: viewportText.length, textPreview: viewportText.slice(0, 800) },
-        bodyTextLength: body?.innerText?.trim().length || 0,
+        overflowElements,\n        viewportMeta: document.querySelector("meta[name=viewport]")?.content || null,\n        bodyTextLength: body?.innerText?.trim().length || 0,
         bodyDisplay: style?.display || null,
         bodyVisibility: style?.visibility || null,
         bodyOpacity: style?.opacity || null,
