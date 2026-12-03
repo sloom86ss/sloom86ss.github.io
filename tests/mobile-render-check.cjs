@@ -416,6 +416,22 @@ const { chromium, devices } = require("playwright");
       }))
     };
     await cleanPage.screenshot({ path: path.join(outDir, "sloom-mobile-no-sw-motion-paused.png"), fullPage: false });
+    const viewportMatrix = [];
+    for (const size of [{width:360,height:800},{width:393,height:873},{width:412,height:915}]) {
+      await cleanPage.setViewportSize(size);
+      await cleanPage.waitForTimeout(1200);
+      viewportMatrix.push(await cleanPage.evaluate(() => {
+        const selectors = ["#sloom-video-screen",".sloom-summary-screen",".sloom-archive-controls",".sloom-archive-player","#newsTicker"];
+        return {
+          viewport: {width:innerWidth,height:innerHeight,clientWidth:document.documentElement.clientWidth,visualWidth:visualViewport?.width??null},
+          htmlScrollWidth:document.documentElement.scrollWidth,
+          bodyScrollWidth:document.body.scrollWidth,
+          bodyRect:(()=>{const r=document.body.getBoundingClientRect();return {left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width)}})(),
+          elements:selectors.map(selector=>{const e=document.querySelector(selector);if(!e)return {selector,found:false};const r=e.getBoundingClientRect();return {selector,found:true,width:Math.round(r.width),scrollWidth:e.scrollWidth,clientWidth:e.clientWidth,left:Math.round(r.left),right:Math.round(r.right)}})
+        };
+      }));
+    }
+    report.viewportMatrix = viewportMatrix;
     await cleanContext.close();
 
     report.failures = failures;
