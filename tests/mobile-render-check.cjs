@@ -9,6 +9,11 @@ const { chromium, devices } = require("playwright");
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({
     ...devices["Pixel 7"],
+    viewport: { width: 393, height: 873 },
+    screen: { width: 393, height: 873 },
+    deviceScaleFactor: 2.625,
+    isMobile: true,
+    hasTouch: true,
     locale: "ar-OM",
     timezoneId: "Asia/Muscat",
     reducedMotion: "reduce"
