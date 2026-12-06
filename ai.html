@@ -3,8 +3,8 @@
 <head>
 <!-- Google ad injection paused to keep the top of SLOOM365 clean. -->
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="/manifest.webmanifest"> <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SLOOM 365"><meta name="theme-color" content="#080c0a">
-<title>محلل سلوم AI | سلوم كورة 365</title>
+<link rel="manifest" href="/manifest.webmanifest"> <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SLOOM 365"><meta name="theme-color" content="#08050d">
+<title>محلل سلوم AI | سلوم 365 سبورت</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#08050d;--panel:#130d1d;--line:#3c2754;--purple:#bd83ff;--muted:#b6a8c5;--white:#fbf7ff}body{background:radial-gradient(ellipse at 50% -10%,#32164d 0,transparent 55%),var(--bg);color:var(--white)}header{background:#130d1d;border-color:#3c2754}header b{color:#d4aaff}.connect{background:#bd83ff;color:#170d22}.notice strong{color:#d4aaff}.b{background:#191025;border-color:#3c2754}.input{background:#130d1d;border-color:#3c2754}.input input{background:#21162d;border-color:#52366c}.input button{background:#bd83ff;color:#170d22}
@@ -112,7 +112,7 @@ header a{border:1px solid #704298;border-radius:20px;padding:7px 12px;background
 .sports-stage:fullscreen .stage-content{padding:4vh 5vw}
 @media(max-width:600px){.ai-screen{padding-inline:10px}.sports-stage{min-height:68vh;border-radius:17px}.stage-top,.stage-bottom{padding:11px 13px}.stage-content{padding:15px 10px}.stage-match-grid{grid-template-columns:1fr}.screen-head{padding:12px}.screen-full{font-size:10px;padding:8px}.sport-tab{padding:9px 13px}}
 
-</style><meta name="description" content="محلل سلوم AI من سلوم كورة 365 لتحليل بيانات المباريات والنتائج والترتيب والأندية والأخبار باللغة العربية.">
+</style><meta name="description" content="محلل سلوم AI من سلوم 365 سبورت لتحليل بيانات المباريات والنتائج والترتيب والأندية والأخبار باللغة العربية.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://sloom86ss.github.io/ai.html">
 <meta property="og:type" content="website">
@@ -216,7 +216,7 @@ function reply(q){
   if(!found.length)return 'لم أجد مباريات مطابقة في البيانات الحالية. قد لا تكون هناك مباريات ضمن نافذة ESPN الحالية، أو أن اسم الفريق/البطولة غير موجود. جرّب اسم النادي أو البطولة.';
   return 'المباريات المتاحة في بيانات SLOOM 365:\n'+found.map(m=>{const state=norm(m.status)==='in'?'مباشرة':norm(m.status)==='post'?'انتهت':'قادمة';return '• '+m.league+': '+teamName(m.home?.name||'غير معروف')+' '+(m.home?.score??'—')+' - '+(m.away?.score??'—')+' '+teamName(m.away?.name||'غير معروف')+'\n  '+state+' | '+clean(m.detail||'')+' | '+fmtDate(m.date)+(m.stale?' | بيانات قديمة':'')}).join('\n');
  }
- return 'أنا محلل سلوم AI في سلوم كورة 365. أستطيع البحث داخل بيانات المباريات والنتائج والترتيب والأندية والأخبار التي يجمعها الموقع.\n\nجرّب مثلاً:\n• ترتيب الدوري الإنجليزي\n• مباريات ريال مدريد\n• نتائج دوري روشن السعودي\n• أخبار دوري أبطال أوروبا\n• الأندية في الدوري الإيطالي\n\nهذا الإصدار لا يعتمد على خدمة ذكاء اصطناعي مدفوعة؛ لذلك يعرض المعلومات الموجودة في مصدر البيانات فقط ولا يقدّم محادثة توليدية عامة.';
+ return 'أنا محلل سلوم AI في سلوم 365 سبورت. أستطيع البحث داخل بيانات المباريات والنتائج والترتيب والأندية والأخبار التي يجمعها الموقع.\n\nجرّب مثلاً:\n• ترتيب الدوري الإنجليزي\n• مباريات ريال مدريد\n• نتائج دوري روشن السعودي\n• أخبار دوري أبطال أوروبا\n• الأندية في الدوري الإيطالي\n\nهذا الإصدار لا يعتمد على خدمة ذكاء اصطناعي مدفوعة؛ لذلك يعرض المعلومات الموجودة في مصدر البيانات فقط ولا يقدّم محادثة توليدية عامة.';
 }
 function makeContext(data){
  const leagues=Object.entries(data?.leagues||{}).map(([id,l])=>({id,name:l.name,stale:!!l.stale,updated_at:l.updated_at||null,matches:(l.matches||[]).slice(0,18).map(m=>({date:m.date,status:m.status,detail:m.detail,home:{name:m.home?.name,score:m.home?.score},away:{name:m.away?.name,score:m.away?.score}})),standings:(l.standings||[]).slice(0,18),teams:(l.teams||[]).map(t=>t.name),news:(l.news||[]).slice(0,6).map(n=>({headline:n.headline,description:n.description,published:n.published,link:n.link}))}));
