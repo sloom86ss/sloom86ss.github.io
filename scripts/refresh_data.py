@@ -736,14 +736,19 @@ def main():
 
     previous_leaders = old.get("leaders") or {}
     leaders = dict(previous_leaders)
+    leader_successful = 0
     with ThreadPoolExecutor(max_workers=8) as pool:
         leader_futures = [pool.submit(refresh_leader, slug) for slug in sorted(LEADER_COMPETITIONS)]
         for future in as_completed(leader_futures):
             slug, parsed, error = future.result()
             if parsed:
                 leaders[slug] = parsed
+                leader_successful += 1
             if error:
                 errors.append(error)
+
+    if leader_successful == 0:
+        errors.append("All configured player leaderboards failed; retaining previously verified leader data.")
 
     news = []
     with ThreadPoolExecutor(max_workers=8) as pool:
@@ -805,13 +810,15 @@ def main():
     updated["generated_at"] = NOW_ISO
     updated["scoreboard_success_count"] = successful
     updated["scoreboard_total_count"] = len(LEAGUES)
+    updated["leader_success_count"] = leader_successful
+    updated["leader_total_count"] = len(LEADER_COMPETITIONS)
     updated["leagues"] = leagues
     updated["leaders"] = leaders
     updated["news_sources"] = fresh_news
     updated["news_sources_updated_at"] = NOW_ISO if fresh_news else old.get("news_sources_updated_at")
     updated["news_errors"] = errors[:30]
     DATA_FILE.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Updated {successful}/{len(LEAGUES)} leagues; {len(fresh_news)} recent news items; {len(errors)} warnings.")
+    print(f"Updated {successful}/{len(LEAGUES)} leagues; leaders {leader_successful}/{len(LEADER_COMPETITIONS)}; {len(fresh_news)} recent news items; {len(errors)} warnings.")
 
 if __name__ == "__main__":
     main()
