@@ -508,39 +508,88 @@ LEADER_COMPETITIONS = {
 }
 
 def parse_leaders(payload, slug):
-    """Normalize ESPN leader rows across flat and nested athlete response shapes."""
-    categories = payload.get("categories") or []
+    """Normalize ESPN soccer goal/assist leaders from nested site API payloads."""
+    if not isinstance(payload, dict):
+        return None
+
+    # ESPN has returned the same statistics under different nesting levels.
+    # Collect only objects that look like named leader categories.
+    categories = []
+    seen = set()
+    def collect(node, depth=0):
+        if depth > 8:
+            return
+        if isinstance(node, dict):
+            nested = node.get("categories")
+            if isinstance(nested, list):
+                for category in nested:
+                    if isinstance(category, dict) and id(category) not in seen:
+                        seen.add(id(category))
+                        categories.append(category)
+            for key in ("statistics", "stats", "leaders", "results", "data"):
+                child = node.get(key)
+                if isinstance(child, (dict, list)):
+                    collect(child, depth + 1)
+            # Some ESPN payloads put the category name beside its rows.
+            rows = node.get("leaders") or node.get("items") or node.get("entries")
+            if isinstance(rows, list) and any(k in node for k in ("name", "displayName", "display_name", "abbreviation", "shortName")):
+                if id(node) not in seen:
+                    seen.add(id(node))
+                    categories.append(node)
+        elif isinstance(node, list):
+            for child in node:
+                collect(child, depth + 1)
+    collect(payload)
+
     result = {"competition": slug, "season": payload.get("season") or {}, "updated_at": NOW_ISO}
+    ref_cache = {}
+    def resolve(value):
+        if not isinstance(value, dict):
+            return value if isinstance(value, dict) else {}
+        ref = value.get("$ref")
+        if isinstance(ref, str) and ref.startswith("https://"):
+            if ref not in ref_cache:
+                try:
+                    ref_cache[ref] = fetch_json(ref)
+                except Exception:
+                    ref_cache[ref] = {}
+            return ref_cache[ref]
+        return value
+
     for category in categories:
-        if not isinstance(category, dict):
-            continue
-        category_name = clean(category.get("name") or category.get("display_name") or category.get("displayName") or category.get("abbreviation")).lower()
-        display_name = clean(category.get("display_name") or category.get("displayName") or category.get("name")).lower()
-        if "goal" in category_name or "goal" in display_name:
+        label = clean(category.get("name") or category.get("display_name") or category.get("displayName") or category.get("abbreviation") or category.get("shortName") or category.get("type")).lower()
+        if "goal" in label or "scor" in label:
             key = "goals"
-        elif "assist" in category_name or "assist" in display_name:
+        elif "assist" in label:
             key = "assists"
         else:
             continue
+        raw_rows = category.get("leaders") or category.get("items") or category.get("entries") or []
+        if isinstance(raw_rows, dict):
+            raw_rows = raw_rows.get("items") or raw_rows.get("entries") or []
         rows = []
-        for item in category.get("leaders") or []:
-            if not isinstance(item, dict):
+        for raw_item in raw_rows:
+            if not isinstance(raw_item, dict):
                 continue
-            athlete = item.get("athlete") or item.get("player") or item
-            if not isinstance(athlete, dict):
-                continue
+            item = resolve(raw_item)
+            athlete = resolve(item.get("athlete") or item.get("player") or item.get("participant") or item)
             name = clean(athlete.get("fullName") or athlete.get("displayName") or athlete.get("name") or item.get("name"))
             if not name:
                 continue
-            team = item.get("team") or athlete.get("team") or {}
-            if not isinstance(team, dict):
-                team = {}
-            stats = item.get("statistics") or {}
+            team = resolve(item.get("team") or athlete.get("team") or {})
+            stats = item.get("statistics") or item.get("stats") or {}
+            if isinstance(stats, list):
+                stats = {clean(x.get("name") or x.get("abbreviation") or x.get("displayName")).lower(): x.get("value", x.get("displayValue")) for x in stats if isinstance(x, dict)}
             raw_value = item.get("value")
             if raw_value is None:
                 raw_value = item.get("displayValue") or item.get("display_value")
             if raw_value is None and isinstance(stats, dict):
-                raw_value = stats.get(key) or stats.get("total")
+                for stat_key, stat_value in stats.items():
+                    if key[:-1] in clean(stat_key).lower() or stat_key in ("total", "value"):
+                        raw_value = stat_value
+                        break
+            if isinstance(raw_value, dict):
+                raw_value = raw_value.get("value") or raw_value.get("displayValue")
             try:
                 value = float(str(raw_value).replace(",", "").strip())
             except (TypeError, ValueError):
@@ -567,7 +616,12 @@ def parse_leaders(payload, slug):
                 "value": value,
                 "display_value": clean(item.get("displayValue") or raw_value),
             })
-        result[key] = rows
+        if rows:
+            existing = result.get(key, [])
+            merged = {row["athlete_id"] or row["name"]: row for row in existing}
+            for row in rows:
+                merged[row["athlete_id"] or row["name"]] = row
+            result[key] = sorted(merged.values(), key=lambda row: (-row["value"], row["name"]))[:50]
     return result if result.get("goals") or result.get("assists") else None
 
 def refresh_league(item):
