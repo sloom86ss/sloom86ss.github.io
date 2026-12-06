@@ -93,3 +93,23 @@ jobs:
             exit 1
           fi
           echo "JavaScript syntax and hero cleanup checks passed."
+
+      - name: Verify live-score refresh wiring and current brand
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          index = Path("index.html").read_text(encoding="utf-8")
+          player = Path("assets/sloom-live-player.js").read_text(encoding="utf-8")
+          checks = {
+              "15-second live score polling": "},15000);" in index and "refreshLiveScores()" in index,
+              "5-minute data snapshot reload": "setInterval(load,300000)" in index,
+              "live match detail synchronization": "window.updateSloomLiveMatchData?.(sportsData)" in index,
+              "live match page uses SLOOM 365 SPORT": "سلوم 365 سبورت" in player,
+              "old visible live match brand removed": "سلوم كورة 365" not in player,
+          }
+          failed = [name for name, passed in checks.items() if not passed]
+          for name, passed in checks.items():
+              print(("PASS" if passed else "FAIL") + ": " + name)
+          if failed:
+              raise SystemExit("Live-score wiring checks failed: " + ", ".join(failed))
+          PY
