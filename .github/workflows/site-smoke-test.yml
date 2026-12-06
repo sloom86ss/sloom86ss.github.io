@@ -84,3 +84,12 @@ jobs:
               raise SystemExit("Broken local links/assets:\\n" + "\\n".join(errors))
           print(f"Validated {len(pages)} pages, PWA manifest, icons, and local references.")
           PY
+
+      - name: Check JavaScript syntax and removed weather hooks
+        run: |
+          find assets -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
+          if grep -nE 'syncWeather|watchWeather|sloomHeaderWeatherIcon|sloomWeatherIcon' assets/sloom-hero-redesign.js; then
+            echo "Obsolete weather synchronization remains in the hero script."
+            exit 1
+          fi
+          echo "JavaScript syntax and hero cleanup checks passed."
