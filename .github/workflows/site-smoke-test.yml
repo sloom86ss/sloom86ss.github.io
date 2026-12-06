@@ -73,7 +73,7 @@ jobs:
                   if not path:
                       continue
                   if path.startswith("/"):
-                      target = path.lstrip("/")
+                      target = path.lstrip("/") or "index.html"
                   else:
                       target = os.path.normpath(os.path.join(os.path.dirname(page), path))
                   if os.path.isdir(target):
