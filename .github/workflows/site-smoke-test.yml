@@ -96,6 +96,8 @@ jobs:
               "parallel completion handling": "as_completed(league_futures)" in script,
               "prior league data retained on failure": 'previous["stale"] = True' in script,
               "no incomplete dataset write on total scoreboard failure": "if successful == 0:" in script,
+              "scoreboard success count reflects current run": 'updated["scoreboard_success_count"] = successful' in script,
+              "scoreboard total reflects configured competitions": 'updated["scoreboard_total_count"] = len(LEAGUES)' in script,
           }
           failed = [name for name, passed in checks.items() if not passed]
           for name, passed in checks.items():
