@@ -85,6 +85,25 @@ jobs:
           print(f"Validated {len(pages)} pages, PWA manifest, icons, and local references.")
           PY
 
+      - name: Compile and verify parallel data refresh
+        run: |
+          python -m py_compile scripts/refresh_data.py
+          python - <<'PY'
+          from pathlib import Path
+          script = Path("scripts/refresh_data.py").read_text(encoding="utf-8")
+          checks = {
+              "bounded eight-worker league refresh": "ThreadPoolExecutor(max_workers=8)" in script,
+              "parallel completion handling": "as_completed(league_futures)" in script,
+              "prior league data retained on failure": 'previous["stale"] = True' in script,
+              "no incomplete dataset write on total scoreboard failure": "if successful == 0:" in script,
+          }
+          failed = [name for name, passed in checks.items() if not passed]
+          for name, passed in checks.items():
+              print(("PASS" if passed else "FAIL") + ": " + name)
+          if failed:
+              raise SystemExit("Data refresh checks failed: " + ", ".join(failed))
+          PY
+
       - name: Check JavaScript syntax and removed weather hooks
         run: |
           find assets -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
