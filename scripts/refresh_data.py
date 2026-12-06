@@ -514,8 +514,8 @@ def parse_leaders(payload, slug):
     for category in categories:
         if not isinstance(category, dict):
             continue
-        category_name = clean(category.get("name") or category.get("display_name")).lower()
-        display_name = clean(category.get("display_name") or category.get("name")).lower()
+        category_name = clean(category.get("name") or category.get("display_name") or category.get("displayName") or category.get("abbreviation")).lower()
+        display_name = clean(category.get("display_name") or category.get("displayName") or category.get("name")).lower()
         if "goal" in category_name or "goal" in display_name:
             key = "goals"
         elif "assist" in category_name or "assist" in display_name:
@@ -536,7 +536,9 @@ def parse_leaders(payload, slug):
             if not isinstance(team, dict):
                 team = {}
             stats = item.get("statistics") or {}
-            raw_value = item.get("value", item.get("displayValue"))
+            raw_value = item.get("value")
+            if raw_value is None:
+                raw_value = item.get("displayValue") or item.get("display_value")
             if raw_value is None and isinstance(stats, dict):
                 raw_value = stats.get(key) or stats.get("total")
             try:
@@ -550,16 +552,16 @@ def parse_leaders(payload, slug):
                 photo_url = photos[0].get("href") or photos[0].get("url")
             team_logos = team.get("logos") or []
             team_logo = team_logos[0].get("href") if team_logos and isinstance(team_logos[0], dict) else ""
-            appearances = item.get("matches") or item.get("appearances")
+            appearances = item.get("matches") or item.get("appearances") or item.get("gamesPlayed")
             if appearances is None and isinstance(stats, dict):
                 appearances = stats.get("appearances") or stats.get("gamesPlayed")
             rows.append({
                 "rank": item.get("rank") or item.get("ranking"),
-                "athlete_id": str(athlete.get("id") or item.get("athlete_id") or ""),
+                "athlete_id": str(athlete.get("id") or item.get("athlete_id") or item.get("athleteId") or ""),
                 "name": name,
                 "photo": photo_url if isinstance(photo_url, str) and photo_url.startswith("https://") else "",
                 "team": clean(team.get("displayName") or team.get("name")),
-                "team_id": str(team.get("id") or team.get("team_id") or ""),
+                "team_id": str(team.get("id") or team.get("team_id") or team.get("teamId") or ""),
                 "team_logo": team_logo if isinstance(team_logo, str) and team_logo.startswith("https://") else "",
                 "matches": appearances,
                 "value": value,
