@@ -90,6 +90,7 @@ jobs:
           python -m py_compile scripts/refresh_data.py
           python - <<'PY'
           from pathlib import Path
+          import runpy
           script = Path("scripts/refresh_data.py").read_text(encoding="utf-8")
           checks = {
               "bounded eight-worker league refresh": "ThreadPoolExecutor(max_workers=8)" in script,
@@ -104,6 +105,26 @@ jobs:
           failed = [name for name, passed in checks.items() if not passed]
           for name, passed in checks.items():
               print(("PASS" if passed else "FAIL") + ": " + name)
+          module = runpy.run_path("scripts/refresh_data.py")
+          parse_leaders = module["parse_leaders"]
+          sample = {
+              "season": {"year": 2026},
+              "statistics": {"categories": [
+                  {"name": "Total Goals", "leaders": [
+                      {"rank": 1, "athlete": {"id": "10", "fullName": "Sample Striker"},
+                       "team": {"id": "20", "displayName": "Sample FC"}, "value": 7,
+                       "displayValue": "7"}
+                  ]},
+                  {"displayName": "Assists", "leaders": [
+                      {"rank": 1, "athlete": {"id": "11", "displayName": "Sample Creator"},
+                       "team": {"id": "21", "displayName": "Creator FC"}, "value": 4}
+                  ]}
+              ]}
+          }
+          parsed = parse_leaders(sample, "test.league")
+          if not parsed or parsed["goals"][0]["name"] != "Sample Striker" or parsed["assists"][0]["value"] != 4:
+              raise SystemExit("FAIL: nested ESPN goal/assist leader parsing")
+          print("PASS: nested ESPN goal/assist leader parsing")
           if failed:
               raise SystemExit("Data refresh checks failed: " + ", ".join(failed))
           PY
