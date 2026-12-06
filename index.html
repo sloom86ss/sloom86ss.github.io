@@ -1363,14 +1363,14 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
    return;
   }
   host.dataset.scoreaxisPrimary='1';
-  host.innerHTML='<div class="scoreaxis-frame"><div id="widget-1et7mx51dfw3" class="scoreaxis-widget" style="width: auto;height: auto;font-size: 21px;background-color: #ffffff;color: #141416;border: 1px solid;border-color: #ff0000;overflow: auto;"></div><div class="widget-main-link" style="padding: 6px 12px;font-weight: 500;">Live data by <a href="https://www.scoreaxis.com/" style="color: inherit;">Scoreaxis</a></div></div>';
+  host.innerHTML='<div class="scoreaxis-frame" style="background:#100b18;color:#f5e9c8;border:1px solid #6d4b8f;border-radius:14px;overflow:hidden"><div id="widget-1et7mx51dfw3" class="scoreaxis-widget" style="width:auto;height:auto;font-size:21px;background-color:#100b18;color:#f5e9c8;border:1px solid;border-color:#6d4b8f;overflow:auto;"></div><div class="widget-main-link" style="padding:6px 12px;font-weight:500;color:#e4c36a">Live data by <a href="https://www.scoreaxis.com/" style="color:#e4c36a">Scoreaxis</a></div></div>';
   const widget=host.querySelector('#widget-1et7mx51dfw3');
   const loadScoreAxis=()=>{
    if(widget.dataset.loaded==='1')return;
    widget.dataset.loaded='1';
    const script=document.createElement('script');
    script.async=true;
-   script.src='https://widgets.scoreaxis.com/api/football/league-table/62322c053617da0b83221cc6?widgetId=1et7mx51dfw3&lang=ar&highlightTeamId=62321b15adaf4b2bd73de814&highlightTeamColor=%23ff0000&teamLogo=1&tableLines=1&homeAway=1&header=1&position=1&goals=1&gamesCount=1&diff=1&winCount=1&drawCount=1&loseCount=1&lastGames=1&points=1&teamsLimit=all&links=1&noFollowLinks=0&font=heebo&fontSize=21&rowDensity=100&widgetWidth=auto&widgetHeight=auto&bodyColor=%23ffffff&textColor=%23141416&linkColor=%23141416&borderColor=%23ff0000&tabColor=%23000000';
+   script.src='https://widgets.scoreaxis.com/api/football/league-table/62322c053617da0b83221cc6?widgetId=1et7mx51dfw3&lang=ar&highlightTeamId=62321b15adaf4b2bd73de814&highlightTeamColor=%23d8b65c&teamLogo=1&tableLines=1&homeAway=1&header=1&position=1&goals=1&gamesCount=1&diff=1&winCount=1&drawCount=1&loseCount=1&lastGames=1&points=1&teamsLimit=all&links=1&noFollowLinks=0&font=heebo&fontSize=21&rowDensity=100&widgetWidth=auto&widgetHeight=auto&bodyColor=%23100b18&textColor=%23f5e9c8&linkColor=%23e4c36a&borderColor=%236d4b8f&tabColor=%2320142e';
    script.onerror=()=>{host.querySelector('.scoreaxis-frame').insertAdjacentHTML('beforeend','<p class="empty">تعذر تحميل جدول ScoreAxis حالياً. حاول تحديث الصفحة لاحقاً.</p>');};
    widget.appendChild(script);
   };
