@@ -1,0 +1,86 @@
+name: SLOOM 365 SPORT site smoke test
+
+on:
+  push:
+    branches:
+      - rename/sloom-365-sport
+  pull_request:
+    branches:
+      - main
+      - test/section-pages-lazy-loading
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate site files and local links
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+
+          required = [
+              "index.html", "sloom360.html", "ai.html",
+              "sports.html", "world-sports-365.html",
+              "sloom-kora-365.html", "manifest.webmanifest",
+              "sw.js", "assets/sloom360-logo.svg",
+              "assets/sloom-icon-192.svg", "assets/sloom-icon-512.svg",
+          ]
+          missing = [p for p in required if not os.path.isfile(p)]
+          if missing:
+              raise SystemExit("Missing required site files: " + ", ".join(missing))
+
+          with open("manifest.webmanifest", encoding="utf-8") as f:
+              manifest = json.load(f)
+          for icon in manifest.get("icons", []):
+              path = icon.get("src", "").lstrip("/")
+              if not path or not os.path.isfile(path):
+                  raise SystemExit("Missing PWA icon: " + repr(icon.get("src")))
+
+          class Refs(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.refs = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  for key in ("href", "src"):
+                      value = attrs.get(key)
+                      if value:
+                          self.refs.append(value.strip())
+
+          pages = ["index.html", "sloom360.html", "ai.html",
+                   "sports.html", "world-sports-365.html", "sloom-kora-365.html"]
+          errors = []
+          for page in pages:
+              parser = Refs()
+              with open(page, encoding="utf-8") as f:
+                  parser.feed(f.read())
+              for ref in parser.refs:
+                  if not ref or ref.startswith("#"):
+                      continue
+                  parts = urlsplit(ref)
+                  if parts.scheme or parts.netloc:
+                      continue
+                  path = unquote(parts.path)
+                  if not path:
+                      continue
+                  if path.startswith("/"):
+                      target = path.lstrip("/")
+                  else:
+                      target = os.path.normpath(os.path.join(os.path.dirname(page), path))
+                  if os.path.isdir(target):
+                      target = os.path.join(target, "index.html")
+                  if not os.path.isfile(target):
+                      errors.append(f"{page}: {ref} -> {target}")
+          if errors:
+              raise SystemExit("Broken local links/assets:\\n" + "\\n".join(errors))
+          print(f"Validated {len(pages)} pages, PWA manifest, icons, and local references.")
+          PY
