@@ -4,6 +4,7 @@
 The updater never fabricates a result. A failed league request preserves its previous
 payload and marks that league stale so the website can hide it.
 """
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import datetime as dt
 import email.utils
 import json
@@ -565,107 +566,129 @@ def parse_leaders(payload, slug):
         result[key] = rows
     return result if result.get("goals") or result.get("assists") else None
 
+def refresh_league(item):
+    key, slug = item
+    previous = dict(OLD_LEAGUES.get(key) or {})
+    league_name = previous.get("name") or LEAGUE_NAMES.get(slug, key)
+    base_url = f"{BASE}/{urllib.parse.quote(slug, safe='.')}"
+    errors = []
+    try:
+        # Keep one-day requests for competitions that reject multi-day ranges.
+        day_events = {}
+        successful_days = []
+        failed_days = []
+        date_fallback_used = False
+        for day in DATE_KEYS:
+            try:
+                scoreboard = fetch_json(base_url + "/scoreboard?" + urllib.parse.urlencode({"dates": day, "limit": 100}))
+            except urllib.error.HTTPError as day_error:
+                if day_error.code == 400 and not date_fallback_used:
+                    date_fallback_used = True
+                    try:
+                        scoreboard = fetch_json(base_url + "/scoreboard?" + urllib.parse.urlencode({"limit": 100}))
+                        successful_days.append(day + " (provider default fallback)")
+                    except Exception as fallback_error:
+                        failed_days.append((day, "HTTP 400; default scoreboard fallback failed: " + str(fallback_error)))
+                        continue
+                else:
+                    failed_days.append((day, str(day_error)))
+                    continue
+            except Exception as day_error:
+                failed_days.append((day, str(day_error)))
+                continue
+            else:
+                successful_days.append(day)
+            for event in scoreboard.get("events") or []:
+                if isinstance(event, dict) and event.get("id"):
+                    day_events[str(event["id"])] = event
+        if not successful_days:
+            details = "; ".join(f"scoreboard[{day}]: {message}" for day, message in failed_days)
+            raise RuntimeError(f"all {len(DATE_KEYS)} date requests failed: {details}")
+        events = list(day_events.values())
+        matches = [m for m in (event_match(e, league_name) for e in events) if m]
+        if failed_days:
+            errors.append(f"{key} scoreboard partial: {len(successful_days)}/{len(DATE_KEYS)} date requests succeeded")
+        previous["matches"] = sorted(matches, key=lambda x: x.get("date") or "")
+        previous["name"] = league_name
+        previous["category"] = "football"
+        previous["updated_at"] = NOW_ISO
+        previous["stale"] = False
+        try:
+            teams = parse_teams(fetch_json(base_url + "/teams?limit=100")) if previous.get("teams") else []
+            if teams:
+                previous["teams"] = teams
+        except Exception as exc:
+            errors.append(f"{key} teams: {exc}")
+        try:
+            standings_url = f"https://site.api.espn.com/apis/v2/sports/soccer/{urllib.parse.quote(slug, safe='.')}/standings"
+            table = parse_standings(fetch_json(standings_url)) if previous.get("standings") else []
+            if table:
+                previous["standings"] = table
+        except Exception as exc:
+            errors.append(f"{key} standings: {exc}")
+        return key, previous, True, errors
+    except Exception as exc:
+        previous["stale"] = True
+        errors.append(f"{key} scoreboard: {exc}")
+        return key, previous, False, errors
+
+def refresh_leader(slug):
+    try:
+        url = f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{urllib.parse.quote(slug, safe='.')}/statistics?limit=20"
+        parsed = parse_leaders(fetch_json(url), slug)
+        if parsed:
+            return slug, parsed, None
+        return slug, None, f"{slug} leaders: ESPN returned no ranked goals/assists categories"
+    except Exception as exc:
+        return slug, None, f"{slug} leaders: {exc}"
+
+def refresh_news_feed(item):
+    source, url = item
+    try:
+        return source, parse_rss(source, url), None
+    except Exception as exc:
+        return source, [], f"{source} RSS: {exc}"
+
 def main():
+    global OLD_LEAGUES
     if not DATA_FILE.exists():
         raise SystemExit("data.json is missing; refusing to create an incomplete dataset.")
     old = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-    leagues = old.get("leagues") or {}
+    OLD_LEAGUES = old.get("leagues") or {}
+    leagues = dict(OLD_LEAGUES)
     updated = dict(old)
     successful = 0
     errors = []
-    for key, slug in LEAGUES.items():
-        previous = dict(leagues.get(key) or {})
-        league_name = previous.get("name") or LEAGUE_NAMES.get(slug, key)
-        base_url = f"{BASE}/{urllib.parse.quote(slug, safe='.')}"
-        try:
-            # Query one calendar day at a time. ESPN rejects some multi-day
-            # date ranges for selected competitions (notably UEFA Conference League).
-            day_events = {}
-            successful_days = []
-            failed_days = []
-            date_fallback_used = False
-            for day in DATE_KEYS:
-                try:
-                    scoreboard = fetch_json(base_url + "/scoreboard?" + urllib.parse.urlencode({"dates": day, "limit": 100}))
-                except urllib.error.HTTPError as day_error:
-                    if day_error.code == 400 and not date_fallback_used:
-                        date_fallback_used = True
-                        try:
-                            # Retry once without the optional date filter for feeds that reject it.
-                            scoreboard = fetch_json(base_url + "/scoreboard?" + urllib.parse.urlencode({"limit": 100}))
-                            successful_days.append(day + " (provider default fallback)")
-                        except Exception as fallback_error:
-                            failed_days.append((day, "HTTP 400; default scoreboard fallback failed: " + str(fallback_error)))
-                            continue
-                    else:
-                        failed_days.append((day, str(day_error)))
-                        continue
-                except Exception as day_error:
-                    failed_days.append((day, str(day_error)))
-                    continue
-                else:
-                    successful_days.append(day)
-                for event in scoreboard.get("events") or []:
-                    if isinstance(event, dict) and event.get("id"):
-                        day_events[str(event["id"])] = event
-            if not successful_days:
-                details = "; ".join(f"scoreboard[{day}]: {message}" for day, message in failed_days)
-                raise RuntimeError(f"all {len(DATE_KEYS)} date requests failed: {details}")
-            events = list(day_events.values())
-            matches = [m for m in (event_match(e, league_name) for e in events) if m]
-            if failed_days:
-                errors.append(f"{key} scoreboard partial: {len(successful_days)}/{len(DATE_KEYS)} date requests succeeded")
-            previous["matches"] = sorted(matches, key=lambda x: x.get("date") or "")
-            # Keep the site's Arabic competition label; ESPN's provider label is often English.
-            previous["name"] = league_name
-            previous["category"] = "football"
-            previous["updated_at"] = NOW_ISO
-            previous["stale"] = False
-            successful += 1
-            try:
-                teams = parse_teams(fetch_json(base_url + "/teams?limit=100")) if previous.get("teams") else []
-                if teams:
-                    previous["teams"] = teams
-            except Exception as exc:
-                errors.append(f"{key} teams: {exc}")
-            try:
-                # ESPN soccer standings are served from /apis/v2/, not /apis/site/v2/ used by scoreboard/teams.
-                standings_url = f"https://site.api.espn.com/apis/v2/sports/soccer/{urllib.parse.quote(slug, safe='.')}/standings"
-                table = parse_standings(fetch_json(standings_url)) if previous.get("standings") else []
-                if table:
-                    previous["standings"] = table
-            except Exception as exc:
-                errors.append(f"{key} standings: {exc}")
-            leagues[key] = previous
-        except Exception as exc:
-            previous["stale"] = True
-            leagues[key] = previous
-            errors.append(f"{key} scoreboard: {exc}")
-        time.sleep(0.15)
 
-    # Season leaders are a separate ESPN feed. Preserve the last good table
-    # for a competition if the provider temporarily omits or rejects it.
+    # Bound concurrency to keep ESPN/RSS providers responsive while avoiding
+    # the previous serial 168-league run that could exceed the 10-minute job limit.
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        league_futures = [pool.submit(refresh_league, item) for item in LEAGUES.items()]
+        for future in as_completed(league_futures):
+            key, previous, ok, task_errors = future.result()
+            leagues[key] = previous
+            successful += int(ok)
+            errors.extend(task_errors)
+
     previous_leaders = old.get("leaders") or {}
     leaders = dict(previous_leaders)
-    for slug in sorted(LEADER_COMPETITIONS):
-        try:
-            url = f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{urllib.parse.quote(slug, safe='.')}/statistics?limit=20"
-            payload = fetch_json(url)
-            parsed = parse_leaders(payload, slug)
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        leader_futures = [pool.submit(refresh_leader, slug) for slug in sorted(LEADER_COMPETITIONS)]
+        for future in as_completed(leader_futures):
+            slug, parsed, error = future.result()
             if parsed:
                 leaders[slug] = parsed
-            else:
-                errors.append(f"{slug} leaders: ESPN returned no ranked goals/assists categories")
-        except Exception as exc:
-            errors.append(f"{slug} leaders: {exc}")
-        time.sleep(0.1)
+            if error:
+                errors.append(error)
 
     news = []
-    for source, url in TRUSTED_RSS:
-        try:
-            news.extend(parse_rss(source, url))
-        except Exception as exc:
-            errors.append(f"{source} RSS: {exc}")
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        news_futures = [pool.submit(refresh_news_feed, item) for item in TRUSTED_RSS]
+        for future in as_completed(news_futures):
+            source, articles, error = future.result()
+            news.extend(articles)
+            if error:
+                errors.append(error)
     try:
         espn = fetch_json(BASE + "/eng.1/news?limit=25")
         for item in espn.get("articles") or []:
@@ -699,7 +722,6 @@ def main():
 
     if successful == 0:
         raise SystemExit("All scoreboard sources failed; keeping the previous data.json unchanged.")
-    # Prune legacy league-level ESPN headlines so old articles are never retained as current news.
     for league in leagues.values():
         recent = []
         for article in league.get("news") or []:
@@ -722,7 +744,7 @@ def main():
     updated["news_sources"] = fresh_news
     updated["news_sources_updated_at"] = NOW_ISO if fresh_news else old.get("news_sources_updated_at")
     updated["news_errors"] = errors[:30]
-    DATA_FILE.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    DATA_FILE.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     print(f"Updated {successful}/{len(LEAGUES)} leagues; {len(fresh_news)} recent news items; {len(errors)} warnings.")
 
 if __name__ == "__main__":
