@@ -741,6 +741,8 @@ def main():
     updated["provider"] = "ESPN public API + BBC Sport + Sky Sports + The Guardian + Google News RSS"
     updated["timezone"] = "Asia/Muscat"
     updated["generated_at"] = NOW_ISO
+    updated["scoreboard_success_count"] = successful
+    updated["scoreboard_total_count"] = len(LEAGUES)
     updated["leagues"] = leagues
     updated["leaders"] = leaders
     updated["news_sources"] = fresh_news
