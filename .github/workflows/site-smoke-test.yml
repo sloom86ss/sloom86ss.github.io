@@ -99,6 +99,7 @@ jobs:
               "no incomplete dataset write on total scoreboard failure": "if successful == 0:" in script,
               "scoreboard success count reflects current run": 'updated["scoreboard_success_count"] = successful' in script,
               "scoreboard total reflects configured competitions": 'updated["scoreboard_total_count"] = len(LEAGUES)' in script,
+              "leader coverage is reported": 'updated["leader_success_count"] = leader_successful' in script and 'updated["leader_total_count"] = len(LEADER_COMPETITIONS)' in script,
               "ESPN player leader host fallback": '("site.web.api.espn.com", "site.api.espn.com")' in script,
               "ESPN camelCase leader labels supported": 'category.get("displayName")' in script,
           }
