@@ -8,6 +8,8 @@ on:
     paths:
       - "scripts/refresh_data.py"
       - ".github/workflows/refresh-football-data.yml"
+      - "index.html"
+      - "assets/sloom-live-player.js"
 
 permissions:
   contents: write
