@@ -1,19 +1,8 @@
-/* SLOOM KORA 365 — safe interactions for the approved hero layout */
+/* SLOOM 365 SPORT — safe interactions for the approved hero layout */
 (()=>{
  'use strict';
  const $=id=>document.getElementById(id);
  let selectedMatch=null;
- const syncWeather=()=>{
-  const icon=$('sloomWeatherIcon'),temp=$('sloomWeatherTemp');
-  if(icon&&$('sloomHeaderWeatherIcon'))$('sloomHeaderWeatherIcon').textContent=icon.textContent||'🌤️';
-  if(temp&&$('sloomHeaderWeatherTemp'))$('sloomHeaderWeatherTemp').textContent=temp.textContent||'--°';
- };
- const watchWeather=()=>{
-  syncWeather();
-  const icon=$('sloomWeatherIcon'),temp=$('sloomWeatherTemp');
-  if(!('MutationObserver'in window))return;
-  [icon,temp].filter(Boolean).forEach(node=>new MutationObserver(syncWeather).observe(node,{childList:true,characterData:true,subtree:true}));
- };
  const updateHero=()=>{
   const root=$('leagues'),previewHost=document.querySelector('.sloom-hero-content'),bar=$('sloomFeaturedMatch'),hint=$('sloomHeroHint');
   const liveBadge=document.querySelector('.sloom-hero-live');
@@ -69,7 +58,6 @@
   if(hint)hint.textContent=isLive?'النتيجة المباشرة حسب آخر تحديث متاح — افتح المباراة للتفاصيل':'لوحة المباراة المختارة — اضغط لعرض التفاصيل والإحصائيات';
  };
  const init=()=>{
-  watchWeather();
   const heroButton=$('sloomHeroSelectMatch');
   heroButton?.addEventListener('click',()=> $('matches')?.scrollIntoView({behavior:'smooth',block:'start'}));
   const aiButton=$('sloomAIButton'),aiModal=$('sloomAIModal'),aiClose=$('sloomAIClose');
