@@ -1,4 +1,4 @@
-/* SLOOM KORA 365 — mobile bottom navigation */
+/* SLOOM 365 SPORT — mobile bottom navigation */
 (()=>{'use strict';
  const init=()=>{
   if(document.querySelector('.sloom-mobile-bottom-nav'))return;
