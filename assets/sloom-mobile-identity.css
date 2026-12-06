@@ -98,3 +98,8 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
  .sloom-hero-match-preview .score{min-width:62px!important;padding:7px 6px!important}
  .sloom-hero-match-preview .team{font-size:.65rem!important}
 }
+
+
+/* SLOOM 365 SPORT — final brand cleanup: no weather card, gold accent */
+:root{--lime:#d6ad55!important;--sloom-gold:#d6ad55}
+.sloom-header-weather,#sloomWeatherGPS,#sloomWeatherData,#sloomWeatherStatus,#sloomWeatherTicker,.ticker-weather{display:none!important}
