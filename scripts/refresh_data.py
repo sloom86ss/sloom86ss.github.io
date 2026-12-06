@@ -637,14 +637,20 @@ def refresh_league(item):
         return key, previous, False, errors
 
 def refresh_leader(slug):
-    try:
-        url = f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{urllib.parse.quote(slug, safe='.')}/statistics?limit=20"
-        parsed = parse_leaders(fetch_json(url), slug)
-        if parsed:
-            return slug, parsed, None
-        return slug, None, f"{slug} leaders: ESPN returned no ranked goals/assists categories"
-    except Exception as exc:
-        return slug, None, f"{slug} leaders: {exc}"
+    errors = []
+    encoded = urllib.parse.quote(slug, safe='.')
+    # ESPN exposes the same league statistics through both public site hosts.
+    # Try the web host first, then the standard site API if its payload is empty.
+    for host in ("site.web.api.espn.com", "site.api.espn.com"):
+        try:
+            url = f"https://{host}/apis/site/v2/sports/soccer/{encoded}/statistics?limit=20"
+            parsed = parse_leaders(fetch_json(url), slug)
+            if parsed:
+                return slug, parsed, None
+            errors.append(f"{host}: no ranked goals/assists categories")
+        except Exception as exc:
+            errors.append(f"{host}: {exc}")
+    return slug, None, f"{slug} leaders: " + "; ".join(errors)
 
 def refresh_news_feed(item):
     source, url = item
