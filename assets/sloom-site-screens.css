@@ -114,3 +114,27 @@ body[data-sloom-view="news"] #sloom-video-screen{display:none!important}
  .sloom-main-match-area .match .team img,.sloom-hero-match-preview .match .team img{width:26px!important;height:26px!important;max-width:26px!important;max-height:26px!important}
 }
 @media(min-width:761px){.sloom-mobile-bottom-nav{display:none!important}}
+
+/* Hard isolation: exactly one content screen is visible at a time. */
+main.wrap>.sloom-screen{display:none!important;width:100%;min-width:0;box-sizing:border-box}
+main.wrap>.sloom-screen.is-active{display:block!important}
+main.wrap>.sloom-screen.is-active #sloom-video-screen{display:block!important}
+main.wrap>.sloom-screen.is-active .sloom-standings-section,
+main.wrap>.sloom-screen.is-active #leagueLeaders,
+main.wrap>.sloom-screen.is-active .sloom-main-match-area,
+main.wrap>.sloom-screen.is-active .sloom-hero-screen{display:block!important}
+main.wrap>.sloom-screen.is-active .sloom-mini-ad,
+main.wrap>.sloom-screen.is-active .sloom-featured-match-bar,
+main.wrap>.sloom-screen.is-active .sloom-match-marquee{display:flex!important}
+.sloom-category-strip,.sloom-quick-grid,.stats,.upcoming-board{display:none!important}
+.sloom-mobile-bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:10030!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;background:#10091b!important;border-top:1px solid #6c5434!important;box-sizing:border-box!important}
+.sloom-mobile-bottom-nav a{min-width:0!important;min-height:55px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border-radius:10px!important;color:#cfc3dc!important;font-size:11px!important;text-decoration:none!important}
+.sloom-mobile-bottom-nav a .nav-icon{font-size:19px!important;line-height:1.2!important}
+.sloom-mobile-bottom-nav a.is-active{background:linear-gradient(145deg,#b98b3e,#e1c477)!important;color:#201529!important;font-weight:900!important}
+body{padding-bottom:82px!important}
+#sloomSmartChat{position:static!important;inset:auto!important;z-index:auto!important;display:inline-flex!important;width:auto!important;max-width:100%!important;vertical-align:middle!important;margin-inline-start:8px!important}
+#sloomChatLauncher{min-height:38px!important;padding:5px 9px!important;gap:6px!important;font-size:11px!important;box-shadow:none!important}
+#sloomChatLauncher .sloom-chat-crown{width:27px!important;height:27px!important;font-size:15px!important}
+#sloomChatPanel{position:fixed!important;right:12px!important;left:12px!important;bottom:82px!important;width:auto!important;max-width:420px!important;margin-inline:auto!important;z-index:10050!important}
+#sloom-header-actions{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:6px!important}
+@media(max-width:520px){main.wrap>.sloom-screen{padding-bottom:8px!important}.sloom-mobile-bottom-nav a{font-size:10px!important}#sloomChatLauncher>span:not(.sloom-chat-crown){display:none!important}#sloomSmartChat{margin:0!important}}
