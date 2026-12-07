@@ -120,7 +120,6 @@
 <header class="sloom-header-top">
  <div class="sloom-brand-stack"><div class="brand"><img class="sloom-logo-animated" src="assets/sloom360-logo.svg" alt="سلوم 365 سبورت | SLOOM 365 SPORT" style="width:40px;height:40px;max-width:12vw;object-fit:contain;flex:none"><div><h1>سلوم 365 سبورت</h1><small>SLOOM 365 SPORT</small></div></div>
  </div>
- <div class="sloom-header-weather" aria-label="درجة الحرارة في عُمان"><span id="sloomHeaderWeatherIcon">🌤️</span><b id="sloomHeaderWeatherTemp">--°</b><small>عُمان</small></div>
  <button class="sloom-menu-toggle" id="sloomMenuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sloomMainMenu"><span></span><span></span><span></span></button>
  <nav class="sloom-header-nav" id="sloomMainMenu" aria-label="القائمة الرئيسية">
    <a href="#home">الرئيسية</a>
@@ -217,14 +216,9 @@
 
 <div class="section-head"><h3>🏟️ دليل الأندية</h3><small id="teamCount">من البطولات المدعومة</small></div><input class="team-search" id="teamSearch" placeholder="ابحث عن نادٍ..." autocomplete="off"><div class="teams-directory" id="teamsDirectory"><div class="empty">جارٍ تحميل الأندية…</div></div><section class="club-modal" id="clubModal" role="dialog" aria-modal="true" aria-label="تفاصيل النادي والمباراة"><div class="club-dialog"><div id="clubModalBody" class="club-loading">جارٍ تحميل معلومات النادي…</div></div></section>
 <div class="section-head news-section-head" id="news"><h3>📰 آخر الأخبار</h3><small class="news-source-note">أخبار من مصادر موثوقة</small>
- <div class="install-app-slot" aria-label="إعدادات التطبيق والطقس">
+ <div class="install-app-slot" aria-label="إعدادات التطبيق">
   <button id="installApp" type="button" class="install-app-button" aria-label="تثبيت تطبيق SLOOM 365 SPORT" aria-describedby="installAppHelp">📲 تثبيت التطبيق</button>
   <button id="enableNotifications" type="button" class="install-app-button notification-app-button" aria-label="تفعيل إشعارات الأهداف والأخبار" aria-describedby="notificationHelp">🔔 الإشعارات</button>
-  <button id="sloomWeatherGPS" type="button" class="sloom-gps-toggle" aria-label="تحديد موقعي وجلب الطقس" aria-describedby="sloomWeatherStatus" aria-pressed="false">
-   <span class="gps-icon" aria-hidden="true">📍</span><span class="gps-copy"><b>موقعي</b><small>تحديد الطقس</small></span>
-  </button>
-  <div id="sloomWeatherData" class="sloom-weather-inline" aria-live="polite"><span id="sloomWeatherIcon">🌤️</span><span id="sloomWeatherTemp">--°</span><span id="sloomWeatherPlace">السيب، عُمان</span><span id="sloomWeatherDesc">جارٍ تحميل حالة الطقس…</span></div>
-  <span id="sloomWeatherStatus" class="sloom-weather-status" role="status" aria-live="polite">الطقس الافتراضي: السيب</span>
   <p id="installAppHelp" class="install-app-help" role="status" aria-live="polite"></p>
   <p id="notificationHelp" class="install-app-help" role="status" aria-live="polite"></p>
  </div>
@@ -1111,7 +1105,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
 
 
 <script>
-/* Weather card and GPS weather runtime are intentionally disabled for SLOOM 365 SPORT. */
+/* Weather and GPS UI removed from SLOOM 365 SPORT. */
 </script>
 
 
@@ -1379,10 +1373,7 @@ button{cursor:pointer}
 #newsTicker .ticker-window{position:relative!important;flex:1 1 0!important;min-width:0!important;min-height:20px!important;overflow:hidden!important;contain:paint!important}\n #newsTicker .ticker-track{position:absolute!important;inset-inline-start:0!important;top:0!important;display:flex!important;align-items:center!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;will-change:transform!important}
 #newsTicker .ticker-track{width:max-content!important;animation-duration:68s!important}
 #newsTicker .ticker-track span,#newsTicker .ticker-track b{color:#111!important;font-size:11px!important;font-weight:800!important}
-#newsTicker .ticker-weather{flex:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:54px!important;padding:5px 8px!important;border-radius:7px!important;background:#101510!important;color:var(--lime)!important;font-size:12px!important;font-weight:900!important;white-space:nowrap!important;direction:ltr!important}
 #newsTicker .ticker-window{order:2!important}
-#newsTicker .ticker-weather{order:1!important}
-
 .sloom-match-marquee{height:46px!important;min-height:46px!important;margin:0 0 12px!important;padding:0 10px!important;border:1px solid var(--line)!important;border-radius:9px!important;background:#101510!important}
 .sloom-match-marquee-track{animation-duration:58s!important;gap:28px!important}
 .sloom-match-ticker-item{font-size:11px!important;color:var(--text)!important}
