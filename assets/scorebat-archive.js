@@ -272,6 +272,7 @@
       iframe.id='sloomArchiveIframe';
       const playerUrl=new URL(url);
       const isYouTube=(playerUrl.hostname==='youtube-nocookie.com'||playerUrl.hostname==='www.youtube-nocookie.com');
+      if(isYouTube)playerUrl.searchParams.set('playsinline','1');
       if(autoplayEnabled){
         playerUrl.searchParams.set('autoplay','1');
         playerUrl.searchParams.set('mute','1');
