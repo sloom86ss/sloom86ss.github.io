@@ -189,6 +189,65 @@ jobs:
           print(f"Validated {checked} inline JavaScript blocks across {len(pages)} pages.")
           PY
 
+      - name: Run Android-sized browser smoke test (393x873)
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          python -m http.server 4173 --bind 127.0.0.1 >/tmp/sloom-http.log 2>&1 &
+          echo $! >/tmp/sloom-http.pid
+          node <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage({
+              viewport: { width: 393, height: 873 },
+              deviceScaleFactor: 1,
+              isMobile: true,
+              hasTouch: true
+            });
+            const pageErrors = [];
+            page.on('pageerror', error => pageErrors.push(error.message));
+            const response = await page.goto('http://127.0.0.1:4173/', {
+              waitUntil: 'domcontentloaded',
+              timeout: 45000
+            });
+            if (!response || !response.ok()) {
+              throw new Error('Homepage did not return HTTP success.');
+            }
+            await page.waitForTimeout(12000);
+            const state = await page.evaluate(() => ({
+              title: document.title,
+              readyState: document.readyState,
+              visibility: document.visibilityState,
+              display: getComputedStyle(document.body).display,
+              visibilityStyle: getComputedStyle(document.body).visibility,
+              opacity: getComputedStyle(document.body).opacity,
+              bodyTextLength: (document.body.innerText || '').trim().length,
+              viewport: { width: innerWidth, height: innerHeight },
+              documentWidth: document.documentElement.scrollWidth
+            }));
+            console.log('Mobile browser state:', JSON.stringify(state, null, 2));
+            if (state.readyState !== 'complete') throw new Error('Document did not reach complete state.');
+            if (state.visibility !== 'visible') throw new Error('Page became hidden.');
+            if (state.display === 'none' || state.visibilityStyle === 'hidden' || Number(state.opacity) < 0.1) {
+              throw new Error('Page body is visually hidden.');
+            }
+            if (state.bodyTextLength < 80) throw new Error('Homepage appears empty.');
+            if (state.viewport.width !== 393 || state.viewport.height !== 873) {
+              throw new Error('Browser did not hold the required 393x873 CSS viewport.');
+            }
+            if (state.documentWidth > 395) throw new Error('Horizontal overflow detected at mobile viewport.');
+            if (pageErrors.length) throw new Error('Uncaught browser errors: ' + pageErrors.join(' | '));
+            await browser.close();
+            console.log('PASS: homepage stayed visible and populated for 12 seconds at 393x873.');
+          })().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          JS
+          kill "$(cat /tmp/sloom-http.pid)" || true
+
       - name: Verify live-score refresh wiring and current brand
         run: |
           python - <<'PY'
