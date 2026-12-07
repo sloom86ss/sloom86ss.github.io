@@ -265,7 +265,7 @@
       const iframe=document.createElement('iframe');
       iframe.id='sloomArchiveIframe';
       const playerUrl=new URL(url);
-      const isYouTube=playerUrl.hostname.endsWith('youtube-nocookie.com');
+      const isYouTube=(playerUrl.hostname==='youtube-nocookie.com'||playerUrl.hostname==='www.youtube-nocookie.com');
       if(autoplayEnabled){
         playerUrl.searchParams.set('autoplay','1');
         if(isYouTube)playerUrl.searchParams.set('mute','1');
