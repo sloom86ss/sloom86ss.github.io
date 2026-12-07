@@ -114,6 +114,24 @@
 @media(max-width:420px){.sloom-mini-ad{min-height:38px;margin:7px auto;padding:6px 9px;font-size:11px}}
 </style>
 
+
+<style id="sloom-standings-viewport-containment-v1">
+/* Keep the standings table's intentional horizontal scroll inside its own panel. */
+html,body{max-width:100%!important}
+#standingsTables{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important;box-sizing:border-box!important}
+#standingsTables>.scoreaxis-frame,#standingsTables>.sloom-live-standings-panel,
+#standingsTables .sloom-live-standings-panel,#standingsTables #sloom-live-standings{
+ width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important;box-sizing:border-box!important
+}
+#standingsTables .standings-league,#standingsTables .league,
+#standingsTables .standings-table-wrap{
+ max-width:100%!important;min-width:0!important;box-sizing:border-box!important
+}
+#standingsTables .standings-table-wrap{width:100%!important;overflow-x:auto!important;overscroll-behavior-x:contain!important}
+#standingsTables .full-standings-table{min-width:540px!important;width:540px!important;max-width:none!important}
+@media(max-width:760px){#standingsTables{position:relative!important;contain:layout paint!important}}
+</style>
+
 </head>
 <body><main class="wrap" id="home">
 
