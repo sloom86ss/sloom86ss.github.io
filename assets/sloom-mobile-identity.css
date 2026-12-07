@@ -120,3 +120,18 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .sloom-hero-match-preview{border-color:#b38a43!important}
 .sloom-hero-match-preview .score{border-color:#8b6b35!important}
 .sloom-hero-match-preview .match-status{border-color:#8b6b35!important}
+
+/* Final viewport containment: fixed navigation and live standings must follow the visual phone width. */
+@media(max-width:760px){
+ .sloom-mobile-bottom-nav{
+  left:0!important;right:auto!important;width:100vw!important;max-width:100vw!important;
+  min-width:0!important;box-sizing:border-box!important;transform:none!important;
+ }
+ .sloom-live-standings-panel,.sloom-arab-leagues-head,#sloom-live-standings,
+ .sloom-live-standings-panel .standings-league,.sloom-live-standings-panel .league,
+ .sloom-live-standings-panel .standings-table-wrap{
+  width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;
+ }
+ .sloom-live-standings-panel,.sloom-live-standings-panel .league{overflow:hidden!important}
+ .sloom-live-standings-panel .standings-table-wrap{overflow-x:auto!important;overscroll-behavior-x:contain!important}
+}
