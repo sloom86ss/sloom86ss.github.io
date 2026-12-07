@@ -8,6 +8,8 @@ on:
     paths:
       - "scripts/refresh_data.py"
       - ".github/workflows/refresh-football-data.yml"
+      - "index.html"
+      - "assets/sloom-live-player.js"
 
 permissions:
   contents: write
@@ -31,12 +33,25 @@ jobs:
         run: python scripts/refresh_data.py
       - name: Commit updated data
         run: |
-          if git diff --quiet -- data.json; then
-            echo "No football data changes."
-            exit 0
-          fi
+          snapshot="${RUNNER_TEMP}/sloom-data-${GITHUB_RUN_ID}.json"
+          cp data.json "$snapshot"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json
-          git commit -m "Refresh football scores and news"
-          git push
+          for attempt in 1 2 3; do
+            git fetch origin "+refs/heads/${GITHUB_REF_NAME}:refs/remotes/origin/${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            cp "$snapshot" data.json
+            git add data.json
+            if git diff --cached --quiet; then
+              echo "The branch already contains this football data snapshot."
+              exit 0
+            fi
+            git commit -m "Refresh football scores and news"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "Football data snapshot pushed successfully."
+              exit 0
+            fi
+            echo "Push race on attempt $attempt; retrying from the newest branch head."
+          done
+          echo "Could not publish football data after three safe attempts."
+          exit 1

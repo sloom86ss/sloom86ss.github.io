@@ -1,0 +1,269 @@
+name: SLOOM 365 SPORT site smoke test
+
+on:
+  push:
+    branches:
+      - rename/sloom-365-sport
+  pull_request:
+    branches:
+      - main
+      - test/section-pages-lazy-loading
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate site files and local links
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+
+          required = [
+              "index.html", "sloom360.html", "ai.html",
+              "sports.html", "world-sports-365.html",
+              "sloom-kora-365.html", "manifest.webmanifest",
+              "sw.js", "assets/sloom360-logo.svg",
+              "assets/sloom-icon-192.svg", "assets/sloom-icon-512.svg",
+          ]
+          missing = [p for p in required if not os.path.isfile(p)]
+          if missing:
+              raise SystemExit("Missing required site files: " + ", ".join(missing))
+
+          with open("manifest.webmanifest", encoding="utf-8") as f:
+              manifest = json.load(f)
+          for icon in manifest.get("icons", []):
+              path = icon.get("src", "").lstrip("/")
+              if not path or not os.path.isfile(path):
+                  raise SystemExit("Missing PWA icon: " + repr(icon.get("src")))
+
+          class Refs(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.refs = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  for key in ("href", "src"):
+                      value = attrs.get(key)
+                      if value:
+                          self.refs.append(value.strip())
+
+          pages = ["index.html", "sloom360.html", "ai.html",
+                   "sports.html", "world-sports-365.html", "sloom-kora-365.html"]
+          errors = []
+          for page in pages:
+              parser = Refs()
+              with open(page, encoding="utf-8") as f:
+                  parser.feed(f.read())
+              for ref in parser.refs:
+                  if not ref or ref.startswith("#"):
+                      continue
+                  parts = urlsplit(ref)
+                  if parts.scheme or parts.netloc:
+                      continue
+                  path = unquote(parts.path)
+                  if not path:
+                      continue
+                  if path.startswith("/"):
+                      target = path.lstrip("/") or "index.html"
+                  else:
+                      target = os.path.normpath(os.path.join(os.path.dirname(page), path))
+                  if os.path.isdir(target):
+                      target = os.path.join(target, "index.html")
+                  if not os.path.isfile(target):
+                      errors.append(f"{page}: {ref} -> {target}")
+          if errors:
+              raise SystemExit("Broken local links/assets:\\n" + "\\n".join(errors))
+          print(f"Validated {len(pages)} pages, PWA manifest, icons, and local references.")
+          PY
+
+      - name: Compile and verify parallel data refresh
+        run: |
+          python -m py_compile scripts/refresh_data.py
+          python - <<'PY'
+          from pathlib import Path
+          import runpy
+          script = Path("scripts/refresh_data.py").read_text(encoding="utf-8")
+          checks = {
+              "bounded eight-worker league refresh": "ThreadPoolExecutor(max_workers=8)" in script,
+              "parallel completion handling": "as_completed(league_futures)" in script,
+              "prior league data retained on failure": 'previous["stale"] = True' in script,
+              "no incomplete dataset write on total scoreboard failure": "if successful == 0:" in script,
+              "scoreboard success count reflects current run": 'updated["scoreboard_success_count"] = successful' in script,
+              "scoreboard total reflects configured competitions": 'updated["scoreboard_total_count"] = len(LEAGUES)' in script,
+              "leader coverage is reported": 'updated["leader_success_count"] = leader_successful' in script and 'updated["leader_total_count"] = len(LEADER_COMPETITIONS)' in script,
+              "ESPN player leader host fallback": '("site.web.api.espn.com", "site.api.espn.com")' in script,
+              "ESPN camelCase leader labels supported": 'category.get("displayName")' in script,
+          }
+          failed = [name for name, passed in checks.items() if not passed]
+          for name, passed in checks.items():
+              print(("PASS" if passed else "FAIL") + ": " + name)
+          module = runpy.run_path("scripts/refresh_data.py")
+          parse_leaders = module["parse_leaders"]
+          sample = {
+              "season": {"year": 2026},
+              "statistics": {"categories": [
+                  {"name": "Total Goals", "leaders": [
+                      {"rank": 1, "athlete": {"id": "10", "fullName": "Sample Striker"},
+                       "team": {"id": "20", "displayName": "Sample FC"}, "value": 7,
+                       "displayValue": "7"}
+                  ]},
+                  {"displayName": "Assists", "leaders": [
+                      {"rank": 1, "athlete": {"id": "11", "displayName": "Sample Creator"},
+                       "team": {"id": "21", "displayName": "Creator FC"}, "value": 4}
+                  ]}
+              ]}
+          }
+          parsed = parse_leaders(sample, "test.league")
+          if not parsed or parsed["goals"][0]["name"] != "Sample Striker" or parsed["assists"][0]["value"] != 4:
+              raise SystemExit("FAIL: nested ESPN goal/assist leader parsing")
+          print("PASS: nested ESPN goal/assist leader parsing")
+          if failed:
+              raise SystemExit("Data refresh checks failed: " + ", ".join(failed))
+          PY
+
+      - name: Check JavaScript syntax and removed weather hooks
+        run: |
+          find assets -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
+          if grep -nE 'syncWeather|watchWeather|sloomHeaderWeatherIcon|sloomWeatherIcon' assets/sloom-hero-redesign.js; then
+            echo "Obsolete weather synchronization remains in the hero script."
+            exit 1
+          fi
+          echo "JavaScript syntax and hero cleanup checks passed."
+
+      - name: Check inline JavaScript embedded in site pages
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess
+          import tempfile
+
+          class InlineScripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.scripts = []
+                  self.current = None
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() != "script":
+                      return
+                  attrs = dict(attrs)
+                  if attrs.get("src"):
+                      return
+                  kind = (attrs.get("type") or "").lower()
+                  if kind in ("application/json", "application/ld+json", "importmap", "speculationrules"):
+                      return
+                  self.current = [""]
+              def handle_data(self, data):
+                  if self.current is not None:
+                      self.current[0] += data
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self.current is not None:
+                      source = self.current[0]
+                      if source.strip():
+                          self.scripts.append(source)
+                      self.current = None
+
+          pages = ["index.html", "sloom360.html", "ai.html",
+                   "sports.html", "world-sports-365.html", "sloom-kora-365.html"]
+          checked = 0
+          with tempfile.TemporaryDirectory() as temp:
+              for page in pages:
+                  parser = InlineScripts()
+                  parser.feed(Path(page).read_text(encoding="utf-8"))
+                  for index, source in enumerate(parser.scripts, 1):
+                      target = Path(temp) / f"{Path(page).stem}-{index}.js"
+                      target.write_text(source, encoding="utf-8")
+                      result = subprocess.run(["node", "--check", str(target)], capture_output=True, text=True)
+                      if result.returncode:
+                          raise SystemExit(f"Inline JavaScript syntax error in {page} script {index}:\\n{result.stderr}")
+                      checked += 1
+          print(f"Validated {checked} inline JavaScript blocks across {len(pages)} pages.")
+          PY
+
+      - name: Run Android-sized browser smoke test (393x873)
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          python -m http.server 4173 --bind 127.0.0.1 >/tmp/sloom-http.log 2>&1 &
+          echo $! >/tmp/sloom-http.pid
+          node <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage({
+              viewport: { width: 393, height: 873 },
+              deviceScaleFactor: 1,
+              isMobile: true,
+              hasTouch: true
+            });
+            const pageErrors = [];
+            page.on('pageerror', error => pageErrors.push(error.stack || error.message));
+            const response = await page.goto('http://127.0.0.1:4173/', {
+              waitUntil: 'domcontentloaded',
+              timeout: 45000
+            });
+            if (!response || !response.ok()) {
+              throw new Error('Homepage did not return HTTP success.');
+            }
+            await page.waitForTimeout(12000);
+            const state = await page.evaluate(() => ({
+              title: document.title,
+              readyState: document.readyState,
+              visibility: document.visibilityState,
+              display: getComputedStyle(document.body).display,
+              visibilityStyle: getComputedStyle(document.body).visibility,
+              opacity: getComputedStyle(document.body).opacity,
+              bodyTextLength: (document.body.innerText || '').trim().length,
+              viewport: { width: innerWidth, height: innerHeight },
+              documentWidth: document.documentElement.scrollWidth
+            }));
+            console.log('Mobile browser state:', JSON.stringify(state, null, 2));
+            if (state.readyState !== 'complete') throw new Error('Document did not reach complete state.');
+            if (state.visibility !== 'visible') throw new Error('Page became hidden.');
+            if (state.display === 'none' || state.visibilityStyle === 'hidden' || Number(state.opacity) < 0.1) {
+              throw new Error('Page body is visually hidden.');
+            }
+            if (state.bodyTextLength < 80) throw new Error('Homepage appears empty.');
+            if (state.viewport.width !== 393 || state.viewport.height !== 873) {
+              throw new Error('Browser did not hold the required 393x873 CSS viewport.');
+            }
+            if (state.documentWidth > 395) throw new Error('Horizontal overflow detected at mobile viewport.');
+            if (pageErrors.length) throw new Error('Uncaught browser errors: ' + pageErrors.join(' | '));
+            await browser.close();
+            console.log('PASS: homepage stayed visible and populated for 12 seconds at 393x873.');
+          })().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          JS
+          kill "$(cat /tmp/sloom-http.pid)" || true
+
+      - name: Verify live-score refresh wiring and current brand
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          index = Path("index.html").read_text(encoding="utf-8")
+          player = Path("assets/sloom-live-player.js").read_text(encoding="utf-8")
+          checks = {
+              "15-second live score polling": "},15000);" in index and "refreshLiveScores()" in index,
+              "5-minute data snapshot reload": "setInterval(load,300000)" in index,
+              "live match detail synchronization": "window.updateSloomLiveMatchData?.(sportsData)" in index,
+              "live match page uses SLOOM 365 SPORT": "سلوم 365 سبورت" in player,
+              "old visible live match brand removed": "سلوم كورة 365" not in player,
+          }
+          failed = [name for name, passed in checks.items() if not passed]
+          for name, passed in checks.items():
+              print(("PASS" if passed else "FAIL") + ": " + name)
+          if failed:
+              raise SystemExit("Live-score wiring checks failed: " + ", ".join(failed))
+          PY
