@@ -138,3 +138,17 @@ body{padding-bottom:82px!important}
 #sloomChatPanel{position:fixed!important;right:12px!important;left:12px!important;bottom:82px!important;width:auto!important;max-width:420px!important;margin-inline:auto!important;z-index:10050!important}
 #sloom-header-actions{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:6px!important}
 @media(max-width:520px){.sloom-mobile-bottom-nav a{font-size:10px!important}#sloomChatLauncher>span:not(.sloom-chat-crown){display:none!important}#sloomSmartChat{margin:0!important}}
+
+/* Clean match screen: show only the match heading, filters and fixture cards. */
+.sloom-match-marquee,.sloom-hero-screen,.sloom-mini-ad[data-ad-slot="top-match"],
+.sloom-mini-ad[data-ad-slot="after-matches"],#sloomFeaturedMatch{display:none!important}
+.sloom-main-match-area{margin:12px auto 20px!important;padding:8px 12px 18px!important;max-width:980px!important}
+.sloom-main-match-area>.section-head{margin:4px 0 10px!important;padding:11px 12px!important;border:1px solid #59452c!important;border-radius:12px!important;background:#171f19!important}
+.sloom-main-match-area .day-switcher{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;padding:5px 0 10px!important;margin:0!important}
+.sloom-main-match-area .day-switcher .filter{min-width:0!important;width:100%!important;white-space:nowrap!important}
+.sloom-main-match-area .arabic-league-nav{display:flex!important;flex-wrap:nowrap!important;gap:7px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:3px 1px 10px!important;margin:0!important;max-width:100%!important}
+.sloom-main-match-area .leagues{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;margin-top:6px!important}
+.sloom-main-match-area .league{width:100%!important;min-width:0!important;box-sizing:border-box!important}
+.sloom-auto-finished-highlight{margin:10px 0!important}
+.sloom-live-broadcast-banner{position:static!important;inset:auto!important;width:calc(100% - 24px)!important;max-width:960px!important;margin:10px auto!important;box-sizing:border-box!important;box-shadow:none!important}
+@media(max-width:520px){.sloom-main-match-area .day-switcher{gap:5px!important}.sloom-main-match-area .day-switcher .filter{padding:7px 3px!important;font-size:11px!important}.sloom-main-match-area .leagues{grid-template-columns:minmax(0,1fr)!important}}
