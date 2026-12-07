@@ -82,3 +82,7 @@ body{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
  .sloom-menu-toggle{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Remove the secondary live-match ticker strip; keep the top news ticker and four-tab navigation. */
+.sloom-match-marquee{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}
