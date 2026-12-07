@@ -819,8 +819,6 @@ function openMatchModal(info,fromAuto=false){
   window.openSloomLiveMatchPage(info);
   return;
  }
- sloomActiveMatchInfo=info;
- if(!fromAuto){if(sloomAutoMatchTimer){clearInterval(sloomAutoMatchTimer);sloomAutoMatchTimer=null;}}
 
  const league=info.league||'مباراة',key=info.leagueKey||'',g=info.match||{},h=g.home||{},a=g.away||{};
  const home=arTeam(h.name||'الفريق الأول'),away=arTeam(a.name||'الفريق الثاني');
