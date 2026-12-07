@@ -192,3 +192,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 #sloom-video-screen .sloom-archive-match-note{min-height:0;margin:0 0 9px;padding:0 3px;color:#d7b9ef;font:700 11px/1.7 Cairo,Arial,sans-serif}
 #sloom-video-screen .sloom-archive-match-note:empty{display:none}
 #sloom-video-screen .sloom-archive-match-note:not(:empty){padding:8px 10px;border:1px solid #61447c;border-radius:9px;background:#171126}
+
+/* Root containment for the archive ticker: long labels must never widen the page. */
+#newsTicker{min-width:0;max-width:100%;overflow:hidden;contain:layout paint}
+#newsTicker .ticker-window{display:block;min-width:0;width:100%;max-width:100%;overflow:hidden;contain:layout paint}
+#newsTicker #tickerTrack{min-width:0;max-width:100%;overflow:hidden}
+#newsTicker .sloom-highlight-ticker-item{display:inline-flex!important;flex:0 0 auto!important;width:min(72vw,280px)!important;max-width:min(72vw,280px)!important;min-width:0!important;overflow:hidden!important;white-space:nowrap!important}
+#newsTicker .sloom-highlight-ticker-link{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
