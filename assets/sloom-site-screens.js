@@ -16,7 +16,7 @@
    goals:makeScreen('goals',[$('#leagueLeaders')],'الهدافون وصناع الأهداف'),
    highlights:makeScreen('highlights',[$('#sloom-video-screen')],'ملخصات المباريات'),
    clubs:makeScreen('clubs',[clubHeading,$('#teamSearch'),$('#teamsDirectory')],'دليل الأندية'),
-   news:makeScreen('news',[$('#news')],'الأخبار')
+   news:makeScreen('news',[main.querySelector('#newsTicker'),$('#news')],'الأخبار')
   };
   const nav=document.querySelector('.sloom-mobile-bottom-nav');
   const map={'#matches':'matches','#home':'matches','#standingsTables':'standings','#leagueLeaders':'goals','#sloom-video-screen':'highlights','#teamsDirectory':'clubs','#news':'news','#liveBoard':'matches'};
