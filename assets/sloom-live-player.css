@@ -193,3 +193,19 @@ n
 .sloom-live-page__lineups-grid li{padding:5px 6px;border-radius:6px;background:#21182e;color:#eadcf7;font:600 10px/1.6 Cairo,Arial,sans-serif;overflow-wrap:anywhere}
 .sloom-live-page__lineups-grid li.is-empty{background:transparent;color:#b9a9ca;text-align:center;border:1px dashed #4b3a5d}
 @media(max-width:380px){.sloom-live-page__statistics,.sloom-live-page__lineups{padding:10px}.sloom-live-page__lineups-grid{gap:6px}.sloom-live-page__lineups-grid>div{padding:6px}}
+
+/* Match detail page: fixed home-away order, readable labels and compact crests */
+.sloom-live-page__teams{direction:ltr!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:8px!important}
+.sloom-live-page__team{direction:rtl!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:0!important;text-align:center!important}
+.sloom-live-page__team .team-logo{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;max-width:34px!important;max-height:34px!important;overflow:hidden!important}
+.sloom-live-page__team .team-logo img{width:30px!important;height:30px!important;max-width:30px!important;max-height:30px!important;object-fit:contain!important}
+.sloom-live-page__side{display:block!important;color:#d6ad55!important;font-size:10px!important;font-weight:900!important}
+.sloom-live-page__team .team-name{max-width:100%!important;overflow-wrap:anywhere!important;font-size:13px!important;line-height:1.35!important}
+.sloom-live-page__score{direction:ltr!important;unicode-bidi:isolate!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important}
+@media(max-width:480px){
+ .sloom-live-page__teams{gap:4px!important}
+ .sloom-live-page__team .team-logo{width:29px!important;height:29px!important}
+ .sloom-live-page__team .team-logo img{width:26px!important;height:26px!important}
+ .sloom-live-page__team .team-name{font-size:11px!important}
+ .sloom-live-page__side{font-size:9px!important}
+}
