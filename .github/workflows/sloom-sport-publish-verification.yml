@@ -70,7 +70,8 @@ jobs:
           const { chromium } = require('playwright');
           (async () => {
             const browser = await chromium.launch({headless:true});
-            const page = await browser.newPage({viewport:{width:393,height:873},isMobile:true,hasTouch:true});
+            const page = await browser.newPage({viewport:{width:393,height:873},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+            console.log('Configured viewport:', JSON.stringify(page.viewportSize()));
             const errors=[];
             page.on('pageerror', e=>errors.push(e.stack||e.message));
             const response=await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded',timeout:45000});
