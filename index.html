@@ -258,7 +258,7 @@ main.wrap,.wrap{width:calc(100% - 24px)!important;max-width:1180px!important;min
   const matchTicker=document.querySelector('.sloom-match-marquee');
   const featured=document.getElementById('sloomFeaturedMatch');
   /* Keep the match ticker below the hero screen and featured-match strip. */
-  if(header&&ticker)header.insertAdjacentElement('afterend',ticker);
+  const referenceNav=document.querySelector('.sloom-reference-tabs');if(header&&ticker)(referenceNav||header).insertAdjacentElement('afterend',ticker);
   if(featured&&matchTicker)featured.insertAdjacentElement('afterend',matchTicker);
   else if(ticker&&matchTicker)ticker.insertAdjacentElement('afterend',matchTicker);
   else if(header&&matchTicker)header.insertAdjacentElement('afterend',matchTicker);
