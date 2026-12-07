@@ -995,6 +995,7 @@ if(!sloomNoServiceWorkerTest&&'serviceWorker' in navigator){window.addEventListe
 (()=>{
  const fallback={lat:24.25,lon:55.79,name:'البريمي، عُمان'};
  const $=id=>document.getElementById(id);
+  const setWeatherText=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
  const weatherCode=code=>{
   if(code===0)return ['☀️','سماء صافية'];
   if([1,2].includes(code))return ['🌤️','غائم جزئياً'];
@@ -1007,7 +1008,7 @@ if(!sloomNoServiceWorkerTest&&'serviceWorker' in navigator){window.addEventListe
   return ['🌤️','حالة الطقس'];
  };
  async function loadWeather(lat,lon,name){
-  $('sloomWeatherStatus').textContent='جارٍ تحديد الموقع…';
+  setWeatherText('sloomWeatherStatus','جارٍ تحديد الموقع…');
   const url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lon)+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto';
   const response=await fetch(url,{cache:'no-store'});
   if(!response.ok)throw new Error('weather HTTP '+response.status);
@@ -1015,16 +1016,16 @@ if(!sloomNoServiceWorkerTest&&'serviceWorker' in navigator){window.addEventListe
   if(typeof current.temperature_2m!=='number')throw new Error('weather data missing');
   const [icon,description]=weatherCode(Number(current.weather_code));
   const temp=Math.round(current.temperature_2m);
-  $('sloomWeatherIcon').textContent=icon;
-  $('sloomWeatherTemp').textContent=(temp>0?'+':'')+temp+'°';
-  $('sloomWeatherPlace').textContent=name;
-  $('sloomWeatherDesc').textContent=description+' · المحسوسة '+Math.round(current.apparent_temperature??temp)+'° · الرطوبة '+Math.round(current.relative_humidity_2m??0)+'٪';
-  ensureTicker(); if($('sloomWeatherTicker'))$('sloomWeatherTicker').textContent='🌡️ '+temp+'°';
-  $('sloomWeatherStatus').textContent='آخر تحديث: '+new Intl.DateTimeFormat('ar-OM',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Muscat'}).format(new Date());
+  setWeatherText('sloomWeatherIcon',icon);
+  setWeatherText('sloomWeatherTemp',(temp>0?'+':'')+temp+'°');
+  setWeatherText('sloomWeatherPlace',name);
+  setWeatherText('sloomWeatherDesc',description+' · المحسوسة '+Math.round(current.apparent_temperature??temp)+'° · الرطوبة '+Math.round(current.relative_humidity_2m??0)+'٪');
+  ensureTicker(); if($('sloomWeatherTicker'))setWeatherText('sloomWeatherTicker','🌡️ '+temp+'°');
+  setWeatherText('sloomWeatherStatus','آخر تحديث: '+new Intl.DateTimeFormat('ar-OM',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Muscat'}).format(new Date()));
  }
  async function fallbackWeather(message){
-  try{await loadWeather(fallback.lat,fallback.lon,fallback.name);$('sloomWeatherStatus').textContent=message||'الطقس الافتراضي: البريمي';}
-  catch(e){$('sloomWeatherDesc').textContent='تعذر جلب حالة الطقس حالياً';ensureTicker();if($('sloomWeatherTicker'))$('sloomWeatherTicker').textContent='🌤️ تعذر تحديث الطقس حالياً';$('sloomWeatherStatus').textContent='تعذر الطقس';}
+  try{await loadWeather(fallback.lat,fallback.lon,fallback.name);setWeatherText('sloomWeatherStatus',message||'الطقس الافتراضي: البريمي');}
+  catch(e){setWeatherText('sloomWeatherDesc','تعذر جلب حالة الطقس حالياً');ensureTicker();if($('sloomWeatherTicker'))setWeatherText('sloomWeatherTicker','🌤️ تعذر تحديث الطقس حالياً');setWeatherText('sloomWeatherStatus','تعذر الطقس');}
  }
  const button=$('sloomWeatherGPS');
  const ensureTicker=()=>{
@@ -1040,12 +1041,12 @@ if(!sloomNoServiceWorkerTest&&'serviceWorker' in navigator){window.addEventListe
  tickerObserver.observe(document.body,{childList:true,subtree:true});
  button?.addEventListener('click',()=>{
   if(!navigator.geolocation){fallbackWeather('');return;}
-  if(button)button.disabled=true;$('sloomWeatherStatus').textContent='جارٍ التحديث…';
+  if(button)button.disabled=true;setWeatherText('sloomWeatherStatus','جارٍ التحديث…');
   navigator.geolocation.getCurrentPosition(async position=>{
    try{
     const lat=position.coords.latitude,lon=position.coords.longitude;
     await loadWeather(lat,lon,'موقعك الحالي');
-    $('sloomWeatherStatus').textContent='محدّث';if(button)button.setAttribute('aria-pressed','true');
+    setWeatherText('sloomWeatherStatus','محدّث');if(button)button.setAttribute('aria-pressed','true');
    }catch(e){await fallbackWeather('تعذر تحديث موقعك؛ نعرض طقس البريمي');if(button)button.setAttribute('aria-pressed','false');}
    finally{if(button)button.disabled=false;}
   },async error=>{
