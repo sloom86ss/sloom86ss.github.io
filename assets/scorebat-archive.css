@@ -199,3 +199,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 #newsTicker #tickerTrack{min-width:0;max-width:100%;overflow:hidden}
 #newsTicker .sloom-highlight-ticker-item{display:inline-flex!important;flex:0 0 auto!important;width:min(72vw,280px)!important;max-width:min(72vw,280px)!important;min-width:0!important;overflow:hidden!important;white-space:nowrap!important}
 #newsTicker .sloom-highlight-ticker-link{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+
+/* Automatic display mode: hide archive selectors and manual autoplay toggle. */
+#sloom-video-screen .sloom-archive-controls{display:none!important}
+#sloom-video-screen .sloom-archive-match-note{display:none!important}
+#sloom-video-screen .sloom-archive-player{width:100%!important;min-height:0!important;aspect-ratio:16/9!important}
+#sloom-video-screen .sloom-archive-player iframe{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:16/9!important}

@@ -239,7 +239,11 @@
       fillVideos();
       return;
     }
-
+    // Cycle back to the first available highlight so the display never stays idle.
+    if(matches.length){
+      matchSelect.value='0';
+      fillVideos();
+    }
   }
 
   function showVideo(){
@@ -270,7 +274,7 @@
       const isYouTube=(playerUrl.hostname==='youtube-nocookie.com'||playerUrl.hostname==='www.youtube-nocookie.com');
       if(autoplayEnabled){
         playerUrl.searchParams.set('autoplay','1');
-        if(isYouTube)playerUrl.searchParams.set('mute','1');
+        playerUrl.searchParams.set('mute','1');
       }else{
         playerUrl.searchParams.set('autoplay','0');
       }
@@ -297,6 +301,13 @@
       iframe.referrerPolicy='strict-origin-when-cross-origin';
       iframe.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block';
       player.appendChild(iframe);
+      // Keep the display moving through the archive automatically while the page is visible.
+      if(autoplayEnabled){
+        autoplayTimer=window.setTimeout(()=>{
+          autoplayTimer=null;
+          if(sequence===playSequence&&!document.hidden)advanceVideo();
+        },6*60*1000);
+      }
     },900);
 
   }
