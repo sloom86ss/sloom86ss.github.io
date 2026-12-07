@@ -25,7 +25,8 @@
   autoStyle.textContent='.sloom-auto-finished-highlight{display:grid;gap:8px;margin:12px 0;padding:13px;border:1px solid #76509a;border-radius:14px;background:linear-gradient(135deg,#211433,#100a19);color:#f8f1ff}.sloom-auto-finished-highlight>b{color:#e7c4ff;font:900 13px Cairo,Arial,sans-serif}.sloom-auto-finished-highlight>strong{font:900 14px/1.8 Cairo,Arial,sans-serif}.sloom-auto-finished-highlight>small{color:#c5afd8;font:700 10px/1.7 Cairo,Arial,sans-serif}.sloom-auto-finished-highlight>button{min-height:42px;border:1px solid #a778d1;border-radius:10px;background:#50316e;color:#fff;font:900 12px Cairo,Arial,sans-serif}';
   document.head.appendChild(autoStyle);
   let matches=[];
-  let autoHighlightTimer=null;
+  let latestArchiveKey='';
+  let refreshInFlight=false;
   let lastAutoHighlightKey='';
   function normalizeTeam(value){
     return String(value||'').toLocaleLowerCase().normalize('NFD')
@@ -110,7 +111,8 @@
 
   function renderHighlightsTicker(){
     const track=document.getElementById('tickerTrack');
-    if(!track||!matches.length||track.querySelector('.sloom-highlight-ticker-item'))return;
+    if(!track||!matches.length)return;
+    track.querySelectorAll('.sloom-highlight-ticker-item').forEach(node=>node.remove());
     const grouped=new Map();
     matches.forEach((match,index)=>{
       const league=String(match.competition||'دوريات عالمية').trim();
@@ -355,15 +357,63 @@
     });
     if(matches.length){matchSelect.value='0';fillVideos();observeHighlightsTicker();if(pendingMatchRequest)window.sloomOpenHighlightsForMatch(pendingMatchRequest.homeName,pendingMatchRequest.awayName);}
     else {player.classList.add('is-empty');player.textContent='لا توجد ملخصات متاحة حالياً.';}
-    checkRecentlyFinishedMatches();
-    if(autoHighlightTimer)window.clearInterval(autoHighlightTimer);
-    autoHighlightTimer=window.setInterval(checkRecentlyFinishedMatches,90000);
+    latestArchiveKey=matches[0]?getMatchKey(matches[0]):'';
   }).catch(()=>{
     matchSelect.innerHTML='<option>الأرشيف غير متاح حالياً</option>';
     videoSelect.innerHTML='<option>لا توجد قائمة ملخصات</option>';
     videoSelect.disabled=true;
     player.classList.add('is-empty');player.textContent='تعذر تحميل الأرشيف حالياً. حاول لاحقاً.';
   });
+
+
+  // Poll the public feeds while the archive remains open. Newest official highlights
+  // are inserted and played in the dedicated archive player, without adding match-detail cards.
+  async function refreshArchiveForNewHighlights(){
+    if(refreshInFlight||document.hidden)return;
+    refreshInFlight=true;
+    try{
+      const results=await Promise.allSettled([
+        fetch('./data/scorebat-highlights.json?refresh='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{response:[]}),
+        fetch('./data/youtube-highlights.json?refresh='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{response:[]})
+      ]);
+      const scorebat=results[0].status==='fulfilled'?results[0].value:{response:[]};
+      const youtube=results[1].status==='fulfilled'?results[1].value:{response:[]};
+      const scorebatFeed=Array.isArray(scorebat)?scorebat:(Array.isArray(scorebat.response)?scorebat.response:[]);
+      const youtubeFeed=Array.isArray(youtube.response)?youtube.response:[];
+      const officialMatches=youtubeFeed.map(item=>({
+        video_id:'youtube:'+item.video_id,title:item.title,competition:item.competition,date:item.date,
+        source:item.source,official:true,summary_text:item.summary_text||('ملخص نصي مختصر: '+(item.title||'')),
+        source_url:item.source_url,
+        videos:[{title:'ملخص فيديو — '+(item.source||'قناة رسمية'),url:item.embed_url||('https://www.youtube-nocookie.com/embed/'+item.video_id)}]
+      }));
+      const updated=deduplicateMatches([...scorebatFeed,...officialMatches])
+        .sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+      if(!updated.length)return;
+      const newestKey=getMatchKey(updated[0]);
+      const previousKeys=new Set(matches.map(getMatchKey));
+      const added=updated.some(item=>!previousKeys.has(getMatchKey(item)));
+      matches=updated;
+      renderHighlightsTicker();
+      if(added&&newestKey!==latestArchiveKey){
+        latestArchiveKey=newestKey;
+        matchSelect.replaceChildren();
+        matches.forEach((match,index)=>{
+          const option=document.createElement('option');
+          option.value=String(index);
+          const date=match.date?new Date(match.date):null;
+          const dateText=date&&!Number.isNaN(date.getTime())?' — '+date.toLocaleDateString('ar',{year:'numeric',month:'short',day:'numeric'}):'';
+          option.textContent=(match.title||'مباراة')+' — '+(match.competition||'')+dateText;
+          matchSelect.appendChild(option);
+        });
+        matchSelect.value='0';
+        fillVideos();
+        const note=root.querySelector('.sloom-archive-match-note');
+        if(note)note.textContent='وصل ملخص جديد — يتم تشغيل أحدث فيديو متاح تلقائياً.';
+      }
+    }catch(_){}
+    finally{refreshInFlight=false;}
+  }
+  window.setInterval(refreshArchiveForNewHighlights,120000);
 
 
   window.sloomOpenHighlightsForMatch=(homeName,awayName)=>{
@@ -392,9 +442,9 @@
     return false;
   };
   document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden&&archiveVisible&&waitingForVisibility&&matches.length){
-      waitingForVisibility=false;
-      showVideo();
+    if(!document.hidden){
+      refreshArchiveForNewHighlights();
+      if(archiveVisible&&waitingForVisibility&&matches.length){waitingForVisibility=false;showVideo();}
     }
   });
   matchSelect.addEventListener('change',fillVideos);
