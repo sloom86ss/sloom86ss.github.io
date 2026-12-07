@@ -1,0 +1,48 @@
+/* SLOOM 365 SPORT — mobile declutter and match-first layout */
+@media(max-width:760px){
+  /* One bottom navigation only: the six-item mobile navigation owns this area. */
+  .sloom-header-nav{display:none!important}
+  .sloom-menu-toggle{display:none!important}
+  .sloom-mobile-bottom-nav{z-index:10020!important}
+  body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
+  .sloom-live-broadcast-banner{z-index:10010!important;bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+  /* The old floating AI shortcut duplicated the full chat launcher. */
+  #sloomAIButton,#sloomAIModal{display:none!important}
+  /* Chat becomes a compact header action, never a fixed overlay over match content. */
+  #sloomSmartChat{position:static!important;inset:auto!important;z-index:10030!important;display:inline-flex!important;flex:0 0 auto!important;width:auto!important;margin:0!important}
+  #sloomChatLauncher{min-height:38px!important;height:38px!important;padding:5px 10px!important;gap:6px!important;border-radius:10px!important;box-shadow:none!important;font-size:10px!important;white-space:nowrap!important}
+  #sloomChatLauncher .sloom-chat-crown{width:25px!important;height:25px!important;font-size:15px!important}
+  #sloomChatPanel{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 68px)!important;right:9px!important;bottom:auto!important;left:9px!important;width:auto!important;height:min(68dvh,520px)!important;max-height:calc(100dvh - 92px)!important;z-index:2147483000!important}
+  #sloom-header-actions{display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:wrap!important}
+  #sloom-header-actions button{min-width:0!important}
+  /* Video embeds stay inside a responsive 16:9 frame; provider artwork cannot widen the page. */
+  #sloom-video-screen{width:100%!important;max-width:760px!important;min-width:0!important;box-sizing:border-box!important;overflow:hidden!important;scroll-margin-top:12px!important}
+  #sloom-video-screen .sloom-archive-ui,
+  #sloom-video-screen .sloom-archive-player{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow:hidden!important}
+  #sloom-video-screen .sloom-archive-player{aspect-ratio:16/9!important;min-height:0!important;height:auto!important}
+  #sloom-video-screen .sloom-archive-player iframe,
+  #sloom-video-screen iframe{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;border:0!important}
+  #sloom-video-screen .sloom-summary-heading{display:flex!important;align-items:flex-start!important;gap:8px!important;flex-wrap:wrap!important}
+  #sloom-video-screen .sloom-summary-heading strong{font-size:14px!important;line-height:1.6!important}
+  /* Keep team badges modest and prevent any oversized club mark from escaping its card. */
+  .teams-directory .team-chip img{width:24px!important;height:24px!important;max-width:24px!important;max-height:24px!important;object-fit:contain!important}
+  .club-modal{padding:8px!important}
+  .club-dialog{width:100%!important;max-width:100%!important;max-height:calc(100dvh - 16px)!important;padding:12px!important;border:1px solid #8b6b35!important;border-radius:15px!important;background:linear-gradient(155deg,#1b1230,#090611)!important;color:#f8f3ff!important}
+  .club-modal-head{background:#171020f5!important;border-bottom-color:#49316b!important}
+  .club-modal-head h3{color:#f5eaff!important}
+  .club-modal-head small,.club-fact span{color:#bda9d0!important}
+  .club-fact{background:#120d1c!important;border-color:#49316b!important}
+  .club-fact b{color:#f8f3ff!important}
+  .club-fact:first-child b,.match-detail-body h4{color:#e6c77e!important}
+  .sloom-match-watch-button{background:linear-gradient(135deg,#d6ad55,#8c682b)!important;color:#171020!important}
+}
+@media(min-width:761px){
+  #sloomSmartChat{position:static!important;inset:auto!important;display:inline-flex!important}
+  #sloomChatPanel{position:fixed!important;top:82px!important;bottom:auto!important;right:18px!important;z-index:2147483000!important}
+}
+body.sloom-match-details-open #sloomSmartChat,
+body.sloom-match-details-open #sloom-header-actions{visibility:hidden!important;pointer-events:none!important}
+body.sloom-match-details-open .sloom-mobile-bottom-nav{display:none!important}
+.sloom-live-page{z-index:2147483600!important}
+.sloom-live-page__inner{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+#sloom-video-screen .sloom-archive-player.is-empty{display:grid!important;place-items:center!important;min-height:150px!important;padding:14px!important;color:#d8c9e8!important;text-align:center!important}
