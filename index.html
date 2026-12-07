@@ -1642,6 +1642,20 @@ button:active,.filter:active,.arabic-league-nav button:active{transform:scale(.9
 #sloomChatInput{flex:1;min-width:0;padding:11px;border:1px solid #61447b;border-radius:11px;background:#0c0813;color:#fff;font:12px inherit;outline:none}
 #sloomChatSend{min-width:54px;border:1px solid #b68b43;border-radius:11px;background:linear-gradient(135deg,#e4c477,#a8762d);color:#24142f;font-weight:900;cursor:pointer}
 @media(max-width:480px){#sloomSmartChat{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}#sloomChatLauncher{min-height:50px;padding:7px 12px;font-size:12px}#sloomChatPanel{width:calc(100vw - 24px);height:min(470px,calc(100dvh - 105px));bottom:60px}}
+
+/* SLOOM final mobile layout authority: override legacy high-specificity rules. */
+#sloom-video-screen{display:block!important;width:100%!important;max-width:760px!important;margin:8px auto 14px!important;padding:10px!important;border:1px solid #49345f!important;border-radius:15px!important;background:linear-gradient(145deg,#171020,#090610)!important;box-shadow:0 7px 22px #0005!important}
+.sloom-main-match-area #leagues{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+.sloom-main-match-area #leagues>.league{width:100%!important;max-width:100%!important;min-width:0!important}
+.sloom-screen .section-head#matches{margin:10px 0 10px!important;padding:11px 13px!important;border:1px solid #49345f!important;border-right:3px solid #d2ad64!important;border-radius:12px!important;background:linear-gradient(120deg,#1b1428,#12101b)!important}
+.sloom-screen .section-head#matches h3{color:#f7f0ff!important;font-size:clamp(15px,4vw,19px)!important}
+.sloom-match-marquee{height:40px!important;min-height:40px!important;margin:4px auto 8px!important;border:1px solid #40314f!important;border-radius:10px!important;background:#100b18!important}
+@media(max-width:520px){
+ #sloom-video-screen{margin:6px auto 10px!important;padding:8px!important}
+ .sloom-main-match-area #leagues{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+ .sloom-screen .section-head#matches{margin-top:8px!important}
+}
+
 </style>
 <div id="sloomSmartChat" aria-live="polite">
  <section id="sloomChatPanel" role="dialog" aria-label="مساعد سلوم الذكي">
