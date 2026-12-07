@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: ['publish/sloom-365-sport-*']
+    branches: ['publish/sloom-365-sport-*', 'release/sloom365-sport-*']
   workflow_dispatch:
 
 permissions:
@@ -70,7 +70,9 @@ jobs:
           const { chromium } = require('playwright');
           (async () => {
             const browser = await chromium.launch({headless:true});
-            const page = await browser.newPage({viewport:{width:393,height:873},isMobile:true,hasTouch:true});
+            const context = await browser.newContext({viewport:{width:393,height:873},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+            const page = await context.newPage();
+            console.log('Configured viewport:', JSON.stringify(page.viewportSize()));
             const errors=[];
             page.on('pageerror', e=>errors.push(e.stack||e.message));
             const response=await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded',timeout:45000});
@@ -81,7 +83,8 @@ jobs:
               display:getComputedStyle(document.body).display,
               opacity:getComputedStyle(document.body).opacity,
               text:(document.body.innerText||'').trim().length,
-              width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth
+              width:innerWidth,height:innerHeight,clientWidth:document.documentElement.clientWidth,clientHeight:document.documentElement.clientHeight,screenWidth:screen.width,screenHeight:screen.height,dpr:devicePixelRatio,visualWidth:visualViewport?.width,visualScale:visualViewport?.scale,scrollWidth:document.documentElement.scrollWidth,
+              wideElements:[...document.querySelectorAll('body *')].map(el=>({tag:el.tagName,id:el.id,className:typeof el.className==='string'?el.className:'',width:Math.round(el.getBoundingClientRect().width),left:Math.round(el.getBoundingClientRect().left),right:Math.round(el.getBoundingClientRect().right),scrollWidth:el.scrollWidth,clientWidth:el.clientWidth})).filter(x=>x.width>395||x.scrollWidth>x.clientWidth+2||x.left< -2||x.right>395).sort((a,b)=>b.width-a.width).slice(0,20)
             }));
             console.log(JSON.stringify(state));
             if(state.ready!=='complete'||state.visibility!=='visible'||state.display==='none'||Number(state.opacity)<0.1||state.text<80||state.width!==393||state.height!==873||state.scrollWidth>395||errors.length){

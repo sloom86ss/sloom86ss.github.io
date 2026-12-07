@@ -1,0 +1,137 @@
+/* SLOOM 365 SPORT — mobile identity inspired by the approved reference */
+:root{
+ --sloom-ink:#080611;--sloom-night:#100b20;--sloom-panel:#191532;
+ --sloom-panel-2:#24213f;--sloom-violet:#9b4de5;--sloom-violet-soft:#c78bff;
+ --sloom-line:#49316b;--sloom-text:#f8f3ff;--sloom-muted:#a99dbd;
+}
+html{scroll-padding-top:82px}
+body{background:radial-gradient(ellipse at 50% 0%,#21183a 0%,var(--sloom-ink) 48%);color:var(--sloom-text)}
+.sloom-header-top{background:rgba(12,8,24,.96)!important;border-bottom:1px solid #382450!important}
+.sloom-header-top .brand h1{color:#fff}
+.sloom-header-top .brand small{color:#c69aff!important}
+.sloom-menu-toggle{border-color:#8050b4!important;background:#211433!important}
+.sloom-hero-screen{
+ aspect-ratio:16/9;min-height:205px;max-height:420px;border:1px solid #8f4bd0;
+ border-radius:18px;margin:12px 12px 8px;width:calc(100% - 24px);
+ background:radial-gradient(ellipse at 50% 42%,#38225c 0%,#19122f 52%,#0a0715 100%);
+ box-shadow:0 0 0 1px #a75aff55,0 0 22px #8b35df66,inset 0 0 30px #7a39b533;
+}
+.sloom-hero-screen:before{inset:10% 8%;border-color:#d5a8ff22;box-shadow:0 0 0 22px #c084fc0a,0 0 0 45px #c084fc08}
+.sloom-hero-topline,.sloom-hero-bottom{color:#d5c2eb}
+.sloom-hero-live{border-color:#9a4ce0;background:#211331;color:#fff;box-shadow:0 0 14px #9333ea55}
+.sloom-hero-live i{background:#ff496f;box-shadow:0 0 12px #ff496f}
+.sloom-hero-emblem{border-color:#bd7bff;background:linear-gradient(145deg,#542b82,#211237);box-shadow:0 0 25px #9333ea66}
+.sloom-hero-content{gap:7px}
+.sloom-hero-content>strong{font-size:clamp(1rem,4vw,1.35rem)}
+.sloom-hero-play{background:linear-gradient(135deg,#a34bea,#6024a0);border-color:#d7aaff;box-shadow:0 0 20px #923de866}
+.sloom-hero-match-preview{border-color:#9d5cda;background:#100b20e8;box-shadow:0 0 15px #8b35df33}
+.sloom-featured-match-bar{margin:0 12px;padding:10px;border:1px solid #3d2a5d;border-radius:12px;background:#17122b;color:#e8d7ff}
+.sloom-filter-pills{justify-content:flex-start;padding:13px 12px;gap:8px}
+.sloom-filter-pills .filter{border-color:#3e3158;background:#17132a;color:#b5a9c8}
+.sloom-filter-pills .filter.active{border-color:#b56aff;background:#382052;color:#fff;box-shadow:0 0 14px #9b4de555}
+.sloom-main-match-area{padding:8px 12px 16px}
+.sloom-main-match-area>.section-head{margin:8px 0 12px}
+.sloom-main-match-area .section-head h3{color:#fff}
+.sloom-main-match-area .leagues{display:grid;gap:13px}
+.sloom-main-match-area .league,.upcoming-board,.sloom-standings-section{
+ background:linear-gradient(145deg,#1a1735,#141126)!important;border:1px solid #382951!important;
+ border-radius:18px!important;box-shadow:0 8px 24px #0003
+}
+.sloom-main-match-area .league{padding:12px}
+.sloom-main-match-area .league-title{color:#f4eaff}
+.sloom-main-match-area .match{background:#292642!important;border:1px solid #393353!important;border-radius:13px!important}
+.sloom-main-match-area .match .score{background:#17142b!important;color:#f5eaff!important}
+.sloom-main-match-area .match .live,.sloom-main-match-area .live{color:#55e49a}
+.sloom-category-strip{display:none!important}
+.sloom-mobile-bottom-nav{
+ position:fixed;z-index:9990;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+ padding:7px 5px calc(7px + env(safe-area-inset-bottom,0px));background:rgba(13,9,27,.97);
+ border-top:1px solid #51346f;box-shadow:0 -8px 28px #0008;backdrop-filter:blur(16px)
+}
+.sloom-mobile-bottom-nav a,.sloom-mobile-bottom-nav button{
+ min-width:0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+ border:0;border-radius:12px;background:transparent;color:#a99dbd;text-decoration:none;
+ font:700 10px/1.3 Cairo,Arial,sans-serif;cursor:pointer
+}
+.sloom-mobile-bottom-nav .nav-icon{font-size:20px;line-height:1.1}
+.sloom-mobile-bottom-nav .is-active{
+ color:#fff;background:linear-gradient(145deg,#7330a9,#3c1d5c);border:1px solid #bd7bff;
+ box-shadow:0 0 17px #9b4de577
+}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.sloom-ai-fab{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+.sloom-ai-modal{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+@media(min-width:760px){
+ .sloom-mobile-bottom-nav{display:none}
+ body{padding-bottom:0}
+ .sloom-ai-fab{bottom:22px!important}
+}
+@media(max-width:390px){
+ .sloom-header-weather{display:none!important}
+ .sloom-hero-screen{margin-inline:8px;width:calc(100% - 16px);min-height:185px}
+ .sloom-main-match-area{padding-inline:8px}
+ .sloom-mobile-bottom-nav a,.sloom-mobile-bottom-nav button{font-size:9px}
+}
+
+/* Match-screen treatment: show real selected fixture data, never a fake video */
+.sloom-hero-screen{border:1px solid #a45be8!important;border-radius:19px!important;box-shadow:0 0 0 1px #b16aff44,0 0 25px #8d39df66,inset 0 0 30px #7a39b533!important;background:radial-gradient(ellipse at 50% 40%,#30204c 0%,#171129 62%,#090611 100%)!important}
+.sloom-hero-content{inset:44px 12px 36px!important;gap:8px!important}
+.sloom-hero-content>p{margin:0!important;color:#d4c3e8!important;font-size:clamp(.66rem,2.3vw,.82rem)!important}
+.sloom-hero-match-preview{display:block!important;width:min(96%,560px)!important;max-width:560px!important;padding:12px 10px!important;border:1px solid #a965e8!important;border-radius:15px!important;background:linear-gradient(145deg,#201a39f5,#100b20f5)!important;box-shadow:0 0 18px #9333ea44,inset 0 0 18px #a855f711!important}
+.sloom-hero-match-preview .match{display:block!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.sloom-hero-match-preview .teams{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:8px!important;min-height:74px!important}
+.sloom-hero-match-preview .team{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:0!important;color:#fff!important;font-size:clamp(.68rem,2.6vw,.92rem)!important;font-weight:900!important;text-align:center!important}
+.sloom-hero-match-preview .team img{display:block!important;width:clamp(28px,8vw,46px)!important;height:clamp(28px,8vw,46px)!important;object-fit:contain!important}
+.sloom-hero-match-preview .team span{max-width:100%!important;overflow-wrap:anywhere!important}
+.sloom-hero-match-preview .score{min-width:75px!important;padding:8px 10px!important;border:1px solid #69428e!important;border-radius:11px!important;background:#0b0816!important;color:#fff!important;font-size:clamp(1.15rem,5vw,1.7rem)!important;font-weight:950!important;direction:ltr!important;text-align:center!important}
+.sloom-hero-match-preview .match-meta{display:flex!important;justify-content:center!important;margin-top:9px!important;color:#d5c5e9!important;font-size:.72rem!important}
+.sloom-hero-match-preview .live{padding:5px 13px!important;border:1px solid #236c4d!important;border-radius:30px!important;background:#123b2a!important;color:#62efa7!important;font-weight:900!important}
+.sloom-hero-match-preview .match-status{padding:5px 13px!important;border:1px solid #59436e!important;border-radius:30px!important;background:#211832!important;color:#e3d4f5!important}
+.sloom-hero-match-preview .match-time{display:none!important}
+.sloom-hero-content>strong[hidden],.sloom-hero-content>.sloom-hero-emblem[hidden],.sloom-hero-play[hidden]{display:none!important}
+.sloom-hero-play{margin-top:2px!important;padding:7px 15px!important;font-size:.78rem!important}
+.sloom-hero-bottom{font-size:.58rem!important}
+@media(max-width:420px){
+ .sloom-hero-content{inset:40px 7px 32px!important;gap:6px!important}
+ .sloom-hero-match-preview{padding:8px 6px!important}
+ .sloom-hero-match-preview .teams{min-height:66px!important;gap:4px!important}
+ .sloom-hero-match-preview .score{min-width:62px!important;padding:7px 6px!important}
+ .sloom-hero-match-preview .team{font-size:.65rem!important}
+}
+
+
+/* SLOOM 365 SPORT — final brand cleanup: no weather card, gold accent */
+:root{--lime:#d6ad55!important;--sloom-gold:#d6ad55}
+.sloom-header-weather,#sloomWeatherGPS,#sloomWeatherData,#sloomWeatherStatus,#sloomWeatherTicker,.ticker-weather{display:none!important}
+
+
+/* Brand refinement: retain the deep-violet surfaces and use gold for key accents. */
+.sloom-header-top{border-bottom-color:#8b6b35!important}
+.sloom-header-top .brand small{color:#dfbd72!important}
+.sloom-menu-toggle{border-color:#b38a43!important}
+.sloom-hero-screen,.sloom-hero-match-preview{border-color:#b38a43!important}
+.sloom-hero-screen{box-shadow:0 0 0 1px #d6ad5533,0 0 22px #d6ad5522,inset 0 0 30px #7a39b322!important}
+.sloom-hero-live{border-color:#b38a43!important}
+.sloom-hero-play{background:linear-gradient(135deg,#d6ad55,#8c682b)!important;border-color:#f0d28b!important;color:#171020!important;box-shadow:0 0 18px #d6ad5533!important}
+.sloom-featured-match-bar{border-color:#8b6b35!important}
+.sloom-filter-pills .filter.active{border-color:#d6ad55!important;background:#3a2b19!important;color:#fff!important;box-shadow:0 0 12px #d6ad5533!important}
+.sloom-mobile-bottom-nav{border-top-color:#8b6b35!important}
+.sloom-mobile-bottom-nav .is-active{background:linear-gradient(145deg,#8b682b,#49351a)!important;border-color:#e1bd69!important;box-shadow:0 0 14px #d6ad5544!important}
+.sloom-hero-match-preview{border-color:#b38a43!important}
+.sloom-hero-match-preview .score{border-color:#8b6b35!important}
+.sloom-hero-match-preview .match-status{border-color:#8b6b35!important}
+
+/* Final viewport containment: fixed navigation and live standings must follow the visual phone width. */
+@media(max-width:760px){
+ .sloom-mobile-bottom-nav{
+  left:0!important;right:auto!important;width:100vw!important;max-width:100vw!important;
+  min-width:0!important;box-sizing:border-box!important;transform:none!important;
+ }
+ .sloom-live-standings-panel,.sloom-arab-leagues-head,#sloom-live-standings,
+ .sloom-live-standings-panel .standings-league,.sloom-live-standings-panel .league,
+ .sloom-live-standings-panel .standings-table-wrap{
+  width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;
+ }
+ .sloom-live-standings-panel,.sloom-live-standings-panel .league{overflow:hidden!important}
+ .sloom-live-standings-panel .standings-table-wrap{overflow-x:auto!important;overscroll-behavior-x:contain!important}
+}

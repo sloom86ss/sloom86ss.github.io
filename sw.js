@@ -1,6 +1,6 @@
-/* SLOOM KORA 365 — resilient offline shell */
-const CACHE_NAME="sloom365-shell-v31";
-const SHELL=["/","/index.html","/sloom360.html","/ai.html","/manifest.webmanifest","/chat.js","/assets/sloom360-logo.svg","/assets/sloom-icon-192.svg","/assets/sloom-icon-512.svg"];
+/* SLOOM 365 SPORT — resilient offline shell */
+const CACHE_NAME="sloom365-shell-v34";
+const SHELL=["/","/index.html","/manifest.webmanifest","/assets/sloom360-logo.svg","/assets/sloom-icon-192.svg","/assets/sloom-icon-512.svg"];
 
 self.addEventListener("install",event=>{
  event.waitUntil((async()=>{

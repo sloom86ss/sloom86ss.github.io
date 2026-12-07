@@ -1,11 +1,12 @@
-/* SLOOM KORA 365 — internal live-match page.
+/* SLOOM 365 SPORT — internal live-match page.
    Only curated, explicitly authorized sources are displayed.
    Configure sources in data/sloom-live-sources.json after rights are verified. */
 (function(){
   'use strict';
   const CONFIG_URL='./data/sloom-live-sources.json';
   const BROADCASTERS_URL='./data/sloom-broadcasters.json';
-  let configPromise=null,overlay=null,activeFrame=null,externalWindowTimer=null;
+  let configPromise=null,overlay=null,activeFrame=null,externalWindowTimer=null,currentMatchInfo=null;
+  let openSequence=0;
   const text=(value)=>String(value??'');
   const safeHttps=(value)=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:null;}catch(_){return null;}};
   const matchKey=(info)=>text(info?.match?.id||'').trim();
@@ -17,10 +18,18 @@
     if(overlay)return overlay;
     overlay=document.createElement('section');overlay.id='sloomLiveMatchPage';overlay.className='sloom-live-page';overlay.hidden=true;
     overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','صفحة المباراة وخيارات المشاهدة والناقلين الرسميين');
-    overlay.innerHTML='<div class="sloom-live-page__inner" dir="rtl"><header class="sloom-live-page__header"><button type="button" class="sloom-live-page__back">← العودة</button><div><b>سلوم كورة 365</b><small>مشاهدة المباراة</small></div><span class="sloom-live-page__live">● مباشر</span></header><div class="sloom-live-page__teams"><div class="sloom-live-page__team sloom-live-page__home"><span class="team-logo"></span><b class="team-name">الفريق الأول</b></div><div class="sloom-live-page__score">— : —</div><div class="sloom-live-page__team sloom-live-page__away"><span class="team-logo"></span><b class="team-name">الفريق الثاني</b></div></div><div class="sloom-live-page__competition"></div><div class="sloom-live-page__broadcast" hidden></div><section class="sloom-live-page__directory"><h3>دليل الناقلين الرسميين حسب البلد والبطولة</h3><div class="sloom-live-page__directory-filters"><label>بلد أو منطقة المشاهدة<select class="sloom-live-page__country"><option value="">اختر البلد أو المنطقة</option></select></label><label>البطولة<select class="sloom-live-page__competition-select"><option value="">اختر البطولة</option></select></label></div><div class="sloom-live-page__directory-results"><p>اختر البلد والبطولة لعرض الناقلين الرسميين.</p></div><small class="sloom-live-page__directory-date"></small></section><section class="sloom-live-page__free-platforms"><h3>منصات رسمية مجانية — مباريات مختارة</h3><p>هذه منصات رسمية تعرض بعض المباريات مجاناً فقط. ليست كل مباراة متاحة، وقد تختلف المشاهدة حسب البلد والحقوق. تحقق من صفحة الحدث قبل الموعد.</p><div class="sloom-live-page__free-platform-list"><span>جارٍ تحميل المنصات الرسمية…</span></div></section><section class="sloom-live-page__external"><button type="button" class="sloom-live-page__external-trigger" aria-expanded="false">مواقع مشاهدة خارجية <span>☰</span></button><p class="sloom-live-page__external-countdown" aria-live="polite">تظهر روابط المشاهدة قبل موعد المباراة بـ30 دقيقة.</p><div class="sloom-live-page__external-panel" hidden><button type="button" class="sloom-live-page__external-close" aria-label="إغلاق">×</button><h3>روابط المباراة الخارجية</h3><div class="sloom-live-page__match-external-list"><span>تظهر روابط المباراة المعتمدة هنا عند توفرها.</span></div><h3>أدلة ومنصات عامة</h3><p>تفتح هذه الروابط خارج سلوم كورة 365. لا نستضيف البث ولا نضمن توفر كل مباراة. تحقق من حقوق المشاهدة في بلدك، ولا تثبّت ملفات APK من مصادر غير موثوقة.</p><a href="https://www.dazn.com/fifaplus" target="_blank" rel="noopener noreferrer"><b>FIFA+ على DAZN</b><span>مباريات مجانية مختارة حسب البلد والحقوق</span><small>فتح الموقع الرسمي ↗</small></a><a href="https://www.uefa.tv/" target="_blank" rel="noopener noreferrer"><b>UEFA.tv</b><span>محتوى ومباريات مختارة؛ بعض المحتوى مقيد جغرافياً</span><small>فتح الموقع الرسمي ↗</small></a><a href="https://www.football4free.com/en/" target="_blank" rel="noopener noreferrer"><b>Football4Free</b><span>دليل لاكتشاف خيارات المشاهدة؛ تحقق من الناقل الرسمي لكل مباراة</span><small>فتح الدليل الخارجي ↗</small></a><a href="https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partne/" target="_blank" rel="noopener noreferrer"><b>دليل ناقلي UEFA</b><span>اعرف الناقل الرسمي حسب الدولة والبطولة</span><small>فتح دليل الحقوق ↗</small></a></div></section><div class="sloom-live-page__player" aria-live="polite"><div class="sloom-live-page__empty"><b>مصادر المشاهدة</b><span>جارٍ تحميل المصادر…</span></div></div><div class="sloom-live-page__servers"><h3>خيارات المشاهدة المتاحة</h3><div class="sloom-live-page__server-list"></div></div><p class="sloom-live-page__notice">تظهر هنا فقط مصادر البث التي تم التحقق من حقوقها. قد يفتح الناقل الرسمي خارج الموقع إذا لم يسمح بالتضمين.</p><button type="button" class="sloom-live-page__highlights">العودة إلى شاشة الملخصات</button></div>';
+    overlay.innerHTML='<div class="sloom-live-page__inner" dir="rtl"><header class="sloom-live-page__header"><button type="button" class="sloom-live-page__back">← العودة</button><div><b>سلوم 365 سبورت</b><small>مشاهدة المباراة</small></div><span class="sloom-live-page__live">● مباشر</span></header><div class="sloom-live-page__teams"><div class="sloom-live-page__team sloom-live-page__home"><span class="team-logo"></span><b class="team-name">الفريق الأول</b></div><div class="sloom-live-page__score">— : —</div><div class="sloom-live-page__team sloom-live-page__away"><span class="team-logo"></span><b class="team-name">الفريق الثاني</b></div></div><div class="sloom-live-page__competition"></div><div class="sloom-live-page__match-meta" aria-live="polite"></div><section class="sloom-live-page__facts" aria-label="معلومات المباراة"><div class="sloom-live-page__venue"><span>الملعب</span><b>غير متوفر</b></div></section><section class="sloom-live-page__events" aria-live="polite"><h3>أحداث المباراة</h3><ol class="sloom-live-page__event-list"><li class="is-empty">لا تتوفر أحداث مسجلة لهذه المباراة حالياً.</li></ol></section><section class="sloom-live-page__statistics"><h3>إحصائيات المباراة</h3><div class="sloom-live-page__statistics-list"><p class="is-empty">الإحصائيات غير متوفرة حالياً.</p></div></section><section class="sloom-live-page__lineups"><h3>التشكيلات</h3><div class="sloom-live-page__lineups-grid"><div><b>الفريق الأول</b><ul class="home-lineup"><li class="is-empty">التشكيلة غير متوفرة.</li></ul></div><div><b>الفريق الثاني</b><ul class="away-lineup"><li class="is-empty">التشكيلة غير متوفرة.</li></ul></div></div></section><div class="sloom-live-page__broadcast" hidden></div><section class="sloom-live-page__directory"><h3>دليل الناقلين الرسميين حسب البلد والبطولة</h3><div class="sloom-live-page__directory-filters"><label>بلد أو منطقة المشاهدة<select class="sloom-live-page__country"><option value="">اختر البلد أو المنطقة</option></select></label><label>البطولة<select class="sloom-live-page__competition-select"><option value="">اختر البطولة</option></select></label></div><div class="sloom-live-page__directory-results"><p>اختر البلد والبطولة لعرض الناقلين الرسميين.</p></div><small class="sloom-live-page__directory-date"></small></section><section class="sloom-live-page__free-platforms"><h3>منصات رسمية مجانية — مباريات مختارة</h3><p>هذه منصات رسمية تعرض بعض المباريات مجاناً فقط. ليست كل مباراة متاحة، وقد تختلف المشاهدة حسب البلد والحقوق. تحقق من صفحة الحدث قبل الموعد.</p><div class="sloom-live-page__free-platform-list"><span>جارٍ تحميل المنصات الرسمية…</span></div></section><section class="sloom-live-page__external"><button type="button" class="sloom-live-page__external-trigger" aria-expanded="false">مواقع مشاهدة خارجية <span>☰</span></button><p class="sloom-live-page__external-countdown" aria-live="polite">تظهر روابط المشاهدة قبل موعد المباراة بـ30 دقيقة.</p><div class="sloom-live-page__external-panel" hidden><button type="button" class="sloom-live-page__external-close" aria-label="إغلاق">×</button><h3>روابط المباراة الخارجية</h3><div class="sloom-live-page__match-external-list"><span>تظهر روابط المباراة المعتمدة هنا عند توفرها.</span></div><h3>أدلة ومنصات عامة</h3><p>تفتح هذه الروابط خارج سلوم 365 سبورت. لا نستضيف البث ولا نضمن توفر كل مباراة. تحقق من حقوق المشاهدة في بلدك، ولا تثبّت ملفات APK من مصادر غير موثوقة.</p><a href="https://www.dazn.com/fifaplus" target="_blank" rel="noopener noreferrer"><b>FIFA+ على DAZN</b><span>مباريات مجانية مختارة حسب البلد والحقوق</span><small>فتح الموقع الرسمي ↗</small></a><a href="https://www.uefa.tv/" target="_blank" rel="noopener noreferrer"><b>UEFA.tv</b><span>محتوى ومباريات مختارة؛ بعض المحتوى مقيد جغرافياً</span><small>فتح الموقع الرسمي ↗</small></a><a href="https://www.football4free.com/en/" target="_blank" rel="noopener noreferrer"><b>Football4Free</b><span>دليل لاكتشاف خيارات المشاهدة؛ تحقق من الناقل الرسمي لكل مباراة</span><small>فتح الدليل الخارجي ↗</small></a><a href="https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partne/" target="_blank" rel="noopener noreferrer"><b>دليل ناقلي UEFA</b><span>اعرف الناقل الرسمي حسب الدولة والبطولة</span><small>فتح دليل الحقوق ↗</small></a></div></section><div class="sloom-live-page__player" aria-live="polite"><div class="sloom-live-page__empty"><b>مصادر المشاهدة</b><span>جارٍ تحميل المصادر…</span></div></div><div class="sloom-live-page__servers"><h3>خيارات المشاهدة المتاحة</h3><div class="sloom-live-page__server-list"></div></div><p class="sloom-live-page__notice">تظهر هنا فقط مصادر البث التي تم التحقق من حقوقها. قد يفتح الناقل الرسمي خارج الموقع إذا لم يسمح بالتضمين.</p><button type="button" class="sloom-live-page__highlights">العودة إلى شاشة الملخصات</button></div>';
     document.body.appendChild(overlay);
     overlay.querySelector('.sloom-live-page__back').addEventListener('click',closePage);
-    overlay.querySelector('.sloom-live-page__highlights').addEventListener('click',closePage);
+    overlay.querySelector('.sloom-live-page__highlights').addEventListener('click',()=>{
+      const home=currentMatchInfo?.match?.home?.name||'';
+      const away=currentMatchInfo?.match?.away?.name||'';
+      closePage();
+      window.setTimeout(()=>{
+        document.getElementById('sloom-video-screen')?.scrollIntoView({behavior:'smooth',block:'start'});
+        window.sloomOpenHighlightsForMatch?.(home,away);
+      },350);
+    });
     const externalTrigger=overlay.querySelector('.sloom-live-page__external-trigger');
     const externalPanel=overlay.querySelector('.sloom-live-page__external-panel');
     const externalClose=overlay.querySelector('.sloom-live-page__external-close');
@@ -34,6 +43,85 @@
     const logo=safeHttps(team?.logo),box=node.querySelector('.team-logo');box.replaceChildren();
     if(logo){const img=document.createElement('img');img.src=logo;img.alt='';img.loading='lazy';img.onerror=()=>img.remove();box.appendChild(img);}
     node.querySelector('.team-name').textContent=text(team?.name||'الفريق');
+  }
+  function renderAdvancedMatchData(root,match){
+    const statsRoot=root.querySelector('.sloom-live-page__statistics-list');
+    if(statsRoot){
+      statsRoot.replaceChildren();
+      const raw=match?.statistics??match?.stats;
+      const stats=Array.isArray(raw)?raw:(raw&&typeof raw==='object'?Object.entries(raw).map(([name,value])=>({name,...(value&&typeof value==='object'?value:{home:value})})):[]);
+      const valid=stats.filter(s=>s&&typeof s==='object'&&(s.name||s.label||s.displayName)&&(
+        s.home!==undefined||s.away!==undefined||s.homeValue!==undefined||s.awayValue!==undefined||
+        s.homeDisplay!==undefined||s.awayDisplay!==undefined||s.displayValue!==undefined
+      ));
+      if(!valid.length){const p=document.createElement('p');p.className='is-empty';p.textContent='الإحصائيات غير متوفرة من مصدر البيانات لهذه المباراة حالياً.';statsRoot.appendChild(p);}
+      valid.forEach(stat=>{
+        const home=stat.home??stat.homeValue??stat.homeDisplay??'—';
+        const away=stat.away??stat.awayValue??stat.awayDisplay??'—';
+        const row=document.createElement('div');row.className='sloom-live-page__stat-row';
+        const values=document.createElement('div');values.className='sloom-live-page__stat-values';
+        const hv=document.createElement('b');hv.textContent=text(home);
+        const label=document.createElement('span');label.textContent=text(stat.name||stat.label||stat.displayName);
+        const av=document.createElement('b');av.textContent=text(away);
+        values.append(hv,label,av);row.appendChild(values);
+        const hn=Number.parseFloat(text(home).replace('%','')),an=Number.parseFloat(text(away).replace('%',''));
+        if(Number.isFinite(hn)&&Number.isFinite(an)&&hn>=0&&an>=0&&(hn+an)>0){
+          const bar=document.createElement('div');bar.className='sloom-live-page__stat-bar';
+          const left=document.createElement('i'),right=document.createElement('i');
+          left.style.width=(hn/(hn+an)*100)+'%';right.style.width=(an/(hn+an)*100)+'%';
+          bar.append(left,right);row.appendChild(bar);
+        }
+        statsRoot.appendChild(row);
+      });
+    }
+    const lineups=match?.lineups;
+    const homeList=root.querySelector('.sloom-live-page__lineups .home-lineup');
+    const awayList=root.querySelector('.sloom-live-page__lineups .away-lineup');
+    const fill=(list,items)=>{
+      if(!list)return;list.replaceChildren();
+      const players=Array.isArray(items)?items:(Array.isArray(items?.players)?items.players:[]);
+      if(!players.length){const li=document.createElement('li');li.className='is-empty';li.textContent='التشكيلة غير متوفرة من مصدر البيانات.';list.appendChild(li);return;}
+      players.forEach(player=>{
+        const li=document.createElement('li');
+        const shirt=text(player?.jersey||player?.shirtNumber||player?.number||'').trim();
+        const name=text(player?.athlete?.displayName||player?.player?.name||player?.name||player?.displayName||'').trim();
+        const position=text(player?.position?.abbreviation||player?.position?.name||player?.position||'').trim();
+        li.textContent=[shirt,name,position].filter(Boolean).join(' · ')||'لا تتوفر بيانات اللاعب';
+        list.appendChild(li);
+      });
+    };
+    if(Array.isArray(lineups)){fill(homeList,lineups[0]);fill(awayList,lineups[1]);}
+    else if(lineups&&typeof lineups==='object'){fill(homeList,lineups.home||lineups.homeTeam);fill(awayList,lineups.away||lineups.awayTeam);}
+    else {fill(homeList,[]);fill(awayList,[]);}
+    const names=root.querySelectorAll('.sloom-live-page__lineups-grid>div>b');
+    if(names[0])names[0].textContent=text(match?.home?.name||'الفريق الأول');
+    if(names[1])names[1].textContent=text(match?.away?.name||'الفريق الثاني');
+  }
+  function renderMatchDetails(root,match){
+    const venue=root.querySelector('.sloom-live-page__venue b');
+    if(venue)venue.textContent=text(match?.venue||'غير متوفر');
+    const list=root.querySelector('.sloom-live-page__event-list');
+    if(!list)return;
+    list.replaceChildren();
+    const events=Array.isArray(match?.events)?match.events:[];
+    if(!events.length){
+      const item=document.createElement('li');item.className='is-empty';
+      item.textContent='لا تتوفر أحداث مسجلة من مصدر البيانات لهذه المباراة حالياً.';
+      list.appendChild(item);return;
+    }
+    events.forEach(event=>{
+      if(!event||typeof event!=='object')return;
+      const item=document.createElement('li');
+      const minute=text(event.minute||event.clock?.displayValue||event.time||'').trim();
+      const kind=text(event.type?.text||event.type?.name||event.type||'حدث').trim();
+      const detail=text(event.detail||event.text||event.description||event.athlete?.displayName||'').trim();
+      const team=text(event.team?.displayName||event.team?.name||event.teamName||'').trim();
+      const label=[kind,detail,team].filter(Boolean).join(' · ');
+      const time=document.createElement('time');time.textContent=minute||'—';
+      const content=document.createElement('span');content.textContent=label||'حدث المباراة';
+      item.append(time,content);list.appendChild(item);
+    });
+    if(!list.children.length){const item=document.createElement('li');item.className='is-empty';item.textContent='لا تتوفر أحداث مسجلة من مصدر البيانات لهذه المباراة حالياً.';list.appendChild(item);}
   }
   function viewerTerritoryCode(){
     let zone='';
@@ -49,7 +137,7 @@
     };
     return map[zone]||'';
   }
-  async function renderBroadcasterGuide(root,info){
+  async function renderBroadcasterGuide(root,info,sequence){
     const country=root.querySelector('.sloom-live-page__country');
     const competition=root.querySelector('.sloom-live-page__competition-select');
     const results=root.querySelector('.sloom-live-page__directory-results');
@@ -59,7 +147,7 @@
     try{
       const response=await fetch(BROADCASTERS_URL,{cache:'no-store'});
       if(!response.ok)throw new Error('directory unavailable');
-      const data=await response.json(),entries=Array.isArray(data.entries)?data.entries:[],matchOverrides=Array.isArray(data.matchOverrides)?data.matchOverrides:[];
+      const data=await response.json();if(root.hidden||sequence!==openSequence)return;const entries=Array.isArray(data.entries)?data.entries:[],matchOverrides=Array.isArray(data.matchOverrides)?data.matchOverrides:[];
       const unique=(field)=>[...new Map(entries.map(x=>[x[field],x[field]])).keys()].filter(Boolean).sort((a,b)=>a.localeCompare(b,'ar'));
       unique('territory').forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;country.appendChild(option);});
       const fillCompetitions=()=>{
@@ -115,16 +203,16 @@
       }
       draw();
       const stamp=root.querySelector('.sloom-live-page__directory-date');if(stamp)stamp.textContent=data.lastVerified?'آخر مراجعة للدليل: '+data.lastVerified:'';
-    }catch(_){results.textContent='تعذر تحميل دليل الناقلين حالياً. حاول لاحقاً.';}
+    }catch(_){if(!root.hidden&&sequence===openSequence)results.textContent='تعذر تحميل دليل الناقلين حالياً. حاول لاحقاً.';}
   }
-  async function renderFreePlatforms(root){
+  async function renderFreePlatforms(root,sequence){
     const list=root.querySelector('.sloom-live-page__free-platform-list');
     if(!list)return;
     list.replaceChildren();
     try{
       const response=await fetch('./data/broadcasts.json',{cache:'no-store'});
       if(!response.ok)throw new Error('free platform directory unavailable');
-      const data=await response.json();
+      const data=await response.json();if(root.hidden||sequence!==openSequence)return;
       const providers=(Array.isArray(data.providers)?data.providers:[]).filter(p=>p&&p.kind==='official_free_selected_live'&&p.status==='verified_platform'&&safeHttps(p.url));
       if(!providers.length){const note=document.createElement('span');note.textContent='لا توجد منصات مجانية موثقة حالياً.';list.appendChild(note);return;}
       providers.forEach(provider=>{
@@ -134,7 +222,7 @@
         const link=document.createElement('a');link.href=safeHttps(provider.url);link.target='_blank';link.rel='noopener noreferrer';link.textContent='افتح المنصة الرسمية ↗';card.appendChild(link);
         list.appendChild(card);
       });
-    }catch(_){const note=document.createElement('span');note.textContent='تعذر تحميل قائمة المنصات الرسمية حالياً.';list.appendChild(note);}
+    }catch(_){if(root.hidden||sequence!==openSequence)return;const note=document.createElement('span');note.textContent='تعذر تحميل قائمة المنصات الرسمية حالياً.';list.appendChild(note);}
   }
   function stopPlayer(){
     if(activeFrame){activeFrame.src='about:blank';activeFrame.remove();activeFrame=null;}
@@ -143,6 +231,7 @@
   }
   function closePage(){
     if(!overlay||overlay.hidden)return;
+    openSequence++;
     stopPlayer();if(externalWindowTimer){clearInterval(externalWindowTimer);externalWindowTimer=null;}overlay.hidden=true;document.body.classList.remove('sloom-live-page-open');document.body.style.overflow='';
   }
   function playSource(source){
@@ -189,10 +278,19 @@
     }
   }
   async function open(info){
+    const sequence=++openSequence;
+    currentMatchInfo=info||null;
     const root=ensureOverlay(),g=info?.match||{},home=g.home||{},away=g.away||{};
     stopPlayer();setTeam(root.querySelector('.sloom-live-page__home'),home);setTeam(root.querySelector('.sloom-live-page__away'),away);
     root.querySelector('.sloom-live-page__score').textContent=text(home.score??'—')+' : '+text(away.score??'—');
     root.querySelector('.sloom-live-page__competition').textContent=text(info?.league||'مباراة');
+    const matchMeta=root.querySelector('.sloom-live-page__match-meta');
+    const kickoff=g.date||g.time;
+    let kickoffLabel='موعد المباراة غير متاح';
+    if(kickoff){const parsed=new Date(kickoff);if(!Number.isNaN(parsed.getTime()))kickoffLabel=new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(parsed)+' · توقيت عُمان';}
+    matchMeta.textContent=kickoffLabel+(g.id?' · رقم المباراة: '+text(g.id):'');
+    renderMatchDetails(root,g);
+    renderAdvancedMatchData(root,g);
     const statusNode=root.querySelector('.sloom-live-page__live');
     const statusLabel=g.status==='in'?'● مباشر':g.status==='post'?'● انتهت':'◷ لم تبدأ';
     statusNode.textContent=statusLabel;
@@ -203,15 +301,15 @@
     broadcast.hidden=!broadcastName;
     broadcast.textContent=broadcastName?'القنوات المذكورة في بيانات المباراة: '+broadcastName+' — قد تختلف حسب بلد المشاهد ولا تعني توفر بث مجاني.':'';
     root.hidden=false;document.body.classList.add('sloom-live-page-open');document.body.style.overflow='hidden';
-    renderBroadcasterGuide(root,info);
-    renderFreePlatforms(root);
+    renderBroadcasterGuide(root,info,sequence);
+    renderFreePlatforms(root,sequence);
     updateExternalAvailability(root,g);
     if(externalWindowTimer)clearInterval(externalWindowTimer);
     externalWindowTimer=setInterval(()=>{if(!root.hidden)updateExternalAvailability(root,g);},15000);
 
     const list=root.querySelector('.sloom-live-page__server-list');list.replaceChildren();
     root.querySelector('.sloom-live-page__player').innerHTML='<div class="sloom-live-page__empty"><b>جارٍ فحص المصادر</b><span>نعرض فقط روابط الناقلين المصرح بها.</span></div>';
-    const config=await loadConfig();if(root.hidden)return;
+    const config=await loadConfig();if(root.hidden||sequence!==openSequence)return;
     const id=matchKey(info),entry=(Array.isArray(config.matches)?config.matches:[]).find(item=>text(item.matchId)===id);
     const sources=(entry&&Array.isArray(entry.sources)?entry.sources:[]).filter(s=>s&&s.authorized===true&&((s.embeddable===true&&safeHttps(s.embedUrl))||safeHttps(s.officialUrl)));
     const matchExternalList=root.querySelector('.sloom-live-page__match-external-list');
@@ -245,5 +343,45 @@
     });
     root.querySelector('.sloom-live-page__player').innerHTML='<div class="sloom-live-page__empty"><b>اختر طريقة المشاهدة</b><span>قد يعمل المصدر داخل سلوم أو يفتح صفحة الناقل الرسمي حسب شروطه.</span></div>';
   }
+  window.updateSloomLiveMatchData=(leagues)=>{
+    if(!overlay||overlay.hidden||!currentMatchInfo)return false;
+    const currentId=matchKey(currentMatchInfo);
+    if(!currentId)return false;
+    let latest=null,latestLeague='',latestKey='';
+    Object.entries(leagues||{}).some(([key,league])=>{
+      const found=(league?.matches||[]).find(item=>text(item.id)===currentId);
+      if(found){latest=found;latestLeague=league.name||key;latestKey=key;return true;}
+      return false;
+    });
+    if(!latest)return false;
+    currentMatchInfo={...currentMatchInfo,match:latest,league:latestLeague||currentMatchInfo.league,leagueKey:latestKey||currentMatchInfo.leagueKey};
+    const home=latest.home||{},away=latest.away||{};
+    setTeam(overlay.querySelector('.sloom-live-page__home'),home);
+    setTeam(overlay.querySelector('.sloom-live-page__away'),away);
+    overlay.querySelector('.sloom-live-page__score').textContent=text(home.score??'—')+' : '+text(away.score??'—');
+    overlay.querySelector('.sloom-live-page__competition').textContent=text(currentMatchInfo.league||'مباراة');
+    const statusNode=overlay.querySelector('.sloom-live-page__live');
+    const detail=[latest.status_short,latest.status_detail,latest.detail,latest.clock].filter(Boolean).join(' ').toLowerCase();
+    const halftime=/half\s*[- ]?time|halftime|\bht\b|interval|استراحة|بين الشوطين/i.test(detail);
+    const postponed=/postpon|cancel|abandon|تأجيل|ملغاة|إلغاء/i.test(detail);
+    const suspended=/suspend|delay|توقف|معلقة/i.test(detail);
+    const statusLabel=latest.status==='in'?(halftime?'● استراحة بين الشوطين':'● مباشر'+(latest.clock?' · '+text(latest.clock):'')):latest.status==='post'?'● انتهت':postponed?'◷ مؤجلة أو ملغاة':suspended?'◷ متوقفة مؤقتاً':'◷ لم تبدأ';
+    statusNode.textContent=statusLabel;
+    statusNode.classList.toggle('is-upcoming',latest.status!=='in'&&latest.status!=='post');
+    statusNode.classList.toggle('is-ended',latest.status==='post');
+    const kickoff=latest.date||latest.time;
+    let kickoffLabel='موعد المباراة غير متاح';
+    if(kickoff){const parsed=new Date(kickoff);if(!Number.isNaN(parsed.getTime()))kickoffLabel=new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(parsed)+' · توقيت عُمان';}
+    const meta=overlay.querySelector('.sloom-live-page__match-meta');
+    meta.textContent=kickoffLabel+(latest.id?' · رقم المباراة: '+text(latest.id):'');
+    renderMatchDetails(overlay,latest);
+    renderAdvancedMatchData(overlay,latest);
+    const broadcast=overlay.querySelector('.sloom-live-page__broadcast');
+    const broadcastName=text(latest.broadcast||'').trim();
+    broadcast.hidden=!broadcastName;
+    broadcast.textContent=broadcastName?'القنوات المذكورة في بيانات المباراة: '+broadcastName+' — قد تختلف حسب بلد المشاهد ولا تعني توفر بث مجاني.':'';
+    updateExternalAvailability(overlay,latest);
+    return true;
+  };
   window.openSloomLiveMatchPage=open;window.closeSloomLiveMatchPage=closePage;
 })();
