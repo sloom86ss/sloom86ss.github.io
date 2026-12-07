@@ -102,12 +102,12 @@
   <link rel="stylesheet" href="./assets/sloom-live-player.css?v=9">
   <link rel="stylesheet" href="./assets/sloom-hero-redesign.css?v=3">
   <link rel="stylesheet" href="./assets/sloom-mobile-identity.css?v=3">
-  <link rel="stylesheet" href="./assets/sloom-reference-layout.css?v=1">
+  <link rel="stylesheet" href="./assets/sloom-reference-layout.css?v=2">
   <script src="./assets/sloom-live-player.js?v=22" defer></script>
   <script src="./assets/scorebat-archive.js?v=15" defer></script>
   <script src="./assets/sloom-hero-redesign.js?v=2" defer></script>
   <script src="./assets/sloom-mobile-navigation.js?v=1" defer></script>
-  <script src="./assets/sloom-reference-layout.js?v=1" defer></script>
+  <script src="./assets/sloom-reference-layout.js?v=2" defer></script>
 
 <style id="sloom-mini-ads-v1">
 .sloom-mini-ad{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% - 24px);max-width:900px;min-height:42px;margin:10px auto;padding:7px 11px;border:1px dashed #80643a;border-radius:10px;background:linear-gradient(110deg,#171020,#100d16);color:#d9c9a4;font-size:12px;box-sizing:border-box}
@@ -502,13 +502,13 @@ function render(){
  visibleGames.forEach(g=>{const home=g.home||{},away=g.away||{};const kickoff=Date.parse(g.date||g.time||''),nearKickoff=g.status==='pre'&&Number.isFinite(kickoff)&&kickoff>Date.now()&&kickoff<=Date.now()+12*60*60*1000;
  const state=g.status==='in'?(league.stale?'<span class="match-status is-stale">⚠ تعذر التحقق من المباشر</span>':sloomIsHalftime(g)?'<span class="match-status is-halftime" data-sloom-minute-id="'+esc(g.id||'')+'">استراحة بين الشوطين</span>':'<span class="live" data-sloom-minute-id="'+esc(g.id||'')+'">● مباشر '+esc(sloomMatchMinute(g))+'</span>'):g.status==='post'?'<span class="match-status">انتهت</span>':nearKickoff?'<span class="match-status">⏳ بعد قليل</span>':'<span class="match-status">لم تبدأ</span>';const score=g.status==='pre'?'— : —':esc(home.score??'—')+' : '+esc(away.score??'—');const dt=g.date||g.time;let when='';if(dt){const d=new Date(dt);if(!Number.isNaN(d.getTime()))when=new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(d)+' · بتوقيت عُمان'}
  const m=document.createElement('div');m.className='match';
- m.innerHTML='<div class="teams"><div class="team"><img loading="lazy" src="'+esc(home.logo||'')+'" onerror="this.hidden=true"><span>'+esc(arTeam(home.name||'الفريق الأول'))+'</span></div><div class="score">'+score+'</div><div class="team away"><img loading="lazy" src="'+esc(away.logo||'')+'" onerror="this.hidden=true"><span>'+esc(arTeam(away.name||'الفريق الثاني'))+'</span></div></div><div class="match-meta">'+state+'</div>'+(when?'<div class="match-meta match-time">'+esc(when)+'</div>':'');
- m.setAttribute('role','button');m.setAttribute('tabindex','0');m.setAttribute('aria-label','اضغط على اسم أحد الفريقين لعرض تفاصيل المباراة');
+ m.innerHTML='<div class="teams" dir="ltr"><div class="team home-team" data-side="home"><small class="team-side-label">المضيف</small><img loading="lazy" src="'+esc(home.logo||'')+'" alt="" onerror="this.hidden=true"><span>'+esc(arTeam(home.name||'الفريق الأول'))+'</span></div><div class="score" dir="ltr" aria-label="نتيجة صاحب الأرض ثم الضيف">'+score+'</div><div class="team away away-team" data-side="away"><small class="team-side-label">الضيف</small><img loading="lazy" src="'+esc(away.logo||'')+'" alt="" onerror="this.hidden=true"><span>'+esc(arTeam(away.name||'الفريق الثاني'))+'</span></div></div><div class="match-meta">'+state+'</div>'+(when?'<div class="match-meta match-time">'+esc(when)+'</div>':'');
+ m.setAttribute('role','button');m.setAttribute('tabindex','0');m.setAttribute('aria-label',arTeam(home.name||'الفريق الأول')+' '+(home.score??'—')+' مقابل '+(away.score??'—')+' '+arTeam(away.name||'الفريق الثاني')+'، اضغط لعرض التفاصيل');
  m.style.cursor='pointer';
  m.addEventListener('click',()=>{const info={league:league.name||key,leagueKey:key,match:g};if(typeof window.openSloomLiveMatchPage==='function')window.openSloomLiveMatchPage(info);else openMatchModal(info);});
  m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const info={league:league.name||key,leagueKey:key,match:g};if(typeof window.openSloomLiveMatchPage==='function')window.openSloomLiveMatchPage(info);else openMatchModal(info);}});
  card.appendChild(m)});
-if(league.standings&&league.standings.length){const st=document.createElement('div');st.className='standings';st.innerHTML='<b>ترتيب مختصر</b>'+league.standings.slice(0,5).map((x,i)=>'<div><span>'+(esc(x.rank||i+1))+'</span><span>'+esc(arTeam(x.name))+'</span><span>'+esc(x.points||'—')+' ن</span></div>').join('');card.appendChild(st)}root.appendChild(card)});
+root.appendChild(card)});
  if(!shown)root.innerHTML='<div class="empty">لا توجد مباريات متاحة في هذا التصنيف حالياً.</div>';
  document.getElementById('matchCount').textContent=total;document.getElementById('liveCount').textContent=live;
  const stamps=Object.entries(sportsData).filter(([key])=>isSloomAllowedLeague(key)).map(([,x])=>x.updated_at).filter(Boolean).sort();const stamp=stamps[stamps.length-1];document.getElementById('updated').textContent=stamp?new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(new Date(stamp)):'—';
