@@ -640,7 +640,7 @@ async function loadMatchEvents(details,leagueKey,eventId){
     if(label&&left!==undefined&&right!==undefined)statsRows.push({label,left:String(left),right:String(right)});
    });
   }
-  const statNumber=value=>{const raw=String(value??'').trim().replace(/,/g,'');if(!/^-?\d+(?:\.\d+)?%?$/.test(raw))return null;const number=Number(raw.replace('%',''));return Number.isFinite(number)?Math.max(0,number):null;};
+  const statNumber=value=>{const raw=String(value??'').trim().replace(/,/g,'');if(!/^-?\d+(?:\.\d+)?%?$/.test(raw))return null;const number=Number(raw.replace(/%/g,''));return Number.isFinite(number)?Math.max(0,number):null;};
   const statsHtml=statsRows.length?'<div class="match-stats-grid">'+statsRows.map(x=>{const leftNumber=statNumber(x.left),rightNumber=statNumber(x.right),total=(leftNumber??0)+(rightNumber??0),leftWidth=leftNumber===null||rightNumber===null?null:total>0?Math.round(leftNumber/total*100):50,rightWidth=leftWidth===null?null:100-leftWidth;const track=leftWidth===null?'':'<div class="match-stat-track" role="img" aria-label="مقارنة '+esc(x.label)+'"><span style="--stat-width:'+leftWidth+'%"></span><span style="--stat-width:'+rightWidth+'%"></span></div>';return '<div class="match-stat-row"><b>'+esc(x.left)+'</b><div><div>'+esc(x.label)+'</div>'+track+'</div><b>'+esc(x.right)+'</b></div>';}).join('')+'</div>':'<div class="match-tab-empty">إحصائيات المباراة التفصيلية غير متاحة من المصدر حالياً.</div>';
   // Display individual player statistics only when supplied by ESPN.
   const playerGroups=Array.isArray(data.boxscore?.players)?data.boxscore.players:[];
