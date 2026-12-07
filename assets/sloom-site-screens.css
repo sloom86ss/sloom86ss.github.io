@@ -1,0 +1,116 @@
+/* SLOOM 365 — actual section screens, restrained logos and clean media */
+.sloom-view-hidden{display:none!important}
+#sloom-video-screen{display:none!important}
+body[data-sloom-view="highlights"] #sloom-video-screen{display:block!important}
+body[data-sloom-view="matches"] .sloom-hero-screen,
+body[data-sloom-view="matches"] .sloom-mini-ad[data-ad-slot="top-match"],
+body[data-sloom-view="matches"] #sloomFeaturedMatch,
+body[data-sloom-view="matches"] .sloom-main-match-area,
+body[data-sloom-view="matches"] .sloom-match-marquee,
+body[data-sloom-view="live"] .sloom-main-match-area,
+body[data-sloom-view="live"] #liveBoard,
+body[data-sloom-view="standings"] #leagueLeaders,
+body[data-sloom-view="standings"] .sloom-standings-section,
+body[data-sloom-view="clubs"] .sloom-clubs-screen,
+body[data-sloom-view="news"] .sloom-news-screen{display:block!important}
+body[data-sloom-view="matches"] .sloom-mini-ad[data-ad-slot="after-matches"],
+body[data-sloom-view="matches"] .sloom-category-strip,
+body[data-sloom-view="matches"] .sloom-quick-grid,
+body[data-sloom-view="matches"] .stats,
+body[data-sloom-view="matches"] .sloom-leaderboard-section,
+body[data-sloom-view="matches"] .sloom-standings-section,
+body[data-sloom-view="matches"] .sloom-clubs-screen,
+body[data-sloom-view="matches"] .sloom-news-screen,
+body[data-sloom-view="matches"] #sloom-video-screen,
+body[data-sloom-view="live"] .sloom-hero-screen,
+body[data-sloom-view="live"] .sloom-mini-ad,
+body[data-sloom-view="live"] #sloomFeaturedMatch,
+body[data-sloom-view="live"] .sloom-match-marquee,
+body[data-sloom-view="live"] .sloom-quick-grid,
+body[data-sloom-view="live"] .stats,
+body[data-sloom-view="live"] #leagueLeaders,
+body[data-sloom-view="live"] .sloom-standings-section,
+body[data-sloom-view="live"] .sloom-clubs-screen,
+body[data-sloom-view="live"] .sloom-news-screen,
+body[data-sloom-view="live"] #sloom-video-screen,
+body[data-sloom-view="standings"] .sloom-hero-screen,
+body[data-sloom-view="standings"] .sloom-mini-ad,
+body[data-sloom-view="standings"] #sloomFeaturedMatch,
+body[data-sloom-view="standings"] .sloom-main-match-area,
+body[data-sloom-view="standings"] #liveBoard,
+body[data-sloom-view="standings"] .sloom-match-marquee,
+body[data-sloom-view="standings"] .sloom-quick-grid,
+body[data-sloom-view="standings"] .stats,
+body[data-sloom-view="standings"] .sloom-clubs-screen,
+body[data-sloom-view="standings"] .sloom-news-screen,
+body[data-sloom-view="standings"] #sloom-video-screen,
+body[data-sloom-view="clubs"] .sloom-hero-screen,
+body[data-sloom-view="clubs"] .sloom-mini-ad,
+body[data-sloom-view="clubs"] #sloomFeaturedMatch,
+body[data-sloom-view="clubs"] .sloom-main-match-area,
+body[data-sloom-view="clubs"] #liveBoard,
+body[data-sloom-view="clubs"] .sloom-match-marquee,
+body[data-sloom-view="clubs"] .sloom-quick-grid,
+body[data-sloom-view="clubs"] .stats,
+body[data-sloom-view="clubs"] #leagueLeaders,
+body[data-sloom-view="clubs"] .sloom-standings-section,
+body[data-sloom-view="clubs"] .sloom-news-screen,
+body[data-sloom-view="clubs"] #sloom-video-screen,
+body[data-sloom-view="news"] .sloom-hero-screen,
+body[data-sloom-view="news"] .sloom-mini-ad,
+body[data-sloom-view="news"] #sloomFeaturedMatch,
+body[data-sloom-view="news"] .sloom-main-match-area,
+body[data-sloom-view="news"] #liveBoard,
+body[data-sloom-view="news"] .sloom-match-marquee,
+body[data-sloom-view="news"] .sloom-quick-grid,
+body[data-sloom-view="news"] .stats,
+body[data-sloom-view="news"] #leagueLeaders,
+body[data-sloom-view="news"] .sloom-standings-section,
+body[data-sloom-view="news"] .sloom-clubs-screen,
+body[data-sloom-view="news"] #sloom-video-screen{display:none!important}
+.sloom-mobile-bottom-nav a{cursor:pointer}
+.sloom-mobile-bottom-nav a,.sloom-header-nav a{touch-action:manipulation}
+.sloom-section-heading{margin:12px 0 8px!important;padding:10px 12px!important;border:1px solid #4b3560!important;border-radius:12px!important;background:#171126!important;color:#f8f3ff!important}
+.sloom-clubs-screen{min-width:0!important;overflow:hidden!important;padding:0 2px 12px!important}
+.sloom-clubs-screen .team-search{width:100%!important;box-sizing:border-box!important;margin:0 0 10px!important}
+.teams-directory{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.teams-directory .team-chip{min-width:0!important;width:100%!important;box-sizing:border-box!important;justify-content:flex-start!important;overflow:hidden!important}
+.teams-directory .team-chip img{display:block!important;flex:0 0 24px!important;width:24px!important;height:24px!important;max-width:24px!important;max-height:24px!important;object-fit:contain!important}
+.sloom-main-match-area .match .team img,
+.sloom-hero-match-preview .match .team img{width:30px!important;height:30px!important;max-width:30px!important;max-height:30px!important;object-fit:contain!important}
+.sloom-match-ticker-item img,.standing-team img{width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;object-fit:contain!important}
+.club-modal{position:fixed!important;inset:0!important;z-index:2147483000!important;display:none!important;align-items:center!important;justify-content:center!important;padding:12px!important;background:#05030bdc!important;backdrop-filter:blur(7px)!important}
+.club-modal.open{display:flex!important}
+.club-dialog{position:relative!important;width:min(100%,640px)!important;max-width:640px!important;max-height:calc(100dvh - 24px)!important;overflow:auto!important;box-sizing:border-box!important;padding:14px!important;border-radius:16px!important;background:linear-gradient(155deg,#1b1230,#090611)!important;color:#f8f3ff!important}
+.club-modal-head{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;padding:4px 0 12px!important}
+.club-modal-head img{width:42px!important;height:42px!important;max-width:42px!important;max-height:42px!important;flex:0 0 42px!important;object-fit:contain!important;background:transparent!important}
+.club-modal-head h3{font-size:clamp(14px,4vw,19px)!important;line-height:1.5!important}
+.club-modal-head:before,.club-dialog:before,.club-modal:before{content:none!important;display:none!important}
+.club-facts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.club-fact{min-width:0!important;padding:9px!important;border-radius:10px!important;background:#120d1c!important;border:1px solid #49316b!important}
+.club-fact b{overflow-wrap:anywhere!important;font-size:12px!important}
+.match-detail-body{min-width:0!important;overflow:hidden!important}
+.match-detail-body img{width:auto!important;max-width:34px!important;height:auto!important;max-height:34px!important;object-fit:contain!important}
+#sloom-video-screen{width:100%!important;max-width:760px!important;margin:12px auto!important;padding:10px!important;box-sizing:border-box!important;overflow:hidden!important}
+#sloom-video-screen .sloom-summary-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0 0 9px!important}
+#sloom-video-screen .sloom-summary-heading strong{font-size:14px!important;line-height:1.5!important}
+#sloom-video-screen .sloom-summary-heading small{font-size:10px!important;line-height:1.6!important}
+#sloom-video-screen .sloom-summary-heading>span{font-size:9px!important}
+#sloom-video-screen .sloom-summary-screen{position:relative!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;overflow:hidden!important;border-radius:10px!important}
+#sloom-video-screen .sloom-archive-ui{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#sloom-video-screen .sloom-archive-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+#sloom-video-screen .sloom-archive-player{width:100%!important;max-width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;aspect-ratio:16/9!important;box-sizing:border-box!important;overflow:hidden!important}
+#sloom-video-screen .sloom-archive-player iframe,
+#sloom-video-screen iframe{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:100%!important;min-height:0!important;aspect-ratio:auto!important;border:0!important;object-fit:contain!important}
+#sloom-video-screen .sloom-archive-player:has(>span){display:grid!important;place-items:center!important;padding:12px!important}
+.sloom-live-page__team .team-logo{width:40px!important;height:40px!important}
+.sloom-live-page__team img{width:100%!important;height:100%!important;max-width:40px!important;max-height:40px!important;object-fit:contain!important}
+@media(max-width:520px){
+ .teams-directory{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .club-dialog{padding:11px!important}
+ .club-facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #sloom-video-screen .sloom-archive-controls{grid-template-columns:1fr!important}
+ #sloom-video-screen .sloom-summary-heading>span{display:none!important}
+ .sloom-main-match-area .match .team img,.sloom-hero-match-preview .match .team img{width:26px!important;height:26px!important;max-width:26px!important;max-height:26px!important}
+}
+@media(min-width:761px){.sloom-mobile-bottom-nav{display:none!important}}
