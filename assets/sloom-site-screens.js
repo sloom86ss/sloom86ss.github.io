@@ -26,7 +26,7 @@
   const clubHeading=[...main.querySelectorAll('.section-head')].find(el=>el.textContent.includes('دليل الأندية'));
   const newsHeading=$('#news');
   const screens={
-   matches:make('matches',[video,marquee,hero,matchArea],'الرئيسية والمباريات والملخصات'),
+   matches:make('matches',[video,ticker,marquee,hero,matchArea],'شاشة العرض والأخبار والمباريات'),
    standings:make('standings',[$('.sloom-standings-section')],'ترتيب الدوريات'),
    goals:make('goals',[$('#leagueLeaders')],'الهدافون وصناع الأهداف'),
    clubs:make('clubs',[clubHeading,$('#teamSearch'),$('#teamsDirectory')],'الأندية'),
