@@ -70,7 +70,8 @@ jobs:
           const { chromium } = require('playwright');
           (async () => {
             const browser = await chromium.launch({headless:true});
-            const page = await browser.newPage({viewport:{width:393,height:873},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+            const context = await browser.newContext({viewport:{width:393,height:873},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+            const page = await context.newPage();
             console.log('Configured viewport:', JSON.stringify(page.viewportSize()));
             const errors=[];
             page.on('pageerror', e=>errors.push(e.stack||e.message));
@@ -82,7 +83,7 @@ jobs:
               display:getComputedStyle(document.body).display,
               opacity:getComputedStyle(document.body).opacity,
               text:(document.body.innerText||'').trim().length,
-              width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth
+              width:innerWidth,height:innerHeight,clientWidth:document.documentElement.clientWidth,clientHeight:document.documentElement.clientHeight,screenWidth:screen.width,screenHeight:screen.height,dpr:devicePixelRatio,visualWidth:visualViewport?.width,visualScale:visualViewport?.scale,scrollWidth:document.documentElement.scrollWidth
             }));
             console.log(JSON.stringify(state));
             if(state.ready!=='complete'||state.visibility!=='visible'||state.display==='none'||Number(state.opacity)<0.1||state.text<80||state.width!==393||state.height!==873||state.scrollWidth>395||errors.length){
