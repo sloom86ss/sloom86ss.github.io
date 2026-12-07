@@ -30,7 +30,7 @@
    standings:make('standings',[$('.sloom-standings-section')],'ترتيب الدوريات'),
    goals:make('goals',[$('#leagueLeaders')],'الهدافون وصناع الأهداف'),
    clubs:make('clubs',[clubHeading,$('#teamSearch'),$('#teamsDirectory')],'الأندية'),
-   news:make('news',[ticker,newsHeading],'الأخبار')
+   news:make('news',[newsHeading],'الأخبار')
   };
   const nav=document.querySelector('.sloom-mobile-bottom-nav');
   const map={
