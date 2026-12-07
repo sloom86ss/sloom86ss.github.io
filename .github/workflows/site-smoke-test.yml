@@ -139,6 +139,56 @@ jobs:
           fi
           echo "JavaScript syntax and hero cleanup checks passed."
 
+      - name: Check inline JavaScript embedded in site pages
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess
+          import tempfile
+
+          class InlineScripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.scripts = []
+                  self.current = None
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() != "script":
+                      return
+                  attrs = dict(attrs)
+                  if attrs.get("src"):
+                      return
+                  kind = (attrs.get("type") or "").lower()
+                  if kind in ("application/json", "application/ld+json", "importmap", "speculationrules"):
+                      return
+                  self.current = [""]
+              def handle_data(self, data):
+                  if self.current is not None:
+                      self.current[0] += data
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self.current is not None:
+                      source = self.current[0]
+                      if source.strip():
+                          self.scripts.append(source)
+                      self.current = None
+
+          pages = ["index.html", "sloom360.html", "ai.html",
+                   "sports.html", "world-sports-365.html", "sloom-kora-365.html"]
+          checked = 0
+          with tempfile.TemporaryDirectory() as temp:
+              for page in pages:
+                  parser = InlineScripts()
+                  parser.feed(Path(page).read_text(encoding="utf-8"))
+                  for index, source in enumerate(parser.scripts, 1):
+                      target = Path(temp) / f"{Path(page).stem}-{index}.js"
+                      target.write_text(source, encoding="utf-8")
+                      result = subprocess.run(["node", "--check", str(target)], capture_output=True, text=True)
+                      if result.returncode:
+                          raise SystemExit(f"Inline JavaScript syntax error in {page} script {index}:\\n{result.stderr}")
+                      checked += 1
+          print(f"Validated {checked} inline JavaScript blocks across {len(pages)} pages.")
+          PY
+
       - name: Verify live-score refresh wiring and current brand
         run: |
           python - <<'PY'
