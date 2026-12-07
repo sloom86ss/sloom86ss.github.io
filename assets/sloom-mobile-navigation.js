@@ -17,7 +17,8 @@
    {label:'مباشر',icon:'📡',href:'#liveBoard',live:true},
    {label:'الترتيب',icon:'🏆',href:'#standingsTables'},
    {label:'الأندية',icon:'🛡️',href:'#teamsDirectory'},
-   {label:'الأخبار',icon:'📰',href:'#news'}
+   {label:'الأخبار',icon:'📰',href:'#news'},
+   {label:'الملخصات',icon:'🎬',href:'#sloom-video-screen'}
   ];
   items.forEach((item,index)=>{
    const a=document.createElement('a');a.href=item.href;
