@@ -561,7 +561,7 @@ async function fetchEspnJson(url,options={}){
  try{return await task;}finally{sloomEspnPending.delete(url);}
 }
 
-async function loadMatchEvents(details,leagueKey,eventId){
+async function loadMatchEvents(details,leagueKey,eventId,expectedMatch){
  const body=details.querySelector('.match-detail-body');if(!body)return;
  const panel=document.createElement('section');panel.className='match-events';panel.innerHTML='<h4>تفاصيل المباراة</h4><div class="event-muted">مساعد ESPN: جارٍ جلب التشكيلتين والأهداف والبطاقات والإحصائيات…</div>';body.appendChild(panel);
  if(!eventId){panel.innerHTML='<h4>تفاصيل المباراة</h4><div class="event-muted">لا يتوفر معرّف المباراة لدى المصدر.</div>';return}
@@ -569,6 +569,25 @@ async function loadMatchEvents(details,leagueKey,eventId){
  const url='https://site.api.espn.com/apis/site/v2/sports/soccer/'+encodeURIComponent(leaguePath)+'/summary?event='+encodeURIComponent(eventId)+'&lang=ar';
  try{
   const data=await fetchEspnJson(url,{ttl:20000,timeout:10000,retries:1});
+  // Never render a response for a different fixture, or a response that arrived after its dialog closed.
+  if(!details.isConnected)return;
+  const returnedId=String(data.header?.id||data.event?.id||data.id||'');
+  if(returnedId&&returnedId!==String(eventId)){
+   panel.innerHTML='<h4>تفاصيل المباراة</h4><div class="event-muted">لم تتطابق هوية المباراة في مصدر التفاصيل؛ أوقفنا عرض البيانات لحماية النتيجة الصحيحة.</div>';
+   return;
+  }
+  const expectedHome=String(expectedMatch?.home?.name||'').trim().toLocaleLowerCase();
+  const expectedAway=String(expectedMatch?.away?.name||'').trim().toLocaleLowerCase();
+  const returnedTeams=(data.header?.competitions?.[0]?.competitors||[]).map(c=>String(c.team?.displayName||c.team?.name||c.displayName||'').trim().toLocaleLowerCase());
+  if(expectedHome&&expectedAway&&returnedTeams.length>=2){
+   const same=(a,b)=>a===b||a.includes(b)||b.includes(a);
+   const direct=same(returnedTeams[0],expectedHome)&&same(returnedTeams[1],expectedAway);
+   const reverse=same(returnedTeams[0],expectedAway)&&same(returnedTeams[1],expectedHome);
+   if(!direct&&!reverse){
+    panel.innerHTML='<h4>تفاصيل المباراة</h4><div class="event-muted">أسماء الفريقين في مصدر التفاصيل لا تطابق المباراة المختارة؛ لم نعرض بيانات قد تخص مباراة أخرى.</div>';
+    return;
+   }
+  }
   const eventList=[data.keyEvents,data.plays,data.commentary].find(list=>Array.isArray(list)&&list.length>0)||[];
   const arabicNames={
    'Cristiano Ronaldo':'كريستيانو رونالدو','Lionel Messi':'ليونيل ميسي','Kylian Mbappe':'كيليان مبابي','Kylian Mbappé':'كيليان مبابي',
@@ -779,8 +798,7 @@ function renderUpcoming(){
 }
 
 const clubModal=document.getElementById('clubModal'),clubModalBody=document.getElementById('clubModalBody');
-let sloomAutoMatchTimer=null,sloomActiveMatchInfo=null;
-function stopSloomAutoMatch(){if(sloomAutoMatchTimer){clearInterval(sloomAutoMatchTimer);sloomAutoMatchTimer=null;}sloomActiveMatchInfo=null;}
+function stopSloomAutoMatch(){}
 function getSloomLiveMatchQueue(){
  const queue=[];
  Object.entries(sportsData||{}).filter(([key,league])=>isSloomAllowedLeague(key)&&leagueIsFresh(league)).forEach(([key,league])=>(league.matches||[]).forEach(match=>{
@@ -792,21 +810,8 @@ function sloomMatchIdentity(info){
  const g=info?.match||{};
  return String(g.id||[info?.leagueKey||'',g.home?.name||'',g.away?.name||'',g.date||g.time||''].join('|'));
 }
-function startSloomAutoMatch(){
- if(sloomAutoMatchTimer){clearInterval(sloomAutoMatchTimer);sloomAutoMatchTimer=null;}
- const initialQueue=getSloomLiveMatchQueue();
- if(!sloomActiveMatchInfo||sloomActiveMatchInfo.match?.status!=='in'||initialQueue.length<2)return;
- sloomAutoMatchTimer=setInterval(()=>{
-  if(!clubModal.classList.contains('open')){stopSloomAutoMatch();return;}
-  const queue=getSloomLiveMatchQueue();
-  if(queue.length<2){if(sloomAutoMatchTimer){clearInterval(sloomAutoMatchTimer);sloomAutoMatchTimer=null;}return;}
-  const currentId=sloomMatchIdentity(sloomActiveMatchInfo);
-  const currentIndex=queue.findIndex(item=>sloomMatchIdentity(item)===currentId);
-  const next=queue[(currentIndex<0?0:currentIndex+1)%queue.length];
-  sloomActiveMatchInfo=next;
-  openMatchModal(next,true);
- },10000);
-}
+// Match details must remain on the fixture selected by the user; no automatic fixture rotation.
+function startSloomAutoMatch(){}
 function closeClubModal(){stopSloomAutoMatch();clubModal.classList.remove('open');document.body.style.overflow=''}
 function openMatchModal(info,fromAuto=false){
  const liveMatch=info?.match||{};
@@ -830,7 +835,7 @@ function openMatchModal(info,fromAuto=false){
  const target=document.getElementById('matchModalEvents');target.innerHTML='';
  details.querySelector('.match-detail-body').innerHTML='<div class="event-muted">جارٍ جلب التشكيلات والأهداف والبطاقات والتبديلات من المصدر…</div>';
  target.appendChild(details);
- loadMatchEvents(details,key,g.id);
+ loadMatchEvents(details,key,g.id,g);
  if(!fromAuto)startSloomAutoMatch();
 }
 clubModal.addEventListener('click',e=>{if(e.target===clubModal||e.target.closest('[data-club-close]'))closeClubModal()});
