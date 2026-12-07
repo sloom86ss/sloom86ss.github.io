@@ -1,0 +1,94 @@
+name: SLOOM SPORT publish verification
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ['publish/sloom-365-sport-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mobile-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate published homepage assets
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          import json, os
+          page = Path("index.html").read_text(encoding="utf-8")
+          class Refs(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.refs=[]
+              def handle_starttag(self, tag, attrs):
+                  for key, value in attrs:
+                      if key in ("src","href") and value:
+                          self.refs.append(value)
+          parser=Refs(); parser.feed(page)
+          missing=[]
+          for ref in parser.refs:
+              parts=urlsplit(ref)
+              if parts.scheme or parts.netloc or not parts.path or parts.path.startswith("#"):
+                  continue
+              target=parts.path.lstrip("/")
+              if not target:
+                  continue
+              if os.path.isdir(target):
+                  target=os.path.join(target,"index.html")
+              if not os.path.isfile(target):
+                  missing.append(ref)
+          manifest=json.loads(Path("manifest.webmanifest").read_text(encoding="utf-8"))
+          for icon in manifest.get("icons",[]):
+              if not Path(icon["src"].lstrip("/")).is_file():
+                  missing.append(icon["src"])
+          if missing:
+              raise SystemExit("Missing local assets: "+", ".join(missing))
+          if "سلوم 365 سبورت" not in page:
+              raise SystemExit("New SLOOM 365 SPORT identity missing from homepage")
+          print("PASS: homepage, manifest, and local assets")
+          PY
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/sloom-live-player.js
+          node --check assets/scorebat-archive.js
+          node --check assets/sloom-hero-redesign.js
+          node --check assets/sloom-mobile-navigation.js
+      - name: Test Android-sized browser for 12 seconds
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          python -m http.server 4173 --bind 127.0.0.1 >/tmp/sloom-http.log 2>&1 &
+          echo $! >/tmp/sloom-http.pid
+          node <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const page = await browser.newPage({viewport:{width:393,height:873},isMobile:true,hasTouch:true});
+            const errors=[];
+            page.on('pageerror', e=>errors.push(e.stack||e.message));
+            const response=await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded',timeout:45000});
+            if(!response || !response.ok()) throw new Error('Homepage HTTP request failed');
+            await page.waitForTimeout(12000);
+            const state=await page.evaluate(()=>({
+              title:document.title,ready:document.readyState,visibility:document.visibilityState,
+              display:getComputedStyle(document.body).display,
+              opacity:getComputedStyle(document.body).opacity,
+              text:(document.body.innerText||'').trim().length,
+              width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth
+            }));
+            console.log(JSON.stringify(state));
+            if(state.ready!=='complete'||state.visibility!=='visible'||state.display==='none'||Number(state.opacity)<0.1||state.text<80||state.width!==393||state.height!==873||state.scrollWidth>395||errors.length){
+              throw new Error('Mobile browser smoke test failed: '+errors.join(' | '));
+            }
+            await browser.close();
+            console.log('PASS: homepage visible and populated after 12 seconds at 393x873');
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          kill "$(cat /tmp/sloom-http.pid)" || true
