@@ -9,7 +9,9 @@
   if(banner)return banner;
   banner=document.createElement('aside');banner.className='sloom-live-broadcast-banner';banner.hidden=true;
   banner.setAttribute('aria-live','polite');banner.setAttribute('aria-label','معلومات ناقل المباراة المباشرة');
-  document.body.appendChild(banner);return banner;
+  const matchArea=document.querySelector('.sloom-main-match-area');
+  if(matchArea){const heading=matchArea.querySelector('.section-head');if(heading)heading.insertAdjacentElement('afterend',banner);else matchArea.prepend(banner);}
+  else document.body.appendChild(banner);return banner;
  }
  async function refresh(){
   try{
