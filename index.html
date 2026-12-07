@@ -102,10 +102,12 @@
   <link rel="stylesheet" href="./assets/sloom-live-player.css?v=9">
   <link rel="stylesheet" href="./assets/sloom-hero-redesign.css?v=3">
   <link rel="stylesheet" href="./assets/sloom-mobile-identity.css?v=3">
+  <link rel="stylesheet" href="./assets/sloom-reference-layout.css?v=1">
   <script src="./assets/sloom-live-player.js?v=22" defer></script>
   <script src="./assets/scorebat-archive.js?v=15" defer></script>
   <script src="./assets/sloom-hero-redesign.js?v=2" defer></script>
   <script src="./assets/sloom-mobile-navigation.js?v=1" defer></script>
+  <script src="./assets/sloom-reference-layout.js?v=1" defer></script>
 
 <style id="sloom-mini-ads-v1">
 .sloom-mini-ad{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% - 24px);max-width:900px;min-height:42px;margin:10px auto;padding:7px 11px;border:1px dashed #80643a;border-radius:10px;background:linear-gradient(110deg,#171020,#100d16);color:#d9c9a4;font-size:12px;box-sizing:border-box}
@@ -256,7 +258,7 @@ main.wrap,.wrap{width:calc(100% - 24px)!important;max-width:1180px!important;min
   const matchTicker=document.querySelector('.sloom-match-marquee');
   const featured=document.getElementById('sloomFeaturedMatch');
   /* Keep the match ticker below the hero screen and featured-match strip. */
-  if(header&&ticker)header.insertAdjacentElement('afterend',ticker);
+  const referenceNav=document.querySelector('.sloom-reference-tabs');if(header&&ticker)(referenceNav||header).insertAdjacentElement('afterend',ticker);
   if(featured&&matchTicker)featured.insertAdjacentElement('afterend',matchTicker);
   else if(ticker&&matchTicker)ticker.insertAdjacentElement('afterend',matchTicker);
   else if(header&&matchTicker)header.insertAdjacentElement('afterend',matchTicker);
