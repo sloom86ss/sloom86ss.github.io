@@ -36,8 +36,12 @@ jobs:
               parts=urlsplit(ref)
               if parts.scheme or parts.netloc or not parts.path or parts.path.startswith("#"):
                   continue
-              path=parts.path.lstrip("/")
-              if path and not os.path.isfile(path):
+              target=parts.path.lstrip("/")
+              if not target:
+                  continue
+              if os.path.isdir(target):
+                  target=os.path.join(target,"index.html")
+              if not os.path.isfile(target):
                   missing.append(ref)
           manifest=json.loads(Path("manifest.webmanifest").read_text(encoding="utf-8"))
           for icon in manifest.get("icons",[]):
