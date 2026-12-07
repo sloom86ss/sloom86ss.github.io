@@ -115,21 +115,20 @@
 </style>
 
 
-<style id="sloom-standings-viewport-containment-v1">
-/* Keep the standings table's intentional horizontal scroll inside its own panel. */
-html,body{max-width:100%!important}
-#standingsTables{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important;box-sizing:border-box!important}
-#standingsTables>.scoreaxis-frame,#standingsTables>.sloom-live-standings-panel,
-#standingsTables .sloom-live-standings-panel,#standingsTables #sloom-live-standings{
- width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important;box-sizing:border-box!important
+<style id="sloom-standings-viewport-containment-v2">
+/* Root-level mobile viewport containment; keep intentional table scrolling local. */
+html,body{width:100%!important;min-width:0!important;max-width:100%!important;overflow-x:clip!important}
+body{position:relative!important}
+main.wrap,.wrap{width:calc(100% - 24px)!important;max-width:1180px!important;min-width:0!important;box-sizing:border-box!important}
+#standingsTables{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:clip!important;box-sizing:border-box!important}
+#standingsTables .standings-league{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;box-sizing:border-box!important}
+#standingsTables .standings-table-wrap{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;box-sizing:border-box!important}
+#standingsTables .full-standings-table{width:540px!important;min-width:540px!important;max-width:none!important;border-collapse:collapse!important}
+@media(max-width:760px){
+ html,body{overflow-x:clip!important}
+ main.wrap,.wrap{width:calc(100% - 18px)!important;max-width:100%!important}
+ #standingsTables{contain:inline-size!important}
 }
-#standingsTables .standings-league,#standingsTables .league,
-#standingsTables .standings-table-wrap{
- max-width:100%!important;min-width:0!important;box-sizing:border-box!important
-}
-#standingsTables .standings-table-wrap{width:100%!important;overflow-x:auto!important;overscroll-behavior-x:contain!important}
-#standingsTables .full-standings-table{min-width:540px!important;width:540px!important;max-width:none!important}
-@media(max-width:760px){#standingsTables{position:relative!important;contain:layout paint!important}}
 </style>
 
 </head>
