@@ -44,15 +44,15 @@
     })||null;
   }
   function renderAutoFinishedHighlight(match,highlight){
-    const hero=document.querySelector('.sloom-hero-screen');
-    if(!hero)return;
+    const archiveRoot=document.querySelector('#sloom-video-screen .sloom-summary-screen');
+    if(!archiveRoot)return;
     let card=document.getElementById('sloomAutoFinishedHighlight');
     if(!card){
       card=document.createElement('section');
       card.id='sloomAutoFinishedHighlight';
       card.className='sloom-auto-finished-highlight';
       card.setAttribute('aria-live','polite');
-      hero.insertAdjacentElement('afterend',card);
+      archiveRoot.insertAdjacentElement('afterbegin',card);
     }
     const home=match.home?.name||'الفريق الأول',away=match.away?.name||'الفريق الثاني';
     const key=String(match.id||'')+'|'+String(highlight.video_id||'');
