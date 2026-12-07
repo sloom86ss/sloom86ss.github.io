@@ -73,3 +73,27 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
  html{scroll-behavior:auto}
  .sloom-reference-tabs a,.sloom-main-match-area .match{transition:none}
 }
+
+/* SLOOM match clarity and compact club identity */
+.sloom-main-match-area .match{overflow:hidden!important;padding:10px!important}
+.sloom-main-match-area .match .teams{direction:ltr!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:6px!important}
+.sloom-main-match-area .match .team{direction:rtl!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-width:0!important;max-width:100%!important;text-align:center!important}
+.sloom-main-match-area .match .team img{display:block!important;width:30px!important;height:30px!important;max-width:30px!important;max-height:30px!important;object-fit:contain!important;flex:0 0 30px!important}
+.sloom-main-match-area .match .team-side-label{display:block!important;color:#d6ad55!important;font-size:9px!important;font-weight:800!important;line-height:1.2!important}
+.sloom-main-match-area .match .team span{display:block!important;max-width:100%!important;overflow-wrap:anywhere!important;font-size:12px!important;font-weight:900!important;line-height:1.35!important}
+.sloom-main-match-area .match .score{direction:ltr!important;unicode-bidi:isolate!important;white-space:nowrap!important;min-width:56px!important;text-align:center!important;font-weight:950!important}
+.teams-directory .team-chip{display:flex!important;align-items:center!important;gap:7px!important;min-height:42px!important;max-width:100%!important;padding:6px 9px!important}
+.teams-directory .team-chip img{width:25px!important;height:25px!important;max-width:25px!important;max-height:25px!important;object-fit:contain!important;flex:0 0 25px!important}
+.teams-directory .team-chip span{min-width:0!important;overflow-wrap:anywhere!important}
+.standing-team img{width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;object-fit:contain!important}
+.sloom-ai-fab.sloom-ai-header-action{position:static!important;inset:auto!important;transform:none!important;width:auto!important;height:36px!important;min-width:64px!important;padding:5px 10px!important;display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;border-radius:10px!important;box-shadow:none!important;font-size:12px!important}
+.sloom-ai-fab.sloom-ai-header-action span{font-size:14px!important}
+.sloom-ai-modal.sloom-ai-header-modal{top:74px!important;right:10px!important;bottom:auto!important;left:auto!important}
+@media(max-width:520px){
+ .sloom-main-match-area .match{padding:8px 6px!important}
+ .sloom-main-match-area .match .teams{gap:3px!important}
+ .sloom-main-match-area .match .team img{width:26px!important;height:26px!important;max-width:26px!important;max-height:26px!important;flex-basis:26px!important}
+ .sloom-main-match-area .match .team span{font-size:11px!important}
+ .sloom-main-match-area .match .team-side-label{font-size:8px!important}
+ .sloom-main-match-area .match .score{min-width:48px!important;padding:6px!important;font-size:17px!important}
+}
