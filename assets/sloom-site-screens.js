@@ -5,7 +5,7 @@
  const make=(name,nodes,title)=>{const list=nodes.filter(Boolean);if(!list.length)return null;const el=document.createElement('section');el.className='sloom-screen';el.dataset.screen=name;el.setAttribute('aria-label',title);list[0].parentNode.insertBefore(el,list[0]);list.forEach(n=>el.appendChild(n));return el};
  const clubHeading=[...main.querySelectorAll('.section-head')].find(el=>el.textContent.includes('دليل الأندية'));
  const screens={
-  matches:make('matches',[$('.sloom-hero-screen'),$('.sloom-mini-ad[data-ad-slot="top-match"]'),$('#sloomFeaturedMatch'),$('.sloom-match-marquee'),$('.sloom-main-match-area')],'المباريات'),
+  matches:make('matches',[$('.sloom-main-match-area')],'المباريات'),
   standings:make('standings',[$('.sloom-standings-section')],'ترتيب الدوريات'),
   goals:make('goals',[$('#leagueLeaders')],'الهدافون وصناع الأهداف'),
   highlights:make('highlights',[$('#sloom-video-screen')],'ملخصات المباريات'),
