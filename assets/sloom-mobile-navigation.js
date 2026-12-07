@@ -1,39 +1,41 @@
-/* SLOOM 365 SPORT — mobile bottom navigation */
+/* SLOOM 365 SPORT — bottom section navigation, AI stays in header */
 (()=>{'use strict';
  const init=()=>{
   if(document.querySelector('.sloom-mobile-bottom-nav'))return;
-  const nav=document.createElement('nav');nav.className='sloom-mobile-bottom-nav';nav.setAttribute('aria-label','التنقل الرئيسي');
+  const ai=document.getElementById('sloomAIButton');
+  const actions=document.getElementById('sloom-header-actions');
+  if(ai&&actions&&!ai.classList.contains('sloom-ai-header-action')){
+   ai.classList.add('sloom-ai-header-action');
+   actions.appendChild(ai);
+   document.getElementById('sloomAIModal')?.classList.add('sloom-ai-header-modal');
+  }
+  const nav=document.createElement('nav');
+  nav.className='sloom-mobile-bottom-nav';
+  nav.setAttribute('aria-label','اختيار أقسام الموقع');
   const items=[
-   {label:'محلل AI',icon:'▤',action:'ai'},
-   {label:'الترتيب',icon:'☷',href:'#standingsTables'},
-   {label:'مباشر',icon:'▷',action:'live'},
-   {label:'الأهداف',icon:'▣',href:'#sloom-video-screen'},
-   {label:'المباريات',icon:'⚽',href:'#matches',active:true}
+   {label:'المباريات',icon:'⚽',href:'#matches'},
+   {label:'مباشر',icon:'📡',href:'#liveBoard',live:true},
+   {label:'الترتيب',icon:'🏆',href:'#standingsTables'},
+   {label:'الأندية',icon:'🛡️',href:'#teamsDirectory'},
+   {label:'الأخبار',icon:'📰',href:'#news'}
   ];
-  items.forEach(item=>{
-   const el=item.href?document.createElement('a'):document.createElement('button');
-   if(item.href)el.href=item.href;else{el.type='button';el.addEventListener('click',()=>{
-    if(item.action==='ai')document.getElementById('sloomAIButton')?.click();
-    if(item.action==='live'){
-     const live=document.querySelector('#dayFilters [data-day="live"]');
-     live?.click();document.getElementById('matches')?.scrollIntoView({behavior:'smooth',block:'start'});
-    }
-   });}
-   el.innerHTML='<span class="nav-icon" aria-hidden="true">'+item.icon+'</span><span>'+item.label+'</span>';
-   if(item.active)el.classList.add('is-active');
-   nav.appendChild(el);
+  items.forEach((item,index)=>{
+   const a=document.createElement('a');a.href=item.href;
+   a.innerHTML='<span class="nav-icon" aria-hidden="true">'+item.icon+'</span><span>'+item.label+'</span>';
+   if(index===0)a.classList.add('is-active');
+   if(item.live)a.addEventListener('click',()=>{document.querySelector('#dayFilters [data-day="live"]')?.click();});
+   nav.appendChild(a);
   });
   document.body.appendChild(nav);
-  nav.addEventListener('click',event=>{
-   const target=event.target.closest('a,button');if(!target)return;
-   nav.querySelectorAll('a,button').forEach(node=>node.classList.toggle('is-active',node===target));
-  });
   const setActive=()=>{
-   const hash=location.hash;
-   const index=hash==='#standingsTables'?1:hash==='#sloom-video-screen'?3:hash==='#matches'?4:-1;
-   if(index>=0)nav.querySelectorAll('a,button').forEach((node,i)=>node.classList.toggle('is-active',i===index));
+   const hash=location.hash||'#matches';
+   nav.querySelectorAll('a').forEach(a=>a.classList.toggle('is-active',a.getAttribute('href')===hash));
   };
-  window.addEventListener('hashchange',setActive);
+  nav.addEventListener('click',event=>{
+   const a=event.target.closest('a');if(!a)return;
+   nav.querySelectorAll('a').forEach(node=>node.classList.toggle('is-active',node===a));
+  });
+  window.addEventListener('hashchange',setActive);setActive();
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
