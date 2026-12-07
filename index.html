@@ -142,7 +142,13 @@ main.wrap,.wrap{width:calc(100% - 24px)!important;max-width:1180px!important;min
 
 <style id="sloom-top-display-news-order-v1">
 /* User-requested clean entry: remove the entire top masthead and lead with the display. */
-.sloom-header-top{display:none!important}
+.sloom-header-top{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:900px!important;min-height:54px!important;margin:0 auto 6px!important;padding:6px 8px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.sloom-header-top>.sloom-brand-stack,.sloom-header-top>.sloom-menu-toggle,.sloom-header-top>.sloom-header-nav{display:none!important}
+#sloom-header-actions{display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;gap:10px!important;width:100%!important;margin:0 auto!important}
+#sloom-header-actions button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;padding:9px 16px!important;border-radius:10px!important;font-size:13px!important;font-weight:900!important}
+#sloom-header-install{background:#d7b56d!important;color:#171020!important;border:1px solid #f1d99e!important}
+#sloom-header-notify{background:#241632!important;color:#f6e8ff!important;border:1px solid #795b91!important}
+@media(max-width:520px){.sloom-header-top{min-height:48px!important;margin-bottom:4px!important;padding:4px 2px!important}#sloom-header-actions{gap:7px!important}#sloom-header-actions button{flex:1 1 0!important;min-width:0!important;padding:8px 6px!important;font-size:11px!important;white-space:nowrap!important}}
 main.wrap{padding-top:6px!important}
 #sloom-video-screen{display:block!important;width:100%!important;max-width:900px!important;margin:4px auto 10px!important}
 #newsTicker{display:flex!important;width:100%!important;max-width:900px!important;margin:8px auto 12px!important;min-height:44px!important;background:linear-gradient(100deg,#7f1d1d,#b45309)!important;color:#fff!important;border:1px solid #e1a45b!important;border-radius:10px!important}
