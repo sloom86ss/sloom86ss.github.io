@@ -1,8 +1,6 @@
 name: Refresh SLOOM360 football data (manual fallback)
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
   push:
     paths:
