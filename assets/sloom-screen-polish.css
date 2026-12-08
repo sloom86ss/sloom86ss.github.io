@@ -47,3 +47,24 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
  main.wrap>.sloom-screen{padding:16px 20px 26px!important}
  .sloom-screen .section-head{margin-bottom:15px!important}
 }
+
+/* SLOOM 365 SPORT — clear match layout and weather-only 120s ticker */
+#newsTicker{background:linear-gradient(110deg,#211631,#39234f)!important;border:1px solid #9b7440!important;color:#fff!important;min-height:42px!important;overflow:hidden!important}
+#newsTicker .ticker-label{background:#171020!important;color:#f0d28b!important;border-inline-end:1px solid #8b6b35!important;padding:8px 11px!important}
+#newsTicker .ticker-track{display:flex!important;align-items:center!important;gap:24px!important;width:max-content!important;max-width:none!important;direction:ltr!important;animation:sloomUnifiedTicker 120s linear infinite!important;will-change:transform!important}
+#newsTicker .ticker-track>span{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;color:#fff!important;padding-inline:10px!important}
+#newsTicker .ticker-track .sloom-weather-item{border-inline-start:1px solid #ffffff35!important}
+@keyframes sloomUnifiedTicker{0%{transform:translateX(50%)}100%{transform:translateX(-50%)}}
+.sloom-main-match-area .match{display:flex!important;flex-direction:column!important;gap:8px!important;margin:0 0 8px!important;padding:12px!important;border-radius:14px!important}
+.sloom-main-match-area .match-time{direction:ltr!important;text-align:center!important;font:600 12px/1.4 Arial,sans-serif!important;color:#e0c98f!important}
+.sloom-main-match-area .match .teams{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:7px!important}
+.sloom-main-match-area .match .team{min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:5px!important}
+.sloom-main-match-area .match .team img{width:34px!important;height:34px!important;object-fit:contain!important}
+.sloom-main-match-area .match .score{min-width:66px!important;text-align:center!important;font-weight:900!important}
+.sloom-main-match-area .match .match-meta{justify-content:center!important;text-align:center!important}
+.upcoming-board{margin:12px 0!important;padding:12px!important}
+.upcoming-board-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+.upcoming-board-card{border-radius:13px!important}
+.upcoming-board-time span{direction:ltr!important;font-family:Arial,sans-serif!important}
+.sloom-screen[data-screen="matches"]{display:flex;flex-direction:column;gap:12px}
+@media(prefers-reduced-motion:reduce){#newsTicker .ticker-track{animation-duration:120s!important}}
