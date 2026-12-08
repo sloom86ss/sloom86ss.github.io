@@ -234,8 +234,13 @@
     openSequence++;
     stopPlayer();if(externalWindowTimer){clearInterval(externalWindowTimer);externalWindowTimer=null;}overlay.hidden=true;document.body.classList.remove('sloom-live-page-open');document.body.style.overflow='';
   }
+  function isYouTubeSource(source){
+    for(const value of [source?.embedUrl,source?.officialUrl]){try{const host=new URL(value).hostname.toLowerCase();if(['youtube.com','www.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com','youtu.be','www.youtu.be'].includes(host))return true;}catch(_){}}
+    return false;
+  }
   function playSource(source){
     if(source?.authorized!==true)return;
+    if(isYouTubeSource(source)&&currentMatchInfo?.match?.status!=='in')return;
     const embedUrl=source?.embeddable===true?safeHttps(source?.embedUrl):null;
     const officialUrl=safeHttps(source?.officialUrl);
     if(embedUrl){
@@ -311,7 +316,7 @@
     root.querySelector('.sloom-live-page__player').innerHTML='<div class="sloom-live-page__empty"><b>جارٍ فحص المصادر</b><span>نعرض فقط روابط الناقلين المصرح بها.</span></div>';
     const config=await loadConfig();if(root.hidden||sequence!==openSequence)return;
     const id=matchKey(info),entry=(Array.isArray(config.matches)?config.matches:[]).find(item=>text(item.matchId)===id);
-    const sources=(entry&&Array.isArray(entry.sources)?entry.sources:[]).filter(s=>s&&s.authorized===true&&((s.embeddable===true&&safeHttps(s.embedUrl))||safeHttps(s.officialUrl)));
+    const sources=(entry&&Array.isArray(entry.sources)?entry.sources:[]).filter(s=>s&&s.authorized===true&&(!isYouTubeSource(s)||g.status==='in')&&((s.embeddable===true&&safeHttps(s.embedUrl))||safeHttps(s.officialUrl)));
     const matchExternalList=root.querySelector('.sloom-live-page__match-external-list');
     matchExternalList.replaceChildren();
     const externalSlotLabels={primary:'الرابط الأساسي',backup1:'الاحتياطي الأول',backup2:'الاحتياطي الثاني'};
