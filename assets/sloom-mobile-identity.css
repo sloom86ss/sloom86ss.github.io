@@ -135,3 +135,18 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
  .sloom-live-standings-panel,.sloom-live-standings-panel .league{overflow:hidden!important}
  .sloom-live-standings-panel .standings-table-wrap{overflow-x:auto!important;overscroll-behavior-x:contain!important}
 }
+
+/* SLOOM 365 SPORT — final tidy navigation and chat shortcut */
+.sloom-mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.sloom-mobile-bottom-nav .sloom-chat-nav-button{border:1px solid transparent!important;background:transparent!important;color:#d8c8e8!important}
+.sloom-mobile-bottom-nav .sloom-chat-nav-button:active{background:#382052!important;color:#fff!important}
+.sloom-mobile-bottom-nav .sloom-chat-nav-button .nav-icon{font-size:20px!important}
+.sloom-standings-root{display:flex!important;flex-direction:column!important;gap:12px!important;width:100%!important;min-width:0!important}
+.sloom-standings-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border:1px solid #49316b;border-radius:13px;background:linear-gradient(120deg,#211631,#12101b)}
+.sloom-standings-heading h3{margin:0;color:#fff;font-size:16px}
+.sloom-standings-heading small{color:#c5b4d8;font-size:10px}
+.sloom-standings-league-shortcuts{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 9px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.sloom-standings-league-shortcuts button{flex:0 0 auto;min-height:36px;padding:7px 13px;border:1px solid #4b3a60;border-radius:999px;background:#171222;color:#e9e0f2;font:700 11px Cairo,Arial,sans-serif;white-space:nowrap}
+.sloom-standings-league-shortcuts button.active{background:linear-gradient(135deg,#d6ad55,#8c682b);border-color:#f0d28b;color:#171020}
+.sloom-standings-root .standings-league{margin:0!important}
+@media(max-width:520px){.sloom-standings-heading{align-items:flex-start;flex-direction:column}.sloom-mobile-bottom-nav a,.sloom-mobile-bottom-nav button{font-size:9px!important}}
