@@ -7,13 +7,13 @@
   const matchSelect=root.querySelector('#sloomArchiveMatch');
   const videoSelect=root.querySelector('#sloomArchiveVideo');
   const player=root.querySelector('#sloomArchivePlayer');
-  let autoplayEnabled=true;
+  let autoplayEnabled=false;
   let autoplayTimer=null;
   const autoplayButton=document.createElement('button');
   autoplayButton.type='button';
   autoplayButton.className='sloom-archive-autoplay';
-  autoplayButton.setAttribute('aria-pressed','true');
-  autoplayButton.textContent='▶ التشغيل التلقائي: مفعّل (بدون صوت)';
+  autoplayButton.setAttribute('aria-pressed','false');
+  autoplayButton.textContent='Ⅱ التشغيل التلقائي متوقف';
   autoplayButton.addEventListener('click',()=>{
     autoplayEnabled=!autoplayEnabled;
     autoplayButton.setAttribute('aria-pressed',String(autoplayEnabled));
@@ -215,12 +215,8 @@
       const u=new URL(src);
       if(u.protocol!=='https:')return null;
       const allowedScoreBat=['scorebat.com','www.scorebat.com'];
-      const allowedYouTube=['youtube-nocookie.com','www.youtube-nocookie.com','youtube.com','www.youtube.com','youtu.be','www.youtu.be'];
       if(allowedScoreBat.includes(u.hostname))return u.href;
-      if(allowedYouTube.includes(u.hostname)){
-        if(u.hostname.includes('youtu.be'))return 'https://www.youtube-nocookie.com/embed/'+u.pathname.replace(/^\//,'');
-        if(u.pathname.startsWith('/embed/'))return 'https://www.youtube-nocookie.com'+u.pathname;
-      }
+      // YouTube is intentionally disabled in the archive; live sources are handled separately.
       return null;
     }catch(e){return null;}
   }
@@ -333,13 +329,13 @@
       videoSelect.appendChild(option);
     });
     videoSelect.disabled=!match?.videos?.length;
-    if(match?.videos?.length){videoSelect.value='0';showVideo();}
+    if(match?.videos?.length){videoSelect.value='0';player.replaceChildren();player.classList.add('is-empty');player.textContent='اختر الفيديو يدوياً لبدء المشاهدة؛ لن يعمل أي فيديو تلقائياً.';}
     else {player.replaceChildren();player.classList.add('is-empty');player.textContent='لا توجد فيديوهات متاحة لهذه المباراة حالياً.';}
   }
 
   Promise.allSettled([
     fetch('./data/scorebat-highlights.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{response:[]}),
-    fetch('./data/youtube-highlights.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{response:[]})
+    Promise.resolve({response:[]})
   ]).then(results=>{
     const scorebat=results[0].status==='fulfilled'?results[0].value:{response:[]};
     const youtube=results[1].status==='fulfilled'?results[1].value:{response:[]};
@@ -386,7 +382,7 @@
     try{
       const results=await Promise.allSettled([
         fetch('./data/scorebat-highlights.json?refresh='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{response:[]}),
-        fetch('./data/youtube-highlights.json?refresh='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{response:[]})
+        Promise.resolve({response:[]})
       ]);
       const scorebat=results[0].status==='fulfilled'?results[0].value:{response:[]};
       const youtube=results[1].status==='fulfilled'?results[1].value:{response:[]};
@@ -420,7 +416,7 @@
         matchSelect.value='0';
         fillVideos();
         const note=root.querySelector('.sloom-archive-match-note');
-        if(note)note.textContent='وصل ملخص جديد — يتم تشغيل أحدث فيديو متاح تلقائياً.';
+        if(note)note.textContent='وصل ملخص جديد — اختر الفيديو يدوياً للمشاهدة.';
       }
     }catch(_){}
     finally{refreshInFlight=false;}
