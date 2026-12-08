@@ -6,12 +6,11 @@
   main.dataset.sloomScreensReady='1';
   const $=s=>main.querySelector(s);
   const video=$('#sloom-video-screen');
+  const newsFeed=$('.sloom-editorial-layout');
   const hero=$('.sloom-hero-screen');
   const marquee=$('.sloom-match-marquee');
   const matchArea=$('.sloom-main-match-area');
   const ticker=main.querySelector('#newsTicker');
-  // Put the single existing highlights player immediately below the news ticker.
-  if(video&&matchArea)matchArea.parentNode.insertBefore(video,hero||marquee||matchArea);
   const make=(name,nodes,title)=>{
    const list=nodes.filter(Boolean);
    if(!list.length)return null;
@@ -26,16 +25,16 @@
   const clubHeading=[...main.querySelectorAll('.section-head')].find(el=>el.textContent.includes('دليل الأندية'));
   const newsHeading=$('#news');
   const screens={
-   matches:make('matches',[video,ticker,marquee,hero,matchArea],'شاشة العرض والأخبار والمباريات'),
+   matches:make('matches',[ticker,marquee,hero,matchArea],'شاشة المباريات والنتائج'),
    standings:make('standings',[$('.sloom-standings-section')],'ترتيب الدوريات'),
    goals:make('goals',[$('#leagueLeaders')],'الهدافون وصناع الأهداف'),
    clubs:make('clubs',[clubHeading,$('#teamSearch'),$('#teamsDirectory')],'الأندية'),
-   news:make('news',[newsHeading],'الأخبار')
+   news:make('news',[newsHeading,newsFeed,video],'الأخبار والمقالات والتقارير المصورة')
   };
   const nav=document.querySelector('.sloom-mobile-bottom-nav');
   const map={
    '#matches':'matches','#home':'matches','#standingsTables':'standings',
-   '#leagueLeaders':'goals','#sloom-video-screen':'matches',
+   '#leagueLeaders':'goals','#sloom-video-screen':'news',
    '#teamsDirectory':'clubs','#news':'news','#liveBoard':'matches'
   };
   const activate=(key,anchor,scroll=true)=>{
