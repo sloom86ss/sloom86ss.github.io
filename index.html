@@ -111,7 +111,7 @@
   <script src="./assets/sloom-hero-redesign.js?v=2" defer></script>
   <script src="./assets/sloom-mobile-navigation.js?v=4" defer></script>
   <script src="./assets/sloom-mobile-declutter.js?v=1" defer></script>
-  <script src="./assets/sloom-site-screens.js?v=4" defer></script>
+  <script src="./assets/sloom-site-screens.js?v=5" defer></script>
   <script src="./assets/sloom-reference-layout.js?v=2" defer></script>
   <script src="./assets/sloom-unified-news-weather.js?v=2" defer></script>
 
@@ -304,13 +304,12 @@ main.wrap{padding-top:6px!important}
   <div class="section-head"><h3>📰 أحدث الأخبار والمقالات</h3><small>مصادر رياضية موثوقة</small></div>
   <div id="sloomNewsFeed" class="news" aria-live="polite"><div class="empty">جارٍ تحميل الأخبار والمقالات…</div></div>
  </section>
- <section class="sloom-editorial-section" aria-label="التقارير المصورة واللقاءات">
-  <div class="section-head"><h3>🎙️ تقارير مصورة ولقاءات</h3><small>مؤتمرات صحفية وتصريحات عند توفرها</small></div>
-  <div id="sloomPressFeed" class="sloom-press-feed" aria-live="polite"><div class="empty">جارٍ البحث عن تقارير ومقابلات موثوقة…</div></div>
- </section>
 </section>
 
-<section id="sloom-video-screen" aria-label="أرشيف وملخصات المباريات" style="display:block;width:100%;max-width:900px;margin:18px auto;padding:14px;border:1px solid #60458a;border-radius:16px;background:linear-gradient(145deg,#171020,#08070d);box-shadow:0 8px 24px #0007"><div class="sloom-summary-heading"><div><strong>🎬 أحدث الملخصات والأهداف</strong><small>فيديوهات من القنوات الرسمية ومصادر الملخصات المتاحة</small></div><span>تحديث المحتوى عند توفره</span></div><div class="sloom-summary-screen" aria-live="off"><div class="sloom-archive-loading">جارٍ تجهيز أرشيف الملخصات…</div></div></section>
+<section id="sloom-video-screen" class="sloom-video-editorial" aria-label="تقارير فيديو ولقاءات صحفية">
+ <div class="section-head"><h3>🎙️ تقارير فيديو ولقاءات صحفية</h3><small>مؤتمرات وتصريحات من مصادر موثوقة</small></div>
+ <div id="sloomPressFeed" class="sloom-press-feed" aria-live="polite"><div class="empty">جارٍ البحث عن تقارير ومقابلات موثوقة…</div></div>
+</section>
 
 <button type="button" class="sloom-ai-fab" id="sloomAIButton" aria-label="فتح مساعد سلوم الذكي"><span>✦</span><b>AI</b></button>
 <section class="sloom-ai-modal" id="sloomAIModal" role="dialog" aria-modal="false" aria-labelledby="sloomAITitle" hidden><div class="sloom-ai-modal-head"><strong id="sloomAITitle">سلوم AI 👑</strong><button type="button" id="sloomAIClose" aria-label="إغلاق">×</button></div><p>واجهة المساعد الذكي قيد التجهيز والربط بمصدر مجاني موثوق. لن نعرض إجابات وهمية أو نطلب منك اشتراكاً مدفوعاً.</p></section>
