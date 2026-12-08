@@ -68,3 +68,22 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
 .upcoming-board-time span{direction:ltr!important;font-family:Arial,sans-serif!important}
 .sloom-screen[data-screen="matches"].is-active{display:flex!important;flex-direction:column;gap:12px}.sloom-screen[data-screen="matches"]:not(.is-active){display:none!important}
 @media(prefers-reduced-motion:reduce){#newsTicker .ticker-track{animation-duration:120s!important}}
+
+/* SLOOM 365 SPORT — editorial-first news and manual video policy */
+#sloom-video-screen .sloom-summary-heading{display:none!important}
+.sloom-editorial-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:18px!important;width:100%!important;max-width:1000px!important;margin:10px auto 18px!important}
+.sloom-editorial-section{min-width:0!important;padding:10px!important;border:1px solid #443253!important;border-radius:15px!important;background:linear-gradient(145deg,#171020,#0c0912)!important}
+.sloom-editorial-section>.section-head{margin:0 0 10px!important}
+.sloom-editorial-section .news{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.sloom-editorial-section .news-card{display:flex!important;flex-direction:column!important;min-width:0!important;overflow:hidden!important;text-decoration:none!important}
+.sloom-editorial-section .news-card img{width:100%!important;height:132px!important;object-fit:cover!important;background:#21172e!important}
+.sloom-editorial-section .news-card div{display:flex!important;flex-direction:column!important;gap:6px!important;flex:1!important;padding:10px!important}
+.sloom-editorial-section .news-card b{font-size:12px!important;line-height:1.8!important}
+.sloom-editorial-section .news-card small{margin-top:auto!important}
+.sloom-press-feed{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.sloom-press-card{display:flex!important;flex-direction:column!important;gap:7px!important;min-width:0!important;padding:10px!important;border:1px solid #4c385f!important;border-radius:12px!important;background:#120d1b!important;color:#f6edfb!important;text-decoration:none!important}
+.sloom-press-card .press-type{align-self:flex-start!important;padding:3px 8px!important;border-radius:99px!important;background:#49305f!important;color:#f3d48d!important;font-size:10px!important;font-weight:900!important}
+.sloom-press-card strong{font-size:12px!important;line-height:1.8!important}
+.sloom-press-card small{color:#bcaecb!important;font-size:10px!important}
+.sloom-press-card .press-open{margin-top:auto!important;color:#f0d28b!important;font-size:11px!important;font-weight:900!important}
+@media(max-width:520px){.sloom-editorial-section .news,.sloom-press-feed{grid-template-columns:1fr!important}.sloom-editorial-section .news-card img{height:155px!important}}
