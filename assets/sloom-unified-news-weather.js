@@ -26,7 +26,7 @@ function ensureTicker(){
  label.setAttribute('aria-label','حالة الطقس');
  const items=weatherItems.length?weatherItems:cities.slice(0,2).map(c=>({name:c.name,temp:null,condition:'جاري التحديث'}));
  const signature=items.map(x=>x.name+':'+x.temp+':'+x.condition).join('|');
- if(track.dataset.weatherSignature!==signature){
+ if(track.dataset.weatherSignature!==signature||!track.querySelector('.sloom-weather-item')){
   track.replaceChildren();
   const fragment=document.createDocumentFragment();
   items.forEach(item=>{
