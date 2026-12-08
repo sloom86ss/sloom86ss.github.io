@@ -113,6 +113,7 @@
   <script src="./assets/sloom-mobile-declutter.js?v=1" defer></script>
   <script src="./assets/sloom-site-screens.js?v=4" defer></script>
   <script src="./assets/sloom-reference-layout.js?v=2" defer></script>
+  <script src="./assets/sloom-unified-news-weather.js?v=1" defer></script>
 
 <style id="sloom-mini-ads-v1">
 .sloom-mini-ad{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% - 24px);max-width:900px;min-height:42px;margin:10px auto;padding:7px 11px;border:1px dashed #80643a;border-radius:10px;background:linear-gradient(110deg,#171020,#100d16);color:#d9c9a4;font-size:12px;box-sizing:border-box}
@@ -172,6 +173,21 @@ main.wrap{padding-top:6px!important}
 /* The original controls remain in the document for the existing click handlers, but are not shown again in the news section. */
 .news-section-head .install-app-slot{display:none!important}
 @media(max-width:520px){.sloom-header-top{margin-bottom:6px!important;padding:4px 6px!important}#sloom-header-actions{gap:7px!important}#sloom-header-actions button{min-height:40px!important;padding:8px 5px!important;font-size:11px!important}}
+</style>
+
+<style id="sloom-unified-news-weather-v1">
+#newsTicker{display:flex!important;align-items:center!important;gap:8px!important;min-height:42px!important;overflow:hidden!important}
+#newsTicker .ticker-label{flex:0 0 auto!important;white-space:nowrap!important}
+#newsTicker .ticker-window{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important}
+#newsTicker .ticker-track{position:relative!important;inset:auto!important;display:flex!important;align-items:center!important;gap:24px!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;animation:sloomUnifiedTicker 78s linear infinite!important;will-change:transform!important}
+#newsTicker .ticker-track:hover{animation-play-state:paused!important}
+#newsTicker .ticker-track>span{display:inline-flex!important;align-items:center!important;gap:5px!important;flex:0 0 auto!important}
+#newsTicker .ticker-track .sloom-weather-item{padding-inline:9px!important;border-inline-start:1px solid #ffffff55!important;color:#fff!important}
+#newsTicker .ticker-track .sloom-weather-item b{color:#ffe3a1!important}
+@keyframes sloomUnifiedTicker{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+.sloom-match-marquee{display:none!important}
+#sloom-video-screen .sloom-summary-heading{display:none!important}
+@media(prefers-reduced-motion:reduce){#newsTicker .ticker-track{animation-duration:120s!important}}
 </style>
 </head>
 <body><main class="wrap" id="home">
@@ -532,9 +548,9 @@ function render(){
  }
  const dayNames={live:'المباريات المباشرة المؤكدة',today:'مباريات اليوم بتوقيت عُمان',yesterday:'مباريات الأمس بتوقيت عُمان',tomorrow:'مباريات الغد بتوقيت عُمان'};document.getElementById('dayLabel').textContent=dayNames[activeDay];
  const root=document.getElementById('leagues');root.innerHTML='';let total=0,live=0,shown=0;const news=[];
- Object.entries(sportsData).forEach(([key,league])=>{if(!isSloomAllowedLeague(key))return;if(activeRegion!=='all'&&activeRegion!==key)return;(league.news||[]).forEach(n=>news.push(n));if(!leagueIsFresh(league))return;const cat=league.category||getCategory(key);if(cat!=='football')return;const games=league.matches||[];if(!games.length&&activeRegion==='all')return;total+=games.length;live+=league.stale?0:games.filter(g=>g.status==='in').length;if(activeFilter!=='all'&&activeFilter!==cat)return;const dayGames=activeDay==='live'?(league.stale?[]:games.filter(g=>g.status==='in')):games.filter(g=>{const d=new Date(g.date||g.time||'');if(Number.isNaN(d.getTime()))return false;const key=x=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Muscat',year:'numeric',month:'2-digit',day:'2-digit'}).format(x);const today=key(new Date());const [yy,mm,dd]=today.split('-').map(Number);const offset=activeDay==='yesterday'?-1:activeDay==='tomorrow'?1:0;const target=new Date(Date.UTC(yy,mm-1,dd+offset)).toISOString().slice(0,10);return key(d)===target});
+ Object.entries(sportsData).forEach(([key,league])=>{if(!isSloomAllowedLeague(key))return;if(activeRegion!=='all'&&activeRegion!==key)return;(league.news||[]).forEach(n=>news.push(n));if(!leagueIsFresh(league))return;const cat=league.category||getCategory(key);if(cat!=='football')return;const games=league.matches||[];if(!games.length&&activeRegion==='all')return;total+=games.length;live+=league.stale?0:games.filter(g=>g.status==='in').length;if(activeFilter!=='all'&&activeFilter!==cat)return;const dayGames=activeDay==='live'?(league.stale?[]:games.filter(g=>g.status==='in')):games.filter(g=>{const d=new Date(g.date||g.time||'');if(Number.isNaN(d.getTime()))return false;const key=x=>{const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Muscat',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(x);const values=Object.fromEntries(parts.map(p=>[p.type,p.value]));return values.year+'-'+values.month+'-'+values.day};const today=key(new Date());const [yy,mm,dd]=today.split('-').map(Number);const offset=activeDay==='yesterday'?-1:activeDay==='tomorrow'?1:0;const target=new Date(Date.UTC(yy,mm-1,dd+offset)).toISOString().slice(0,10);return key(d)===target});
  const upcoming=activeDay==='today'&&!dayGames.length?games.filter(g=>g.date&&Date.parse(g.date)>Date.now()).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)).slice(0,2):[];
- const visibleGames=dayGames.length?dayGames:upcoming;shown++;
+ const visibleGames=dayGames;if(!visibleGames.length)return;shown++;
  const card=document.createElement('section');card.className='league';
  const heading=dayGames.length?dayGames.length+' مباراة':upcoming.length?'أقرب المباريات القادمة':'لا توجد مباراة في هذا اليوم';
  const staleLabel=league.stale?'<span class="sloom-data-stale" title="'+esc(league.live_refresh_error||'تعذر التحقق من آخر تحديث')+'">⚠ بيانات غير مؤكدة التحديث</span>':'';
