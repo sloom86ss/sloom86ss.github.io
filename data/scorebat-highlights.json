@@ -1,7 +1,449 @@
 {
-  "updated_at": "2026-12-09T17:54:52.455010+00:00",
+  "updated_at": "2026-12-10T07:29:22.022610+00:00",
   "provider": "ScoreBat Free Feed",
   "response": [
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1911978/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Barcelona - Atletico Madrid",
+      "competition": "SPAIN: La Liga",
+      "date": "2026-12-02T20:30:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/THFnZkZkQU1aWVBmeFcyNlU0SXA3amhjSW51U1o2ZCthTUI5OGFJSnFCdz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        },
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/cjBPSlJYWDJlRUZtMTZFdTgvVDZDR3YxSGRoYzlpL0k5ZkNDQmZzV3hndz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1911978/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1891036/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Brentford - Arsenal",
+      "competition": "ENGLAND: Premier League",
+      "date": "2026-12-02T20:15:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/aUROc1lXZXd6YnFBb0pzVElwV2UreSs1Sm5sZklUazJNd2VaUW8zdy9hQT0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        },
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/dU0zYWNkZXlxOWdRaDRacitBOXhNVTB4SlIxa3l6Z1gwSit0eFFtWm5XST0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1891036/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1891042/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Newcastle United - Manchester United",
+      "competition": "ENGLAND: Premier League",
+      "date": "2026-12-02T20:15:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/RHZNUHM1WW5oRG52eGtPS3hyYkE1YTlRVzhJSUxXSHV1WXFSVyt1TGtWND0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        },
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/Vmk5VGtsZzNxb2RYVmRBeU52TXhQYldrcUUvdzBVMXVUK2pSWForTEZtYz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1891042/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1891034/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Aston Villa - Everton",
+      "competition": "ENGLAND: Premier League",
+      "date": "2026-12-02T20:15:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/TUtSZ0RsZVQwbDZVZVdHZjJmTndqVVNaNVZWdDJJYkFCSWYvRDlLNitPdz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        },
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/ektJbDVhNDZ0QzQwVklnb2VDeEJ0ajIyKzVWWk1SQ3gwd0NTRGZ5YUdHbz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1891034/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1891035/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Bournemouth - Brighton",
+      "competition": "ENGLAND: Premier League",
+      "date": "2026-12-02T20:15:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/c3ZwZlBXOTZSdC91Skt2MTdmY1V5cWVZbFh1RGQrSVlLRk9uMnVXbXFZaz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1891035/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1996324/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Como - Cremonese",
+      "competition": "ITALY: National Cup",
+      "date": "2026-12-02T20:00:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/THBOOTdQQlVkQ3UySWZ1N3JpdnpWQ29FZklOOGVPRElnRFZ4SGFVUThxOD0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1996324/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1996347/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Sestao - Villarreal",
+      "competition": "SPAIN: National Cup",
+      "date": "2026-12-02T20:00:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/L1NFTWlqTHczTVkrZUZJcVNLeXlGNWVMSTAvVEtZT0dsRVZwVWFDdzdaND0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1996347/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1996345/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Arosa - Celta Vigo",
+      "competition": "SPAIN: National Cup",
+      "date": "2026-12-02T20:00:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/OHlFMVZWbElkN0lFaGxvMUhuekk2VkVudjZzN2kzMUJ5Qzg0Q2JrSy9RMD0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1996345/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1996327/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Fortuna Sittard - Twente",
+      "competition": "NETHERLANDS: National Cup",
+      "date": "2026-12-02T20:00:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/Q3hjdWRBdjRMMklSbEtoVTVKOVY0aGY2b3A1MlN1ZmNXWXAwSC9iYXE3ND0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1996327/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1996323/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Eintracht Frankfurt - Borussia Dortmund",
+      "competition": "GERMANY: National Cup",
+      "date": "2026-12-02T19:45:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/RkN0TjZkZUc1NEpNWFcyMGhUWUhNU1N3c05qaHBSZHdLWUVCOHgyckpEYz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        },
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/bnJjY2h2cm1NdFNzRkZUUUJvVFFHUzJJWlJMc3NGZzNOS2hWNndFRnk2dz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1996323/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1896496/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "St. Johnstone - St. Mirren",
+      "competition": "SCOTLAND: Premier League",
+      "date": "2026-12-02T19:45:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/bHJodjNOckVSeEVkT0h3aGpWbGwzR2JxQXc5ZkVac293V25QamhrS3NZOD0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1896496/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1896494/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Kilmarnock - Hibernian",
+      "competition": "SCOTLAND: Premier League",
+      "date": "2026-12-02T19:45:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/UVQ2OW5RZWhLR1dUVUU0WDZLV1NqUG53eDJvOE9wdjZhQlp1TXUzc0Vjaz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1896494/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1896493/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Hearts - Aberdeen",
+      "competition": "SCOTLAND: Premier League",
+      "date": "2026-12-02T19:45:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/SWVGTHA0SmlUZEJ6aFB3VzdVMXlLNEtrSjY1SzBjWFVXeEdreWovS2xHWT0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1896493/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1896492/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Falkirk - Motherwell",
+      "competition": "SCOTLAND: Premier League",
+      "date": "2026-12-02T19:45:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/akgzc0c1a1ExMWtuTDhGVmVTM0Q3U1Z5QkZVZVRGSXVsbXd0ZEo2Y3BKND0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1896492/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1896495/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Rangers - Dundee United",
+      "competition": "SCOTLAND: Premier League",
+      "date": "2026-12-02T19:45:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/cDIrbTliQXp5Y1M5WlRRcDAvQ3NrM0x0YU9Ddk5GKzlGOFhBWHUyT2I2TT0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1896495/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1896491/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Dundee - Celtic",
+      "competition": "SCOTLAND: Premier League",
+      "date": "2026-12-02T19:45:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/anpLOTk4cDJOVjNmYjlpUi95YXdmT3EzaEVQY2psU0ltRGhncFhsbjJVcz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1896491/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1996322/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Bochum - Augsburg",
+      "competition": "GERMANY: National Cup",
+      "date": "2026-12-02T19:45:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/bXRGWG9ZNXpiVi9BejU2Z256Mm51NWRpTHk5eXJtWGJldDArSkl0L3JMUT0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1996322/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1891040/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Liverpool - Sunderland",
+      "competition": "ENGLAND: Premier League",
+      "date": "2026-12-02T19:30:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/NTQ3cG1jbFZkcmxXREM3MG81Q09wRGxDV0JiTS95dkduMkN2bDNTYkJFMD0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        },
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/QzR1dmhINVRxOHB6SEExYkRKc0dxMndvVDZVaGNVU0R2TnpwZS9kYkZjZz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1891040/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1891041/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Manchester City - Leeds",
+      "competition": "ENGLAND: Premier League",
+      "date": "2026-12-02T19:30:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/WlBlcGJqeDFMZkRyOU0xL0N1cWoydFE1ZXNocEZtYUNmelpXdWRRYXVZQT0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        },
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/T0FiV1VrQ0tJUzRQb2pjNC95Q1JYV3ZjbUxMb3NNcExTTXNmVXBxbkp4bz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1891041/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1891037/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Chelsea - Crystal Palace",
+      "competition": "ENGLAND: Premier League",
+      "date": "2026-12-02T19:30:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/YnJEVUdheUVQcU1pVWIrRFcrZEIvT0xqaUZEMUE0bzFKeDVzQ1pEU25RVT0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1891037/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1891039/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Hull City - Nottingham Forest",
+      "competition": "ENGLAND: Premier League",
+      "date": "2026-12-02T19:30:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/Z1ZEZ05pV3dpYjBENlZBWE1FWG91M2xjWGpwRzNWT014bG9uaTFURGc3dz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1891039/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1996342/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Mirandes - Leganes",
+      "competition": "SPAIN: National Cup",
+      "date": "2026-12-02T19:00:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/N0VsNlJtQ0d3RVN3T0ZDbXJZbDIrREYramRnWXBZSEVzRGYwZW9RVEZHST0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1996342/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1996339/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Almeria - Granada CF",
+      "competition": "SPAIN: National Cup",
+      "date": "2026-12-02T19:00:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/dW44R2RXNVFpN1A1bzhCQlN6bkZRZkJjOFdLYW4xSDhZMHdRTmdBc3E4UT0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1996339/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1996326/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Eindhoven - Quick Boys",
+      "competition": "NETHERLANDS: National Cup",
+      "date": "2026-12-02T19:00:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/NjdmbmhnWFJHR0NHNlhsbXljTkhQa3VxLzRFc2lLM0t4TWtQcEFKc3RiWT0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1996326/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1996344/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Zamora - Real Valladolid",
+      "competition": "SPAIN: National Cup",
+      "date": "2026-12-02T19:00:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/dmxkMkxYOUlXQUIyVXZIeGFjcWp2TlZPOVNhdUJrVGxhZ05uTm5ZazdFMD0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1996344/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1996343/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Sabadell - Sporting Gijon",
+      "competition": "SPAIN: National Cup",
+      "date": "2026-12-02T19:00:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/TXB3d3pEWTlNdjRFSENOR0p1c0JRbE5vNWxFbFAvR2dSZWdVOVZqNjRaOD0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1996343/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1996340/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Cultural Leonesa - Castellon",
+      "competition": "SPAIN: National Cup",
+      "date": "2026-12-02T19:00:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/aTE2eHRtOEl5VnRVaEFCV2R5ajRGNllzSHd6bnRFZ3BlZFAvOUdnTWE2dz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1996340/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1911981/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Real Sociedad - Real Madrid",
+      "competition": "SPAIN: La Liga",
+      "date": "2026-12-02T18:00:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/Y0JMMkRmMXM0OElzaTFsZmczTEVBNkF0cE1xWEdpdVFBdFhCTDVoenpOTT0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        },
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/R08wZEZCUk44WHdmbkZzZ1ZDbEllUkozeE55eUI3QXNxazN4YlhLYlVGUT0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1911981/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1996320/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Bayer Leverkusen - RB Leipzig",
+      "competition": "GERMANY: National Cup",
+      "date": "2026-12-02T17:00:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/akNqVzhpcDZVY21UdmF6RHd0d0tYWWM2UDhHbHdjTmsrZlBOUjZpRTA0Zz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        },
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/T082YVpXbXR5dXBjYkVQOFVkdEFPMVRTWkxQenFyUFJWQ2RkaTNSVWpBbz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1996320/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
     {
       "video_id": "https://www.scorebat.com/embed/matchview/1995921/?token=NDE4MDI0XzE3OTY3ODkyMzlfODA3NGM2MzRiMmEzOTFkYmI1MDc2MjcwNDc4NjYxMzlhZjlhNDUxYg==",
       "title": "Inter Milan - Genoa",
@@ -253,6 +695,20 @@
       ],
       "source": "ScoreBat",
       "source_url": "https://www.scorebat.com/embed/matchview/1995944/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1995921/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Inter Milan - Genoa",
+      "competition": "ITALY: National Cup",
+      "date": "2026-12-01T20:00:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/dGlNQ002c2MxM3RIRDVyMFp3UTlVUDhUZkZpK2xkcnNFK1BNQnFESnd0bz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1995921/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
     },
     {
       "video_id": "https://www.scorebat.com/embed/matchview/1995920/?token=NDE4MDI0XzE3OTY3ODkyMzlfODA3NGM2MzRiMmEzOTFkYmI1MDc2MjcwNDc4NjYxMzlhZjlhNDUxYg==",
@@ -599,6 +1055,24 @@
       "source_url": "https://www.scorebat.com/embed/matchview/1900719/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA=="
     },
     {
+      "video_id": "https://www.scorebat.com/embed/matchview/1995920/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Bayern Munich - Hertha Berlin",
+      "competition": "GERMANY: National Cup",
+      "date": "2026-12-01T19:45:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/K0tOS0FXbUpjTkVFTDkxZ3BxTW5yc29IeElGV1BLY0dBc0lhQnRlNytXTT0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        },
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/L01CcjBXbzZNc0tLdHJQaFcxZ1RyeFJqUEpLOE8yeG1JMDdvdFFDUUVWTT0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1995920/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
       "video_id": "https://www.scorebat.com/embed/matchview/1995925/?token=NDE4MDI0XzE3OTY3ODkyMzlfODA3NGM2MzRiMmEzOTFkYmI1MDc2MjcwNDc4NjYxMzlhZjlhNDUxYg==",
       "title": "NAC - Genemuiden",
       "competition": "NETHERLANDS: National Cup",
@@ -813,6 +1287,20 @@
       ],
       "source": "ScoreBat",
       "source_url": "https://www.scorebat.com/embed/matchview/1902013/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1902013/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Cagliari - AC Milan",
+      "competition": "ITALY: Serie A",
+      "date": "2026-11-30T19:45:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/NmkrZkF2alpQYUtHN1NhZCtaL1R4UVhvWmtERzlkOG9tb3J4TkE2MC9waz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1902013/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
     },
     {
       "video_id": "https://www.scorebat.com/embed/matchview/1894816/?token=NDE4MDI0XzE3OTY3MTIyOTVfZWUxNjZjMDQyMGNiNDI3NjU3ZDc4MDk1OTQyMmExNTBmNTFhZTNlMw==",
@@ -1623,6 +2111,20 @@
       "source_url": "https://www.scorebat.com/embed/matchview/1902014/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA=="
     },
     {
+      "video_id": "https://www.scorebat.com/embed/matchview/1902014/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Como - Juventus",
+      "competition": "ITALY: Serie A",
+      "date": "2026-11-29T19:45:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/TVFXRFVuN090MlBCQk5na3l2RXBYT0VxZVloaWZQajFGK1lOUThyQjVXdz0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1902014/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
+    },
+    {
       "video_id": "https://www.scorebat.com/embed/matchview/1894813/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ==",
       "title": "Jagiellonia - Radomiak Radom",
       "competition": "POLAND: Ekstraklasa",
@@ -1999,6 +2501,20 @@
       ],
       "source": "ScoreBat",
       "source_url": "https://www.scorebat.com/embed/matchview/1912276/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA=="
+    },
+    {
+      "video_id": "https://www.scorebat.com/embed/matchview/1912276/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==",
+      "title": "Borussia Dortmund - Bayer Leverkusen",
+      "competition": "GERMANY: Bundesliga",
+      "date": "2026-11-29T18:30:00+00:00",
+      "videos": [
+        {
+          "title": "Highlights",
+          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/aEp5UnB6STlERHo4akg3MWNLNlBobnRzQi84MHdoR1hiL3JCSWZCQ21FVT0=/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
+        }
+      ],
+      "source": "ScoreBat",
+      "source_url": "https://www.scorebat.com/embed/matchview/1912276/?token=NDE4MDI0XzE3OTY4ODc3NjFfYTFmODkwZjIwMjY1NTIzODE3MzI3NjU4OGY3YzNmNjRkMDU4NGVmNA=="
     },
     {
       "video_id": "https://www.scorebat.com/embed/matchview/1898765/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ==",
@@ -2553,550 +3069,6 @@
       ],
       "source": "ScoreBat",
       "source_url": "https://www.scorebat.com/embed/matchview/1902012/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1891024/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ==",
-      "title": "Arsenal - Manchester City",
-      "competition": "ENGLAND: Premier League",
-      "date": "2026-11-29T16:30:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/NnNwTjZaYUJDTzJEbVVJdG16V0VtZWFTM2RMNjJ1WEFPODJ4WjJwQTlJRT0=/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1891024/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1894815/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ==",
-      "title": "Legia - KS Wieczysta Krakow",
-      "competition": "POLAND: Ekstraklasa",
-      "date": "2026-11-29T16:30:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/b2hsbWZLYTBYSDJMWHhhZVo5MDlWSmJVeVQ1VWxvd0xETVZFeGtLQ2pUND0=/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1894815/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1891024/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA==",
-      "title": "Arsenal - Manchester City",
-      "competition": "ENGLAND: Premier League",
-      "date": "2026-11-29T16:30:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/NnNwTjZaYUJDTzJEbVVJdG16V0VtZWFTM2RMNjJ1WEFPODJ4WjJwQTlJRT0=/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1891024/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1894815/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA==",
-      "title": "Legia - KS Wieczysta Krakow",
-      "competition": "POLAND: Ekstraklasa",
-      "date": "2026-11-29T16:30:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/b2hsbWZLYTBYSDJMWHhhZVo5MDlWSmJVeVQ1VWxvd0xETVZFeGtLQ2pUND0=/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1894815/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1891024/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw==",
-      "title": "Arsenal - Manchester City",
-      "competition": "ENGLAND: Premier League",
-      "date": "2026-11-29T16:30:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/NnNwTjZaYUJDTzJEbVVJdG16V0VtZWFTM2RMNjJ1WEFPODJ4WjJwQTlJRT0=/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1891024/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1894815/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw==",
-      "title": "Legia - KS Wieczysta Krakow",
-      "competition": "POLAND: Ekstraklasa",
-      "date": "2026-11-29T16:30:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/b2hsbWZLYTBYSDJMWHhhZVo5MDlWSmJVeVQ1VWxvd0xETVZFeGtLQ2pUND0=/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1894815/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1891024/?token=NDE4MDI0XzE3OTY3MTIyOTVfZWUxNjZjMDQyMGNiNDI3NjU3ZDc4MDk1OTQyMmExNTBmNTFhZTNlMw==",
-      "title": "Arsenal - Manchester City",
-      "competition": "ENGLAND: Premier League",
-      "date": "2026-11-29T16:30:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/NnNwTjZaYUJDTzJEbVVJdG16V0VtZWFTM2RMNjJ1WEFPODJ4WjJwQTlJRT0=/?token=NDE4MDI0XzE3OTY3MTIyOTVfZWUxNjZjMDQyMGNiNDI3NjU3ZDc4MDk1OTQyMmExNTBmNTFhZTNlMw==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1891024/?token=NDE4MDI0XzE3OTY3MTIyOTVfZWUxNjZjMDQyMGNiNDI3NjU3ZDc4MDk1OTQyMmExNTBmNTFhZTNlMw=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1891024/?token=NDE4MDI0XzE3OTY3NTY5MzJfMWIwZGE2ZmRkZTBiZjEwYzE2YjQzODNlYjBjODc4OTJjMjFmNzAxZQ==",
-      "title": "Arsenal - Manchester City",
-      "competition": "ENGLAND: Premier League",
-      "date": "2026-11-29T16:30:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/NnNwTjZaYUJDTzJEbVVJdG16V0VtZWFTM2RMNjJ1WEFPODJ4WjJwQTlJRT0=/?token=NDE4MDI0XzE3OTY3NTY5MzJfMWIwZGE2ZmRkZTBiZjEwYzE2YjQzODNlYjBjODc4OTJjMjFmNzAxZQ==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1891024/?token=NDE4MDI0XzE3OTY3NTY5MzJfMWIwZGE2ZmRkZTBiZjEwYzE2YjQzODNlYjBjODc4OTJjMjFmNzAxZQ=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1891024/?token=NDE4MDI0XzE3OTY3ODkyMzlfODA3NGM2MzRiMmEzOTFkYmI1MDc2MjcwNDc4NjYxMzlhZjlhNDUxYg==",
-      "title": "Arsenal - Manchester City",
-      "competition": "ENGLAND: Premier League",
-      "date": "2026-11-29T16:30:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/NnNwTjZaYUJDTzJEbVVJdG16V0VtZWFTM2RMNjJ1WEFPODJ4WjJwQTlJRT0=/?token=NDE4MDI0XzE3OTY3ODkyMzlfODA3NGM2MzRiMmEzOTFkYmI1MDc2MjcwNDc4NjYxMzlhZjlhNDUxYg==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1891024/?token=NDE4MDI0XzE3OTY3ODkyMzlfODA3NGM2MzRiMmEzOTFkYmI1MDc2MjcwNDc4NjYxMzlhZjlhNDUxYg=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1891024/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA==",
-      "title": "Arsenal - Manchester City",
-      "competition": "ENGLAND: Premier League",
-      "date": "2026-11-29T16:30:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/NnNwTjZaYUJDTzJEbVVJdG16V0VtZWFTM2RMNjJ1WEFPODJ4WjJwQTlJRT0=/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1891024/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1911884/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ==",
-      "title": "Deportivo - Barcelona",
-      "competition": "SPAIN: La Liga",
-      "date": "2026-11-29T15:15:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/ck1rMWtwWlowSjVsU0RGN3RPdTJOVjFJYk1iaUVPeG04Q2tXdGlsSTBhUT0=/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        },
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/Y1RzejRuMDhObHR1K0l6LzBZeS9zRDlEN1JsWWZBN1M4b0xZc0NjVVIxdz0=/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1911884/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1911884/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA==",
-      "title": "Deportivo - Barcelona",
-      "competition": "SPAIN: La Liga",
-      "date": "2026-11-29T15:15:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/ck1rMWtwWlowSjVsU0RGN3RPdTJOVjFJYk1iaUVPeG04Q2tXdGlsSTBhUT0=/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        },
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/Y1RzejRuMDhObHR1K0l6LzBZeS9zRDlEN1JsWWZBN1M4b0xZc0NjVVIxdz0=/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1911884/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1911884/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw==",
-      "title": "Deportivo - Barcelona",
-      "competition": "SPAIN: La Liga",
-      "date": "2026-11-29T15:15:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/ck1rMWtwWlowSjVsU0RGN3RPdTJOVjFJYk1iaUVPeG04Q2tXdGlsSTBhUT0=/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        },
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/Y1RzejRuMDhObHR1K0l6LzBZeS9zRDlEN1JsWWZBN1M4b0xZc0NjVVIxdz0=/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1911884/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1911884/?token=NDE4MDI0XzE3OTY3MTIyOTVfZWUxNjZjMDQyMGNiNDI3NjU3ZDc4MDk1OTQyMmExNTBmNTFhZTNlMw==",
-      "title": "Deportivo - Barcelona",
-      "competition": "SPAIN: La Liga",
-      "date": "2026-11-29T15:15:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/ck1rMWtwWlowSjVsU0RGN3RPdTJOVjFJYk1iaUVPeG04Q2tXdGlsSTBhUT0=/?token=NDE4MDI0XzE3OTY3MTIyOTVfZWUxNjZjMDQyMGNiNDI3NjU3ZDc4MDk1OTQyMmExNTBmNTFhZTNlMw==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        },
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/Y1RzejRuMDhObHR1K0l6LzBZeS9zRDlEN1JsWWZBN1M4b0xZc0NjVVIxdz0=/?token=NDE4MDI0XzE3OTY3MTIyOTVfZWUxNjZjMDQyMGNiNDI3NjU3ZDc4MDk1OTQyMmExNTBmNTFhZTNlMw==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1911884/?token=NDE4MDI0XzE3OTY3MTIyOTVfZWUxNjZjMDQyMGNiNDI3NjU3ZDc4MDk1OTQyMmExNTBmNTFhZTNlMw=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1911884/?token=NDE4MDI0XzE3OTY3NTY5MzJfMWIwZGE2ZmRkZTBiZjEwYzE2YjQzODNlYjBjODc4OTJjMjFmNzAxZQ==",
-      "title": "Deportivo - Barcelona",
-      "competition": "SPAIN: La Liga",
-      "date": "2026-11-29T15:15:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/ck1rMWtwWlowSjVsU0RGN3RPdTJOVjFJYk1iaUVPeG04Q2tXdGlsSTBhUT0=/?token=NDE4MDI0XzE3OTY3NTY5MzJfMWIwZGE2ZmRkZTBiZjEwYzE2YjQzODNlYjBjODc4OTJjMjFmNzAxZQ==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        },
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/Y1RzejRuMDhObHR1K0l6LzBZeS9zRDlEN1JsWWZBN1M4b0xZc0NjVVIxdz0=/?token=NDE4MDI0XzE3OTY3NTY5MzJfMWIwZGE2ZmRkZTBiZjEwYzE2YjQzODNlYjBjODc4OTJjMjFmNzAxZQ==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1911884/?token=NDE4MDI0XzE3OTY3NTY5MzJfMWIwZGE2ZmRkZTBiZjEwYzE2YjQzODNlYjBjODc4OTJjMjFmNzAxZQ=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1911884/?token=NDE4MDI0XzE3OTY3ODkyMzlfODA3NGM2MzRiMmEzOTFkYmI1MDc2MjcwNDc4NjYxMzlhZjlhNDUxYg==",
-      "title": "Deportivo - Barcelona",
-      "competition": "SPAIN: La Liga",
-      "date": "2026-11-29T15:15:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/ck1rMWtwWlowSjVsU0RGN3RPdTJOVjFJYk1iaUVPeG04Q2tXdGlsSTBhUT0=/?token=NDE4MDI0XzE3OTY3ODkyMzlfODA3NGM2MzRiMmEzOTFkYmI1MDc2MjcwNDc4NjYxMzlhZjlhNDUxYg==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        },
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/Y1RzejRuMDhObHR1K0l6LzBZeS9zRDlEN1JsWWZBN1M4b0xZc0NjVVIxdz0=/?token=NDE4MDI0XzE3OTY3ODkyMzlfODA3NGM2MzRiMmEzOTFkYmI1MDc2MjcwNDc4NjYxMzlhZjlhNDUxYg==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1911884/?token=NDE4MDI0XzE3OTY3ODkyMzlfODA3NGM2MzRiMmEzOTFkYmI1MDc2MjcwNDc4NjYxMzlhZjlhNDUxYg=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1911884/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA==",
-      "title": "Deportivo - Barcelona",
-      "competition": "SPAIN: La Liga",
-      "date": "2026-11-29T15:15:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/ck1rMWtwWlowSjVsU0RGN3RPdTJOVjFJYk1iaUVPeG04Q2tXdGlsSTBhUT0=/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        },
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/Y1RzejRuMDhObHR1K0l6LzBZeS9zRDlEN1JsWWZBN1M4b0xZc0NjVVIxdz0=/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1911884/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1891033/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ==",
-      "title": "Sunderland - Tottenham Hotspur",
-      "competition": "ENGLAND: Premier League",
-      "date": "2026-11-29T14:05:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/SGw0cFRGNFd6SC9VZy9jQk5Sdm9rSWRCcUU2SkdmQi9HdjVMcVJ0Q1Avaz0=/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        },
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/VUxoV3lUTnMzeG9ObllNbmV0NThKVzY0NDJBNzQvTk1ZSWJLd1J0SHg2QT0=/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1891033/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1891033/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA==",
-      "title": "Sunderland - Tottenham Hotspur",
-      "competition": "ENGLAND: Premier League",
-      "date": "2026-11-29T14:05:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/SGw0cFRGNFd6SC9VZy9jQk5Sdm9rSWRCcUU2SkdmQi9HdjVMcVJ0Q1Avaz0=/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        },
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/VUxoV3lUTnMzeG9ObllNbmV0NThKVzY0NDJBNzQvTk1ZSWJLd1J0SHg2QT0=/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1891033/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1891033/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw==",
-      "title": "Sunderland - Tottenham Hotspur",
-      "competition": "ENGLAND: Premier League",
-      "date": "2026-11-29T14:05:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/SGw0cFRGNFd6SC9VZy9jQk5Sdm9rSWRCcUU2SkdmQi9HdjVMcVJ0Q1Avaz0=/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        },
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/VUxoV3lUTnMzeG9ObllNbmV0NThKVzY0NDJBNzQvTk1ZSWJLd1J0SHg2QT0=/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1891033/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1891033/?token=NDE4MDI0XzE3OTY3MTIyOTVfZWUxNjZjMDQyMGNiNDI3NjU3ZDc4MDk1OTQyMmExNTBmNTFhZTNlMw==",
-      "title": "Sunderland - Tottenham Hotspur",
-      "competition": "ENGLAND: Premier League",
-      "date": "2026-11-29T14:05:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/SGw0cFRGNFd6SC9VZy9jQk5Sdm9rSWRCcUU2SkdmQi9HdjVMcVJ0Q1Avaz0=/?token=NDE4MDI0XzE3OTY3MTIyOTVfZWUxNjZjMDQyMGNiNDI3NjU3ZDc4MDk1OTQyMmExNTBmNTFhZTNlMw==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        },
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/VUxoV3lUTnMzeG9ObllNbmV0NThKVzY0NDJBNzQvTk1ZSWJLd1J0SHg2QT0=/?token=NDE4MDI0XzE3OTY3MTIyOTVfZWUxNjZjMDQyMGNiNDI3NjU3ZDc4MDk1OTQyMmExNTBmNTFhZTNlMw==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1891033/?token=NDE4MDI0XzE3OTY3MTIyOTVfZWUxNjZjMDQyMGNiNDI3NjU3ZDc4MDk1OTQyMmExNTBmNTFhZTNlMw=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1891033/?token=NDE4MDI0XzE3OTY3NTY5MzJfMWIwZGE2ZmRkZTBiZjEwYzE2YjQzODNlYjBjODc4OTJjMjFmNzAxZQ==",
-      "title": "Sunderland - Tottenham Hotspur",
-      "competition": "ENGLAND: Premier League",
-      "date": "2026-11-29T14:05:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/SGw0cFRGNFd6SC9VZy9jQk5Sdm9rSWRCcUU2SkdmQi9HdjVMcVJ0Q1Avaz0=/?token=NDE4MDI0XzE3OTY3NTY5MzJfMWIwZGE2ZmRkZTBiZjEwYzE2YjQzODNlYjBjODc4OTJjMjFmNzAxZQ==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        },
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/VUxoV3lUTnMzeG9ObllNbmV0NThKVzY0NDJBNzQvTk1ZSWJLd1J0SHg2QT0=/?token=NDE4MDI0XzE3OTY3NTY5MzJfMWIwZGE2ZmRkZTBiZjEwYzE2YjQzODNlYjBjODc4OTJjMjFmNzAxZQ==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1891033/?token=NDE4MDI0XzE3OTY3NTY5MzJfMWIwZGE2ZmRkZTBiZjEwYzE2YjQzODNlYjBjODc4OTJjMjFmNzAxZQ=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1891033/?token=NDE4MDI0XzE3OTY3ODkyMzlfODA3NGM2MzRiMmEzOTFkYmI1MDc2MjcwNDc4NjYxMzlhZjlhNDUxYg==",
-      "title": "Sunderland - Tottenham Hotspur",
-      "competition": "ENGLAND: Premier League",
-      "date": "2026-11-29T14:05:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/SGw0cFRGNFd6SC9VZy9jQk5Sdm9rSWRCcUU2SkdmQi9HdjVMcVJ0Q1Avaz0=/?token=NDE4MDI0XzE3OTY3ODkyMzlfODA3NGM2MzRiMmEzOTFkYmI1MDc2MjcwNDc4NjYxMzlhZjlhNDUxYg==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        },
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/VUxoV3lUTnMzeG9ObllNbmV0NThKVzY0NDJBNzQvTk1ZSWJLd1J0SHg2QT0=/?token=NDE4MDI0XzE3OTY3ODkyMzlfODA3NGM2MzRiMmEzOTFkYmI1MDc2MjcwNDc4NjYxMzlhZjlhNDUxYg==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1891033/?token=NDE4MDI0XzE3OTY3ODkyMzlfODA3NGM2MzRiMmEzOTFkYmI1MDc2MjcwNDc4NjYxMzlhZjlhNDUxYg=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1891033/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA==",
-      "title": "Sunderland - Tottenham Hotspur",
-      "competition": "ENGLAND: Premier League",
-      "date": "2026-11-29T14:05:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/SGw0cFRGNFd6SC9VZy9jQk5Sdm9rSWRCcUU2SkdmQi9HdjVMcVJ0Q1Avaz0=/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        },
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/VUxoV3lUTnMzeG9ObllNbmV0NThKVzY0NDJBNzQvTk1ZSWJLd1J0SHg2QT0=/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1891033/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1902018/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ==",
-      "title": "Sassuolo - Napoli",
-      "competition": "ITALY: Serie A",
-      "date": "2026-11-29T14:00:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/RWlXdjJzTmgrakNuTWpIMUtRTmlBMWUwM1R2SGl1UGxteDFBTXJENEdxTT0=/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1902018/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1902018/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA==",
-      "title": "Sassuolo - Napoli",
-      "competition": "ITALY: Serie A",
-      "date": "2026-11-29T14:00:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/RWlXdjJzTmgrakNuTWpIMUtRTmlBMWUwM1R2SGl1UGxteDFBTXJENEdxTT0=/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1902018/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1902018/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw==",
-      "title": "Sassuolo - Napoli",
-      "competition": "ITALY: Serie A",
-      "date": "2026-11-29T14:00:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/RWlXdjJzTmgrakNuTWpIMUtRTmlBMWUwM1R2SGl1UGxteDFBTXJENEdxTT0=/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1902018/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1902018/?token=NDE4MDI0XzE3OTY3MTIyOTVfZWUxNjZjMDQyMGNiNDI3NjU3ZDc4MDk1OTQyMmExNTBmNTFhZTNlMw==",
-      "title": "Sassuolo - Napoli",
-      "competition": "ITALY: Serie A",
-      "date": "2026-11-29T14:00:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/RWlXdjJzTmgrakNuTWpIMUtRTmlBMWUwM1R2SGl1UGxteDFBTXJENEdxTT0=/?token=NDE4MDI0XzE3OTY3MTIyOTVfZWUxNjZjMDQyMGNiNDI3NjU3ZDc4MDk1OTQyMmExNTBmNTFhZTNlMw==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1902018/?token=NDE4MDI0XzE3OTY3MTIyOTVfZWUxNjZjMDQyMGNiNDI3NjU3ZDc4MDk1OTQyMmExNTBmNTFhZTNlMw=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1902018/?token=NDE4MDI0XzE3OTY3NTY5MzJfMWIwZGE2ZmRkZTBiZjEwYzE2YjQzODNlYjBjODc4OTJjMjFmNzAxZQ==",
-      "title": "Sassuolo - Napoli",
-      "competition": "ITALY: Serie A",
-      "date": "2026-11-29T14:00:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/RWlXdjJzTmgrakNuTWpIMUtRTmlBMWUwM1R2SGl1UGxteDFBTXJENEdxTT0=/?token=NDE4MDI0XzE3OTY3NTY5MzJfMWIwZGE2ZmRkZTBiZjEwYzE2YjQzODNlYjBjODc4OTJjMjFmNzAxZQ==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1902018/?token=NDE4MDI0XzE3OTY3NTY5MzJfMWIwZGE2ZmRkZTBiZjEwYzE2YjQzODNlYjBjODc4OTJjMjFmNzAxZQ=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1902018/?token=NDE4MDI0XzE3OTY3ODkyMzlfODA3NGM2MzRiMmEzOTFkYmI1MDc2MjcwNDc4NjYxMzlhZjlhNDUxYg==",
-      "title": "Sassuolo - Napoli",
-      "competition": "ITALY: Serie A",
-      "date": "2026-11-29T14:00:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/RWlXdjJzTmgrakNuTWpIMUtRTmlBMWUwM1R2SGl1UGxteDFBTXJENEdxTT0=/?token=NDE4MDI0XzE3OTY3ODkyMzlfODA3NGM2MzRiMmEzOTFkYmI1MDc2MjcwNDc4NjYxMzlhZjlhNDUxYg==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1902018/?token=NDE4MDI0XzE3OTY3ODkyMzlfODA3NGM2MzRiMmEzOTFkYmI1MDc2MjcwNDc4NjYxMzlhZjlhNDUxYg=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1902018/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA==",
-      "title": "Sassuolo - Napoli",
-      "competition": "ITALY: Serie A",
-      "date": "2026-11-29T14:00:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/RWlXdjJzTmgrakNuTWpIMUtRTmlBMWUwM1R2SGl1UGxteDFBTXJENEdxTT0=/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1902018/?token=NDE4MDI0XzE3OTY4Mzg4OTJfOTI0MDkyNTE3MTgwNDQ4NDE0OWRhNmZhMDNjYWE2N2M5MWYyOTRkZA=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1891027/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ==",
-      "title": "Everton - Liverpool",
-      "competition": "ENGLAND: Premier League",
-      "date": "2026-11-29T12:00:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/MTFxOGJRVnh5N2ZwcDByUzllNkVNalN0Qy9TRXN6aWY0MnBqb2dQbXErZz0=/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        },
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/bGpDb3pkNDdiU3ZweHVwM0pTbUE3aHRUc1FTa29EMVVCRnJLazZPYUwzaz0=/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1891027/?token=NDE4MDI0XzE3OTY2MDIzNTBfNjRjMzAyZjk5YmFhZDhiYTI1MjU1MTBhNTBhYjk1Zjc1OGVlZDNiZQ=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1891027/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA==",
-      "title": "Everton - Liverpool",
-      "competition": "ENGLAND: Premier League",
-      "date": "2026-11-29T12:00:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/MTFxOGJRVnh5N2ZwcDByUzllNkVNalN0Qy9TRXN6aWY0MnBqb2dQbXErZz0=/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        },
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/bGpDb3pkNDdiU3ZweHVwM0pTbUE3aHRUc1FTa29EMVVCRnJLazZPYUwzaz0=/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1891027/?token=NDE4MDI0XzE3OTY2MzEwODdfNzViMGRkZTdkMTE5MWVmOWQxZTQ3Y2IzYTZjYTM5MjdiZmQyZTEzOA=="
-    },
-    {
-      "video_id": "https://www.scorebat.com/embed/matchview/1891027/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw==",
-      "title": "Everton - Liverpool",
-      "competition": "ENGLAND: Premier League",
-      "date": "2026-11-29T12:00:00+00:00",
-      "videos": [
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/MTFxOGJRVnh5N2ZwcDByUzllNkVNalN0Qy9TRXN6aWY0MnBqb2dQbXErZz0=/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        },
-        {
-          "title": "Highlights",
-          "embed": "<div style='width:100%;height:0px;position:relative;padding-bottom:56.250%;background:#000;'><iframe src='https://www.scorebat.com/embed/v/bGpDb3pkNDdiU3ZweHVwM0pTbUE3aHRUc1FTa29EMVVCRnJLazZPYUwzaz0=/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw==&utm_source=api&utm_medium=video&utm_campaign=free-feed' frameborder='0' width='100%' height='100%' allowfullscreen allow='autoplay; fullscreen' style='width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;'></iframe></div>"
-        }
-      ],
-      "source": "ScoreBat",
-      "source_url": "https://www.scorebat.com/embed/matchview/1891027/?token=NDE4MDI0XzE3OTY2NzM3MTJfNjg3MjViZDMxYzI0ZGU2YzhkOTIyNjc4OTQ5YjMyYTk5MWE2MzBlYw=="
     }
   ]
 }
