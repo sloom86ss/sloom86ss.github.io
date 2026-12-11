@@ -1030,7 +1030,7 @@ async function refreshLiveScores(){
    successfulDays++;
    result.value.events.forEach(event=>{if(event?.id)eventMap.set(String(event.id),event)});
   });
-  if(!successfulDays)throw Error('ESPN scoreboard failed for all three dates');
+  if(successfulDays!==dateKeys.length)throw Error('ESPN scoreboard coverage incomplete: '+successfulDays+'/'+dateKeys.length+' date requests succeeded; keeping the last verified scores');
   const events=[...eventMap.values()];
   if(!events.length)throw Error('ESPN returned no fixtures for the checked dates; keeping the last verified scores');
   const byId=new Map((league.matches||[]).map(game=>[String(game.id),game]));
