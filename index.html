@@ -869,7 +869,7 @@ function renderUpcoming(){
  items.sort((a,b)=>a.ts-b.ts);
  const shown=items.slice(0,12);
  count.textContent=shown.length+' مباراة خلال 30 دقيقة';
- if(!shown.length){list.innerHTML='<div class="upcoming-board-empty">لا توجد مباريات مؤكدة ستبدأ خلال الساعات الـ12 القادمة.</div>';return}
+ if(!shown.length){list.innerHTML='<div class="upcoming-board-empty">لا توجد مباريات مؤكدة ستبدأ خلال الثلاثين دقيقة القادمة.</div>';return}
  list.innerHTML='';
  shown.forEach(({league,match,ts})=>{
   const h=match.home||{},a=match.away||{},mins=Math.max(1,Math.ceil((ts-now)/60000));
