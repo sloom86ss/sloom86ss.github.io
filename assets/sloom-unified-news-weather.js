@@ -1,50 +1,43 @@
-/* SLOOM 365 SPORT — single weather-only ticker, smooth 120-second loop. */
+/* SLOOM SPORT — Arabic sports headlines ticker only. No weather and no speech. */
 (()=>{'use strict';
-const cities=[
- {name:'مسقط',lat:23.5880,lon:58.3829},{name:'البريمي',lat:24.2509,lon:55.7931},
- {name:'الرياض',lat:24.7136,lon:46.6753},{name:'دبي',lat:25.2048,lon:55.2708},
- {name:'القاهرة',lat:30.0444,lon:31.2357},{name:'لندن',lat:51.5072,lon:-0.1276},
- {name:'مدريد',lat:40.4168,lon:-3.7038},{name:'طوكيو',lat:35.6762,lon:139.6503}
-];
-const condition=code=>code===0?'صحو':code<=3?'غائم جزئياً':code<=48?'ضباب':code<=67?'أمطار':code<=77?'ثلوج':code<=82?'زخات مطر':code<=86?'ثلوج':code>=95?'عواصف رعدية':'طقس متغير';
-const fetchCity=async city=>{
- const url='https://api.open-meteo.com/v1/forecast?latitude='+city.lat+'&longitude='+city.lon+'&current=temperature_2m,weather_code&timezone=auto';
- const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('weather unavailable');
- const data=await response.json(),current=data.current||{};
- if(typeof current.temperature_2m!=='number')throw new Error('temperature unavailable');
- return{name:city.name,temp:Math.round(current.temperature_2m),condition:condition(current.weather_code)};
+const hasArabic=s=>/[\u0600-\u06FF]/.test(String(s||''));
+const safeUrl=value=>{try{const u=new URL(value,location.href);return u.protocol==='https:'?u.href:''}catch(_){return ''}};
+const classify=item=>{
+ const t=String(item.headline||'');
+ if(/انتقال|ضم|صفقة|يرتبط|يرحل|تعاقد/.test(t))return 'انتقالات';
+ if(/عاجل|رسمي|إقالة|إصابة|نهائي|تأهل/.test(t))return 'عاجل';
+ return 'أخبار رياضية';
 };
-let weatherItems=[];
-async function refreshWeather(){
- const results=await Promise.allSettled(cities.map(fetchCity));
- weatherItems=results.filter(x=>x.status==='fulfilled').map(x=>x.value);
-}
-function ensureTicker(){
+async function refresh(){
  const section=document.getElementById('newsTicker'),track=document.getElementById('tickerTrack'),label=section?.querySelector('.ticker-label');
  if(!section||!track||!label)return;
- label.textContent='🌤️ الطقس';
- label.setAttribute('aria-label','حالة الطقس');
- const items=weatherItems.length?weatherItems:cities.slice(0,2).map(c=>({name:c.name,temp:null,condition:'جاري التحديث'}));
- const signature=items.map(x=>x.name+':'+x.temp+':'+x.condition).join('|');
- if(track.dataset.weatherSignature!==signature||!track.querySelector('.sloom-weather-item')){
+ label.textContent='🚨 أخبار رياضية';
+ label.setAttribute('aria-label','آخر الأخبار الرياضية العاجلة');
+ try{
+  const response=await fetch('./data.json?newsTicker='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw Error('news unavailable');
+  const data=await response.json();
+  const items=(data.news_sources||[]).filter(x=>x&&hasArabic(x.headline)&&safeUrl(x.link))
+   .sort((a,b)=>Date.parse(b.published||0)-Date.parse(a.published||0)).slice(0,16);
   track.replaceChildren();
+  if(!items.length){
+   const span=document.createElement('span');span.className='ticker-empty';span.textContent='يجري تحديث الأخبار الرياضية العربية الموثوقة…';track.append(span);return;
+  }
   const fragment=document.createDocumentFragment();
   items.forEach(item=>{
-   const span=document.createElement('span');span.className='sloom-weather-item';span.dir='rtl';
-   span.textContent='🌤️ '+item.name+' · '+(item.temp===null?'جاري التحديث':item.temp+'°')+' · '+item.condition;
-   fragment.appendChild(span);
+   const a=document.createElement('a');a.className='ticker-news-item';a.href=safeUrl(item.link);a.target='_blank';a.rel='noopener noreferrer';a.dir='rtl';
+   const tag=document.createElement('b');tag.className='ticker-news-tag';tag.textContent=classify(item);
+   const title=document.createElement('span');title.textContent=item.headline;
+   const source=document.createElement('small');source.textContent=item.source||'مصدر الخبر';
+   a.append(tag,title,source);fragment.append(a);
   });
-  Array.from(fragment.children).forEach(node=>track.appendChild(node));
-  Array.from(track.children).forEach(node=>track.appendChild(node.cloneNode(true)));
-  track.dataset.weatherSignature=signature;
+  Array.from(fragment.children).forEach(node=>track.append(node));
+  Array.from(track.children).forEach(node=>track.append(node.cloneNode(true)));
+  track.style.animation='sloomUnifiedTicker 65s linear infinite';
+ }catch(_){
+  track.replaceChildren();const span=document.createElement('span');span.textContent='تعذر تحديث الأخبار الرياضية حالياً';track.append(span);
  }
- track.style.animation='sloomUnifiedTicker 120s linear infinite';
 }
-async function init(){
- await refreshWeather().catch(()=>{});
- ensureTicker();
- window.setInterval(ensureTicker,1500);
- window.setInterval(async()=>{await refreshWeather().catch(()=>{});ensureTicker();},15*60*1000);
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{refresh();setInterval(refresh,5*60*1000)},{once:true});
+else{refresh();setInterval(refresh,5*60*1000)}
 })();
