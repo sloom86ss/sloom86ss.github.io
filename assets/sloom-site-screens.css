@@ -129,3 +129,7 @@ body{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
 .sloom-tool-audio,.sloom-news-audio,.sloom-home-tools .sloom-tool-audio,.sloom-screen .news-section-head .sloom-news-audio{display:none!important}
 .sloom-editorial-layout,#news,.sloom-chat-nav-button,#sloomSmartChat,#sloomChatLauncher,#sloomChatPanel{display:none!important}
 .sloom-screen[data-screen="news"]{display:none!important}
+
+/* Four real mobile destinations only; avoid a dead news tab and empty fifth column. */
+.sloom-mobile-bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.sloom-mobile-bottom-nav .sloom-chat-nav-button{display:none!important}
