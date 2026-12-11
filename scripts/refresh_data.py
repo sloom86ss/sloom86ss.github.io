@@ -387,9 +387,12 @@ def event_match(event, league_name):
         return None
     status = (event.get("status") or {}).get("type") or {}
     state = status.get("state")
-    status_name = (status.get("name") or "").lower()
-    if state not in ("pre", "in", "post"):
-        state = "pre" if "sched" in status_name else "post" if "final" in status_name else "pre"
+    status_name = " ".join(str(status.get(field) or "") for field in ("name", "shortDetail", "detail", "description")).lower()
+    completed = status.get("completed") is True or any(marker in status_name for marker in ("final", "full time", "after extra time", "after penalties"))
+    if completed:
+        state = "post"
+    elif state not in ("pre", "in", "post"):
+        state = "pre" if "sched" in status_name else "in" if any(marker in status_name for marker in ("in progress", "1st half", "2nd half", "half-time", "halftime", "extra time", "penalty shootout")) else "pre"
     def club(c):
         t = c.get("team") or {}
         score = c.get("score")
