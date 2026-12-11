@@ -1,14 +1,14 @@
 /* SLOOM 365 SPORT — reference-inspired mobile layout, brand-safe */
 :root{
-  --sloom-gold:#d6ad55;
-  --sloom-gold-soft:#f0d99b;
-  --sloom-deep:#090711;
-  --sloom-panel:#171126;
-  --sloom-panel-2:#211832;
-  --sloom-purple:#74449b;
+  --sloom-gold:#2ea5ff;
+  --sloom-gold-soft:#9bd7ff;
+  --sloom-deep:#030814;
+  --sloom-panel:#0b1730;
+  --sloom-panel-2:#0d1d3d;
+  --sloom-purple:#1e4f88;
 }
 html{scroll-behavior:smooth;scroll-padding-top:112px}
-body{background:radial-gradient(ellipse at 50% -12%,#261638 0%,#100b1a 38%,#080610 78%)!important}
+body{background:radial-gradient(ellipse at 50% -12%,#10264b 0%,#071326 42%,#030814 82%)!important}
 .sloom-header-top{box-shadow:0 5px 20px #0008!important}
 .sloom-reference-tabs{
   position:relative;z-index:110;display:flex;align-items:center;gap:7px;
