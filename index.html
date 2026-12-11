@@ -874,7 +874,7 @@ function renderUpcoming(){
  shown.forEach(({league,match,ts})=>{
   const h=match.home||{},a=match.away||{},mins=Math.max(1,Math.ceil((ts-now)/60000));
   const label=mins<=1?'خلال دقيقة':'بعد '+mins+' دقيقة';
-  const when=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Muscat',hour:'numeric',minute:'2-digit',hourCycle:'h12'}).format(new Date(ts))+' · Oman time';
+  const when=new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',hour:'numeric',minute:'2-digit',hourCycle:'h12'}).format(new Date(ts))+' · بتوقيت عُمان';
   const card=document.createElement('article');card.className='upcoming-board-card';
   card.innerHTML='<div class="upcoming-board-league">'+esc(league.name||'بطولة')+'</div><div class="upcoming-board-teams"><div class="upcoming-board-team">'+(h.logo?'<img loading="lazy" src="'+esc(h.logo)+'" alt="">':'')+'<span>'+esc(arTeam(h.name||'الفريق الأول'))+'</span></div><div class="live-board-score">VS</div><div class="upcoming-board-team">'+(a.logo?'<img loading="lazy" src="'+esc(a.logo)+'" alt="">':'')+'<span>'+esc(arTeam(a.name||'الفريق الثاني'))+'</span></div></div><div class="upcoming-board-time"><strong>'+label+'</strong><span>'+esc(when)+' · بتوقيت عُمان</span></div>';
   if(verifiedBroadcastName(match)){const channel=document.createElement('div');channel.className='upcoming-board-broadcast';channel.innerHTML='<b>📺 القناة:</b> '+esc(verifiedBroadcastName(match));card.appendChild(channel)}
