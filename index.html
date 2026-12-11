@@ -546,7 +546,7 @@ function updateSloomMinuteDisplays(){
   if(!match){el.classList.remove('is-halftime');return;}
   if(match.status!=='in'||sloomMatchAvailabilityLabel(match)){
    el.classList.remove('is-halftime');
-   el.textContent=match.status==='post'?'انتهت':match.status==='pre'?(sloomMatchAvailabilityLabel(match)||'لم تبدأ'):'حالة المباراة غير متاحة';
+   el.textContent=match.status==='post'?'انتهت':(sloomMatchAvailabilityLabel(match)||(match.status==='pre'?'لم تبدأ':'حالة المباراة غير متاحة'));
    return;
   }
   if(sloomIsHalftime(match)){
