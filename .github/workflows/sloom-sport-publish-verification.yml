@@ -111,7 +111,6 @@ jobs:
             if(state.ready!=='complete'||state.visibility!=='visible'||state.display==='none'||Number(state.opacity)<0.1||state.text<80||state.width!==393||state.height!==873||state.scrollWidth>395||errors.length){
               throw new Error('Mobile browser smoke test failed: '+errors.join(' | '));
             }
-            await browser.close();
             const destinations=[
               {href:'#matches',view:'matches'},
               {href:'#standingsTables',view:'standings'},
