@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T19:08:02Z",
+  "generated_at": "2026-12-11T19:14:50Z",
   "collector_started_at": "2026-12-11T09:50:08Z",
   "timezone": "Asia/Muscat",
   "provider": "ESPN public API + OpenLigaDB completed-score cross-check (selected leagues) + BBC Sport + Sky Sports + The Guardian RSS",
@@ -725,7 +725,7 @@
           "goal_difference": "-17"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -734,7 +734,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "no_confirmed_matches",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0,
         "scope": "Completed matches with a confirmed 90-minute result only"
@@ -1423,7 +1423,7 @@
           "goal_difference": "-16"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -1432,7 +1432,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "no_confirmed_matches",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0,
         "scope": "Completed matches with a confirmed 90-minute result only"
@@ -2159,7 +2159,7 @@
           "goal_difference": "-21"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -2168,7 +2168,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -2806,7 +2806,7 @@
           "goal_difference": "-16"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -2815,7 +2815,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -3491,7 +3491,7 @@
           "goal_difference": "-16"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -3500,7 +3500,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -3668,7 +3668,7 @@
             "name": "Al Ittihad",
             "short_name": "Al Ittihad",
             "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
-            "score": "0",
+            "score": "1",
             "abbreviation": "ITT"
           },
           "away": {
@@ -3680,11 +3680,11 @@
             "abbreviation": "AHL"
           },
           "status": "in",
-          "detail": "75'",
-          "status_detail": "75'",
-          "status_short": "75'",
+          "detail": "82'",
+          "status_detail": "82'",
+          "status_short": "82'",
           "period": 2,
-          "clock": "75'",
+          "clock": "82'",
           "venue": "King Abdullah Sports City",
           "broadcast": null,
           "league": "دوري روشن السعودي"
@@ -4168,7 +4168,7 @@
           "goal_difference": "-14"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -4177,7 +4177,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -4810,7 +4810,7 @@
           "goal_difference": "-11"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -4819,7 +4819,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -5056,7 +5056,7 @@
         }
       ],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -5065,7 +5065,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -5694,7 +5694,7 @@
           "goal_difference": "-4"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -5703,7 +5703,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -6300,7 +6300,7 @@
           "goal_difference": "-29"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -6309,7 +6309,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "no_confirmed_matches",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0,
         "scope": "Completed matches with a confirmed 90-minute result only"
@@ -6907,7 +6907,7 @@
           "goal_difference": "-17"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -6916,7 +6916,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -7397,7 +7397,7 @@
           "goal_difference": "-3"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -7406,7 +7406,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -7821,7 +7821,7 @@
           "goal_difference": "-37"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -7830,7 +7830,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -8452,7 +8452,7 @@
           "goal_difference": "+1"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -8461,7 +8461,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -9220,7 +9220,7 @@
           "goal_difference": "-21"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -9229,7 +9229,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "no_confirmed_matches",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0,
         "scope": "Completed matches with a confirmed 90-minute result only"
@@ -10167,7 +10167,7 @@
           "goal_difference": "-4"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -10176,7 +10176,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -10896,7 +10896,7 @@
           "goal_difference": "-41"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -10905,7 +10905,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -11096,7 +11096,7 @@
           "secondary_validation": {
             "provider": "OpenLigaDB",
             "status": "verified",
-            "checked_at": "2026-12-11T19:08:02Z",
+            "checked_at": "2026-12-11T19:14:50Z",
             "score": {
               "home": 0,
               "away": 4
@@ -11165,7 +11165,7 @@
           "secondary_validation": {
             "provider": "OpenLigaDB",
             "status": "verified",
-            "checked_at": "2026-12-11T19:08:02Z",
+            "checked_at": "2026-12-11T19:14:50Z",
             "score": {
               "home": 2,
               "away": 1
@@ -11354,7 +11354,7 @@
           "secondary_validation": {
             "provider": "OpenLigaDB",
             "status": "verified",
-            "checked_at": "2026-12-11T19:08:02Z",
+            "checked_at": "2026-12-11T19:14:50Z",
             "score": {
               "home": 2,
               "away": 3
@@ -11423,7 +11423,7 @@
           "secondary_validation": {
             "provider": "OpenLigaDB",
             "status": "verified",
-            "checked_at": "2026-12-11T19:08:02Z",
+            "checked_at": "2026-12-11T19:14:50Z",
             "score": {
               "home": 1,
               "away": 0
@@ -12201,7 +12201,7 @@
           "goal_difference": "-9"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -12210,7 +12210,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "checked",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 4,
         "conflicts": 0,
         "scope": "Completed matches with a confirmed 90-minute result only"
@@ -12826,7 +12826,7 @@
           "goal_difference": "-13"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -12835,7 +12835,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -12847,7 +12847,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -12856,7 +12856,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -13489,7 +13489,7 @@
           "goal_difference": "-3"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -13498,7 +13498,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -13510,7 +13510,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -13519,7 +13519,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -13652,7 +13652,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -13661,7 +13661,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -13673,7 +13673,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -13682,7 +13682,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -13725,7 +13725,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -13734,7 +13734,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -13746,7 +13746,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -13755,7 +13755,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -13826,7 +13826,7 @@
           "secondary_validation": {
             "provider": "OpenLigaDB",
             "status": "verified",
-            "checked_at": "2026-12-11T19:08:02Z",
+            "checked_at": "2026-12-11T19:14:50Z",
             "score": {
               "home": 2,
               "away": 3
@@ -13925,7 +13925,7 @@
           "secondary_validation": {
             "provider": "OpenLigaDB",
             "status": "verified",
-            "checked_at": "2026-12-11T19:08:02Z",
+            "checked_at": "2026-12-11T19:14:50Z",
             "score": {
               "home": 2,
               "away": 2
@@ -15033,7 +15033,7 @@
           "goal_difference": "-13"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -15042,7 +15042,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "checked",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 2,
         "conflicts": 0,
         "scope": "Completed matches with a confirmed 90-minute result only"
@@ -15055,7 +15055,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -15064,7 +15064,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -15076,7 +15076,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -15085,7 +15085,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -15097,7 +15097,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -15106,7 +15106,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -15118,7 +15118,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -15127,7 +15127,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -15139,7 +15139,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -15148,7 +15148,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -15576,7 +15576,7 @@
           "goal_difference": "-21"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -15585,7 +15585,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -15948,7 +15948,7 @@
           "goal_difference": "-15"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -15957,7 +15957,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -15969,7 +15969,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -15978,7 +15978,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -15990,7 +15990,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -15999,7 +15999,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -16011,7 +16011,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -16020,7 +16020,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -16032,7 +16032,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -16041,7 +16041,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -16053,7 +16053,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -16062,7 +16062,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -16074,7 +16074,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -16083,7 +16083,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -16095,7 +16095,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -16104,7 +16104,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -16701,7 +16701,7 @@
           "goal_difference": "-32"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -16710,7 +16710,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -16722,7 +16722,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -16731,7 +16731,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -16743,7 +16743,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -16752,7 +16752,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -16764,7 +16764,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -16773,7 +16773,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -17146,7 +17146,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -17155,7 +17155,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -17167,7 +17167,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -17176,7 +17176,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -17549,7 +17549,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -17558,7 +17558,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -17931,7 +17931,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -17940,7 +17940,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -17952,7 +17952,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -17961,7 +17961,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -17973,7 +17973,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -17982,7 +17982,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -17994,7 +17994,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -18003,7 +18003,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -18015,7 +18015,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -18024,7 +18024,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -18036,7 +18036,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -18045,7 +18045,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -18057,7 +18057,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -18066,7 +18066,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -18761,7 +18761,7 @@
           "goal_difference": "-15"
         }
       ],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 3,
       "scoreboard_days_expected": 3,
@@ -18770,7 +18770,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -18782,7 +18782,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -18791,7 +18791,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -18817,15 +18817,15 @@
             "name": "Arsenal",
             "short_name": "Arsenal",
             "logo": "",
-            "score": "0",
+            "score": "1",
             "abbreviation": "ARS"
           },
           "status": "in",
-          "detail": "9'",
-          "status_detail": "9'",
-          "status_short": "9'",
+          "detail": "15'",
+          "status_detail": "15'",
+          "status_short": "15'",
           "period": 1,
-          "clock": "9'",
+          "clock": "15'",
           "venue": "Goodison Park",
           "broadcast": "Paramount+",
           "league": "الدوري الإنجليزي للسيدات"
@@ -18851,11 +18851,11 @@
             "abbreviation": "CHA"
           },
           "status": "in",
-          "detail": "9'",
-          "status_detail": "9'",
-          "status_short": "9'",
+          "detail": "15'",
+          "status_detail": "15'",
+          "status_short": "15'",
           "period": 1,
-          "clock": "9'",
+          "clock": "15'",
           "venue": "Gaughan Group Stadium",
           "broadcast": "Paramount+",
           "league": "الدوري الإنجليزي للسيدات"
@@ -19014,7 +19014,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -19023,7 +19023,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -19053,11 +19053,11 @@
             "abbreviation": "FCN"
           },
           "status": "in",
-          "detail": "80'",
-          "status_detail": "80'",
-          "status_short": "80'",
+          "detail": "86'",
+          "status_detail": "86'",
+          "status_short": "86'",
           "period": 2,
-          "clock": "80'",
+          "clock": "86'",
           "venue": "MDCC-Arena",
           "broadcast": null,
           "league": "الدوري الألماني الدرجة الثانية"
@@ -19083,11 +19083,11 @@
             "abbreviation": "FCK"
           },
           "status": "in",
-          "detail": "78'",
-          "status_detail": "78'",
-          "status_short": "78'",
+          "detail": "84'",
+          "status_detail": "84'",
+          "status_short": "84'",
           "period": 2,
-          "clock": "78'",
+          "clock": "84'",
           "venue": "SchücoArena",
           "broadcast": null,
           "league": "الدوري الألماني الدرجة الثانية"
@@ -19306,7 +19306,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -19315,7 +19315,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -19327,7 +19327,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -19336,7 +19336,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -19348,7 +19348,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -19357,7 +19357,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -19670,7 +19670,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -19679,7 +19679,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -19691,7 +19691,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -19700,7 +19700,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -19953,7 +19953,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -19962,7 +19962,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -19974,7 +19974,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -19983,7 +19983,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -19995,7 +19995,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -20004,7 +20004,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -20016,7 +20016,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -20025,7 +20025,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -20037,7 +20037,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -20046,7 +20046,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -20058,7 +20058,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -20067,7 +20067,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -20097,11 +20097,11 @@
             "abbreviation": "CLE"
           },
           "status": "in",
-          "detail": "9'",
-          "status_detail": "9'",
-          "status_short": "9'",
+          "detail": "15'",
+          "status_detail": "15'",
+          "status_short": "15'",
           "period": 1,
-          "clock": "9'",
+          "clock": "15'",
           "venue": "Stade Marcel-Picot",
           "broadcast": null,
           "league": "الدوري الفرنسي الدرجة الثانية"
@@ -20127,11 +20127,11 @@
             "abbreviation": "AVE"
           },
           "status": "in",
-          "detail": "10'",
-          "status_detail": "10'",
-          "status_short": "10'",
+          "detail": "16'",
+          "status_detail": "16'",
+          "status_short": "16'",
           "period": 1,
-          "clock": "10'",
+          "clock": "16'",
           "venue": "Stade de la Libération",
           "broadcast": null,
           "league": "الدوري الفرنسي الدرجة الثانية"
@@ -20157,11 +20157,11 @@
             "abbreviation": "DIJO"
           },
           "status": "in",
-          "detail": "9'",
-          "status_detail": "9'",
-          "status_short": "9'",
+          "detail": "15'",
+          "status_detail": "15'",
+          "status_short": "15'",
           "period": 1,
-          "clock": "9'",
+          "clock": "15'",
           "venue": "Stade Municipal de Roudourou",
           "broadcast": null,
           "league": "الدوري الفرنسي الدرجة الثانية"
@@ -20187,11 +20187,11 @@
             "abbreviation": "ANN"
           },
           "status": "in",
-          "detail": "9'",
-          "status_detail": "9'",
-          "status_short": "9'",
+          "detail": "15'",
+          "status_detail": "15'",
+          "status_short": "15'",
           "period": 1,
-          "clock": "9'",
+          "clock": "15'",
           "venue": "Stade de la Beaujoire",
           "broadcast": null,
           "league": "الدوري الفرنسي الدرجة الثانية"
@@ -20205,7 +20205,7 @@
             "name": "Stade Laval",
             "short_name": "Stade Laval",
             "logo": "",
-            "score": "0",
+            "score": "2",
             "abbreviation": "SLFC"
           },
           "away": {
@@ -20217,11 +20217,11 @@
             "abbreviation": "DUN"
           },
           "status": "in",
-          "detail": "9'",
-          "status_detail": "9'",
-          "status_short": "9'",
+          "detail": "15'",
+          "status_detail": "15'",
+          "status_short": "15'",
           "period": 1,
-          "clock": "9'",
+          "clock": "15'",
           "venue": "Stade Francis Le Basser",
           "broadcast": null,
           "league": "الدوري الفرنسي الدرجة الثانية"
@@ -20320,7 +20320,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -20329,7 +20329,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -20522,7 +20522,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -20531,7 +20531,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -20543,7 +20543,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -20552,7 +20552,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -20745,7 +20745,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -20754,7 +20754,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -20766,7 +20766,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -20775,7 +20775,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -21028,7 +21028,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -21037,7 +21037,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -21320,7 +21320,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -21329,7 +21329,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -21359,11 +21359,11 @@
             "abbreviation": "HAR"
           },
           "status": "in",
-          "detail": "39'",
-          "status_detail": "39'",
-          "status_short": "39'",
+          "detail": "45'",
+          "status_detail": "45'",
+          "status_short": "45'",
           "period": 1,
-          "clock": "39'",
+          "clock": "45'",
           "venue": "SUN MINIMEAL Arena",
           "broadcast": null,
           "league": "الدوري النمساوي"
@@ -21522,7 +21522,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -21531,7 +21531,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -21557,15 +21557,15 @@
             "name": "VVV-Venlo",
             "short_name": "VVV Venlo",
             "logo": "",
-            "score": "0",
+            "score": "1",
             "abbreviation": "VVV"
           },
           "status": "in",
-          "detail": "9'",
-          "status_detail": "9'",
-          "status_short": "9'",
+          "detail": "15'",
+          "status_detail": "15'",
+          "status_short": "15'",
           "period": 1,
-          "clock": "9'",
+          "clock": "15'",
           "venue": "Yanmar Stadion",
           "broadcast": null,
           "league": "الدوري الهولندي الدرجة الثانية"
@@ -21591,11 +21591,11 @@
             "abbreviation": "DOR"
           },
           "status": "in",
-          "detail": "8'",
-          "status_detail": "8'",
-          "status_short": "8'",
+          "detail": "14'",
+          "status_detail": "14'",
+          "status_short": "14'",
           "period": 1,
-          "clock": "8'",
+          "clock": "14'",
           "venue": "De Vijverberg",
           "broadcast": null,
           "league": "الدوري الهولندي الدرجة الثانية"
@@ -21609,7 +21609,7 @@
             "name": "FC Emmen",
             "short_name": "Emmen",
             "logo": "",
-            "score": "0",
+            "score": "2",
             "abbreviation": "EMM"
           },
           "away": {
@@ -21621,11 +21621,11 @@
             "abbreviation": "JPS"
           },
           "status": "in",
-          "detail": "9'",
-          "status_detail": "9'",
-          "status_short": "9'",
+          "detail": "15'",
+          "status_detail": "15'",
+          "status_short": "15'",
           "period": 1,
-          "clock": "9'",
+          "clock": "15'",
           "venue": "De Oude Meerdijk",
           "broadcast": null,
           "league": "الدوري الهولندي الدرجة الثانية"
@@ -21651,11 +21651,11 @@
             "abbreviation": "VOL"
           },
           "status": "in",
-          "detail": "7'",
-          "status_detail": "7'",
-          "status_short": "7'",
+          "detail": "13'",
+          "status_detail": "13'",
+          "status_short": "13'",
           "period": 1,
-          "clock": "7'",
+          "clock": "13'",
           "venue": "Erve Asito",
           "broadcast": null,
           "league": "الدوري الهولندي الدرجة الثانية"
@@ -21681,11 +21681,11 @@
             "abbreviation": "MVV"
           },
           "status": "in",
-          "detail": "9'",
-          "status_detail": "9'",
-          "status_short": "9'",
+          "detail": "14'",
+          "status_detail": "14'",
+          "status_short": "14'",
           "period": 1,
-          "clock": "9'",
+          "clock": "14'",
           "venue": "Sportpark De Toekomst",
           "broadcast": null,
           "league": "الدوري الهولندي الدرجة الثانية"
@@ -21711,11 +21711,11 @@
             "abbreviation": "NAC"
           },
           "status": "in",
-          "detail": "8'",
-          "status_detail": "8'",
-          "status_short": "8'",
+          "detail": "14'",
+          "status_detail": "14'",
+          "status_short": "14'",
           "period": 1,
-          "clock": "8'",
+          "clock": "14'",
           "venue": "AFAS Trainingscomplex",
           "broadcast": null,
           "league": "الدوري الهولندي الدرجة الثانية"
@@ -21741,11 +21741,11 @@
             "abbreviation": "RKC"
           },
           "status": "in",
-          "detail": "8'",
-          "status_detail": "8'",
-          "status_short": "8'",
+          "detail": "14'",
+          "status_detail": "14'",
+          "status_short": "14'",
           "period": 1,
-          "clock": "8'",
+          "clock": "14'",
           "venue": "Sportcomplex Zoudenbalch",
           "broadcast": null,
           "league": "الدوري الهولندي الدرجة الثانية"
@@ -21771,11 +21771,11 @@
             "abbreviation": "DBO"
           },
           "status": "in",
-          "detail": "6'",
-          "status_detail": "6'",
-          "status_short": "6'",
+          "detail": "13'",
+          "status_detail": "13'",
+          "status_short": "13'",
           "period": 1,
-          "clock": "6'",
+          "clock": "13'",
           "venue": "Parkstad Limburg Stadion",
           "broadcast": null,
           "league": "الدوري الهولندي الدرجة الثانية"
@@ -21801,11 +21801,11 @@
             "abbreviation": "EIN"
           },
           "status": "in",
-          "detail": "8'",
-          "status_detail": "8'",
-          "status_short": "8'",
+          "detail": "13'",
+          "status_detail": "13'",
+          "status_short": "13'",
           "period": 1,
-          "clock": "8'",
+          "clock": "13'",
           "venue": "Frans Heesen Stadion",
           "broadcast": null,
           "league": "الدوري الهولندي الدرجة الثانية"
@@ -21831,11 +21831,11 @@
             "abbreviation": "HEL"
           },
           "status": "in",
-          "detail": "8'",
-          "status_detail": "8'",
-          "status_short": "8'",
+          "detail": "15'",
+          "status_detail": "15'",
+          "status_short": "15'",
           "period": 1,
-          "clock": "8'",
+          "clock": "15'",
           "venue": "GelreDome",
           "broadcast": null,
           "league": "الدوري الهولندي الدرجة الثانية"
@@ -21844,7 +21844,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -21853,7 +21853,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -21865,7 +21865,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -21874,7 +21874,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22187,7 +22187,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22196,7 +22196,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22208,7 +22208,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22217,7 +22217,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22229,7 +22229,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22238,7 +22238,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22250,7 +22250,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22259,7 +22259,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22271,7 +22271,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22280,7 +22280,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22292,7 +22292,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22301,7 +22301,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22313,7 +22313,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22322,7 +22322,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22334,7 +22334,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22343,7 +22343,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22355,7 +22355,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22364,7 +22364,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22376,7 +22376,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22385,7 +22385,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22397,7 +22397,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22406,7 +22406,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22418,7 +22418,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22427,7 +22427,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22439,7 +22439,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22448,7 +22448,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22460,7 +22460,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22469,7 +22469,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22481,7 +22481,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22490,7 +22490,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22502,7 +22502,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22511,7 +22511,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22523,7 +22523,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22532,7 +22532,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22575,7 +22575,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22584,7 +22584,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22596,7 +22596,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22605,7 +22605,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22617,7 +22617,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22626,7 +22626,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22638,7 +22638,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22647,7 +22647,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22690,7 +22690,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22699,7 +22699,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22711,7 +22711,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22720,7 +22720,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22732,7 +22732,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22741,7 +22741,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22753,7 +22753,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22762,7 +22762,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22955,7 +22955,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22964,7 +22964,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -22976,7 +22976,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -22985,7 +22985,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23148,7 +23148,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23157,7 +23157,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23169,7 +23169,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23178,7 +23178,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23190,7 +23190,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23199,7 +23199,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23211,7 +23211,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23220,7 +23220,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23413,7 +23413,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23422,7 +23422,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23434,7 +23434,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23443,7 +23443,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23455,7 +23455,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23464,7 +23464,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23687,7 +23687,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23696,7 +23696,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23708,7 +23708,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23717,7 +23717,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23760,7 +23760,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23769,7 +23769,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23781,7 +23781,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23790,7 +23790,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23802,7 +23802,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23811,7 +23811,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23823,7 +23823,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23832,7 +23832,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23844,7 +23844,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23853,7 +23853,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23865,7 +23865,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23874,7 +23874,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23886,7 +23886,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23895,7 +23895,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23907,7 +23907,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23916,7 +23916,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23959,7 +23959,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23968,7 +23968,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -23980,7 +23980,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -23989,7 +23989,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -24542,7 +24542,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -24551,7 +24551,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -24563,7 +24563,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -24572,7 +24572,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -24584,7 +24584,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -24593,7 +24593,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -24605,7 +24605,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -24614,7 +24614,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -24626,7 +24626,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -24635,7 +24635,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -24647,7 +24647,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -24656,7 +24656,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -24668,7 +24668,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -24677,7 +24677,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -24689,7 +24689,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -24698,7 +24698,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -24710,7 +24710,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -24719,7 +24719,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -24731,7 +24731,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -24740,7 +24740,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -24752,7 +24752,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -24761,7 +24761,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -24924,7 +24924,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -24933,7 +24933,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -24945,7 +24945,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -24954,7 +24954,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -24966,7 +24966,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -24975,7 +24975,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -24987,7 +24987,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -24996,7 +24996,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -25039,7 +25039,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -25048,7 +25048,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -25060,7 +25060,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -25069,7 +25069,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -25081,7 +25081,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -25090,7 +25090,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -25133,7 +25133,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -25142,7 +25142,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -25154,7 +25154,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -25163,7 +25163,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -25175,7 +25175,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -25184,7 +25184,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -25214,11 +25214,11 @@
             "abbreviation": "HERA"
           },
           "status": "in",
-          "detail": "HT",
-          "status_detail": "HT",
-          "status_short": "HT",
-          "period": 1,
-          "clock": "45'+2'",
+          "detail": "46'",
+          "status_detail": "46'",
+          "status_short": "46'",
+          "period": 2,
+          "clock": "46'",
           "venue": "Stadion Woudestein",
           "broadcast": null,
           "league": "كأس هولندا للسيدات"
@@ -25437,7 +25437,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -25446,7 +25446,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -25458,7 +25458,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -25467,7 +25467,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -25479,7 +25479,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -25488,7 +25488,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -25500,7 +25500,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -25509,7 +25509,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -25521,7 +25521,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -25530,7 +25530,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -25603,7 +25603,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -25612,7 +25612,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -25715,7 +25715,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -25724,7 +25724,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -25736,7 +25736,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -25745,7 +25745,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -25757,7 +25757,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -25766,7 +25766,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -25778,7 +25778,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -25787,7 +25787,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -26040,7 +26040,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -26049,7 +26049,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -26061,7 +26061,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -26070,7 +26070,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -26082,7 +26082,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -26091,7 +26091,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -26103,7 +26103,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -26112,7 +26112,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -26124,7 +26124,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -26133,7 +26133,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -26145,7 +26145,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -26154,7 +26154,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -26197,7 +26197,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -26206,7 +26206,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -26218,7 +26218,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -26227,7 +26227,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -26239,7 +26239,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -26248,7 +26248,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -26260,7 +26260,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -26269,7 +26269,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -26432,7 +26432,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -26441,7 +26441,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -26453,7 +26453,7 @@
       "news": [],
       "teams": [],
       "standings": [],
-      "updated_at": "2026-12-11T19:08:02Z",
+      "updated_at": "2026-12-11T19:14:50Z",
       "stale": false,
       "scoreboard_days_succeeded": 1,
       "scoreboard_days_expected": 1,
@@ -26462,7 +26462,7 @@
       "secondary_validation": {
         "provider": "OpenLigaDB",
         "status": "not_covered",
-        "checked_at": "2026-12-11T19:08:02Z",
+        "checked_at": "2026-12-11T19:14:50Z",
         "verified": 0,
         "conflicts": 0
       }
@@ -26470,11 +26470,31 @@
   },
   "news_sources": [
     {
+      "headline": "بعد اعتراض أسطورة الاتحاد.. هل أخطأ الحكم في احتساب ركلة جزاء للأهلي؟",
+      "description": "شهدت مباراة ديربي جدة بين الجارين والغريمين التقليديين الاتحاد والأهلي حالة كبيرة من الجدل، بسبب ركلة الجزاء التي تقدم بها \"الراقي\" في النتيجة.",
+      "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A8%D8%B9%D8%AF-%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6-%D8%A7%D9%94%D8%B3%D8%B7%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF--%D9%87%D9%84-%D8%A7%D9%94%D8%AE%D8%B7%D8%A7%D9%94-%D8%A7%D9%84%D8%AD%D9%83%D9%85-%D9%81%D9%8A-%D8%A7%D8%AD%D8%AA%D8%B3%D8%A7%D8%A8-%D8%B1%D9%83%D9%84%D8%A9-%D8%AC%D8%B2%D8%A7%D8%A1-%D9%84%D9%84%D8%A7%D9%94%D9%87%D9%84%D9%8A/blt4889f99879a4940b?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
+      "published": "2026-12-11T19:12:05Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
+      "source": "كووورة",
+      "discovery_source": "كووورة",
+      "category": "news"
+    },
+    {
+      "headline": "نهاية رحلة بطل المونديال.. أسطورة فرنسا يعلن اعتزاله",
+      "description": "بعد مسيرة امتدت لسنوات طويلة بين الملاعب الأوروبية والأمريكية، قرر هوجو لوريس وضع حد لمشواره الاحترافي، ليطوي صفحة أحد أبرز حراس المرمى في تاريخ الكرة الفرنسية، بعدما قاد منتخب بلاده إلى التتويج بكأس العالم 2018، واحتفظ برقمه القياسي بوصفه الأكثر مشاركة بقميص الديوك.",
+      "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%86%D9%87%D8%A7%D9%8A%D8%A9-%D8%B1%D8%AD%D9%84%D8%A9-%D8%A8%D8%B7%D9%84-%D8%A7%D9%84%D9%85%D9%88%D9%86%D8%AF%D9%8A%D8%A7%D9%84--%D8%A7%D9%94%D8%B3%D8%B7%D9%88%D8%B1%D8%A9-%D9%81%D8%B1%D9%86%D8%B3%D8%A7-%D9%8A%D8%B9%D9%84%D9%86-%D8%A7%D8%B9%D8%AA%D8%B2%D8%A7%D9%84%D9%87/bltcb28d5167f52237a?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
+      "published": "2026-12-11T19:10:32Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
+      "source": "كووورة",
+      "discovery_source": "كووورة",
+      "category": "news"
+    },
+    {
       "headline": "Burnham releases list of 54 events showing dealings with Manchester City",
       "description": "Burnham has insisted details of his dealings with the club will show he \"acted in the right way\".",
       "link": "https://www.bbc.co.uk/news/articles/ckreglqz01e2o?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T19:10:01Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -26484,7 +26504,7 @@
       "description": "اشتعلت عاصفة من الجدل الإعلامي عقب تعادل الهلال والخلود بهدفين لكل فريق، على أرضية ملعب الحزم بالرس في الجولة 15 من دوري روشن السعودي، مساء اليوم الجمعة ، بعدما تخللت اللقاء الحافل بالندية مشاهد تحكيمية جدلية.",
       "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AB%D9%84%D8%A7%D8%AB-%D9%86%D9%82%D8%A7%D8%B7-%D8%B3%D9%84%D8%A8%D8%AA--%D8%BA%D8%B6%D8%A8-%D8%A7%D9%95%D8%B9%D9%84%D8%A7%D9%85%D9%8A-%D8%A8%D8%B9%D8%AF-%D8%AA%D8%B9%D8%A7%D8%AF%D9%84-%D8%A7%D9%84%D9%87%D9%84%D8%A7%D9%84-%D9%88%D8%A7%D9%84%D8%AE%D9%84%D9%88%D8%AF/bltf40884fbd93f2354?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
       "published": "2026-12-11T18:59:05Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "كووورة",
       "discovery_source": "كووورة",
       "category": "news"
@@ -26494,7 +26514,7 @@
       "description": "أثار النجم البرتغالي كريستيانو رونالدو، قائد النصر السعودي، تفاعلاً واسعاً على مواقع التواصل الاجتماعي، بعدما نشر تغريدة لافتة عقب تعادل الهلال مع الخلود بنتيجة 2-2، اليوم الجمعة، ضمن منافسات الجولة الـ15 من دوري روشن للمحترفين.",
       "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A8%D8%B1%D8%B3%D8%A7%D9%84%D8%A9-%D8%BA%D8%A7%D9%85%D8%B6%D8%A9--%D9%83%D8%B1%D9%8A%D8%B3%D8%AA%D9%8A%D8%A7%D9%86%D9%88-%D8%B1%D9%88%D9%86%D8%A7%D9%84%D8%AF%D9%88-%D9%8A%D8%B4%D8%B9%D9%84-%D8%A7%D9%84%D8%AC%D8%AF%D9%84-%D8%A8%D8%B9%D8%AF-%D8%AA%D8%B9%D8%AB%D8%B1-%D8%A7%D9%84%D9%87%D9%84%D8%A7%D9%84/bltbba0ce827088b0b3?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
       "published": "2026-12-11T18:57:40Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "كووورة",
       "discovery_source": "كووورة",
       "category": "news"
@@ -26504,7 +26524,7 @@
       "description": "Details of Andy Burnham's dealings with Manchester City while he served as mayor of Greater Manchester have been published in a long-awaited release.",
       "link": "https://www.skysports.com/football/news/12040/13622299/andy-burnham-no-10-releases-details-of-54-events-where-prime-minister-met-with-man-city-officials-while-mayor-of-manchester",
       "published": "2026-12-11T18:50:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "news"
@@ -26514,7 +26534,7 @@
       "description": "وسط التكهنات المتزايدة بشأن مستقبل نجوم ريال مدريد مع اقتراب فترة الانتقالات الشتوية، جاءت تصريحات جديدة من الصحفي الإيطالي فابريزيو رومانو لتحسم الجدل حول أحد أبرز لاعبي الفريق، بعدما أكد أن كيليان مبابي لا يفكر في الرحيل، وأن استمراره داخل ملعب سانتياجو برنابيو ليس محل شك في الوقت الحالي.",
       "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A8%D9%86%D8%B3%D8%A8%D8%A9-100---%D9%82%D8%B1%D8%A7%D8%B1-%D9%86%D9%87%D8%A7%D9%8A%D9%94%D9%8A-%D8%A8%D8%B4%D8%A7%D9%94%D9%86-%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D9%86%D8%AC%D9%85-%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF/bltd8c19e1691dcc305?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
       "published": "2026-12-11T18:49:28Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "كووورة",
       "discovery_source": "كووورة",
       "category": "transfers"
@@ -26524,7 +26544,7 @@
       "description": "Details of events prime minister attended while Greater Manchester mayor disclosed amid scandal over club’s finances Andy Burnham had 54 meetings with Manchester City officials during his eight years as mayor of the region, newly released documents reveal. Two of the engagements were with Khaldoon al-Mubarak, the chair of the football club, including the “significant” one-to-one at an investment summit in 2021. The others were of varying degrees of significance and included lunches, business dinners, cricket and football matches and on official mayoral trips abroad to China and Japan. They also included a visit with Prince Harry to the Etihad Campus in 2017. Continue reading...",
       "link": "https://www.theguardian.com/politics/2026/dec/11/andy-burnham-meetings-manchester-city-officials-records-show",
       "published": "2026-12-11T18:38:19Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -26534,7 +26554,7 @@
       "description": "",
       "link": "https://www.skysports.com/boxing/live-blog/12040/13622766/anthony-fury-vs-anthony-joshua-live-heavyweight-mega-fight-updates-results-video-and-highlights-from-principality-stadium",
       "published": "2026-12-11T18:35:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "news"
@@ -26544,7 +26564,7 @@
       "description": "",
       "link": "https://www.skysports.com/football/bolton-wanderers-vs-wrexham/live/560739",
       "published": "2026-12-11T18:30:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "news"
@@ -26554,7 +26574,7 @@
       "description": "قد يكون مستقبل الجناح الفرنسي مايكل أوليسي بعيداً عن بايرن ميونخ، في الموسم المقبل، بحسب صحيفة \"بيلد\" الألمانية.",
       "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%84%D9%8A%D8%B3-%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF--%D8%A7%D9%94%D9%88%D9%84%D9%8A%D8%B3%D9%8A-%D9%85%D9%86%D8%A8%D9%87%D8%B1-%D8%A8%D8%A7%D9%94%D8%AD%D8%AF-%D8%B9%D9%85%D8%A7%D9%84%D9%82%D8%A9-%D8%A7%D9%94%D9%88%D8%B1%D9%88%D8%A8%D8%A7/blt3880db2b93ac35f5?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
       "published": "2026-12-11T18:25:16Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "كووورة",
       "discovery_source": "كووورة",
       "category": "news"
@@ -26564,7 +26584,7 @@
       "description": "عبر الإيطالي سيموني إنزاجي، المدير الفني لفريق الهلال، عن عدم رضاه عن التعادل مع الخلود في دوري روشن السعودي، معتبرًا أن \"الزعيم\" كان قادرًا على تسجيل 9 أهداف.",
       "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%95%D9%86%D8%B2%D8%A7%D8%AC%D9%8A-%D9%83%D9%86%D8%A7-%D9%86%D8%B3%D8%AA%D8%B7%D9%8A%D8%B9-%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-9-%D8%A7%D9%94%D9%87%D8%AF%D8%A7%D9%81--%D9%88%D9%85%D8%AF%D8%B1%D8%A8-%D8%A7%D9%84%D8%AE%D9%84%D9%88%D8%AF-%D9%8A%D8%B1%D8%AF/blt951ff559502778f8?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
       "published": "2026-12-11T18:25:02Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "كووورة",
       "discovery_source": "كووورة",
       "category": "news"
@@ -26574,7 +26594,7 @@
       "description": "سحبت قرعة بطولة كأس العالم للسيدات 2027، المقرر إقامتها في البرازيل خلال الفترة من 24 يونيو إلى 25 يوليو من العام المقبل، داخل متحف الفن الحديث بمدينة ريو دي جانيرو، مساء اليوم الجمعة.",
       "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%82%D8%B1%D8%B9%D8%A9-%D9%85%D8%AB%D9%8A%D8%B1%D8%A9-%D9%84%D9%84%D9%85%D9%88%D9%86%D8%AF%D9%8A%D8%A7%D9%84--%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D9%8A%D8%B5%D8%B7%D8%AF%D9%85-%D8%A8%D8%A7%D9%95%D9%86%D8%AC%D9%84%D8%AA%D8%B1%D8%A7-%D9%88%D8%A7%D9%95%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A7-%D8%AA%D9%88%D8%A7%D8%AC%D9%87-%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D9%8B%D8%A7-%D8%A7%D9%94%D8%B3%D8%AA%D8%B1%D8%A7%D9%84%D9%8A%D9%8B%D8%A7/blt46bf700d8ea04e32?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
       "published": "2026-12-11T18:23:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "كووورة",
       "discovery_source": "كووورة",
       "category": "news"
@@ -26584,7 +26604,7 @@
       "description": "لم تعد أزمة فينيسيوس جونيور في ريال مدريد مقتصرة على تراجع مستواه أو توتر علاقته بالجماهير، بعدما ظهرت رواية جديدة تتحدث عن تحفظ بعض زملائه على مشاركته أساسيًا، بسبب الأجواء المشحونة التي تصاحب وجوده داخل الملعب، وهو ما يثير تساؤلات بشأن طبيعة العلاقات داخل غرفة الملابس، وقدرة جوزيه مورينيو على احتواء الموقف.",
       "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%85%D9%81%D8%A7%D8%AC%D8%A7%D9%94%D8%A9-%D9%85%D8%AF%D9%88%D9%8A%D8%A9-%D9%81%D9%8A-%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF--%D8%B2%D9%85%D9%84%D8%A7%D8%A1-%D9%81%D9%8A%D9%86%D9%8A%D8%B3%D9%8A%D9%88%D8%B3-%D9%84%D8%A7-%D9%8A%D8%B1%D9%8A%D8%AF%D9%88%D9%86%D9%87/bltd20531f260a43d85?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
       "published": "2026-12-11T18:20:24Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "كووورة",
       "discovery_source": "كووورة",
       "category": "news"
@@ -26594,7 +26614,7 @@
       "description": "Lionesses also meet Colombia and Morocco in Brazil Champions Spain face Argentina and newcomers Malawi England were handed a tough World Cup group as they seek to win the tournament for the first time next year, being paired with Denmark, Colombia and Morocco in Group B. Sarina Wiegman’s side can consider themselves unfortunate to have drawn Colombia from pot three for a group-stage encounter that will bring back memories of their dramatic 2-1 win against the South Americans in the 2023 World Cup quarter-finals on their way to defeat in the final against Spain . Continue reading...",
       "link": "https://www.theguardian.com/football/2026/dec/11/womens-world-cup-2027-draw-england-denmark-ireland-usa-spain",
       "published": "2026-12-11T18:07:53Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -26604,7 +26624,7 @@
       "description": "أكد ماريو ألبرتو كيمبس، نجم منتخب الأرجنتين وبطل كأس العالم 1978، أن وداع ليونيل ميسي مع المنتخب الوطني في ملعب مونومنتال كان حدثًا استثنائيًا، مشيرًا إلى أن قائد الأرجنتين يستحق هذا التكريم بعد كل ما قدمه، ومحذرًا في الوقت نفسه من وضع ضغوط كبيرة على أي لاعب شاب لخلافته في ارتداء القميص رقم 10.",
       "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%94%D8%B3%D8%B7%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D9%94%D8%B1%D8%AC%D9%86%D8%AA%D9%8A%D9%86-%D9%82%D9%85%D9%8A%D8%B5-%D9%85%D9%8A%D8%B3%D9%8A-%D8%AB%D9%82%D9%8A%D9%84--%D9%88%D9%84%D8%A7-%D8%AA%D8%A8%D8%AD%D8%AB%D9%88%D8%A7-%D8%B9%D9%86-%D8%AE%D9%84%D9%8A%D9%81%D8%A9-%D9%84%D9%87/blte03eba160da2f377?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
       "published": "2026-12-11T18:06:10Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "كووورة",
       "discovery_source": "كووورة",
       "category": "news"
@@ -26614,17 +26634,17 @@
       "description": "England have been drawn in Group B with Denmark, Colombia and Morocco for the 2027 Women's World Cup in Brazil.",
       "link": "https://www.skysports.com/football/news/12040/13622718/womens-world-cup-2027-draw-england-to-face-denmark-colombia-and-morocco-as-republic-of-ireland-face-usa-sweden-and-philippines",
       "published": "2026-12-11T18:00:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "news"
     },
     {
-      "headline": "Everton vs Arsenal LIVE!",
+      "headline": "Arsenal beating Everton in first game since Slegers sacking LIVE!",
       "description": "",
       "link": "https://www.skysports.com/football/everton-women-vs-arsenal-women/live/575832",
       "published": "2026-12-11T18:00:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "news"
@@ -26634,7 +26654,7 @@
       "description": "Arsenal try to end winless run at home to Bournemouth on Sunday after Manchester City host Chelsea on Saturday Saturday 3pm Venue Craven Cottage Continue reading...",
       "link": "https://www.theguardian.com/football/2026/dec/11/premier-league-team-news-predicted-lineups-for-weekend-action",
       "published": "2026-12-11T17:59:13Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -26644,7 +26664,7 @@
       "description": "أنهى الإنجليزي إيفان توني، مهاجم الأهلي، لعنة الفريق التاريخية في مباريات ديربي جدة ضد الجار والغريم التقليدي الاتحاد، ضمن منافسات دوري روشن السعودي، بعد 18 عامًا من الانتظار.",
       "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A8%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88--%D8%A7%D9%95%D9%8A%D9%81%D8%A7%D9%86-%D8%AA%D9%88%D9%86%D9%8A-%D9%8A%D9%8F%D9%86%D9%87%D9%8A-%D8%B9%D9%82%D8%AF%D8%A9-%D8%A7%D9%84%D8%A7%D9%94%D9%87%D9%84%D9%8A-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9-%D9%81%D9%8A-%D8%AF%D9%8A%D8%B1%D8%A8%D9%8A-%D8%AC%D8%AF%D8%A9-%D8%A8%D8%B9%D8%AF-18-%D8%B9%D8%A7%D9%85%D9%8B%D8%A7/blt37c83ce35c2622de?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
       "published": "2026-12-11T17:58:39Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "كووورة",
       "discovery_source": "كووورة",
       "category": "news"
@@ -26654,7 +26674,7 @@
       "description": "أثار تراجع دور ريان شرقي في مانشستر سيتي تساؤلات بشأن أسباب ابتعاده عن التشكيلة الأساسية، خاصة مع استمرار اعتماد المدرب إنزو ماريسكا على إنزو فرنانديز، رغم تفوق اللاعب الفرنسي عليه في الأرقام الهجومية خلال الموسم الحالي.",
       "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%B2%D9%88%D8%AC%D8%AA%D9%8A-%D9%84%D9%86-%D8%AA%D9%83%D9%88%D9%86-%D8%B3%D8%B9%D9%8A%D8%AF%D8%A9--%D8%B1%D8%AF-%D8%B3%D8%A7%D8%AE%D8%B1-%D9%85%D9%86-%D9%85%D8%A7%D8%B1%D9%8A%D8%B3%D9%83%D8%A7-%D8%B9%D9%84%D9%89-%D8%A7%D8%AA%D9%87%D8%A7%D9%85%D8%A7%D8%AA-%D9%85%D8%AD%D8%A7%D8%A8%D8%A7%D8%A9-%D9%81%D8%B1%D9%86%D8%A7%D9%86%D8%AF%D9%8A%D8%B2/blt946447294dd0107d?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
       "published": "2026-12-11T17:54:11Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "كووورة",
       "discovery_source": "كووورة",
       "category": "news"
@@ -26664,7 +26684,7 @@
       "description": "بات مستقبل النجم كيفن دي بروين مع نابولي محل شك، وذلك بعد نحو 18 شهرًا فقط من انضمامه إلى الفريق، إذ تشير تقارير صحفية إلى اقتراب لاعب الوسط البلجيكي من مغادرة النادي خلال الأشهر المقبلة، وربما قبل ذلك.",
       "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%88%D8%AC%D9%87%D8%A9-%D8%BA%D9%8A%D8%B1-%D9%85%D8%AA%D9%88%D9%82%D8%B9%D8%A9-%D8%AA%D9%84%D9%88%D8%AD-%D9%81%D9%8A-%D8%A7%D9%84%D8%A7%D9%94%D9%81%D9%82--%D8%AF%D9%8A-%D8%A8%D8%B1%D9%88%D9%8A%D9%86-%D9%8A%D8%B3%D8%AA%D8%B9%D8%AF-%D9%84%D9%85%D8%BA%D8%A7%D8%AF%D8%B1%D8%A9-%D9%86%D8%A7%D8%A8%D9%88%D9%84%D9%8A/bltb01551f5f5743c99?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
       "published": "2026-12-11T17:52:18Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "كووورة",
       "discovery_source": "كووورة",
       "category": "news"
@@ -26674,7 +26694,7 @@
       "description": "England are drawn with Denmark, Colombia and Morocco in their group for the 2027 Women's World Cup.",
       "link": "https://www.bbc.co.uk/sport/football/articles/cmedq4d9j9xyo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T17:44:45Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -26684,7 +26704,7 @@
       "description": "The Premier League reminds clubs that players will continue to be shown yellow cards for kicking balls off cones.",
       "link": "https://www.bbc.co.uk/sport/football/articles/c6074y703ld1o?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T17:42:04Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -26694,7 +26714,7 @@
       "description": "Ben Duckett is embracing a clean slate under new Test head coach Stephen Fleming after admitting England \"probably needed to move on\" from Brendon McCullum.",
       "link": "https://www.skysports.com/cricket/news/12040/13622742/ben-duckett-embracing-clean-slate-under-stephen-fleming-as-england-draw-warm-up-match-vs-csa-invitational-xi",
       "published": "2026-12-11T17:35:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "news"
@@ -26704,7 +26724,7 @@
       "description": "لم تكن خسارة أرسنال أمام ريال مدريد مجرد نتيجة سلبية في دوري أبطال أوروبا، بل كشفت عن حجم التأثير الذي يمكن أن تصنعه المهارات الفردية في المواجهات الكبرى، بعدما عجز الفريق اللندني عن الحد من خطورة كيليان مبابي، الذي قدم عرضًا لافتًا على ملعب الإمارات وفرض نفسه أحد أبرز نجوم اللقاء.",
       "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%84%D9%85-%D8%A7%D9%94%D8%B5%D8%AF%D9%82-%D9%85%D8%A7-%D8%B1%D8%A7%D9%94%D9%8A%D8%AA--%D8%A7%D9%94%D8%B1%D8%AA%D9%8A%D8%AA%D8%A7-%D9%85%D8%A7-%D9%81%D8%B9%D9%84%D9%87-%D9%85%D8%A8%D8%A7%D8%A8%D9%8A-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D8%B9%D9%8A%D9%86%D9%8A-%D9%84%D9%85-%D9%8A%D9%83%D9%86-%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%D9%8B%D8%A7/blt9f34b5d88fa296aa?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
       "published": "2026-12-11T17:33:52Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "كووورة",
       "discovery_source": "كووورة",
       "category": "news"
@@ -26714,7 +26734,7 @@
       "description": "نجح الإنجليزي أولي واتكينز، مهاجم الهلال، في القفز إلى مكانة البرتغالي كريستيانو رونالدو، قائد الغريم التقليدي النصر، بعد الثنائية الثالثة له في الموسم الحالي من دوري روشن السعودي.",
       "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%B1%D8%BA%D9%85-%D8%AA%D8%B9%D8%AB%D8%B1-%D8%A7%D9%84%D9%87%D9%84%D8%A7%D9%84--%D8%AB%D9%86%D8%A7%D9%8A%D9%94%D9%8A%D8%A9-%D8%AB%D8%A7%D9%84%D8%AB%D8%A9-%D8%AA%D8%B6%D8%B9-%D9%88%D8%A7%D8%AA%D9%83%D9%8A%D9%86%D8%B2-%D9%81%D9%8A-%D9%85%D9%83%D8%A7%D9%86%D8%A9-%D9%83%D8%B1%D9%8A%D8%B3%D8%AA%D9%8A%D8%A7%D9%86%D9%88-%D8%B1%D9%88%D9%86%D8%A7%D9%84%D8%AF%D9%88/blt54138ed81ce58600?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
       "published": "2026-12-11T17:33:36Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "كووورة",
       "discovery_source": "كووورة",
       "category": "news"
@@ -26724,7 +26744,7 @@
       "description": "كشف هاري كين، قائد منتخب إنجلترا ومهاجم بايرن ميونخ، عن تشكيلته المثالية لخوض مباراة كرة قدم خماسية، كما تحدث عن أكثر ثلاثة أشياء يحبها في ألمانيا، والهدف الأكبر الذي لا يزال يسعى لتحقيقه خلال مسيرته.",
       "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D9%88%D8%AD%D9%8A%D8%AF-%D9%85%D9%86-%D8%AE%D8%A7%D8%B1%D8%AC-%D8%A8%D8%A7%D9%8A%D8%B1%D9%86-%D9%85%D9%8A%D9%88%D9%86%D8%AE--%D9%83%D9%8A%D9%86-%D9%8A%D8%AE%D8%AA%D8%A7%D8%B1-%D9%86%D8%AC%D9%85-%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF-%D9%81%D9%8A-%D9%81%D8%B1%D9%8A%D9%82%D9%87-%D8%A7%D9%84%D8%AE%D9%85%D8%A7%D8%B3%D9%8A/blt60af730b40cbc48f?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
       "published": "2026-12-11T17:22:58Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "كووورة",
       "discovery_source": "كووورة",
       "category": "news"
@@ -26734,7 +26754,7 @@
       "description": "تحدث تشابي ألونسو، المدير الفني لتشيلسي، عن استعدادات فريقه لمواجهة مانشستر سيتي، المقرر إقامتها غدًا السبت على ملعب الاتحاد، ضمن منافسات الجولة الخامسة عشرة من الدوري الإنجليزي الممتاز.",
       "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%94%D9%84%D9%88%D9%86%D8%B3%D9%88-%D9%8A%D9%83%D8%B3%D8%B1-%D8%B5%D9%85%D8%AA%D9%87-%D8%A8%D8%B4%D8%A7%D9%94%D9%86-%D8%A7%D9%94%D8%B2%D9%85%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%B1-%D9%88%D8%B1%D9%88%D8%AC%D8%B1%D8%B2/bltb81f35a743cdd886?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
       "published": "2026-12-11T17:18:03Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "كووورة",
       "discovery_source": "كووورة",
       "category": "news"
@@ -26744,7 +26764,7 @@
       "description": "Frank Lampard confirmed that Coventry are going to file a dossier of information to the Premier League following their heavily delayed fixture with Manchester United last weekend.",
       "link": "https://www.espn.com/soccer/story/_/id/50752710/frank-lampard-coventry-manchester-united-premier-league",
       "published": "2026-12-11T17:13:50Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "ESPN",
       "category": "news"
     },
@@ -26753,7 +26773,7 @@
       "description": "Arsenal’s manager demands more from faltering side, while Chelsea stars have been spoken to after their late night out Continue reading...",
       "link": "https://www.theguardian.com/football/2026/dec/11/premier-league-news-standards-are-monster-we-created-says-arteta-alonsos-talks-with-palmer-and-rogers",
       "published": "2026-12-11T17:13:38Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -26763,7 +26783,7 @@
       "description": "Enzo Fernandez has paid tribute to Enzo Maresca as the Manchester City duo prepare to face their former club Chelsea on Saturday.",
       "link": "https://www.skysports.com/football/news/12040/13622733/enzo-fernandez-praises-man-city-boss-enzo-maresca-ahead-of-their-reunion-with-former-club-chelsea",
       "published": "2026-12-11T17:10:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "news"
@@ -26773,7 +26793,7 @@
       "description": "يدخل برشلونة المرحلة الأخيرة من عام 2026 بطموح إنهاء مشواره بأفضل صورة ممكنة، بعدما اجتاز اختبارين صعبين أمام أتلتيكو مدريد، ومانشستر سيتي، ليجد نفسه أمام سلسلة من المواجهات المتقاربة التي قد تلعب دورًا مهمًا في تحديد مسار موسمه، سواء في سباق الدوري الإسباني أو مشواره في كأس الملك.",
       "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%84%D8%A7-%D9%85%D8%AC%D8%A7%D9%84-%D9%84%D9%84%D8%A7%D8%B3%D8%AA%D9%87%D8%A7%D9%86%D8%A9--%D9%81%D9%84%D9%8A%D9%83-%D9%8A%D8%AD%D8%B4%D8%AF-%D8%A7%D9%94%D9%88%D8%B1%D8%A7%D9%82-%D8%A8%D8%B1%D8%B4%D9%84%D9%88%D9%86%D8%A9-%D9%84%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D9%85%D8%A7%D9%84%D8%A7%D8%AC%D8%A7/bltef5b95f51724a654?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
       "published": "2026-12-11T16:58:29Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "كووورة",
       "discovery_source": "كووورة",
       "category": "news"
@@ -26783,7 +26803,7 @@
       "description": "Liam Rosenior takes his Paris FC side across the road to rivals PSG on Saturday with both sides having eyes on the Ligue 1 title.",
       "link": "https://www.bbc.co.uk/sport/football/articles/c90k62lerp8ko?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T16:57:15Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -26793,7 +26813,7 @@
       "description": "رفض فريق الهلال كتابة التاريخ في دوري روشن السعودي، بعدما سقط في فخ التعادل مع مضيفه الخلود، بعد ريمونتادا غير مكتملة، لتتوقف سلسلة انتصاراته في المسابقة.",
       "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%B1%D9%81%D8%B6-%D9%83%D8%AA%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE--%D8%B1%D9%8A%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AF%D8%A7-%D8%BA%D9%8A%D8%B1-%D9%85%D9%8F%D9%83%D8%AA%D9%85%D9%84%D8%A9-%D8%AA%D9%8F%D8%B3%D9%82%D8%B7-%D8%A7%D9%84%D9%87%D9%84%D8%A7%D9%84-%D9%81%D9%8A-%D9%85%D9%84%D8%B9%D8%A8-%D8%A7%D9%84%D8%AE%D9%84%D9%88%D8%AF/bltad3a3802aa2f780a?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
       "published": "2026-12-11T16:53:16Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "كووورة",
       "discovery_source": "كووورة",
       "category": "news"
@@ -26803,7 +26823,7 @@
       "description": "Legal committee fails to agree on rule change Belgian FA had lobbied for loophole to be removed Fifa has abandoned plans to introduce the so-called Folarin Balogun amendment to its statutes at next week’s council meeting in Doha after its legal committee failed to agree on the rule change in meetings held in Zurich last week. Multiple sources have told the Guardian that the proposed amendment, which would remove Fifa’s option to suspend automatic one-match bans for players shown a straight red card due to exceptional circumstances, came under attack on a number of fronts in Zurich, leading to a prevailing view that changes to the controversial article 27 of their disciplinary code may not be made at all. Continue reading...",
       "link": "https://www.theguardian.com/football/2026/dec/11/fifa-abandons-plans-to-introduce-folarin-balogun-amendment-on-red-cards",
       "published": "2026-12-11T16:39:52Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -26813,37 +26833,17 @@
       "description": "يترقب بايرن ميونخ استعادة عدد من لاعبيه المصابين خلال الأسابيع المقبلة، في ظل تمسك النادي بعدم اتخاذ قرارات متسرعة خلال فترة الانتقالات الشتوية في يناير، مع استمرار تقييم احتياجات الفريق على المدى المتوسط.",
       "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%B5%D9%8A%D8%A8%D8%A7%D8%B1%D9%8A-%D9%8A%D8%AD%D9%85%D9%84-%D8%A7%D9%94%D9%86%D8%A8%D8%A7%D8%A1-%D8%A7%D9%95%D9%8A%D8%AC%D8%A7%D8%A8%D9%8A%D8%A9-%D9%84%D8%A8%D8%A7%D9%8A%D8%B1%D9%86-%D9%85%D9%8A%D9%88%D9%86%D8%AE--%D9%88%D8%A7%D9%94%D9%88%D9%84%D9%8A%D8%B3%D9%8A-%D8%AE%D8%A7%D8%B1%D8%AC-%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D9%87%D9%88%D9%81%D9%86%D9%87%D8%A7%D9%8A%D9%85/bltc4975f77183928b8?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
       "published": "2026-12-11T16:37:15Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "كووورة",
       "discovery_source": "كووورة",
       "category": "transfers"
-    },
-    {
-      "headline": "بدون فينالدوم وإيبانيز.. إيفان توني يقود الأهلي والنصيري بديلًا في ديربي جدة",
-      "description": "أعلن الألماني ينز فيسينج والهولندي مارينو بوسيتش، المديران الفنيان لفريقي الاتحاد والأهلي على الترتيب، عن تشكيلتيهما لمباراة ديربي جدة في دوري روشن السعودي.",
-      "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A8%D8%AF%D9%88%D9%86-%D9%81%D9%8A%D9%86%D8%A7%D9%84%D8%AF%D9%88%D9%85-%D9%88%D8%A7%D9%95%D9%8A%D8%A8%D8%A7%D9%86%D9%8A%D8%B2--%D8%A7%D9%95%D9%8A%D9%81%D8%A7%D9%86-%D8%AA%D9%88%D9%86%D9%8A-%D9%8A%D9%82%D9%88%D8%AF-%D8%A7%D9%84%D8%A7%D9%94%D9%87%D9%84%D9%8A-%D9%88%D8%A7%D9%84%D9%86%D8%B5%D9%8A%D8%B1%D9%8A-%D8%A8%D8%AF%D9%8A%D9%84%D9%8B%D8%A7-%D9%81%D9%8A-%D8%AF%D9%8A%D8%B1%D8%A8%D9%8A-%D8%AC%D8%AF%D8%A9/blt4ffc92379d0a3e20?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-      "published": "2026-12-11T16:34:15Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
-      "source": "كووورة",
-      "discovery_source": "كووورة",
-      "category": "news"
-    },
-    {
-      "headline": "جدل تحكيمي حول ركلة جزاء الهلال أمام الخلود",
-      "description": "شهدت الدقائق الأولى من مواجهة الهلال ومضيفه الخلود، المقامة حاليًا على ملعب نادي الحزم في الرس، ضمن منافسات الجولة الخامسة عشرة من دوري روشن السعودي، جدلًا تحكيميًا، بعدما احتسب الحكم ركلة جزاء لصالح الفريق الضيف.",
-      "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AC%D8%AF%D9%84-%D8%AA%D8%AD%D9%83%D9%8A%D9%85%D9%8A-%D8%AD%D9%88%D9%84-%D8%B1%D9%83%D9%84%D8%A9-%D8%AC%D8%B2%D8%A7%D8%A1-%D8%A7%D9%84%D9%87%D9%84%D8%A7%D9%84-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D8%AE%D9%84%D9%88%D8%AF/blt489f7783b68e8afa?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
-      "published": "2026-12-11T16:32:05Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
-      "source": "كووورة",
-      "discovery_source": "كووورة",
-      "category": "news"
     },
     {
       "headline": "Man Utd in 'a race to believe' - Pochettino",
       "description": "Manchester United head coach Mauricio Pochettino says he needs results to make his players believe in his methods.",
       "link": "https://www.bbc.co.uk/sport/football/articles/cmly797zdpy9o?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T16:19:28Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -26853,7 +26853,7 @@
       "description": "Xabi Alonso has spoken to Cole Palmer and Morgan Rogers after they were part of a group who were asked to leave a London hotel in the early hours of Monday.",
       "link": "https://www.espn.com/soccer/story/_/id/50752364/xabi-alonso-cole-palmer-manchester-city-available",
       "published": "2026-12-11T16:18:07Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "ESPN",
       "category": "news"
     },
@@ -26862,7 +26862,7 @@
       "description": "An investigation has been opened into the auditors of Manchester City's accounts over the period where the club have been found guilty of serious financial misconduct.",
       "link": "https://www.espn.com/soccer/story/_/id/50752304/man-city-auditors-investigation",
       "published": "2026-12-11T16:11:15Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "ESPN",
       "category": "news"
     },
@@ -26871,7 +26871,7 @@
       "description": "John Murray, Ian Dennis and Ali Bruce-Ball chat commentator life and Premier League.",
       "link": "https://www.bbc.co.uk/sounds/play/m0035lts?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T16:10:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -26881,17 +26881,17 @@
       "description": "Premier Sports Cup finalists Hibernian and Rangers are facing Scottish Professional Football League disciplinary proceedings after recent instances of pyrotechnics use by supporters.",
       "link": "https://www.bbc.co.uk/sport/football/articles/ckz7457pqxw8o?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T16:02:01Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
     },
     {
-      "headline": "World Darts Championship LIVE! Littler headlines opening night",
+      "headline": "World Darts Championship: Cullen vs Morris with Littler to come LIVE!",
       "description": "",
       "link": "https://www.skysports.com/darts/live-blog/12040/13622273/world-darts-championship-live-scores-updates-highlights-as-luke-littler-headlines-opening-night-at-alexandra-palace",
       "published": "2026-12-11T16:00:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "news"
@@ -26901,7 +26901,7 @@
       "description": "Coventry intend to submit a report to the Premier League over the delayed kick-off in last Saturday's match against Manchester United.",
       "link": "https://www.bbc.co.uk/sport/football/articles/cmn80q0dw93lo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T15:59:58Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -26911,7 +26911,7 @@
       "description": "David Gray vows not to make any \"kneejerk\" signings in January as he looks to steer Kilmarnock away from relegation trouble.",
       "link": "https://www.bbc.co.uk/sport/football/articles/cmkgd0glye7no?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T15:47:41Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "transfers"
@@ -26921,7 +26921,7 @@
       "description": "Mikel Arteta has described the expectation around Arsenal as \"the monster we've created\" but believes they will retain the Premier League title despite failing to win in a month.",
       "link": "https://www.espn.com/soccer/story/_/id/50752074/arsenal-arteta-premier-league-champions-league",
       "published": "2026-12-11T15:38:39Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "ESPN",
       "category": "news"
     },
@@ -26930,7 +26930,7 @@
       "description": "At the risk of stating the obvious, if Everton didn&#8217;t squander a lead twice against Fulham, then there would have been no adverse fan reaction.",
       "link": "https://www.skysports.com/football/news/12040/13622708/why-everton-fans-were-booing-david-moyes-after-fulham-draw-with-january-transfer-window-on-the-horizon-reporter-notebook",
       "published": "2026-12-11T15:35:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "news"
@@ -26940,7 +26940,7 @@
       "description": "Financial Reporting Council starts investigation FRC also looking into four individual accountants The accountancy firm that audited Manchester City over the period for which the club was found guilty of serious financial misconduct is under investigation. The Financial Reporting Council (FRC) is looking into BDO’s auditing of City between May 2010 and June 2018. Continue reading...",
       "link": "https://www.theguardian.com/football/2026/dec/11/investigation-opened-into-auditors-of-manchester-city-accounts",
       "published": "2026-12-11T15:34:14Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -26950,7 +26950,7 @@
       "description": "The World Darts Championship gets underway on Friday night, but who will win the coveted Sid Waddell Trophy? Have your say with Sky Sports' match-by-match predictor.",
       "link": "https://www.skysports.com/darts/news/12040/13622714/who-will-win-the-2027-world-darts-championship-have-your-say-with-sky-sports-match-by-match-tournament-predictor",
       "published": "2026-12-11T15:28:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "news"
@@ -26960,7 +26960,7 @@
       "description": "Ahead of another hectic Saturday of action, the Weekend Winners team reconvened to look ahead to action from Cheltenham and Doncaster.",
       "link": "https://www.skysports.com/racing/news/12040/13622663/racing-tips-alien-storm-backed-to-seize-doncaster-prize",
       "published": "2026-12-11T15:11:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "news"
@@ -26970,7 +26970,7 @@
       "description": "Mauricio Pochettino has playfully warned one of his injured Manchester United players that he will have to buy him dinner if he misses another team meeting.",
       "link": "https://www.espn.com/soccer/story/_/id/50751964/mauricio-pochettino-man-united-dinner-meeting",
       "published": "2026-12-11T15:10:33Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "ESPN",
       "category": "news"
     },
@@ -26979,7 +26979,7 @@
       "description": "Hibernian have the opportunity to \"write history\" in Sunday's Scottish League Cup final meeting with Rangers at Hampden, says manager Marink Reedijk.",
       "link": "https://www.bbc.co.uk/sport/football/articles/cmglr3r1de55o?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T14:58:46Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -26989,7 +26989,7 @@
       "description": "Of the eight current Premier League bosses who began their jobs in the summer, who is making their team better? And who is actively making them worse?",
       "link": "https://www.espn.com/soccer/story/_/id/50740239/ranked-new-premier-league-managers-arsenal-liverpool-man-city",
       "published": "2026-12-11T14:48:44Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "ESPN",
       "category": "news"
     },
@@ -26998,7 +26998,7 @@
       "description": "Leeds have been dealt a blow before their Premier League trip to Liverpool with forward Noah Okafor ruled out for three weeks with an adductor injury.",
       "link": "https://www.espn.com/soccer/story/_/id/50751815/leeds-noah-okafor-injury-team-news-liverpool-match",
       "published": "2026-12-11T14:48:14Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "ESPN",
       "category": "news"
     },
@@ -27007,7 +27007,7 @@
       "description": "BBC Sport will show two FA Cup third ties live in January, with Mansfield Town's fixture against Tottenham Hotspur and Nottingham Forest's match with Liverpool selected for broadcast.",
       "link": "https://www.bbc.co.uk/sport/football/articles/c65y1z198y09o?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T14:42:38Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -27017,7 +27017,7 @@
       "description": "",
       "link": "https://www.skysports.com/football/live-blog/12040/13163353/championship-news-transfer-latest-and-gossip-plus-efl-updates-from-league-one-and-league-two",
       "published": "2026-12-11T14:30:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "news"
@@ -27027,7 +27027,7 @@
       "description": "Sign up now! Sign up now! Sign up now? Sign up now! Few grudges are as commendably petty as those harboured by rival football fans, even if they come at a significant financial and emotional cost. In the space of five days this week, Newcastle supporters watched their team lose another Premier League match against knack-ravaged Sunderland before being forced to endure the media love-in afforded to their hated neighbours as they played their first ever European match on Italian soil. Worse still, the whole affair rendered one of Newcastle’s favourite terrace taunts entirely obsolete. In the three years that have passed since their own team’s maiden trip to the Capitale della moda , Geordies have regularly serenaded their Wearside counterparts with a smug and genuinely amusing rendition of Have You Ever Seen a Mackem in Milan? That question was answered emphatically over the past couple of",
       "link": "https://www.theguardian.com/football/2026/dec/11/football-daily-email-sunderland-milan",
       "published": "2026-12-11T14:20:07Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -27037,7 +27037,7 @@
       "description": "Brian Brobbey is expected to return from injury against Nottingham Forest in a boost to Sunderland's struggling attack.",
       "link": "https://www.espn.com/soccer/story/_/id/50751691/brian-brobbey-sunderland-nottingham-forest",
       "published": "2026-12-11T14:02:08Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "ESPN",
       "category": "news"
     },
@@ -27046,7 +27046,7 @@
       "description": "",
       "link": "https://www.skysports.com/football/live-blog/12040/13025497/chelsea-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
       "published": "2026-12-11T13:58:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "transfers"
@@ -27056,7 +27056,7 @@
       "description": "The Championship's leading scorer Will Lankshear will miss Middlesbrough's next few games with a hamstring injury.",
       "link": "https://www.bbc.co.uk/sport/football/articles/cmvg2728zz8lo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T13:53:22Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -27066,7 +27066,7 @@
       "description": "Libya submits a bid to host the Africa Cup of Nations (Afcon) in 2031 or 2033 despite the country being run by two rival governments.",
       "link": "https://www.bbc.co.uk/sport/football/articles/ck05322ln8jro?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T13:44:45Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -27076,7 +27076,7 @@
       "description": "BBC Sport highlights five matches to look out for in Saturday's EFL action",
       "link": "https://www.bbc.co.uk/sport/football/articles/cw1md21zdlg9o?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T13:43:47Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -27086,7 +27086,7 @@
       "description": "Virgil van Dijk remains a major injury doubt for Liverpool's Premier League match against Leeds after sitting out training on Thursday.",
       "link": "https://www.espn.com/soccer/story/_/id/50751232/virgil-van-dijk-liverpool-leeds-team-news",
       "published": "2026-12-11T12:52:51Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "ESPN",
       "category": "news"
     },
@@ -27095,7 +27095,7 @@
       "description": "Liverpool legend Steven Gerrard pinpoints the reasons for playmaker Florian Wirtz's improvement in form.",
       "link": "https://www.bbc.co.uk/sport/football/articles/cq4gny1mlnr8o?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T12:46:58Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -27105,7 +27105,7 @@
       "description": "More than 500 High Court claims against rugby's governing bodies from players who alleged they suffered brain injuries during their careers have been thrown out before a trial.",
       "link": "https://www.skysports.com/rugby-union/news/12040/13622674/high-court-dismisses-more-than-500-concussion-claims-by-ex-players-against-rugbys-governing-bodies",
       "published": "2026-12-11T12:31:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "news"
@@ -27115,7 +27115,7 @@
       "description": "At Manchester United, where chaos has become routine, Mauricio Pochettino is embracing the pressure.",
       "link": "https://www.skysports.com/football/news/12040/13622310/mauricio-pochettino-how-man-utd-boss-is-embracing-chaos-and-showing-signs-of-progress-amid-fan-unrest",
       "published": "2026-12-11T12:00:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "news"
@@ -27125,7 +27125,7 @@
       "description": "Experts explain what Tyson Fury and Anthony Joshua need to do to win their heavyweight super-fight.",
       "link": "https://www.skysports.com/boxing/news/12040/13622651/fury-vs-joshua-experts-weigh-up-how-the-tyson-fury-vs-anthony-joshua-super-fight-will-be-won-and-lost",
       "published": "2026-12-11T12:00:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "news"
@@ -27135,7 +27135,7 @@
       "description": "The top four teams in the table – Wolves, Middlesbrough, West Brom and Stoke – are separated by just three points By Opta Analyst We are 20 matches into the Championship season and Wolves are top. They finished bottom of the Premier League with just 20 points last season, bringing to an end their eight-year spell in the top flight, but have started well in their quest to return to the top. César Peixoto took over at Molineux in the summer after a brilliant season in charge of Gil Vicente in Portugal, where he guided the unfancied side to a sixth-place finish in the Primeira Liga. And it’s a case of so far, so good for the 46-year-old in his first managerial job outside his home country. Wolves beat QPR 1-0 on Tuesday night to extend their unbeaten streak in the Championship to 11 games (won eight drawn three). Their last defeat was nearly two months ago, when they were beaten 3-1 at home",
       "link": "https://www.theguardian.com/football/2026/dec/11/championship-title-race-premier-league-wolves-middlesbrough-west-brom-stoke-promoted",
       "published": "2026-12-11T11:34:03Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -27145,7 +27145,7 @@
       "description": "Enzo Maresca has said he still cannot divulge the details of his exit from Chelsea as he prepares to face his former club with Manchester City.",
       "link": "https://www.espn.com/soccer/story/_/id/50750850/enzo-maresca-chelsea-man-city-premier-league",
       "published": "2026-12-11T11:22:50Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "ESPN",
       "category": "news"
     },
@@ -27154,7 +27154,7 @@
       "description": "Manchester City manager Enzo Maresca \"would like to but cannot speak\" about his 18 months in charge of Chelsea, ahead of the Premier League fixture between the two clubs",
       "link": "https://www.espn.com/video/clip/_/id/50750764/maresca-cannot-speak-chelsea-ahead-man-city-tie",
       "published": "2026-12-11T10:50:06Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "ESPN",
       "category": "news"
     },
@@ -27163,7 +27163,7 @@
       "description": "\"These are things that must not happen again, especially at our place, at Anfield. It's something we should never be seeing.\"",
       "link": "https://www.skysports.com/football/news/12040/13622648/jeremy-jacquet-interview-liverpool-defender-reveals-why-hes-settled-into-life-at-anfield-so-well-including-the-help-from-virgil-van-dijk",
       "published": "2026-12-11T10:38:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "news"
@@ -27173,7 +27173,7 @@
       "description": "Removing the in-form Henry Nicholls required something special and Pat Cummins produced it on Friday with a stunning, running outfield catch to keep Australia in the contest against New Zealand on day three of the first Test in Perth.",
       "link": "https://www.skysports.com/cricket/news/12040/13622637/australia-vs-new-zealand-black-caps-take-four-run-first-innings-lead-after-day-three-of-opening-test",
       "published": "2026-12-11T10:10:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "news"
@@ -27183,7 +27183,7 @@
       "description": "Blackburn forward Andri Gudjohnsen, one of the Championship's finest finishers this term, speaks to BBC Sport about his impressive form and father Eidur's path in English football.",
       "link": "https://www.bbc.co.uk/sport/football/articles/c98r73x74d00o?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T10:06:21Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -27193,7 +27193,7 @@
       "description": "Fans need to direct anger with officials and middle managers squarely at rich elite actually responsible for harming the sport For the average fan, soccer used to be relatively simple. Matches formed the center of attention; a team’s main characters were its players and managers, with owners, administrators and officials relegated to a secondary tier of importance. The focus of fan discussion was events on the pitch; the rhythm of the sporting week built to a crescendo every weekend then dipped once matches were complete. Today, everything is different. In soccer’s overstuffed new era of big money, bigger expectations, and never ending content, clubs have become businesses, moves off the pitch often command more attention than events on it, and the discourse around each team never slackens. The story of elite soccer now is as much about investment, regulation, bureaucracy, and realpoliti",
       "link": "https://www.theguardian.com/football/2026/dec/11/growing-rage-with-soccers-technocrats-allows-the-real-disruptors-off-the-hook",
       "published": "2026-12-11T10:00:02Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -27203,7 +27203,7 @@
       "description": "What kind of punishment could Man City face if their appeal against breaches of profit and sustainability rules fails?",
       "link": "https://www.bbc.co.uk/sport/football/articles/cw7725yz0pvzo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T09:48:36Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -27213,7 +27213,7 @@
       "description": "Manchester United and Chelsea could be set to battle it out to sign Real Madrid defender Antonio Rüdiger. Transfer Talk has the latest.",
       "link": "https://www.espn.com/soccer/story/_/id/50750245/transfer-rumors-news-man-united-chelsea-antonio-rudiger",
       "published": "2026-12-11T09:27:43Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "ESPN",
       "category": "transfers"
     },
@@ -27222,7 +27222,7 @@
       "description": "Arsenal are looking to sign a left winger in January, but given that Real Madrid's Vinícius Júnior is unlikely to arrive, who should the club target instead?",
       "link": "https://www.espn.com/soccer/story/_/id/50713708/scoutcenter-arsenal-left-winger-transfer-options-vini-jr",
       "published": "2026-12-11T08:33:13Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "ESPN",
       "category": "news"
     },
@@ -27231,7 +27231,7 @@
       "description": "Bayern’s success is recognised as Arsenal representation plummets in the year’s ranking The 100 best female footballers in the world 2026 Sixty of the 100 best female footballers in the world from 2025 retained their place among the elite in 2026. Another 16 of the current crop appeared in 2024 or earlier, with a further 20 having picked up votes in the past without cracking the top 100. The list is not wildly different from previous years, even with 24 debutants. Yet below the surface there are clubs, leagues and countries that have seen their share of the pie grow or shrink significantly since 2025. Continue reading...",
       "link": "https://www.theguardian.com/football/2026/dec/11/the-100-best-female-footballers-2026-what-we-learned-from-the-data",
       "published": "2026-12-11T08:00:11Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -27241,7 +27241,7 @@
       "description": "The London City Lionesses midfielder on a momentous year, capped by being voted the best female footballer in the world by the Guardian for a third time Alexia Putellas has been voted the best female footballer in the world 2026 by the Guardian after a year in which she won Liga F and the Champions League before moving to London City Lionesses in the Women’s Super League. It is the third time the 32-year-old has won the award, after successes in 2021 and 2022. This year’s voting panel is our biggest ever, with 143 members from all over the world, including the Chelsea coach, Sonia Bompastor, and many others . We caught up with the Spanish World Cup winner to discuss a momentous year. Continue reading...",
       "link": "https://www.theguardian.com/football/2026/dec/11/alexia-putellas-top-100-female-footballers-for-2026-interview",
       "published": "2026-12-11T08:00:10Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -27251,7 +27251,7 @@
       "description": "‘Scottish Messi’ hopes to lead Whitecaps to title glory and help secure the future of a club, and city, he’s grown to love If he had the courage, Ryan Gauld would trek deep into the forests of Canada’s west coast. Yet even after five years, British Columbia’s mountains and sprawling wilderness haven’t grown friendly to the Scotsman. “I’m terrified of running into a bear,” Gauld tells the Guardian . “It seems crazy that it can be normal for people from here, so I’ll go where there are loads of people but where it’s peaceful and quiet. Where I really want to explore, I try to avoid, but this is such an incredible place.” Now 30, the man once touted as the “Scottish Messi” during his teenage years with Dundee United is on the precipice of history with the Vancouver Whitecaps, finally becoming the star so many imagined, a decade later and thousands of kilometres away. Continue reading...",
       "link": "https://www.theguardian.com/football/2026/dec/11/ryan-gauld-it-would-be-terrible-to-imagine-vancouver-without-an-mls-team",
       "published": "2026-12-11T08:00:10Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -27261,7 +27261,7 @@
       "description": "As Newcastle struggle to convert chances into wins, Nick Woltemade is making an impression at Juventus, the club he joined on loan from the Magpies.",
       "link": "https://www.bbc.co.uk/sport/football/articles/c6kgvpdy1jd9o?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T07:45:43Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -27271,7 +27271,7 @@
       "description": "Bring in Bruno Fernandes? Stick with the Arsenal defence? The dilemmas facing Fantasy Premier League managers for gameweek 15.",
       "link": "https://www.bbc.co.uk/sport/football/articles/cr868ey95edeo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T07:44:16Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -27281,7 +27281,7 @@
       "description": "Alexia Putellas has been voted the Guardian’s best female footballer of the year, closely followed by Khadija Shaw and Ewa Pajor 2025 list | 2024 | 2023 | 2022 | 2021 | 2020 | 2019 | 2018 Alexia Putellas: ‘It is a huge honour’ | Meet the judges What we learned from the data in this year’s top 100 Subscribe to Moving the Goalposts, our free newsletter Continue reading...",
       "link": "https://www.theguardian.com/football/ng-interactive/2026/dec/08/the-100-best-female-footballers-in-the-world-2026",
       "published": "2026-12-11T07:30:24Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -27291,17 +27291,7 @@
       "description": "Lucy Bronze and Alexia Putellas are two of the best players from this generation and have been firm friends for many years.",
       "link": "https://www.bbc.co.uk/sport/football/articles/cv62pnej4jr7o?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T06:57:16Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
-      "source": "BBC Sport",
-      "discovery_source": "BBC Sport",
-      "category": "news"
-    },
-    {
-      "headline": "Who am I? Plus today's other quizzes",
-      "description": "Test your ball knowledge against today's Who Am I?, Five in Five and Brainteaser.",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cmlye7dex5n9o?at_medium=RSS&at_campaign=rss",
-      "published": "2026-12-11T06:48:14Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -27311,7 +27301,7 @@
       "description": "Most athletes never develop the condition, but a theory is that people capable of playing at a professional level could be more susceptible to it.",
       "link": "https://www.bbc.co.uk/news/articles/c6782k9gx8e5o?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-11T00:18:04Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -27321,7 +27311,7 @@
       "description": "Andoni Iraola is searching for Liverpool’s spark, Newcastle are at a crossroads and Sunderland want revenge on Forest In previous years Fulham could rely on Harry Wilson to take down Brentford. But Wilson left last summer and Álvaro Arbeloa is counting on different attackers this season. It is a work-in-progress and, despite playing well in many games, Fulham are not winning or scoring enough. They have hit two goals in only three of their 14 games and have injury problems before hosting Brentford. Oscar Bobb needs groin surgery and Fulham, only a point above the bottom three, suffered another blow when a bad tackle injured Josh King during last week’s draw at Everton . The selection issues are mounting and Arbeloa needs squad players to step up. Kevin, who made his first league appearance in almost two months during the Everton game, could have an important role to play on the wing. Jac",
       "link": "https://www.theguardian.com/football/2026/dec/11/premier-league-10-things-to-look-out-for-this-weekend",
       "published": "2026-12-11T00:01:41Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -27331,7 +27321,7 @@
       "description": "Cherries lose 100% record; Juve rout Hapoel Be’er Sheva Celtic come back to beat Omonia; Palace draw in Poland Eli Junior Kroupi scored his first goal of the season but Bournemouth suffered their first Europa League defeat as they lost 3-2 to Viktoria Plzen . Bournemouth were aiming to become the first team to win their first six games in a European competition and looked on course after Kroupi and Amine Adli had twice given them the lead. But they slipped to a third match without a win – having previously been on an 11-match winning streak – after goals from Christophe Kabongo, Filip Prebsl and Tobias Paliscak. Continue reading...",
       "link": "https://www.theguardian.com/football/2026/dec/10/europa-league-roundup-celtic-omonia-jagiellonia-crystal-palace-bournemouth-viktoria-brighton-monaco",
       "published": "2026-12-10T22:50:58Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -27341,7 +27331,7 @@
       "description": "Crystal Palace boss Thomas Frank insisted Jean-Philippe Mateta will not be sold in January providing the assist for Eddie Nketiah's equaliser in their 2-2 Europa League draw at Jagiellonia Bialystok.",
       "link": "https://www.espn.com/soccer/story/_/id/50745535/thomas-frank-crystal-palace-jean-philippe-mateta-january-transfers",
       "published": "2026-12-10T22:30:13Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "ESPN",
       "category": "news"
     },
@@ -27350,7 +27340,7 @@
       "description": "“Our time is now,” was the message that greeted the Brighton supporters on giant screens as they arrived for a top-of-the table encounter. The pre-match video featured a fired-up Fatboy Slim speaking over a stirring montage that climaxed with the artist also known as Norman Cook delivering the line: “We’ve waited long enough.” But having been cruising towards a victory that would have virtually assured their place in the knockout stages of the Conference League with a game to spare courtesy of goals from Ibrahim Osman and Yasin Ayari, Fabian Hürzeler watched on in horror as the substitute Monaco’s Edan Diop scored twice in three minutes to spoil the party. It was a reminder that while they may be flying high in the Premier League, bringing home a first major trophy in the year Brighton celebrated their 125th anniversary is by no means guaranteed. Continue reading...",
       "link": "https://www.theguardian.com/football/2026/dec/10/brighton-monaco-conference-league-match-report",
       "published": "2026-12-10T22:13:24Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -27360,7 +27350,7 @@
       "description": "British Prime Minister Andy Burnham is under pressure to disclose his dealings with Manchester City's owners amid a cheating scandal surrounding the club.",
       "link": "https://www.espn.com/soccer/story/_/id/50743423/uk-prime-minister-andy-burnham-man-city-owners-premier-league",
       "published": "2026-12-10T19:02:13Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "ESPN",
       "category": "news"
     },
@@ -27369,7 +27359,7 @@
       "description": "BBC Sport football expert Chris Sutton takes on The Twang frontman Phil Etheridge, plus the BBC readers and AI, with his predictions for this weekend's Premier League fixtures.",
       "link": "https://www.bbc.co.uk/sport/football/articles/c6kgvyp91vwwo?at_medium=RSS&at_campaign=rss",
       "published": "2026-12-10T17:35:20Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "BBC Sport",
       "discovery_source": "BBC Sport",
       "category": "news"
@@ -27379,7 +27369,7 @@
       "description": "Newcastle boss Matthias Jaissle admits his side will find it hard to shrug off the memory of last week's painful derby day defeat to Sunderland.",
       "link": "https://www.espn.com/soccer/story/_/id/50742452/newcastle-sunderland-premier-league-matthias-jaissle",
       "published": "2026-12-10T16:24:48Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "ESPN",
       "category": "news"
     },
@@ -27388,7 +27378,7 @@
       "description": "",
       "link": "https://www.skysports.com/football/news/12040/13622414/arsenal-being-hurt-by-lack-of-dribblers-bournemouths-alex-scott-shows-qualities-their-midfield-still-lacks-the-radar",
       "published": "2026-12-10T15:13:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "Sky Sports",
       "discovery_source": "Sky Sports",
       "category": "news"
@@ -27398,7 +27388,7 @@
       "description": "Raphinha was the difference for a shorthanded Barcelona against Manchester City, while Porto ended a 57-year wait with their win at Anfield A chastening week for the Premier League with no victories and three defeats. Reminders aplenty that La Liga’s giants are where Europe’s wizards and true stars remain. Continue reading...",
       "link": "https://www.theguardian.com/football/2026/dec/10/champions-league-review-kylian-mbappe-real-madrid-bayern-munich-porto-liverpool",
       "published": "2026-12-10T14:30:29Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -27408,7 +27398,7 @@
       "description": "Viral clip of WSL Football’s CEO Doucet prompted outpouring of frustration among fans who questioned cited ‘research’ Understanding the football fanbase, as it exists and where it can grow, is critical to the growth and development of the women’s game. It is central to building attendances and television audiences and, while there has been good work done in these areas by certain clubs, broadcasters and the league, no one has a perfect blueprint for audience growth. Continue reading...",
       "link": "https://www.theguardian.com/football/2026/dec/10/the-infantilising-of-womens-football-fanbases-is-damaging-the-growth-of-game",
       "published": "2026-12-10T10:55:09Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -27418,7 +27408,7 @@
       "description": "Villa move to renew deal after interest from other clubs Emery is second-longest serving in Premier League Unai Emery has given Aston Villa a major boost by signing a new contract until 2031. Villa have made Emery’s future a priority since the summer and the co-owner Nassef Sawiris stepped up talks the day after their Champions League defeat in Barcelona at the start of last month. Emery has been a transformative appointment since taking charge as head coach in November 2022 and led the club to their first major trophy since 1996 and first European title since 1982 in last season’s Europa League . His body of work triggered interest from Manchester United this season and Villa moved quickly to renew his deal. Sawiris was in attendance for Villa’s Champions League draw with the holders Paris Saint-Germain on Tuesday. Continue reading...",
       "link": "https://www.theguardian.com/football/2026/dec/10/unai-emery-hands-aston-villa-major-boost-by-signing-new-contract-to-2031",
       "published": "2026-12-10T10:32:00Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "transfers"
@@ -27428,7 +27418,7 @@
       "description": "It's hard to do good transfer business in January, but Man United's needs and real threat of relegation mean they have to act. And the pressure is on to make the right moves.",
       "link": "https://www.espn.com/soccer/story/_/id/50715981/man-united-january-transfers-mauricio-pochettino",
       "published": "2026-12-10T10:22:50Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "ESPN",
       "category": "transfers"
     },
@@ -27437,7 +27427,7 @@
       "description": "The defender on life in France, at Bayern, his hopes of winning a 50th cap and coaching Monaco’s youth team By Get French Football News Eric Dier has fond memories of the only time he has played in England since leaving Tottenham in 2024 . It was for Bayern Munich, against Arsenal , in the Champions League. A smile breaks out as he recalls: “We knocked them out.” Dier made 365 appearances for Spurs and his delight at beating the old rival shows his affection for the club remains undimmed. But it’s not his club. Nor are Brighton, who he will face on Thursday in the Europa League. “But Brighton is my family’s club,” says Dier, who remains loyal to Sporting having joined the club at the age of eight following his family’s move to Portugal. His father is a Brighton supporter, his uncle a season-ticket holder. Loyalties will be split within the Dier household when Monaco visit the Amex. Conti",
       "link": "https://www.theguardian.com/football/2026/dec/10/eric-dier-england-management-harry-kane-france-bayern-munich-coaching-monaco",
       "published": "2026-12-10T08:00:23Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
       "category": "news"
@@ -27447,14 +27437,23 @@
       "description": "Talk will be about the abrupt disappearance of Arsenal’s defensive solidity after their 4-2 home defeat by Real Madrid. But teams are complex things There was once a dream that was the Arsenal defence. You could only whisper it. Anything more than a whisper and it would vanish. This was a genuinely strange game of football, or at least a genuinely strange vision of this Arsenal team, whose defining note during the current mini-era has been their defensive intensity, defence as a kind of footballing migraine, the glue beneath your feet. But which abandoned this principle here so profoundly that by the midway point Arsenal had conceded four in the first half of a home game for the first time since October 1963. Continue reading...",
       "link": "https://www.theguardian.com/football/2026/dec/10/arsenal-real-madrid-champions-league-mikel-arteta-kylian-mbappe-jude-bellingham",
       "published": "2026-12-10T00:03:38Z",
-      "fetched_at": "2026-12-11T19:08:02Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
       "source": "The Guardian",
       "discovery_source": "The Guardian",
+      "category": "news"
+    },
+    {
+      "headline": "Wirtz shines, but Liverpool's attacking dysfunction remains a concern",
+      "description": "Despite Florian Wirtz's good form, Liverpool's wastefulness in attack and poor game management are cause for concern ahead of a pivotal run of matches.",
+      "link": "https://www.espn.com/soccer/story/_/id/50735872/liverpools-inconsistent-attack-struggles-continue",
+      "published": "2026-12-09T23:47:03Z",
+      "fetched_at": "2026-12-11T19:14:50Z",
+      "source": "ESPN",
       "category": "news"
     }
   ],
   "news_errors": [],
-  "news_sources_updated_at": "2026-12-11T19:08:02Z",
+  "news_sources_updated_at": "2026-12-11T19:14:50Z",
   "collector_completed_at": "2026-12-11T09:50:12Z",
   "collection_duration_seconds": 4.0,
   "scoreboard_success_count": 168,
