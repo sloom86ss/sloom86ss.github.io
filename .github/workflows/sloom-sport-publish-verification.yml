@@ -53,12 +53,33 @@ jobs:
               raise SystemExit("New SLOOM 365 SPORT identity missing from homepage")
           print("PASS: homepage, manifest, and local assets")
           PY
-      - name: Check JavaScript syntax
+      - name: Check all homepage JavaScript syntax
         run: |
-          node --check assets/sloom-live-player.js
-          node --check assets/scorebat-archive.js
-          node --check assets/sloom-hero-redesign.js
-          node --check assets/sloom-mobile-navigation.js
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          import re, subprocess
+          page = Path("index.html").read_text(encoding="utf-8")
+          scripts = list(re.finditer(r'<script\\b([^>]*)>([\\s\\S]*?)</script\\s*>', page, re.I))
+          checked = 0
+          for index, match in enumerate(scripts):
+              attrs, body = match.group(1), match.group(2)
+              if re.search(r'\\bsrc\\s*=', attrs, re.I) or re.search(r'application/ld\\+json', attrs, re.I) or not body.strip():
+                  continue
+              target = Path(f"/tmp/sloom-inline-{index}.js")
+              target.write_text(body, encoding="utf-8")
+              subprocess.run(["node", "--check", str(target)], check=True)
+              checked += 1
+          for src in re.findall(r'<script\\b[^>]*\\bsrc=["\\']([^"\\']+)["\\']', page, re.I):
+              parts = urlsplit(src)
+              if parts.scheme or parts.netloc:
+                  continue
+              target = Path(parts.path.lstrip("/"))
+              if target.is_file() and target.suffix == ".js":
+                  subprocess.run(["node", "--check", str(target)], check=True)
+                  checked += 1
+          print(f"PASS: syntax checked {checked} inline and external scripts")
+          PY
       - name: Test Android-sized browser for 12 seconds
         run: |
           npm init -y
