@@ -37,13 +37,24 @@
     const title=document.createElement('strong');title.textContent=labels[key]||league.name||key;
     const region=document.createElement('small');region.textContent=country;
     const status=document.createElement('span');status.className='sloom-featured-league-status'+(live?' is-live':'');
-    status.textContent=live?'● مباشر الآن':matches.length?matches.length+' مباريات في الجدول':'تابع البطولة';
+    status.textContent=league.stale?'بانتظار تحديث البيانات':live?'● مباشر الآن':matches.length?matches.length+' مباريات في الجدول':'تابع البطولة';
     card.append(emblem,title,region,status);
     card.addEventListener('click',()=>{
-     track.querySelectorAll('.sloom-featured-league-card').forEach(node=>node.classList.toggle('is-featured',node===card));
-     const filter=document.querySelector('#arabicLeagueNav [data-region="'+key+'"]');
-     if(filter)filter.click();
-     document.getElementById('matches')?.scrollIntoView({behavior:'smooth',block:'start'});
+     track.querySelectorAll('.sloom-featured-league-card').forEach(node=>{
+      const selected=node===card;
+      node.classList.toggle('is-featured',selected);
+      node.setAttribute('aria-pressed',String(selected));
+     });
+     // The main match renderer creates league-filter buttons asynchronously.
+     // Wait briefly for that real filter instead of silently doing nothing on a fast tap.
+     let attempts=0;
+     const selectFilter=()=>{
+      const filter=document.querySelector('#arabicLeagueNav [data-region="'+key+'"]');
+      if(filter){filter.click();document.getElementById('matches')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
+      if(++attempts<20)window.setTimeout(selectFilter,150);
+      else document.getElementById('matches')?.scrollIntoView({behavior:'smooth',block:'start'});
+     };
+     selectFilter();
     });
     track.append(card);
    });
