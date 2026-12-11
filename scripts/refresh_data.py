@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh SLOOM360 football data from public ESPN endpoints and trusted RSS feeds.
+"""Refresh SLOOM360 football data from public ESPN endpoints and trusted RSS feeds, including Arabic Kooora headlines.
 
 The updater never fabricates a result. A failed league request preserves its previous
 payload and marks that league stale so the website can hide it.
@@ -11,6 +11,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -328,11 +329,27 @@ LEAGUE_NAMES = {
 }
 
 TRUSTED_RSS = [
+    # Arabic football headlines via the currently active Kooora RSS feed.
+    # Keep the original publisher URL on each item and link readers to the source.
+    ("كووورة", "https://feeds.footballco.com/kooora/feed/6p5bsxot7te8yick"),
     ("BBC Sport", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("The Guardian", "https://www.theguardian.com/football/rss"),
     ("Sky Sports", "https://www.skysports.com/rss/12040"),
 ]
 HEADERS = {"User-Agent": "SLOOM360-Football-Data/1.0 (+https://sloom86ss.github.io/)"}
+
+# OpenLigaDB is used only as an independent completed-score cross-check.
+# These current-season mappings are limited to competitions present in its
+# published 2026/27 league catalogue; it is not treated as a live-score feed.
+SECONDARY_LEAGUES = {
+    "soccer/ger.1": ("bl1", NOW.year if NOW.month >= 7 else NOW.year - 1),
+    "soccer/eng.1": ("pl", NOW.year if NOW.month >= 7 else NOW.year - 1),
+    "soccer/uefa.champions": ("ucl", NOW.year if NOW.month >= 7 else NOW.year - 1),
+    "soccer/uefa.europa": ("uel2026", NOW.year if NOW.month >= 7 else NOW.year - 1),
+    "soccer/uefa.europa.conf": ("uecl2026", NOW.year if NOW.month >= 7 else NOW.year - 1),
+    "soccer/ned.1": ("ERE", NOW.year if NOW.month >= 7 else NOW.year - 1),
+}
+OPENLIGADB_BASE = "https://api.openligadb.de"
 
 def fetch_json(url):
     req = urllib.request.Request(url, headers=HEADERS)
@@ -384,9 +401,12 @@ def event_match(event, league_name):
         return None
     status = (event.get("status") or {}).get("type") or {}
     state = status.get("state")
-    status_name = (status.get("name") or "").lower()
-    if state not in ("pre", "in", "post"):
-        state = "pre" if "sched" in status_name else "post" if "final" in status_name else "pre"
+    status_name = " ".join(str(status.get(field) or "") for field in ("name", "shortDetail", "detail", "description")).lower()
+    completed = status.get("completed") is True or bool(re.search(r"(?:^|\b)(?:final|ft|aet|full\s*time|after\s+extra\s+time|after\s+penalt(?:y|ies))(?:\b|$)", status_name))
+    if completed:
+        state = "post"
+    elif state not in ("pre", "in", "post"):
+        state = "pre" if "sched" in status_name else "in" if any(marker in status_name for marker in ("in progress", "1st half", "2nd half", "half-time", "halftime", "extra time", "penalty shootout")) else "pre"
     def club(c):
         t = c.get("team") or {}
         score = c.get("score")
@@ -420,6 +440,90 @@ def event_match(event, league_name):
         "league": league_name,
     }
 
+
+def normalize_team_name(value):
+    value = unicodedata.normalize("NFKD", clean(value).casefold())
+    value = "".join(char for char in value if not unicodedata.combining(char))
+    value = re.sub(r"[^a-z0-9]+", " ", value).strip()
+    tokens = [token for token in value.split() if token not in {"fc", "afc"}]
+    normalized = " ".join(tokens)
+    # Common spelling variants across the two providers.
+    return normalized.replace("munich", "munchen").replace("koln", "cologne")
+
+def openligadb_final_90_score(match):
+    if not isinstance(match, dict) or match.get("matchIsFinished") is not True:
+        return None
+    results = match.get("matchResults") or []
+    finals = [item for item in results
+              if isinstance(item, dict) and item.get("resultTypeKind") == "After90Minutes"
+              and isinstance(item.get("pointsTeam1"), int)
+              and isinstance(item.get("pointsTeam2"), int)]
+    if not finals:
+        return None
+    final = max(finals, key=lambda item: item.get("resultOrderID") or 0)
+    return final["pointsTeam1"], final["pointsTeam2"]
+
+def crosscheck_completed_scores(league_key, matches):
+    mapping = SECONDARY_LEAGUES.get(league_key)
+    if not mapping:
+        return {"provider": "OpenLigaDB", "status": "not_covered", "checked_at": NOW_ISO,
+                "verified": 0, "conflicts": 0}
+    shortcut, season = mapping
+    url = f"{OPENLIGADB_BASE}/getmatchdata/{urllib.parse.quote(shortcut, safe='')}/{season}"
+    records = fetch_json(url)
+    if not isinstance(records, list):
+        raise RuntimeError("OpenLigaDB returned an unexpected match list")
+    candidates = {}
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        home = normalize_team_name((record.get("team1") or {}).get("teamName"))
+        away = normalize_team_name((record.get("team2") or {}).get("teamName"))
+        kickoff = iso(record.get("matchDateTimeUTC") or record.get("matchDateTime"))
+        kickoff_dt = dt.datetime.fromisoformat(kickoff.replace("Z", "+00:00")) if kickoff else None
+        if home and away and kickoff_dt:
+            candidates.setdefault((home, away), []).append((kickoff_dt, record))
+    verified = conflicts = 0
+    for match in matches:
+        if match.get("status") != "post":
+            continue
+        kickoff = iso(match.get("date") or match.get("time"))
+        if not kickoff:
+            continue
+        kickoff_dt = dt.datetime.fromisoformat(kickoff.replace("Z", "+00:00"))
+        # Allow the community-maintained source time to settle before comparing.
+        if kickoff_dt > NOW - dt.timedelta(hours=3):
+            continue
+        home = normalize_team_name((match.get("home") or {}).get("name"))
+        away = normalize_team_name((match.get("away") or {}).get("name"))
+        options = candidates.get((home, away), [])
+        if not options:
+            continue
+        nearest = min(options, key=lambda item: abs((item[0] - kickoff_dt).total_seconds()))
+        if abs((nearest[0] - kickoff_dt).total_seconds()) > 10 * 60:
+            continue
+        secondary_score = openligadb_final_90_score(nearest[1])
+        if secondary_score is None:
+            continue
+        home_score = (match.get("home") or {}).get("score")
+        away_score = (match.get("away") or {}).get("score")
+        try:
+            primary_score = (int(home_score), int(away_score))
+        except (TypeError, ValueError):
+            continue
+        status = "verified" if primary_score == secondary_score else "conflict"
+        match["secondary_validation"] = {
+            "provider": "OpenLigaDB", "status": status, "checked_at": NOW_ISO,
+            "score": {"home": secondary_score[0], "away": secondary_score[1]},
+        }
+        if status == "verified":
+            verified += 1
+        else:
+            conflicts += 1
+    return {"provider": "OpenLigaDB", "status": "checked" if verified or conflicts else "no_confirmed_matches",
+            "checked_at": NOW_ISO, "verified": verified, "conflicts": conflicts,
+            "scope": "Completed matches with a confirmed 90-minute result only"}
+
 def parse_teams(payload):
     result = []
     sports = payload.get("sports") or []
@@ -444,7 +548,7 @@ def parse_standings(payload):
                 name = clean(team.get("displayName") or team.get("name"))
                 if name:
                     entries.append({
-                        "name": name, "logo": logo_for(team),
+                        "id": str(team.get("id") or ""), "name": name, "logo": logo_for(team),
                         "rank": str(stats.get("rank") or stats.get("playoffSeed") or len(entries)+1),
                         "played": str(stats.get("gamesPlayed") or stats.get("played") or "—"),
                         "points": str(stats.get("points") or "—"),
@@ -529,14 +633,20 @@ def main():
                 for event in scoreboard.get("events") or []:
                     if isinstance(event, dict) and event.get("id"):
                         day_events[str(event["id"])] = event
-            if not successful_days:
+            if failed_days or len(successful_days) != len(DATE_KEYS):
                 details = "; ".join(f"scoreboard[{day}]: {message}" for day, message in failed_days)
-                raise RuntimeError(f"all {len(DATE_KEYS)} date requests failed: {details}")
+                raise RuntimeError(f"incomplete scoreboard coverage: {len(successful_days)}/{len(DATE_KEYS)} date requests succeeded" + (f"; {details}" if details else ""))
             events = list(day_events.values())
             matches = [m for m in (event_match(e, league_name) for e in events) if m]
-            if failed_days:
-                errors.append(f"{key} scoreboard partial: {len(successful_days)}/{len(DATE_KEYS)} date requests succeeded")
             previous["matches"] = sorted(matches, key=lambda x: x.get("date") or "")
+            try:
+                previous["secondary_validation"] = crosscheck_completed_scores(key, previous["matches"])
+            except Exception as secondary_error:
+                previous["secondary_validation"] = {
+                    "provider": "OpenLigaDB", "status": "unavailable", "checked_at": NOW_ISO,
+                    "error": clean(secondary_error)[:240],
+                }
+                errors.append(f"{key} OpenLigaDB cross-check: {secondary_error}")
             # Keep the site's Arabic competition label; ESPN's provider label is often English.
             previous["name"] = league_name
             previous["category"] = "football"
@@ -549,12 +659,36 @@ def main():
                     previous["teams"] = teams
             except Exception as exc:
                 errors.append(f"{key} teams: {exc}")
+            # Scoreboard competitor objects sometimes omit their logos. Reuse the
+            # matching ESPN team-directory logo by stable team ID; never guess by name.
+            team_logos = {
+                str(team.get("id")): team.get("logo")
+                for team in (previous.get("teams") or [])
+                if team.get("id") and team.get("logo")
+            }
+            for match in previous.get("matches") or []:
+                for side in ("home", "away"):
+                    club = match.get(side) or {}
+                    if not club.get("logo") and club.get("id"):
+                        club["logo"] = team_logos.get(str(club["id"]), "")
             try:
                 # ESPN soccer standings are served from /apis/v2/, not /apis/site/v2/ used by scoreboard/teams.
                 standings_url = f"https://site.api.espn.com/apis/v2/sports/soccer/{urllib.parse.quote(slug, safe='.')}/standings"
                 table = parse_standings(fetch_json(standings_url)) if previous.get("standings") else []
                 if table:
                     previous["standings"] = table
+                    # Some scoreboard responses omit team logos. Reuse logos from
+                    # standings only when the stable ESPN team ID matches exactly.
+                    standings_logos = {
+                        str(row.get("id")): row.get("logo")
+                        for row in table
+                        if row.get("id") and row.get("logo")
+                    }
+                    for match in previous.get("matches") or []:
+                        for side in ("home", "away"):
+                            club = match.get(side) or {}
+                            if not club.get("logo") and club.get("id"):
+                                club["logo"] = standings_logos.get(str(club["id"]), "")
             except Exception as exc:
                 errors.append(f"{key} standings: {exc}")
             leagues[key] = previous
@@ -618,7 +752,8 @@ def main():
                 recent.append(article)
         league["news"] = sorted(recent, key=lambda x: x.get("published", ""), reverse=True)[:10]
 
-    updated["provider"] = "ESPN public API + BBC Sport + Sky Sports + The Guardian RSS"
+    updated["provider"] = "ESPN public API + OpenLigaDB completed-score cross-check (selected leagues) + BBC Sport + Sky Sports + The Guardian RSS"
+    updated["secondary_provider"] = {"name": "OpenLigaDB", "url": "https://www.openligadb.de/", "license": "ODbL 1.0", "purpose": "Independent cross-check of completed 90-minute scores in selected competitions only"}
     updated["timezone"] = "Asia/Muscat"
     updated["generated_at"] = NOW_ISO
     updated["leagues"] = leagues

@@ -1,46 +1,46 @@
 /* SLOOM 365 SPORT — reference-inspired mobile layout, brand-safe */
 :root{
-  --sloom-gold:#d6ad55;
-  --sloom-gold-soft:#f0d99b;
-  --sloom-deep:#090711;
-  --sloom-panel:#171126;
-  --sloom-panel-2:#211832;
-  --sloom-purple:#74449b;
+  --sloom-gold:#2ea5ff;
+  --sloom-gold-soft:#9bd7ff;
+  --sloom-deep:#030814;
+  --sloom-panel:#0b1730;
+  --sloom-panel-2:#0d1d3d;
+  --sloom-purple:#1e4f88;
 }
 html{scroll-behavior:smooth;scroll-padding-top:112px}
-body{background:radial-gradient(ellipse at 50% -12%,#261638 0%,#100b1a 38%,#080610 78%)!important}
+body{background:radial-gradient(ellipse at 50% -12%,#10264b 0%,#071326 42%,#030814 82%)!important}
 .sloom-header-top{box-shadow:0 5px 20px #0008!important}
 .sloom-reference-tabs{
   position:relative;z-index:110;display:flex;align-items:center;gap:7px;
   width:100%;max-width:100%;padding:8px 10px;overflow-x:auto;overscroll-behavior-x:contain;
-  background:linear-gradient(90deg,#171126,#211631,#171126);
-  border-bottom:1px solid #5b4329;scrollbar-width:none
+  background:linear-gradient(90deg,#071326,#0d1d3d,#071326);
+  border-bottom:1px solid #1e335f;scrollbar-width:none
 }
 .sloom-reference-tabs::-webkit-scrollbar{display:none}
 .sloom-reference-tabs a{
   flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;
-  min-height:34px;padding:7px 13px;border:1px solid #463451;border-radius:22px;
-  background:#171126;color:#d9cde7;text-decoration:none;white-space:nowrap;
+  min-height:34px;padding:7px 13px;border:1px solid #1e335f;border-radius:22px;
+  background:#0b1730;color:#c4d3e8;text-decoration:none;white-space:nowrap;
   font:800 12px/1.2 Cairo,Arial,sans-serif;transition:background .18s,border-color .18s,transform .18s
 }
 .sloom-reference-tabs a.is-active,.sloom-reference-tabs a:hover{
-  border-color:var(--sloom-gold);background:linear-gradient(135deg,#4b351b,#30203f);
-  color:#fff;box-shadow:0 0 13px #d6ad5530
+  border-color:var(--sloom-gold);background:linear-gradient(135deg,#123d70,#122a55);
+  color:#fff;box-shadow:0 0 13px #2ea5ff30
 }
 #newsTicker{margin:0!important;border-top:0!important;border-bottom:1px solid #57412b!important}
 #newsTicker .ticker-track{animation-duration:34s!important}
 .sloom-match-marquee{margin:0!important}
 .sloom-hero-screen{
   margin:12px auto 10px!important;width:calc(100% - 22px)!important;
-  border:1px solid var(--sloom-gold)!important;border-radius:18px!important;
-  box-shadow:0 8px 28px #0008,0 0 18px #d6ad5520!important
+  border:1px solid #2ea5ff!important;border-radius:18px!important;
+  box-shadow:0 8px 28px #0008,0 0 18px #2ea5ff20!important
 }
 .sloom-hero-topline,.sloom-hero-bottom{padding-inline:3px}
 .sloom-featured-match-bar{margin:0 auto 8px!important;width:calc(100% - 22px)!important}
 .sloom-main-match-area{max-width:1000px!important;margin-inline:auto!important}
 .sloom-main-match-area .league{overflow:hidden}
 .sloom-main-match-area .match{transition:transform .18s,border-color .18s,background .18s}
-.sloom-main-match-area .match:active{transform:scale(.992);border-color:#b38a43!important}
+.sloom-main-match-area .match:active{transform:scale(.992);border-color:#2ea5ff!important}
 .upcoming-board,.sloom-leaderboard-section,.sloom-standings-section,
 .sloom-video-screen,.teams-directory{scroll-margin-top:112px}
 .sloom-mobile-bottom-nav{padding-top:6px!important}
@@ -48,14 +48,14 @@ body{background:radial-gradient(ellipse at 50% -12%,#261638 0%,#100b1a 38%,#0806
 .sloom-mobile-bottom-nav .is-active{color:#fff!important}
 .sloom-ai-fab{
   right:12px!important;bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;
-  width:49px!important;height:49px!important;border:2px solid var(--sloom-gold)!important;
+  width:49px!important;height:49px!important;border:2px solid #2ea5ff!important;
   background:linear-gradient(145deg,#4c2a68,#21132e)!important;
-  color:#f5e5b8!important;box-shadow:0 5px 20px #000a,0 0 14px #d6ad5533!important
+  color:#d9efff!important;box-shadow:0 5px 20px #000a,0 0 14px #2ea5ff33!important
 }
 .sloom-ai-modal{
   right:10px!important;bottom:calc(140px + env(safe-area-inset-bottom,0px))!important;
   width:min(340px,calc(100vw - 20px))!important;max-height:min(62vh,520px)!important;
-  overflow:auto!important;border-color:var(--sloom-gold)!important
+  overflow:auto!important;border-color:#2ea5ff!important
 }
 body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
 @media(min-width:760px){
@@ -79,7 +79,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
 .sloom-main-match-area .match .teams{direction:ltr!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:6px!important}
 .sloom-main-match-area .match .team{direction:rtl!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-width:0!important;max-width:100%!important;text-align:center!important}
 .sloom-main-match-area .match .team img{display:block!important;width:30px!important;height:30px!important;max-width:30px!important;max-height:30px!important;object-fit:contain!important;flex:0 0 30px!important}
-.sloom-main-match-area .match .team-side-label{display:block!important;color:#d6ad55!important;font-size:9px!important;font-weight:800!important;line-height:1.2!important}
+.sloom-main-match-area .match .team-side-label{display:block!important;color:#7ec8ff!important;font-size:9px!important;font-weight:800!important;line-height:1.2!important}
 .sloom-main-match-area .match .team span{display:block!important;max-width:100%!important;overflow-wrap:anywhere!important;font-size:12px!important;font-weight:900!important;line-height:1.35!important}
 .sloom-main-match-area .match .score{direction:ltr!important;unicode-bidi:isolate!important;white-space:nowrap!important;min-width:56px!important;text-align:center!important;font-weight:950!important}
 .teams-directory .team-chip{display:flex!important;align-items:center!important;gap:7px!important;min-height:42px!important;max-width:100%!important;padding:6px 9px!important}
