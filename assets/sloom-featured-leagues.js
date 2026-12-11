@@ -33,7 +33,7 @@
     const live=!league.stale&&matches.some(match=>match.status==='in');
     const card=document.createElement('button');card.type='button';card.className='sloom-featured-league-card'+(index===0?' is-featured':'');
     card.dataset.leagueKey=key;card.setAttribute('aria-label','عرض '+(labels[key]||league.name||'البطولة'));
-    const emblem=document.createElement('span');emblem.className='sloom-featured-league-emblem';emblem.textContent=icon;
+    const emblem=document.createElement('span');emblem.className='sloom-featured-league-emblem';emblem.setAttribute('aria-hidden','true');emblem.textContent=icon;
     const title=document.createElement('strong');title.textContent=labels[key]||league.name||key;
     const region=document.createElement('small');region.textContent=country;
     const status=document.createElement('span');status.className='sloom-featured-league-status'+(live?' is-live':'');
