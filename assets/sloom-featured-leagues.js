@@ -19,6 +19,7 @@
   'soccer/ksa.1':'دوري روشن السعودي'
  };
  const root=()=>document.getElementById('sloomFeaturedLeaguesTrack');
+ const isFresh=league=>{const updated=Date.parse(league?.updated_at||'');if(!Number.isFinite(updated)||league?.stale)return false;const age=Date.now()-updated;return age>=-2*60*1000&&age<=35*60*1000;};
  const render=async()=>{
   const track=root();if(!track)return;
   try{
@@ -30,14 +31,14 @@
    if(!cards.length){const empty=document.createElement('p');empty.className='sloom-featured-leagues-loading';empty.textContent='أبرز البطولات غير متاحة حالياً.';track.append(empty);return;}
    cards.forEach(([key,icon,country],index)=>{
     const league=leagues[key],matches=Array.isArray(league.matches)?league.matches:[];
-    const live=!league.stale&&matches.some(match=>match.status==='in');
+    const fresh=isFresh(league),live=fresh&&matches.some(match=>match.status==='in');
     const card=document.createElement('button');card.type='button';card.className='sloom-featured-league-card'+(index===0?' is-featured':'');
-    card.dataset.leagueKey=key;card.setAttribute('aria-label','عرض '+(labels[key]||league.name||'البطولة'));
+    card.dataset.leagueKey=key;card.setAttribute('aria-label','عرض '+(labels[key]||league.name||'البطولة'));card.setAttribute('aria-pressed','false');
     const emblem=document.createElement('span');emblem.className='sloom-featured-league-emblem';emblem.setAttribute('aria-hidden','true');emblem.textContent=icon;
     const title=document.createElement('strong');title.textContent=labels[key]||league.name||key;
     const region=document.createElement('small');region.textContent=country;
     const status=document.createElement('span');status.className='sloom-featured-league-status'+(live?' is-live':'');
-    status.textContent=league.stale?'بانتظار تحديث البيانات':live?'● مباشر الآن':matches.length?matches.length+' مباريات في الجدول':'تابع البطولة';
+    status.textContent=!fresh?'بانتظار تحديث البيانات':live?'● مباشر الآن':matches.length?matches.length+' مباريات في الجدول':'تابع البطولة';
     card.append(emblem,title,region,status);
     card.addEventListener('click',()=>{
      track.querySelectorAll('.sloom-featured-league-card').forEach(node=>{
