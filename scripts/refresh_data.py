@@ -447,7 +447,7 @@ def parse_standings(payload):
                 name = clean(team.get("displayName") or team.get("name"))
                 if name:
                     entries.append({
-                        "name": name, "logo": logo_for(team),
+                        "id": str(team.get("id") or ""), "name": name, "logo": logo_for(team),
                         "rank": str(stats.get("rank") or stats.get("playoffSeed") or len(entries)+1),
                         "played": str(stats.get("gamesPlayed") or stats.get("played") or "—"),
                         "points": str(stats.get("points") or "—"),
@@ -570,6 +570,18 @@ def main():
                 table = parse_standings(fetch_json(standings_url)) if previous.get("standings") else []
                 if table:
                     previous["standings"] = table
+                    # Some scoreboard responses omit team logos. Reuse logos from
+                    # standings only when the stable ESPN team ID matches exactly.
+                    standings_logos = {
+                        str(row.get("id")): row.get("logo")
+                        for row in table
+                        if row.get("id") and row.get("logo")
+                    }
+                    for match in previous.get("matches") or []:
+                        for side in ("home", "away"):
+                            club = match.get(side) or {}
+                            if not club.get("logo") and club.get("id"):
+                                club["logo"] = standings_logos.get(str(club["id"]), "")
             except Exception as exc:
                 errors.append(f"{key} standings: {exc}")
             leagues[key] = previous
