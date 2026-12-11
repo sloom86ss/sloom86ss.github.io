@@ -20,7 +20,6 @@
  };
  const root=()=>document.getElementById('sloomFeaturedLeaguesTrack');
  const isFresh=league=>{const updated=Date.parse(league?.updated_at||'');if(!Number.isFinite(updated)||league?.stale)return false;const age=Date.now()-updated;return age>=-2*60*1000&&age<=35*60*1000;};
- const isVerifiedLive=(match,league)=>{if(match?.status!=='in'||match.live_status_unverified||league?.stale)return false;const status=[match.status_short,match.status_detail,match.detail].filter(Boolean).join(' ').toLowerCase();if(/postpon(?:ed|ement)?|reschedul(?:ed|ing)?|cancel(?:led|ed)?|canceled|suspend(?:ed)?|temporarily stopped|abandoned|interrupted|مؤجل|تأجيل|ملغاة|ألغيت|إلغاء|متوقفة|توقفت|معلقة/.test(status))return false;const checked=Date.parse(match.live_checked_at||'');if(Number.isFinite(checked)){const age=Date.now()-checked;return age>=-2*60*1000&&age<=2*60*1000;}const updated=Date.parse(league?.updated_at||'');const age=Date.now()-updated;return Number.isFinite(updated)&&age>=-2*60*1000&&age<=7*60*1000;};
  const render=async()=>{
   const track=root();if(!track)return;
   try{
@@ -32,7 +31,7 @@
    if(!cards.length){const empty=document.createElement('p');empty.className='sloom-featured-leagues-loading';empty.textContent='أبرز البطولات غير متاحة حالياً.';track.append(empty);return;}
    cards.forEach(([key,icon,country],index)=>{
     const league=leagues[key],matches=Array.isArray(league.matches)?league.matches:[];
-    const fresh=isFresh(league),live=fresh&&matches.some(match=>isVerifiedLive(match,league));
+    const fresh=isFresh(league),live=fresh&&matches.some(match=>match.status==='in');
     const card=document.createElement('button');card.type='button';card.className='sloom-featured-league-card'+(index===0?' is-featured':'');
     card.dataset.leagueKey=key;card.setAttribute('aria-label','عرض '+(labels[key]||league.name||'البطولة'));card.setAttribute('aria-pressed','false');
     const emblem=document.createElement('span');emblem.className='sloom-featured-league-emblem';emblem.setAttribute('aria-hidden','true');emblem.textContent=icon;

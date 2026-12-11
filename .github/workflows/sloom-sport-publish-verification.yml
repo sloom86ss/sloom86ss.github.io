@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: ['publish/sloom-365-sport-*', 'release/sloom365-sport-*']
+    branches: ['publish/sloom-365-sport-*', 'release/sloom365-sport-*', 'codex/sloom-sport-integration']
   workflow_dispatch:
 
 permissions:
@@ -60,17 +60,17 @@ jobs:
           from urllib.parse import urlsplit
           import re, subprocess
           page = Path("index.html").read_text(encoding="utf-8")
-          scripts = list(re.finditer(r'<script\\b([^>]*)>([\\s\\S]*?)</script\\s*>', page, re.I))
+          scripts = list(re.finditer(r'<script\b([^>]*)>([\s\S]*?)</script\s*>', page, re.I))
           checked = 0
           for index, match in enumerate(scripts):
               attrs, body = match.group(1), match.group(2)
-              if re.search(r'\\bsrc\\s*=', attrs, re.I) or re.search(r'application/ld\\+json', attrs, re.I) or not body.strip():
+              if re.search(r'\bsrc\s*=', attrs, re.I) or re.search(r'application/ld\+json', attrs, re.I) or not body.strip():
                   continue
               target = Path(f"/tmp/sloom-inline-{index}.js")
               target.write_text(body, encoding="utf-8")
               subprocess.run(["node", "--check", str(target)], check=True)
               checked += 1
-          for src in re.findall(r'<script\\b[^>]*\\bsrc=["\\']([^"\\']+)["\\']', page, re.I):
+          for src in re.findall(r'<script\b[^>]*\bsrc=["\']([^"\']+)["\']', page, re.I):
               parts = urlsplit(src)
               if parts.scheme or parts.netloc:
                   continue
