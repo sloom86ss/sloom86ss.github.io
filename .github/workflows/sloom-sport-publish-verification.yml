@@ -112,7 +112,24 @@ jobs:
               throw new Error('Mobile browser smoke test failed: '+errors.join(' | '));
             }
             await browser.close();
-            console.log('PASS: homepage visible and populated after 12 seconds at 393x873');
+            const destinations=[
+              {href:'#matches',view:'matches'},
+              {href:'#standingsTables',view:'standings'},
+              {href:'#leagueLeaders',view:'goals'},
+              {href:'#sloom-video-screen',view:'highlights'}
+            ];
+            for(const destination of destinations){
+              const link=page.locator('.sloom-mobile-bottom-nav a[href="'+destination.href+'"]');
+              if(await link.count()!==1) throw new Error('Missing mobile navigation link: '+destination.href);
+              await link.click();
+              await page.waitForFunction(expected=>document.body.dataset.sloomView===expected,destination.view,{timeout:5000});
+              const activeScreens=await page.locator('.sloom-screen.is-active').count();
+              if(activeScreens!==1) throw new Error('Navigation did not activate exactly one screen: '+destination.view);
+            }
+            await page.locator('.sloom-mobile-bottom-nav a[href="#matches"]').click();
+            await page.waitForFunction(()=>document.body.dataset.sloomView==='matches',{timeout:5000});
+            await browser.close();
+            console.log('PASS: homepage visible after 12 seconds and all four mobile destinations navigate correctly at 393x873');
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
           kill "$(cat /tmp/sloom-http.pid)" || true
