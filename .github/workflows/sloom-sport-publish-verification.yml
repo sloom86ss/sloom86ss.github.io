@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: ['publish/sloom-365-sport-*', 'release/sloom365-sport-*']
+    branches: ['publish/sloom-365-sport-*', 'release/sloom365-sport-*', 'codex/sloom-sport-integration']
   workflow_dispatch:
 
 permissions:
@@ -53,12 +53,33 @@ jobs:
               raise SystemExit("New SLOOM 365 SPORT identity missing from homepage")
           print("PASS: homepage, manifest, and local assets")
           PY
-      - name: Check JavaScript syntax
+      - name: Check all homepage JavaScript syntax
         run: |
-          node --check assets/sloom-live-player.js
-          node --check assets/scorebat-archive.js
-          node --check assets/sloom-hero-redesign.js
-          node --check assets/sloom-mobile-navigation.js
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          import re, subprocess
+          page = Path("index.html").read_text(encoding="utf-8")
+          scripts = list(re.finditer(r'<script\b([^>]*)>([\s\S]*?)</script\s*>', page, re.I))
+          checked = 0
+          for index, match in enumerate(scripts):
+              attrs, body = match.group(1), match.group(2)
+              if re.search(r'\bsrc\s*=', attrs, re.I) or re.search(r'application/ld\+json', attrs, re.I) or not body.strip():
+                  continue
+              target = Path(f"/tmp/sloom-inline-{index}.js")
+              target.write_text(body, encoding="utf-8")
+              subprocess.run(["node", "--check", str(target)], check=True)
+              checked += 1
+          for src in re.findall(r'<script\b[^>]*\bsrc=["\']([^"\']+)["\']', page, re.I):
+              parts = urlsplit(src)
+              if parts.scheme or parts.netloc:
+                  continue
+              target = Path(parts.path.lstrip("/"))
+              if target.is_file() and target.suffix == ".js":
+                  subprocess.run(["node", "--check", str(target)], check=True)
+                  checked += 1
+          print(f"PASS: syntax checked {checked} inline and external scripts")
+          PY
       - name: Test Android-sized browser for 12 seconds
         run: |
           npm init -y
@@ -90,8 +111,24 @@ jobs:
             if(state.ready!=='complete'||state.visibility!=='visible'||state.display==='none'||Number(state.opacity)<0.1||state.text<80||state.width!==393||state.height!==873||state.scrollWidth>395||errors.length){
               throw new Error('Mobile browser smoke test failed: '+errors.join(' | '));
             }
+            const destinations=[
+              {href:'#matches',view:'matches'},
+              {href:'#standingsTables',view:'standings'},
+              {href:'#leagueLeaders',view:'goals'},
+              {href:'#sloom-video-screen',view:'highlights'}
+            ];
+            for(const destination of destinations){
+              const link=page.locator('.sloom-mobile-bottom-nav a[href="'+destination.href+'"]');
+              if(await link.count()!==1) throw new Error('Missing mobile navigation link: '+destination.href);
+              await link.click();
+              await page.waitForFunction(expected=>document.body.dataset.sloomView===expected,destination.view,{timeout:5000});
+              const activeScreens=await page.locator('.sloom-screen.is-active').count();
+              if(activeScreens!==1) throw new Error('Navigation did not activate exactly one screen: '+destination.view);
+            }
+            await page.locator('.sloom-mobile-bottom-nav a[href="#matches"]').click();
+            await page.waitForFunction(()=>document.body.dataset.sloomView==='matches',{timeout:5000});
             await browser.close();
-            console.log('PASS: homepage visible and populated after 12 seconds at 393x873');
+            console.log('PASS: homepage visible after 12 seconds and all four mobile destinations navigate correctly at 393x873');
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
           kill "$(cat /tmp/sloom-http.pid)" || true
