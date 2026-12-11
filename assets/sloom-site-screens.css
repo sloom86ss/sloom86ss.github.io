@@ -108,3 +108,8 @@ body{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
 .sloom-screen[data-screen="highlights"] #sloom-video-screen{max-width:900px!important}
 .sloom-screen[data-screen="news"] .sloom-editorial-layout{display:block!important}
 @media(max-width:520px){.sloom-home-tools{gap:6px}.sloom-home-tools button{min-height:40px;padding:8px 5px;font-size:11px}.sloom-header-top>.sloom-brand-stack .brand h1{font-size:15px!important}}
+
+/* Five fixed destinations: four content tabs plus Sloom Chat. */
+.sloom-mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.sloom-mobile-bottom-nav .sloom-chat-nav-button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;min-height:52px!important;padding:4px 1px!important;border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;color:#cfc3dc!important;font:700 10px Cairo,Arial,sans-serif!important}
+.sloom-mobile-bottom-nav .sloom-chat-nav-button .nav-icon{font-size:19px!important;line-height:1.2!important}
