@@ -535,13 +535,11 @@ def main():
                 for event in scoreboard.get("events") or []:
                     if isinstance(event, dict) and event.get("id"):
                         day_events[str(event["id"])] = event
-            if not successful_days:
+            if failed_days or len(successful_days) != len(DATE_KEYS):
                 details = "; ".join(f"scoreboard[{day}]: {message}" for day, message in failed_days)
-                raise RuntimeError(f"all {len(DATE_KEYS)} date requests failed: {details}")
+                raise RuntimeError(f"incomplete scoreboard coverage: {len(successful_days)}/{len(DATE_KEYS)} date requests succeeded" + (f"; {details}" if details else ""))
             events = list(day_events.values())
             matches = [m for m in (event_match(e, league_name) for e in events) if m]
-            if failed_days:
-                errors.append(f"{key} scoreboard partial: {len(successful_days)}/{len(DATE_KEYS)} date requests succeeded")
             previous["matches"] = sorted(matches, key=lambda x: x.get("date") or "")
             # Keep the site's Arabic competition label; ESPN's provider label is often English.
             previous["name"] = league_name
