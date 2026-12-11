@@ -752,7 +752,8 @@ def main():
                 recent.append(article)
         league["news"] = sorted(recent, key=lambda x: x.get("published", ""), reverse=True)[:10]
 
-    updated["provider"] = "ESPN public API + BBC Sport + Sky Sports + The Guardian RSS"
+    updated["provider"] = "ESPN public API + OpenLigaDB completed-score cross-check (selected leagues) + BBC Sport + Sky Sports + The Guardian RSS"
+    updated["secondary_provider"] = {"name": "OpenLigaDB", "url": "https://www.openligadb.de/", "license": "ODbL 1.0", "purpose": "Independent cross-check of completed 90-minute scores in selected competitions only"}
     updated["timezone"] = "Asia/Muscat"
     updated["generated_at"] = NOW_ISO
     updated["leagues"] = leagues
