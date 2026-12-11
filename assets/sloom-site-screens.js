@@ -61,11 +61,7 @@
   };
   nav?.querySelectorAll('a').forEach(bind);
   document.querySelectorAll('.sloom-header-nav a').forEach(bind);
-  const menu=document.getElementById('sloomMenuToggle'),menuPanel=document.getElementById('sloomMainMenu');
-  menu?.addEventListener('click',()=>{
-   const open=menuPanel?.classList.toggle('is-open')||false;
-   menu.setAttribute('aria-expanded',String(open));
-  });
+  // The hamburger is bound once by the dedicated inline navigation controller in index.html.
   activate('matches','#matches',false);
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
