@@ -328,6 +328,9 @@ LEAGUE_NAMES = {
 }
 
 TRUSTED_RSS = [
+    # Arabic football headlines via the currently active Kooora RSS feed.
+    # Keep the original publisher URL on each item and link readers to the source.
+    ("كووورة", "https://feeds.footballco.com/kooora/feed/6p5bsxot7te8yick"),
     ("BBC Sport", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("The Guardian", "https://www.theguardian.com/football/rss"),
     ("Sky Sports", "https://www.skysports.com/rss/12040"),
