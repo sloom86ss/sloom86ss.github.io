@@ -388,7 +388,7 @@ def event_match(event, league_name):
     status = (event.get("status") or {}).get("type") or {}
     state = status.get("state")
     status_name = " ".join(str(status.get(field) or "") for field in ("name", "shortDetail", "detail", "description")).lower()
-    completed = status.get("completed") is True or any(marker in status_name for marker in ("final", "full time", "after extra time", "after penalties"))
+    completed = status.get("completed") is True or bool(re.search(r"(?:^|\\b)(?:final|ft|aet|full\\s*time|after\\s+extra\\s+time|after\\s+penalt(?:y|ies))(?:\\b|$)", status_name))
     if completed:
         state = "post"
     elif state not in ("pre", "in", "post"):
