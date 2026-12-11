@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh SLOOM360 football data from public ESPN endpoints and trusted RSS feeds.
+"""Refresh SLOOM360 football data from public ESPN endpoints and trusted RSS feeds, including Arabic Kooora headlines.
 
 The updater never fabricates a result. A failed league request preserves its previous
 payload and marks that league stale so the website can hide it.
