@@ -113,3 +113,19 @@ body{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
 .sloom-mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 .sloom-mobile-bottom-nav .sloom-chat-nav-button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;min-height:52px!important;padding:4px 1px!important;border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;color:#cfc3dc!important;font:700 10px Cairo,Arial,sans-serif!important}
 .sloom-mobile-bottom-nav .sloom-chat-nav-button .nav-icon{font-size:19px!important;line-height:1.2!important}
+
+/* NEWS TICKER ONLY — remove narration, weather items, news feed panels and chat UI. */
+#newsTicker{display:flex!important;align-items:center!important;gap:9px!important;width:100%!important;min-height:46px!important;margin:8px auto 12px!important;padding:7px 10px!important;overflow:hidden!important;border:1px solid #a64c42!important;border-radius:11px!important;background:linear-gradient(100deg,#5b1722,#9b252c 55%,#5b3218)!important;color:#fff!important}
+#newsTicker .ticker-label{flex:0 0 auto!important;padding:7px 10px!important;border-radius:7px!important;background:#250e16!important;color:#ffe0a0!important;font-weight:900!important;white-space:nowrap!important}
+#newsTicker .ticker-window{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important}
+#newsTicker .ticker-track{position:relative!important;display:flex!important;align-items:center!important;gap:24px!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;animation:sloomUnifiedTicker 65s linear infinite!important}
+#newsTicker .ticker-track:hover{animation-play-state:paused!important}
+#newsTicker .ticker-news-item{display:inline-flex!important;align-items:center!important;gap:8px!important;flex:0 0 auto!important;color:#fff!important;text-decoration:none!important;font-size:12px!important}
+#newsTicker .ticker-news-item b{padding:3px 7px!important;border-radius:5px!important;background:#f2c978!important;color:#271621!important;font-size:10px!important}
+#newsTicker .ticker-news-item small{color:#f3d9d9!important;font-size:10px!important}
+#newsTicker .ticker-empty{color:#fff!important;font-size:12px!important}
+.sloom-home-tools{display:flex!important;justify-content:flex-start!important;margin:8px auto 12px!important}
+.sloom-home-tools .sloom-tool-highlights{width:100%!important;min-height:44px!important}
+.sloom-tool-audio,.sloom-news-audio,.sloom-home-tools .sloom-tool-audio,.sloom-screen .news-section-head .sloom-news-audio{display:none!important}
+.sloom-editorial-layout,#news,.sloom-chat-nav-button,#sloomSmartChat,#sloomChatLauncher,#sloomChatPanel{display:none!important}
+.sloom-screen[data-screen="news"]{display:none!important}
