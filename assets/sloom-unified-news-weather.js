@@ -4,7 +4,7 @@ const hasArabic=s=>/[\u0600-\u06FF]/.test(String(s||''));
 const safeUrl=value=>{try{const u=new URL(value,location.href);return u.protocol==='https:'?u.href:''}catch(_){return ''}};
 const classify=item=>{
  const t=String(item.headline||'').trim();
- const explicitUrgent=item.urgent===true||item.priority==='urgent'||item.category==='urgent'||item.category==='breaking'||/^عاجل(?:اً)?(?:\\s|[:：!؟-])/.test(t);
+ const explicitUrgent=item.urgent===true||item.priority==='urgent'||item.category==='urgent'||item.category==='breaking'||/^عاجل(?:اً)?(?:\s|[:：!؟-])/.test(t);
  if(explicitUrgent)return 'عاجل';
  if(/انتقال|ضم|صفقة|يرتبط|يرحل|تعاقد/.test(t))return 'انتقالات';
  return 'أخبار رياضية';
