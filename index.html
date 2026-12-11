@@ -1049,7 +1049,9 @@ async function refreshLiveScores(){
    const old=byId.get(eventId)||{},oldHome=old.home||{},oldAway=old.away||{};
    const ht=home.team||{},at=away.team||{};
    const detail=status.shortDetail||status.detail||old.detail||'';
-   let nextState=['pre','in','post'].includes(status.state)?status.state:(old.status||'pre');
+   const statusLabel=[status.name,status.shortDetail,status.detail,status.description].filter(Boolean).join(' ').toLowerCase();
+   const providerSaysCompleted=status.completed===true||/(?:^|\b)(?:final|full\s*time|ft|aet|after\s+extra\s+time|after\s+penalt(?:y|ies))(?:\b|$)/i.test(statusLabel);
+   let nextState=providerSaysCompleted?'post':(['pre','in','post'].includes(status.state)?status.state:(old.status||'pre'));
    // Do not let a delayed ESPN response move an already-live fixture back to
    // "not started" unless ESPN explicitly reports a postponement or suspension.
    if(old.status==='in'&&nextState==='pre'&&kickoff<=now&&!/postpon|suspend|cancel|delay|abandon/i.test(detail))nextState='in';
