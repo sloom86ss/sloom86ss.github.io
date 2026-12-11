@@ -381,6 +381,7 @@ function verifiedBroadcastName(match){
 }
 function getCategory(key){if(key.startsWith('soccer/'))return'football';if(key.startsWith('basketball/'))return'basketball';if(key.startsWith('football/'))return'americanfootball';if(key.startsWith('hockey/'))return'hockey';if(key.startsWith('baseball/'))return'baseball';return'other'}
 function leagueIsFresh(league){const t=Date.parse(league.updated_at||'');const age=Date.now()-t;/* A source timestamp slightly ahead of the device clock is not stale data. */return !league.stale&&Number.isFinite(t)&&age>=-2*60*1000&&age<=35*60*1000}
+function sloomLiveMatchVerified(match,league){if(match?.status!=='in'||match.live_status_unverified||league?.stale)return false;const checked=Date.parse(match.live_checked_at||'');if(Number.isFinite(checked)){const age=Date.now()-checked;return age>=-2*60*1000&&age<=2*60*1000}const initial=Date.parse(league?.updated_at||'');const age=Date.now()-initial;return Number.isFinite(initial)&&age>=-2*60*1000&&age<=7*60*1000}
 function sloomLeagueLabel(key,league){
  const labels={'soccer/uefa.champions':'دوري أبطال أوروبا','soccer/eng.1':'الدوري الإنجليزي الممتاز','soccer/esp.1':'الدوري الإسباني','soccer/ita.1':'الدوري الإيطالي','soccer/ger.1':'الدوري الألماني','soccer/fra.1':'الدوري الفرنسي'};
  return labels[key]||league?.name||key;
@@ -499,7 +500,7 @@ function sloomSmartCandidates(){
   (league.matches||[]).forEach(match=>{
    const start=Date.parse(match.date||match.time||'');
    if(!match.id||!Number.isFinite(start))return;
-   const live=match.status==='in';
+   const live=sloomLiveMatchVerified(match,league);
    const soon=match.status==='pre'&&start>=now-5*60*1000&&start<=now+90*60*1000;
    if(live||soon)items.push({key,league,match,priority:live?0:1,start});
   });
@@ -586,7 +587,7 @@ function render(){
  }
  const dayNames={live:'المباريات المباشرة المؤكدة',today:'مباريات اليوم بتوقيت عُمان',yesterday:'مباريات الأمس بتوقيت عُمان',tomorrow:'مباريات الغد بتوقيت عُمان'};document.getElementById('dayLabel').textContent=dayNames[activeDay];
  const root=document.getElementById('leagues');root.innerHTML='';let total=0,live=0,shown=0;const news=[];
- Object.entries(sportsData).forEach(([key,league])=>{if(!isSloomAllowedLeague(key))return;if(activeRegion!=='all'&&activeRegion!==key)return;(league.news||[]).forEach(n=>news.push(n));if(!leagueIsFresh(league))return;const cat=league.category||getCategory(key);if(cat!=='football')return;const games=league.matches||[];if(!games.length&&activeRegion==='all')return;total+=games.length;live+=league.stale?0:games.filter(g=>g.status==='in').length;if(activeFilter!=='all'&&activeFilter!==cat)return;const dayGames=activeDay==='live'?(league.stale?[]:games.filter(g=>g.status==='in')):games.filter(g=>{const d=new Date(g.date||g.time||'');if(Number.isNaN(d.getTime()))return false;const key=x=>{const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Muscat',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(x);const values=Object.fromEntries(parts.map(p=>[p.type,p.value]));return values.year+'-'+values.month+'-'+values.day};const today=key(new Date());const [yy,mm,dd]=today.split('-').map(Number);const offset=activeDay==='yesterday'?-1:activeDay==='tomorrow'?1:0;const target=new Date(Date.UTC(yy,mm-1,dd+offset)).toISOString().slice(0,10);return key(d)===target});
+ Object.entries(sportsData).forEach(([key,league])=>{if(!isSloomAllowedLeague(key))return;if(activeRegion!=='all'&&activeRegion!==key)return;(league.news||[]).forEach(n=>news.push(n));if(!leagueIsFresh(league))return;const cat=league.category||getCategory(key);if(cat!=='football')return;const games=league.matches||[];if(!games.length&&activeRegion==='all')return;total+=games.length;live+=games.filter(g=>sloomLiveMatchVerified(g,league)).length;if(activeFilter!=='all'&&activeFilter!==cat)return;const dayGames=activeDay==='live'?games.filter(g=>sloomLiveMatchVerified(g,league)):games.filter(g=>{const d=new Date(g.date||g.time||'');if(Number.isNaN(d.getTime()))return false;const key=x=>{const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Muscat',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(x);const values=Object.fromEntries(parts.map(p=>[p.type,p.value]));return values.year+'-'+values.month+'-'+values.day};const today=key(new Date());const [yy,mm,dd]=today.split('-').map(Number);const offset=activeDay==='yesterday'?-1:activeDay==='tomorrow'?1:0;const target=new Date(Date.UTC(yy,mm-1,dd+offset)).toISOString().slice(0,10);return key(d)===target});
  const upcoming=activeDay==='today'&&!dayGames.length?games.filter(g=>g.date&&Date.parse(g.date)>Date.now()).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)).slice(0,2):[];
  const visibleGames=dayGames;if(!visibleGames.length)return;shown++;
  const card=document.createElement('section');card.className='league';
@@ -594,7 +595,7 @@ function render(){
  const staleLabel=league.stale?'<span class="sloom-data-stale" title="'+esc(league.live_refresh_error||'تعذر التحقق من آخر تحديث')+'">⚠ بيانات غير مؤكدة التحديث</span>':'';
  card.innerHTML='<div class="league-title"><b>'+esc(league.name||key)+'</b><span>'+heading+'</span>'+staleLabel+'</div>';
  visibleGames.forEach(g=>{const home=g.home||{},away=g.away||{};const kickoff=Date.parse(g.date||g.time||''),nearKickoff=g.status==='pre'&&Number.isFinite(kickoff)&&kickoff>Date.now()&&kickoff<=Date.now()+30*60*1000;
- const state=g.status==='in'?(league.stale?'<span class="match-status is-stale">⚠ تعذر التحقق من المباشر</span>':sloomIsHalftime(g)?'<span class="match-status is-halftime" data-sloom-minute-id="'+esc(g.id||'')+'">استراحة بين الشوطين</span>':'<span class="live" data-sloom-minute-id="'+esc(g.id||'')+'">● مباشر '+esc(sloomMatchMinute(g))+'</span>'):g.status==='post'?'<span class="match-status">انتهت</span>':nearKickoff?'<span class="match-status">⏳ بعد قليل</span>':'<span class="match-status">لم تبدأ</span>';const score=g.status==='pre'?'— : —':esc(home.score??'—')+' : '+esc(away.score??'—');const dt=g.date||g.time;let when='';if(dt){const d=new Date(dt);if(!Number.isNaN(d.getTime()))when=new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',hourCycle:'h12'}).format(d)+' · بتوقيت عُمان'}
+ const state=g.status==='in'?(!sloomLiveMatchVerified(g,league)?'<span class="match-status is-stale">⚠ تعذر التحقق من المباشر</span>':sloomIsHalftime(g)?'<span class="match-status is-halftime" data-sloom-minute-id="'+esc(g.id||'')+'">استراحة بين الشوطين</span>':'<span class="live" data-sloom-minute-id="'+esc(g.id||'')+'">● مباشر '+esc(sloomMatchMinute(g))+'</span>'):g.status==='post'?'<span class="match-status">انتهت</span>':nearKickoff?'<span class="match-status">⏳ بعد قليل</span>':'<span class="match-status">لم تبدأ</span>';const score=g.status==='pre'?'— : —':esc(home.score??'—')+' : '+esc(away.score??'—');const dt=g.date||g.time;let when='';if(dt){const d=new Date(dt);if(!Number.isNaN(d.getTime()))when=new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',hourCycle:'h12'}).format(d)+' · بتوقيت عُمان'}
  const m=document.createElement('div');m.className='match';
  m.innerHTML='<div class="teams" dir="ltr"><div class="team home-team" data-side="home"><small class="team-side-label">المضيف</small><img loading="lazy" src="'+esc(home.logo||'')+'" alt="" onerror="this.hidden=true"><span>'+esc(arTeam(home.name||'الفريق الأول'))+'</span></div><div class="score" dir="ltr" aria-label="نتيجة صاحب الأرض ثم الضيف">'+score+'</div><div class="team away away-team" data-side="away"><small class="team-side-label">الضيف</small><img loading="lazy" src="'+esc(away.logo||'')+'" alt="" onerror="this.hidden=true"><span>'+esc(arTeam(away.name||'الفريق الثاني'))+'</span></div></div><div class="match-meta">'+state+'</div>'+(when?'<div class="match-meta match-time">'+esc(when)+'</div>':'');
  m.setAttribute('role','button');m.setAttribute('tabindex','0');m.setAttribute('aria-label',arTeam(home.name||'الفريق الأول')+' '+(home.score??'—')+' مقابل '+(away.score??'—')+' '+arTeam(away.name||'الفريق الثاني')+'، اضغط لعرض التفاصيل');
@@ -820,6 +821,7 @@ function renderSloomMatchTicker(){
  const now=Date.now(),items=[];
  Object.entries(sportsData).filter(([key,league])=>isSloomAllowedLeague(key)&&leagueIsFresh(league)).forEach(([,league])=>(league.matches||[]).forEach(match=>{
   if(match.status!=='in'&&match.status!=='pre')return;
+  if(match.status==='in'&&!sloomLiveMatchVerified(match,league))return;
   const ts=Date.parse(match.date||match.time||'');
   if(match.status==='pre'&&(!Number.isFinite(ts)||ts<now||ts>now+24*60*60*1000))return;
   items.push({league,match,ts:Number.isFinite(ts)?ts:0});
@@ -828,7 +830,7 @@ function renderSloomMatchTicker(){
  const shown=items.slice(0,18);
  if(!shown.length){track.innerHTML='<span class="sloom-match-ticker-empty">⚽ لا توجد مباريات مباشرة أو قادمة قريباً</span>';return}
  const makeItem=({league,match})=>{
-  const h=match.home||{},a=match.away||{},live=match.status==='in';
+  const h=match.home||{},a=match.away||{},live=sloomLiveMatchVerified(match,league);
   const score=live?'<b class="sloom-match-ticker-score">'+esc(String(h.score??'—')+' - '+String(a.score??'—'))+'</b>':'<b class="sloom-match-ticker-vs">VS</b>';
   return '<span class="sloom-match-ticker-item">'+(h.logo?'<img loading="lazy" src="'+esc(h.logo)+'" alt="">':'')+'<span>'+esc(arTeam(h.name||'الفريق الأول'))+'</span>'+score+'<span>'+esc(arTeam(a.name||'الفريق الثاني'))+'</span>'+(a.logo?'<img loading="lazy" src="'+esc(a.logo)+'" alt="">':'')+(live?'<small class="sloom-match-ticker-live">● مباشر</small>':'')+'<span class="sloom-match-ticker-vs">✦</span></span>';
  };
@@ -838,7 +840,7 @@ function renderSloomMatchTicker(){
 function renderLive(){
  const list=document.getElementById('liveBoardList'),count=document.getElementById('liveBoardCount');if(!list||!count)return;
  const active=[];
- Object.entries(sportsData).filter(([key,league])=>isSloomAllowedLeague(key)&&leagueIsFresh(league)).forEach(([,league])=>(league.matches||[]).forEach(match=>{if(match.status==='in')active.push({league,match})}));
+ Object.entries(sportsData).filter(([key,league])=>isSloomAllowedLeague(key)&&leagueIsFresh(league)).forEach(([,league])=>(league.matches||[]).forEach(match=>{if(sloomLiveMatchVerified(match,league))active.push({league,match})}));
  active.sort((a,b)=>String(a.league.name||'').localeCompare(String(b.league.name||''),'ar'));
  count.textContent=active.length+' مباراة مباشرة';
  if(!active.length){list.innerHTML='<div class="live-board-empty">لا توجد مباريات مباشرة مؤكدة الآن. ستظهر هنا تلقائياً عند انطلاقها.</div>';return}
@@ -890,7 +892,7 @@ function stopSloomAutoMatch(){}
 function getSloomLiveMatchQueue(){
  const queue=[];
  Object.entries(sportsData||{}).filter(([key,league])=>isSloomAllowedLeague(key)&&leagueIsFresh(league)).forEach(([key,league])=>(league.matches||[]).forEach(match=>{
-  if(match.status==='in')queue.push({league:league.name||key,leagueKey:key,match});
+  if(sloomLiveMatchVerified(match,league))queue.push({league:league.name||key,leagueKey:key,match});
  }));
  return queue;
 }
@@ -903,7 +905,7 @@ function startSloomAutoMatch(){}
 function closeClubModal(){stopSloomAutoMatch();clubModal.classList.remove('open');document.body.style.overflow=''}
 function openMatchModal(info,fromAuto=false){
  const liveMatch=info?.match||{};
- if(!fromAuto&&liveMatch.status==='in'&&typeof window.openSloomLiveMatchPage==='function'){
+ if(!fromAuto&&sloomLiveMatchVerified(liveMatch,info?.league)&&typeof window.openSloomLiveMatchPage==='function'){
   window.openSloomLiveMatchPage(info);
   return;
  }
@@ -1033,6 +1035,8 @@ async function refreshLiveScores(){
   if(!events.length)throw Error('ESPN returned no fixtures for the checked dates; keeping the last verified scores');
   const byId=new Map((league.matches||[]).map(game=>[String(game.id),game]));
   let merged=0;
+  const verifiedEventIds=new Set();
+  const matchCheckedAt=new Date().toISOString();
   for(const event of events){
    const eventId=String(event.id||'');
    if(!eventId)continue;
@@ -1062,11 +1066,15 @@ async function refreshLiveScores(){
     status_short:status.shortDetail||old.status_short||'',
     period:(comp.status||{}).period??old.period??null,
     clock:(comp.status||{}).displayClock||old.clock||'',
-    clock_received_at:((comp.status||{}).displayClock||status.shortDetail||status.detail||'')!==String(old.clock||old.status_short||old.detail||'')?new Date().toISOString():(old.clock_received_at||new Date().toISOString())
+    clock_received_at:((comp.status||{}).displayClock||status.shortDetail||status.detail||'')!==String(old.clock||old.status_short||old.detail||'')?new Date().toISOString():(old.clock_received_at||new Date().toISOString()),
+    live_checked_at:matchCheckedAt,live_status_unverified:false
    });
+   verifiedEventIds.add(eventId);
    merged++;
   }
   if(!merged)throw Error('No matching fixtures in ESPN response; previous data preserved');
+  // A live fixture missing from a successful scoreboard response is not safe to keep labelled live.
+  for(const oldMatch of league.matches||[]){if(oldMatch.status==='in'&&!verifiedEventIds.has(String(oldMatch.id||''))&&!oldMatch.live_status_unverified){oldMatch.live_status_unverified=true;liveDataChanged=true;}}
   league.matches=Array.from(byId.values()).sort((a,b)=>Date.parse(a.date||a.time||0)-Date.parse(b.date||b.time||0));
   if(JSON.stringify(league.matches)!==beforeMatches)liveDataChanged=true;
   league.updated_at=new Date().toISOString();
