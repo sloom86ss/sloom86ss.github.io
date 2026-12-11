@@ -552,6 +552,18 @@ def main():
                     previous["teams"] = teams
             except Exception as exc:
                 errors.append(f"{key} teams: {exc}")
+            # Scoreboard competitor objects sometimes omit their logos. Reuse the
+            # matching ESPN team-directory logo by stable team ID; never guess by name.
+            team_logos = {
+                str(team.get("id")): team.get("logo")
+                for team in (previous.get("teams") or [])
+                if team.get("id") and team.get("logo")
+            }
+            for match in previous.get("matches") or []:
+                for side in ("home", "away"):
+                    club = match.get(side) or {}
+                    if not club.get("logo") and club.get("id"):
+                        club["logo"] = team_logos.get(str(club["id"]), "")
             try:
                 # ESPN soccer standings are served from /apis/v2/, not /apis/site/v2/ used by scoreboard/teams.
                 standings_url = f"https://site.api.espn.com/apis/v2/sports/soccer/{urllib.parse.quote(slug, safe='.')}/standings"
