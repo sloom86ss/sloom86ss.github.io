@@ -30,7 +30,7 @@
    if(!cards.length){const empty=document.createElement('p');empty.className='sloom-featured-leagues-loading';empty.textContent='أبرز البطولات غير متاحة حالياً.';track.append(empty);return;}
    cards.forEach(([key,icon,country],index)=>{
     const league=leagues[key],matches=Array.isArray(league.matches)?league.matches:[];
-    const live=matches.some(match=>match.status==='in');
+    const live=!league.stale&&matches.some(match=>match.status==='in');
     const card=document.createElement('button');card.type='button';card.className='sloom-featured-league-card'+(index===0?' is-featured':'');
     card.dataset.leagueKey=key;card.setAttribute('aria-label','عرض '+(labels[key]||league.name||'البطولة'));
     const emblem=document.createElement('span');emblem.className='sloom-featured-league-emblem';emblem.textContent=icon;
