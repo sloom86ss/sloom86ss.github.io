@@ -107,7 +107,7 @@ jobs:
           for key in preserved_keys:
               if key in latest:
                   generated[key] = latest[key]
-          generated_path.write_text(json.dumps(generated, ensure_ascii=False, separators=(",", ":")) + "\\n", encoding="utf-8")
+          generated_path.write_text(json.dumps(generated, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
           print("Preserved Highlightly matches and clips while publishing refreshed live scores.")
           PY
           python -u scripts/generate_seo_pages.py
