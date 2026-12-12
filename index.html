@@ -418,10 +418,6 @@ body{background:linear-gradient(180deg,#061326 0%,#0a1d37 48%,#061326 100%)!impo
 <section class="sloom-main-match-area" aria-label="مباريات كرة القدم ونتائجها">
  <div class="section-head" id="matches"><h3>⚽ المباريات والنتائج</h3><small id="dayLabel">كرة القدم العالمية</small></div>
  <div class="filters day-switcher sloom-filter-pills" id="dayFilters"><button class="filter" data-day="live">مباشر</button><button class="filter active" data-day="today">اليوم</button><button class="filter" data-day="tomorrow">غداً</button><button class="filter" data-day="yesterday">الأمس</button></div>
- <div class="arabic-league-nav" id="arabicLeagueNav">
- <button class="active" data-region="all">كل الدوريات المعتمدة</button>
-</div>
-
  <div class="leagues" id="leagues"><div class="empty">جارٍ تحميل النتائج الرياضية…</div></div>
 </section>
 <!-- أرشيف الملخصات moved below match data and news; never display as the current match. -->
@@ -802,44 +798,28 @@ function renderSloomLivePriorityAndAlerts(){
  alerts.forEach(a=>{const el=document.createElement('article');el.className='sloom-match-alert '+(a.kind==='goal'?'is-goal':a.kind==='halftime'?'is-halftime':'is-fulltime');const crest=value=>/^https:\/\//i.test(String(value||''))?'<img loading="lazy" decoding="async" src="'+esc(value)+'" alt="" onerror="this.hidden=true">':'';el.innerHTML='<span class="sloom-match-alert-icon">'+(a.kind==='goal'?'⚽':a.kind==='halftime'?'⏸':'🏁')+'</span><div class="sloom-alert-clubs">'+crest(a.homeLogo)+crest(a.awayLogo)+'<span><b>'+esc(a.label)+'</b><small>'+esc(a.home)+' × '+esc(a.away)+' · '+(crest(a.leagueLogo)?crest(a.leagueLogo)+' ':'')+esc(a.league)+'</small></span></div><time>'+new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(new Date(a.at))+'</time>';alertHost.appendChild(el)});
 }
 function render(){
- const leagueNav=document.getElementById('arabicLeagueNav');
- if(leagueNav){
+ {
   const leagueItems=Object.entries(sportsData)
    .filter(([key,league])=>isSloomAllowedLeague(key)&&leagueIsFresh(league))
    .map(([key,league])=>({key,name:sloomLeagueLabel(key,league),logo:league.logo||''}))
    .sort((a,b)=>a.key==='soccer/uefa.champions'?-1:b.key==='soccer/uefa.champions'?1:a.name.localeCompare(b.name,'ar'));
-  const navItems=[{key:'all',name:'كل الدوريات'},...leagueItems];
-  leagueNav.innerHTML='';
-  navItems.forEach(item=>{
-   const button=document.createElement('button');
-   button.type='button';button.dataset.region=item.key;
-   button.className=activeRegion===item.key?'active':'';
-   button.textContent=item.name;
-   leagueNav.appendChild(button);
-  });
-  // Reference-style competition carousel: show only verified league crests.
   const featured=[{key:'all',name:'كل الدوريات',logo:''},...leagueItems.filter(item=>/^https:\/\//.test(item.logo))];
   let strip=document.getElementById('sloomFeaturedLeagues');
   if(!strip){strip=document.createElement('section');strip.id='sloomFeaturedLeagues';strip.className='sloom-featured-leagues';}
   strip.replaceChildren();
   if(featured.length){
    const head=document.createElement('div');head.className='sloom-featured-leagues-head';
-   const title=document.createElement('h2');title.textContent='أبرز الدوريات والبطولات';
-   const all=document.createElement('a');all.href='#arabicLeagueNav';all.textContent='كل البطولات';
-   head.append(title,all);strip.appendChild(head);
+   const title=document.createElement('h2');title.textContent='اختر الدوري';head.append(title);strip.appendChild(head);
    const track=document.createElement('div');track.className='sloom-featured-leagues-track';
    featured.forEach(item=>{
-    const card=document.createElement('button');card.type='button';card.className='sloom-featured-league-card'+(activeRegion===item.key?' is-featured':'');card.dataset.region=item.key;
+    const card=document.createElement('button');card.type='button';card.className='sloom-featured-league-card'+(activeRegion===item.key?' is-featured':'');card.dataset.region=item.key;card.setAttribute('aria-label',item.name);
     const emblem=document.createElement('span');emblem.className='sloom-featured-league-emblem';
-    if(item.logo){const img=document.createElement('img');img.src=item.logo;img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.style.cssText='width:100%;height:100%;object-fit:contain';img.addEventListener('error',()=>{emblem.textContent='⚽';},{once:true});emblem.appendChild(img);}else{emblem.textContent='🏆';emblem.setAttribute('aria-label','كل الدوريات');}
-    const name=document.createElement('strong');name.textContent=item.name;
-    const count=document.createElement('small');const league=sportsData[item.key]||{};count.textContent=item.key==='all'?'عرض جميع البطولات':(league.matches||[]).length+' مباراة ضمن البيانات';
-    card.append(emblem,name,count);
+    if(item.logo){const img=document.createElement('img');img.src=item.logo;img.alt=item.name;img.loading='lazy';img.referrerPolicy='no-referrer';img.style.cssText='width:100%;height:100%;object-fit:contain';img.addEventListener('error',()=>{emblem.textContent='⚽';},{once:true});emblem.appendChild(img);}else{emblem.textContent='🏆';emblem.setAttribute('aria-label','كل الدوريات');}
+    const name=document.createElement('strong');name.textContent=item.name;card.append(emblem,name);
     card.addEventListener('click',()=>{activeRegion=item.key;render();document.getElementById('matches')?.scrollIntoView({behavior:'smooth',block:'start'});});
     track.appendChild(card);
    });
-   strip.appendChild(track);
-   document.getElementById('sloom-video-screen')?.insertAdjacentElement('afterend',strip);
+   strip.appendChild(track);document.getElementById('sloom-video-screen')?.insertAdjacentElement('afterend',strip);
   }
  }
  const dayNames={live:'المباريات المباشرة المؤكدة',today:'مباريات اليوم بتوقيت عُمان',yesterday:'مباريات الأمس بتوقيت عُمان',tomorrow:'مباريات الغد بتوقيت عُمان'};document.getElementById('dayLabel').textContent=dayNames[activeDay];
@@ -2316,4 +2296,25 @@ window.showSloomGoalPopup=function(data){
 .sloom-derby-feature-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:linear-gradient(90deg,#6f5018,#b58a32);color:#fff4ce;font-weight:1000}.sloom-derby-feature-head small{font-size:11px;color:#fff0c0}
 .sloom-derby-feature-image{display:block;width:100%;max-height:225px;object-fit:cover;background:#0a1728}
 .sloom-derby-feature-body{padding:14px}.sloom-derby-matchup{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px}.sloom-derby-team{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;gap:5px;text-align:center}.sloom-derby-team img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 3px 5px #0008)}.sloom-derby-team b{font-size:13px;color:#f5f6fa}.sloom-derby-crest-placeholder{font-size:34px}.sloom-derby-vs{font-size:13px;font-weight:1000;color:#e4c16c}.sloom-derby-no-fixture{font-size:11px;color:#b6c3d2;text-align:center}.sloom-derby-league{margin-bottom:7px;color:#d6b46b;font-size:11px;font-weight:800;text-align:center}.sloom-derby-headline{display:block;color:#fff!important;font-size:18px;line-height:1.6;font-weight:1000;text-decoration:none!important}.sloom-derby-feature-body>p{margin:7px 0;color:#b9c7d8;font-size:12px;line-height:1.7}.sloom-derby-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid #ffffff18;color:#91a8c2;font-size:10px}.sloom-derby-kickoff{margin-top:10px;padding:8px;border-radius:9px;background:#0c1a2b;color:#f3d58d;text-align:center;font-size:12px;font-weight:900}
+</style>
+<style id="sloom-clean-league-layout-v1">
+#sloomFeaturedLeagues{margin:10px 0 16px!important;padding:12px!important;border:1px solid #244766!important;border-radius:15px!important;background:linear-gradient(145deg,#0d2138,#09182b)!important;overflow:hidden!important}
+#sloomFeaturedLeagues .sloom-featured-leagues-head{margin:0 0 10px!important;padding:0!important}
+#sloomFeaturedLeagues .sloom-featured-leagues-head h2{margin:0!important;font-size:14px!important;color:#e9f3ff!important}
+#sloomFeaturedLeagues .sloom-featured-leagues-head a{display:none!important}
+#sloomFeaturedLeagues .sloom-featured-leagues-track{display:flex!important;gap:9px!important;overflow-x:auto!important;padding:2px 1px 8px!important;scroll-snap-type:x mandatory!important}
+#sloomFeaturedLeagues .sloom-featured-league-card{flex:0 0 86px!important;min-width:86px!important;min-height:94px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:8px 5px!important;border:1px solid #294966!important;border-radius:12px!important;background:#0b1a2d!important;color:#dcecff!important;scroll-snap-align:start!important}
+#sloomFeaturedLeagues .sloom-featured-league-card.is-featured{border-color:#70b7e8!important;background:#12375a!important;box-shadow:0 0 0 1px #70b7e855!important}
+#sloomFeaturedLeagues .sloom-featured-league-emblem{width:42px!important;height:42px!important;display:grid!important;place-items:center!important;font-size:26px!important}
+#sloomFeaturedLeagues .sloom-featured-league-card strong{font-size:10px!important;line-height:1.35!important;text-align:center!important;white-space:normal!important}
+#arabicLeagueNav{display:none!important}
+.sloom-standings-league-shortcuts{display:none!important}
+.sloom-live-priority,.sloom-match-alerts{margin:10px 0!important}
+.sloom-live-priority-head h2,.sloom-match-alerts-head h2{font-size:15px!important}
+.sloom-live-priority-list,.sloom-match-alerts-list{gap:8px!important}
+.sloom-main-match-area{margin-top:14px!important}
+#matches.section-head,.sloom-main-match-area>.section-head{min-height:0!important;margin:12px 0!important;padding:12px!important}
+#dayFilters{display:flex!important;gap:7px!important;margin:0 0 12px!important}
+#dayFilters .filter{flex:1 1 0!important;min-height:44px!important;font-size:13px!important;border-radius:11px!important}
+@media(max-width:520px){#sloomFeaturedLeagues{padding:9px!important}#sloomFeaturedLeagues .sloom-featured-league-card{flex-basis:78px!important;min-width:78px!important;min-height:88px!important}#sloomFeaturedLeagues .sloom-featured-league-emblem{width:38px!important;height:38px!important}#dayFilters .filter{min-height:40px!important;font-size:12px!important}}
 </style>
