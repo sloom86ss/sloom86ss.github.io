@@ -1,50 +1,50 @@
-/* SLOOM 365 SPORT — single weather-only ticker, smooth 120-second loop. */
+/* SLOOM 365 SPORT — verified football news + fixtures ticker (Oman time). */
 (()=>{'use strict';
-const cities=[
- {name:'مسقط',lat:23.5880,lon:58.3829},{name:'البريمي',lat:24.2509,lon:55.7931},
- {name:'الرياض',lat:24.7136,lon:46.6753},{name:'دبي',lat:25.2048,lon:55.2708},
- {name:'القاهرة',lat:30.0444,lon:31.2357},{name:'لندن',lat:51.5072,lon:-0.1276},
- {name:'مدريد',lat:40.4168,lon:-3.7038},{name:'طوكيو',lat:35.6762,lon:139.6503}
-];
-const condition=code=>code===0?'صحو':code<=3?'غائم جزئياً':code<=48?'ضباب':code<=67?'أمطار':code<=77?'ثلوج':code<=82?'زخات مطر':code<=86?'ثلوج':code>=95?'عواصف رعدية':'طقس متغير';
-const fetchCity=async city=>{
- const url='https://api.open-meteo.com/v1/forecast?latitude='+city.lat+'&longitude='+city.lon+'&current=temperature_2m,weather_code&timezone=auto';
- const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('weather unavailable');
- const data=await response.json(),current=data.current||{};
- if(typeof current.temperature_2m!=='number')throw new Error('temperature unavailable');
- return{name:city.name,temp:Math.round(current.temperature_2m),condition:condition(current.weather_code)};
+const TRUSTED=/^(BBC Sport|Sky Sports|The Guardian|ESPN|Reuters|Associated Press|AP News|AFP|beIN SPORTS|The AFC|Oman Observer|Times of Oman)$/i;
+const muscat=new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'});
+const safeUrl=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:''}catch(_){return ''}};
+const text=(tag,value,cls)=>{const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=value;return el};
+const matchLabel=m=>{
+ const status=String(m.status||'').toLowerCase(),detail=String(m.detail||m.status_short||'').trim();
+ const date=Date.parse(m.date||m.time||'');
+ const time=Number.isFinite(date)?new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(new Date(date)):'—';
+ const home=m.home?.name||'الفريق الأول',away=m.away?.name||'الفريق الثاني';
+ const score=(m.home?.score!==undefined&&m.away?.score!==undefined)?' '+m.home.score+' - '+m.away.score:'';
+ let state='موعد '+time,kind='ticker-fixture';
+ if(status==='in'||status==='live'||status==='half'){state=detail||'مباشر';kind='ticker-live'}
+ else if(status==='post'||status==='final'){state='انتهت';kind='ticker-result'}
+ else if(status==='canceled'||status==='cancelled'||status==='延期'){state='أُلغيت';}
+ return {label:'⚽ '+home+score+' '+(score?'':'—')+' '+away+' · '+state,kind};
 };
-let weatherItems=[];
-async function refreshWeather(){
- const results=await Promise.allSettled(cities.map(fetchCity));
- weatherItems=results.filter(x=>x.status==='fulfilled').map(x=>x.value);
-}
-function ensureTicker(){
+async function refresh(){
  const section=document.getElementById('newsTicker'),track=document.getElementById('tickerTrack'),label=section?.querySelector('.ticker-label');
  if(!section||!track||!label)return;
- label.textContent='🌤️ الطقس';
- label.setAttribute('aria-label','حالة الطقس');
- const items=weatherItems.length?weatherItems:cities.slice(0,2).map(c=>({name:c.name,temp:null,condition:'جاري التحديث'}));
- const signature=items.map(x=>x.name+':'+x.temp+':'+x.condition).join('|');
- if(track.dataset.weatherSignature!==signature||!track.querySelector('.sloom-weather-item')){
-  track.replaceChildren();
+ try{
+  const res=await fetch('./data.json?ticker='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('feed unavailable');
+  const data=await res.json(),now=Date.now();
+  const news=(data.news_sources||[]).filter(n=>TRUSTED.test(String(n.source||''))&&safeUrl(n.link)&&n.headline&&Number.isFinite(Date.parse(n.published||''))&&now-Date.parse(n.published)<7*86400000&&now>=Date.parse(n.published))
+   .sort((a,b)=>Date.parse(b.published)-Date.parse(a.published)).slice(0,10);
+  const matches=Object.values(data.leagues||{}).flatMap(l=>(l.matches||[]).map(m=>({...m,leagueName:l.name||''})))
+   .filter(m=>{const t=Date.parse(m.date||m.time||'');return Number.isFinite(t)&&t>=now-3*3600000&&t<=now+48*3600000})
+   .sort((a,b)=>Date.parse(a.date||a.time)-Date.parse(b.date||b.time)).slice(0,18);
   const fragment=document.createDocumentFragment();
-  items.forEach(item=>{
-   const span=document.createElement('span');span.className='sloom-weather-item';span.dir='rtl';
-   span.textContent='🌤️ '+item.name+' · '+(item.temp===null?'جاري التحديث':item.temp+'°')+' · '+item.condition;
-   fragment.appendChild(span);
+  news.forEach((n,i)=>{
+   const a=document.createElement('a');a.className='ticker-news-item'+(i===0?' ticker-breaking':'');a.href=safeUrl(n.link);a.target='_blank';a.rel='noopener noreferrer';a.dir='auto';
+   a.append(text('b',i===0?'عاجل':'خبر'),document.createTextNode(' '+n.headline+' · '+n.source));fragment.appendChild(a);
   });
-  Array.from(fragment.children).forEach(node=>track.appendChild(node));
+  matches.forEach(m=>{const item=matchLabel(m);const span=text('span',item.label,item.kind);span.title=m.leagueName||'مباراة كرة قدم';fragment.appendChild(span)});
+  if(!fragment.childNodes.length)fragment.appendChild(text('span','لا توجد أخبار أو مباريات محدثة حالياً — سنعرض التحديثات فور توفرها.'));
+  track.replaceChildren();
+  Array.from(fragment.childNodes).forEach(node=>track.appendChild(node));
   Array.from(track.children).forEach(node=>track.appendChild(node.cloneNode(true)));
-  track.dataset.weatherSignature=signature;
+  label.textContent='🚨 أخبار ومباريات';
+  label.setAttribute('aria-label','آخر أخبار ومواعيد ونتائج كرة القدم');
+  track.style.animation='sloomUnifiedTicker 78s linear infinite';
+ }catch(_){
+  label.textContent='⚽ أخبار ومباريات';
+  if(!track.children.length)track.replaceChildren(text('span','تعذر تحديث الشريط حالياً؛ يرجى المحاولة لاحقاً.'));
  }
- track.style.animation='sloomUnifiedTicker 120s linear infinite';
 }
-async function init(){
- await refreshWeather().catch(()=>{});
- ensureTicker();
- window.setInterval(ensureTicker,1500);
- window.setInterval(async()=>{await refreshWeather().catch(()=>{});ensureTicker();},15*60*1000);
-}
+function init(){refresh();window.setInterval(refresh,60000)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
