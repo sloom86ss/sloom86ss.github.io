@@ -1875,5 +1875,59 @@ body{padding-bottom:0!important;background-image:radial-gradient(ellipse at 50% 
 [data-sloom-theme="light"] .sloom-filter-pills .filter{background:#fff!important;color:#24425d!important;border-color:#c2d7e9!important}
 [data-sloom-theme="light"] .sloom-filter-pills .filter.active{background:#176fb5!important;color:#fff!important}
 @media(max-width:520px){#home>.sloom-header-top{grid-template-columns:auto minmax(0,1fr)!important;gap:7px!important}#home>.sloom-header-top>.sloom-menu-toggle{grid-column:2!important;grid-row:1!important;justify-self:end!important}#home>.sloom-header-top>#sloom-header-actions{grid-column:1/-1!important;grid-row:2!important;display:flex!important;flex-wrap:wrap!important;justify-content:stretch!important;gap:6px!important}#home>.sloom-header-top>#sloom-header-actions button{flex:1 1 auto!important;min-height:38px!important;font-size:11px!important}}
-</style><script id="sloom-theme-toggle-v3">(()=>{'use strict';const init=()=>{const actions=document.getElementById('sloom-header-actions');if(!actions||document.getElementById('sloom-theme-toggle'))return;let mode='dark';try{mode=localStorage.getItem('sloom365-theme')==='light'?'light':'dark'}catch(_){}const btn=document.createElement('button');btn.id='sloom-theme-toggle';btn.type='button';const apply=()=>{document.documentElement.dataset.sloomTheme=mode;btn.textContent=mode==='dark'?'☀️ الوضع الفاتح':'🌙 الوضع الداكن';btn.setAttribute('aria-pressed',String(mode==='light'))};btn.addEventListener('click',()=>{mode=mode==='dark'?'light':'dark';try{localStorage.setItem('sloom365-theme',mode)}catch(_){}apply()});actions.appendChild(btn);apply()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();</script></body>
+</style><script id="sloom-theme-toggle-v3">(()=>{'use strict';const init=()=>{const actions=document.getElementById('sloom-header-actions');if(!actions||document.getElementById('sloom-theme-toggle'))return;let mode='dark';try{mode=localStorage.getItem('sloom365-theme')==='light'?'light':'dark'}catch(_){}const btn=document.createElement('button');btn.id='sloom-theme-toggle';btn.type='button';const apply=()=>{document.documentElement.dataset.sloomTheme=mode;btn.textContent=mode==='dark'?'☀️ الوضع الفاتح':'🌙 الوضع الداكن';btn.setAttribute('aria-pressed',String(mode==='light'))};btn.addEventListener('click',()=>{mode=mode==='dark'?'light':'dark';try{localStorage.setItem('sloom365-theme',mode)}catch(_){}apply()});actions.appendChild(btn);apply()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();</script>
+<style id="sloom-footbleu-clean-layout-v5">
+/* Rebuild the visible shell around the approved FOOTBLEU navy/blue reference. */
+:root{--sloom-bg:#071426;--sloom-panel:#0d2038;--sloom-panel2:#102b49;--sloom-line:#244b70;--sloom-accent:#1681d4;--sloom-fg:#edf6ff;--sloom-muted:#a9bfd4}
+html,body{background:#071426!important;color:#edf6ff!important}
+body{background-image:radial-gradient(ellipse at 50% 0%,#12345a 0%,#071426 62%)!important;padding-bottom:0!important}
+#home{padding-bottom:12px!important}
+#home>.sloom-header-top{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important;margin:8px auto 12px!important;padding:12px!important;border:1px solid #28577e!important;border-radius:16px!important;background:linear-gradient(120deg,#102b49,#091a30)!important;box-shadow:0 8px 24px #0005!important}
+#home>.sloom-header-top>.sloom-brand-stack{display:flex!important;grid-column:1!important;grid-row:1!important}
+#home>.sloom-header-top>.sloom-menu-toggle{display:flex!important;grid-column:2!important;grid-row:1!important;background:#12385e!important;border:1px solid #367cb5!important;color:#fff!important}
+#home>.sloom-header-top>.sloom-header-nav{display:none!important;grid-column:1/-1!important;grid-row:3!important;width:100%!important;flex-wrap:wrap!important;background:#0a1c32!important;border:1px solid #2a5a83!important;border-radius:12px!important;padding:8px!important}
+#home>.sloom-header-top>.sloom-header-nav.is-open{display:flex!important}
+#home>.sloom-header-top>.sloom-header-nav a{flex:1 1 calc(50% - 8px)!important;justify-content:center!important;color:#eaf5ff!important;background:#102b49!important;border-radius:9px!important;padding:9px!important}
+#home>.sloom-header-top>.sloom-header-nav a.active,#home>.sloom-header-top>.sloom-header-nav a:hover{background:#174c7b!important}
+#sloom-header-actions{grid-column:1/-1!important;grid-row:2!important;display:flex!important;flex-wrap:wrap!important;gap:7px!important;width:100%!important;max-width:100%!important}
+#sloom-header-actions button{flex:1 1 30%!important;min-width:0!important;min-height:39px!important;padding:7px!important;border-radius:10px!important;background:#12385e!important;border:1px solid #367cb5!important;color:#edf7ff!important;font-size:11px!important}
+#sloom-header-actions #sloom-header-install{background:linear-gradient(135deg,#176fb5,#248fdf)!important;border-color:#55b4ff!important;color:#fff!important}
+#sloom-theme-toggle{background:#0b2744!important;border:1px solid #438ac1!important;color:#eaf5ff!important}
+#newsTicker{background:linear-gradient(100deg,#12385e,#0d2947)!important;border:1px solid #28577e!important;color:#eff8ff!important;border-radius:12px!important;min-height:42px!important}
+#newsTicker .ticker-label{background:#07182b!important;color:#8dcaff!important;border-color:#28577e!important}
+#newsTicker .ticker-track span{color:#eaf5ff!important}
+#sloom-video-screen{margin:8px auto!important}
+.sloom-main-match-area,.sloom-main-match-area .leagues{width:100%!important;max-width:100%!important}
+#matches.section-head,.sloom-main-match-area>.section-head,.section-head{background:linear-gradient(110deg,#102b49,#0b1e35)!important;border:1px solid #2a5278!important;border-radius:13px!important;color:#eff7ff!important}
+.sloom-filter-pills .filter,.filter{background:#0e2742!important;border:1px solid #2b5278!important;color:#c6d9eb!important;border-radius:10px!important}
+.sloom-filter-pills .filter.active,.filter.active{background:linear-gradient(135deg,#176fb5,#248fdf)!important;border-color:#69bdff!important;color:#fff!important}
+#arabicLeagueNav button{background:#0d2440!important;border:1px solid #2a5278!important;color:#dcecff!important}
+#arabicLeagueNav button.active{background:#176fb5!important;border-color:#69bdff!important;color:#fff!important}
+.sloom-featured-leagues{display:block!important;margin:8px 0 12px!important;padding:10px!important;border:1px solid #244b70!important;border-radius:14px!important;background:#0c2038!important}
+.sloom-featured-leagues-head h2{color:#eaf5ff!important}.sloom-featured-leagues-head a{color:#65baff!important}
+.sloom-featured-league-card{background:linear-gradient(155deg,#12385e,#0b1e35 80%)!important;border:1px solid #28577e!important;color:#eff8ff!important}
+.sloom-featured-league-card strong{color:#eff8ff!important}.sloom-featured-league-card>small{color:#a9c5df!important}
+.league,.upcoming-board,.sloom-standings-section,.teams-directory,.sloom-leaderboard-section{background:#0c2038!important;border:1px solid #254c70!important;border-radius:16px!important;color:#edf6ff!important}
+.league>h2,.league-header,.league-title,.standings-league h3{background:#102b49!important;color:#9bd1ff!important;border-color:#28577e!important}
+.match,.match-card{background:#0a1a2e!important;border:1px solid #244666!important;border-radius:13px!important;color:#edf6ff!important}
+.match .score{background:#061426!important;border:1px solid #315b80!important;color:#f4faff!important}
+.match .team span,.match .team-name{color:#edf6ff!important}.match .team-side-label{color:#79bdf1!important}
+.match .match-meta,.match .match-time{color:#a9bfd4!important}
+/* Remove all duplicated bottom navigation and the floating broadcaster strip. */
+.sloom-mobile-bottom-nav,.sloom-chat-nav-button,.sloom-category-strip,.sloom-live-broadcast-banner{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+body{padding-bottom:0!important}
+[data-sloom-theme="light"] body{background:#edf4fb!important;color:#12283d!important;background-image:linear-gradient(180deg,#e6f2fc,#f7faff 55%)!important}
+[data-sloom-theme="light"] #home>.sloom-header-top,[data-sloom-theme="light"] .league,[data-sloom-theme="light"] .upcoming-board,[data-sloom-theme="light"] .sloom-standings-section,[data-sloom-theme="light"] .teams-directory,[data-sloom-theme="light"] .sloom-leaderboard-section{background:#fff!important;border-color:#c4d9eb!important;color:#12283d!important}
+[data-sloom-theme="light"] .match{background:#f7fbff!important;border-color:#c8dced!important;color:#12283d!important}
+[data-sloom-theme="light"] .match .score{background:#e7f1fa!important;color:#12283d!important;border-color:#b7d0e5!important}
+[data-sloom-theme="light"] #newsTicker{background:#dcecf9!important;color:#163550!important;border-color:#b7d2e8!important}
+[data-sloom-theme="light"] #newsTicker .ticker-track span{color:#163550!important}
+[data-sloom-theme="light"] .sloom-featured-league-card{background:#fff!important;border-color:#c4d9eb!important}
+[data-sloom-theme="light"] .sloom-featured-league-card strong{color:#12283d!important}
+@media(max-width:520px){#home>.sloom-header-top{margin:6px auto 10px!important;padding:10px!important}#home>.sloom-header-top>.sloom-brand-stack .brand h1{font-size:16px!important}#sloom-header-actions{gap:6px!important}#sloom-header-actions button{font-size:10px!important;min-height:37px!important}}
+</style>
+<script id="sloom-remove-obsolete-floating-ui-v5">
+(()=>{'use strict';const remove=()=>{document.querySelectorAll('.sloom-live-broadcast-banner,.sloom-mobile-bottom-nav,.sloom-chat-nav-button,.sloom-category-strip').forEach(node=>node.remove())};const start=()=>{remove();if('MutationObserver'in window)new MutationObserver(remove).observe(document.body,{childList:true,subtree:true})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()})();
+</script>
+</body>
 </html>
