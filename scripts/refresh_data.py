@@ -838,6 +838,20 @@ def main():
             previous["stale"] = False
             leagues[league_key] = previous
 
+    # Publish verified league badges independently from the live-fixture API call.
+    # A temporary fixtures endpoint failure must never suppress competition artwork.
+    for league_key, api_league_id in API_FOOTBALL_LEAGUES.items():
+        league_record = dict(leagues.get(league_key) or {})
+        if not league_record:
+            continue
+        badge_url = api_football_league_logos.get(league_key) or (
+            f"https://media.api-sports.io/football/leagues/{api_league_id}.png"
+        )
+        if badge_url.startswith("https://"):
+            league_record["logo"] = badge_url
+            league_record["logo_source"] = "API-Football"
+            leagues[league_key] = league_record
+
     # Fill only missing club badges from TheSportsDB; scores and fixtures are untouched.
     thesportsdb_logos_added = enrich_missing_team_logos(leagues)
 
