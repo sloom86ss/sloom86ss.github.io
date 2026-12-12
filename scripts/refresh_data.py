@@ -663,6 +663,7 @@ def main():
     # fallback for other dates and competitions.
     api_football_key = os.environ.get("API_FOOTBALL_KEY", "").strip()
     api_football_by_league = {}
+    api_football_league_logos = {}
     api_football_ok = False
     if api_football_key:
         try:
@@ -678,6 +679,9 @@ def main():
                     if not slug:
                         continue
                     old_league = leagues.get(slug) or {}
+                    league_logo = clean(league_info.get("logo"))
+                    if league_logo.startswith("https://"):
+                        api_football_league_logos[slug] = league_logo
                     arabic_league_name = old_league.get("name") or LEAGUE_NAMES.get(slug.split("/")[-1], slug)
                     match = api_football_match(fixture_item, arabic_league_name)
                     if match:
@@ -772,6 +776,8 @@ def main():
             previous = dict(leagues.get(league_key) or {})
             if not previous:
                 continue
+            if api_football_league_logos.get(league_key):
+                previous["logo"] = api_football_league_logos[league_key]
             retained = []
             for match in previous.get("matches") or []:
                 match_date = iso(match.get("date"))
