@@ -752,6 +752,18 @@ def main():
                     continue
                 else:
                     successful_days.append(day)
+                # Competition artwork is metadata on the scoreboard response;
+                # capture it independently of whether any fixtures exist today.
+                for competition_meta in scoreboard.get("leagues") or []:
+                    logo_candidates = competition_meta.get("logos") or []
+                    logo_url = next((clean(item.get("href") or item.get("url"))
+                                     for item in logo_candidates
+                                     if isinstance(item, dict)
+                                     and clean(item.get("href") or item.get("url")).startswith("https://")), "")
+                    if logo_url:
+                        previous["logo"] = logo_url
+                        previous["logo_source"] = "ESPN"
+                        break
                 for event in scoreboard.get("events") or []:
                     if isinstance(event, dict) and event.get("id"):
                         day_events[str(event["id"])] = event
