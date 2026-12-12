@@ -14,7 +14,54 @@
   'Al Ittihad':'الاتحاد','Al Ahli':'الأهلي','Al Ahly':'الأهلي المصري'
  };
  const ar=name=>arabic[name]||name||'';
+ const youtubeId=clip=>{
+  const candidates=[clip?.embedUrl,clip?.embed_url,clip?.url];
+  for(const value of candidates){
+   try{
+    const u=new URL(String(value||''));
+    if(!['youtube.com','www.youtube.com','m.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(u.hostname))continue;
+    const id=u.pathname.match(/\\/embed\\/([A-Za-z0-9_-]{6,})/)?.[1]||u.searchParams.get('v');
+    if(id&&/^[A-Za-z0-9_-]{6,}$/.test(id))return id;
+   }catch(_){}
+  }
+  return '';
+ };
+ const renderAutoPlayer=clips=>{
+  let section=document.getElementById('sloomHighlightAutoPlayer');
+  if(!section){
+   section=document.createElement('section');section.id='sloomHighlightAutoPlayer';section.className='sloom-highlight-auto-player';section.dir='rtl';
+   const heading=document.createElement('div');heading.className='sloom-highlight-auto-head';
+   const title=document.createElement('strong');title.textContent='▶ شاشة ملخصات المباريات';
+   const status=document.createElement('small');status.textContent='تشغيل تلقائي صامت — ملخصات موثّقة';
+   heading.append(title,status);
+   const frame=document.createElement('div');frame.className='sloom-highlight-auto-frame';frame.id='sloomHighlightAutoFrame';
+   section.append(heading,frame);host.parentElement.insertBefore(section,host);
+  }
+  const verified=clips.filter(clip=>String(clip.type||'').toUpperCase()==='VERIFIED'&&youtubeId(clip)).slice(0,20);
+  const frame=section.querySelector('#sloomHighlightAutoFrame');
+  if(!verified.length){frame.textContent='لا تتوفر حالياً ملخصات فيديو موثّقة قابلة للتشغيل التلقائي.';return;}
+  const ids=verified.map(youtubeId);
+  const first=ids[0];
+  const playlist=ids.slice(1).join(',');
+  const params=new URLSearchParams({autoplay:'1',mute:'1',playsinline:'1',controls:'1',rel:'0',modestbranding:'1',loop:'1'});
+  if(playlist)params.set('playlist',playlist);
+  const src='https://www.youtube-nocookie.com/embed/'+first+'?'+params.toString();
+  const existing=frame.querySelector('iframe');
+  if(existing&&existing.src===src)return;
+  frame.replaceChildren();
+  const iframe=document.createElement('iframe');iframe.src=src;iframe.title='ملخصات كرة القدم — سلوم 365 سبورت';
+  iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;
+  iframe.loading='lazy';iframe.referrerPolicy='strict-origin-when-cross-origin';
+  frame.appendChild(iframe);
+ };
+ const addAutoPlayerStyles=()=>{
+  if(document.getElementById('sloom-highlight-auto-style'))return;
+  const style=document.createElement('style');style.id='sloom-highlight-auto-style';
+  style.textContent='.sloom-highlight-auto-player{width:100%;margin:10px 0 14px;padding:10px;border:1px solid #76562f;border-radius:14px;background:linear-gradient(145deg,#171020,#090711);box-shadow:0 8px 22px #0005;box-sizing:border-box}.sloom-highlight-auto-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.sloom-highlight-auto-head strong{color:#f1d18c;font:900 13px/1.5 Cairo,Arial,sans-serif}.sloom-highlight-auto-head small{color:#bdaacb;font:700 10px/1.5 Cairo,Arial,sans-serif}.sloom-highlight-auto-frame{width:100%;aspect-ratio:16/4;overflow:hidden;border:1px solid #4c385f;border-radius:10px;background:#030208}.sloom-highlight-auto-frame iframe{display:block;width:100%;height:100%;border:0}@media(max-width:520px){.sloom-highlight-auto-player{padding:7px}.sloom-highlight-auto-head strong{font-size:12px}}';
+  document.head.appendChild(style);
+ };
  const render=clips=>{
+  addAutoPlayerStyles();renderAutoPlayer(clips);
   host.replaceChildren();
   if(!Array.isArray(clips)||!clips.length){
    const empty=document.createElement('div');empty.className='empty';
