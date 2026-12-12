@@ -1,56 +1,56 @@
-/* SLOOM 365 SPORT — reference-style league and club logo rails + compact actions */
+/* SLOOM 365 SPORT — accurate competition and club rails from the football data feed. */
 (()=>{'use strict';
+const safeImage=value=>{try{const u=new URL(value,location.href);return u.protocol==='https:'?u.href:''}catch(_){return ''}};
+const AR={
+'Arsenal':'أرسنال','Manchester City':'مانشستر سيتي','Manchester United':'مانشستر يونايتد','Liverpool':'ليفربول','Chelsea':'تشيلسي','Tottenham Hotspur':'توتنهام','Tottenham':'توتنهام','Newcastle United':'نيوكاسل يونايتد','Aston Villa':'أستون فيلا','West Ham United':'وست هام يونايتد','Brighton and Hove Albion':'برايتون','Brighton':'برايتون','Everton':'إيفرتون','Fulham':'فولهام','Brentford':'برينتفورد','Crystal Palace':'كريستال بالاس','Nottingham Forest':'نوتنغهام فورست','Wolverhampton Wanderers':'وولفرهامبتون','Wolves':'وولفرهامبتون','Leicester City':'ليستر سيتي','Bournemouth':'بورنموث','Ipswich Town':'إيبسويتش تاون','Southampton':'ساوثهامبتون',
+'Real Madrid':'ريال مدريد','Barcelona':'برشلونة','Atletico Madrid':'أتلتيكو مدريد','Atlético Madrid':'أتلتيكو مدريد','Girona':'جيرونا','Sevilla':'إشبيلية','Real Sociedad':'ريال سوسيداد','Athletic Club':'أتلتيك بلباو','Valencia':'فالنسيا','Villarreal':'فياريال','Real Betis':'ريال بيتيس',
+'AC Milan':'ميلان','Inter':'إنتر ميلان','Inter Milan':'إنتر ميلان','Juventus':'يوفنتوس','Napoli':'نابولي','Roma':'روما','Lazio':'لاتسيو','Atalanta':'أتالانتا','Fiorentina':'فيورنتينا','Bayern Munich':'بايرن ميونخ','Borussia Dortmund':'بوروسيا دورتموند','RB Leipzig':'لايبزيغ','Bayer Leverkusen':'باير ليفركوزن','Eintracht Frankfurt':'آينتراخت فرانكفورت','Paris Saint-Germain':'باريس سان جيرمان','PSG':'باريس سان جيرمان','Marseille':'مارسيليا','Monaco':'موناكو','Lyon':'ليون','Lille':'ليل',
+'Al Hilal':'الهلال','Al Nassr':'النصر','Al Ittihad':'الاتحاد','Al Ahli':'الأهلي','Al Shabab':'الشباب','Al Qadsiah':'القادسية','Al Fateh':'الفتح','Al Ettifaq':'الاتفاق','Al Taawoun':'التعاون','Al Raed':'الرائد','Al Fayha':'الفيحاء','Abha':'أبها','Al Sadd':'السد','Al Duhail':'الدحيل','Al Rayyan':'الريان','Al Ain':'العين','Shabab Al Ahli':'شباب الأهلي','Sharjah':'الشارقة',
+'Hamburg SV':'هامبورغ','Schalke 04':'شالكه','1. FC Union Berlin':'يونيون برلين','Ajax':'أياكس','PSV':'آيندهوفن','Feyenoord':'فينورد','Porto':'بورتو','Benfica':'بنفيكا','Sporting CP':'سبورتينغ لشبونة','Celtic':'سيلتيك','Rangers':'رينجرز','Galatasaray':'غلطة سراي','Fenerbahce':'فنربخشة','Fenerbahçe':'فنربخشة','Besiktas':'بشكتاش','Beşiktaş':'بشكتاش','Flamengo':'فلامنغو','Palmeiras':'بالميراس','Boca Juniors':'بوكا جونيورز','River Plate':'ريفر بليت','Urawa Red Diamonds':'أوراوا ريد دايموندز'
+};
+const arabic=(team)=>team?.name_ar||AR[team?.name]||team?.short_name_ar||AR[team?.short_name]||team?.name||team?.short_name||'';
+const makeImage=(src,alt,cls)=>{const img=document.createElement('img');img.src=src;img.alt=alt;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.className=cls||'';img.onerror=()=>{img.hidden=true};return img};
 const init=()=>{
- const area=document.querySelector('.sloom-main-match-area');
- const leagues=document.getElementById('leagues');
- if(!area||!leagues||document.getElementById('sloomFootbleuToolbar'))return;
+ const area=document.querySelector('.sloom-main-match-area'),leaguesRoot=document.getElementById('leagues');
+ if(!area||!leaguesRoot||document.getElementById('sloomFootbleuToolbar'))return;
  const toolbar=document.createElement('div');toolbar.id='sloomFootbleuToolbar';
- const leagueRail=document.createElement('nav');leagueRail.id='sloomFootbleuLeagues';leagueRail.setAttribute('aria-label','الدوريات');
- const clubRail=document.createElement('nav');clubRail.id='sloomFootbleuClubs';clubRail.setAttribute('aria-label','الأندية');
+ const leagueRail=document.createElement('nav');leagueRail.id='sloomFootbleuLeagues';leagueRail.setAttribute('aria-label','الدوريات والبطولات');
+ const clubRail=document.createElement('nav');clubRail.id='sloomFootbleuClubs';clubRail.setAttribute('aria-label','شعارات الأندية');
  const actions=document.createElement('div');actions.id='sloomFootbleuActions';
- const install=document.createElement('button');install.type='button';install.className='sloom-rail-action';install.setAttribute('aria-label','تنزيل التطبيق');install.title='تنزيل التطبيق';install.innerHTML='<span aria-hidden="true">⇩</span>';
- const notify=document.createElement('button');notify.type='button';notify.className='sloom-rail-action';notify.setAttribute('aria-label','تفعيل تنبيهات المباريات');notify.title='تنبيهات المباريات';notify.innerHTML='<span aria-hidden="true">♧</span>';
+ const install=document.createElement('button');install.type='button';install.className='sloom-rail-action';install.setAttribute('aria-label','تنزيل التطبيق');install.title='تنزيل التطبيق';install.textContent='⇩';
+ const notify=document.createElement('button');notify.type='button';notify.className='sloom-rail-action';notify.setAttribute('aria-label','تنبيهات المباريات');notify.title='تنبيهات المباريات';notify.textContent='♧';
  actions.append(install,notify);toolbar.append(leagueRail,clubRail,actions);
  area.insertBefore(toolbar,area.querySelector('.section-head')?.nextSibling||area.firstChild);
- const clickExisting=(id)=>{const el=document.getElementById(id);if(el)el.click();else if(id==='installApp'&&'serviceWorker'in navigator)alert('خيار تثبيت التطبيق سيظهر من قائمة المتصفح إذا كان الموقع مؤهلاً.');};
- install.addEventListener('click',()=>clickExisting('installApp'));
- notify.addEventListener('click',()=>clickExisting('enableNotifications'));
- const imageInfo=(img)=>({src:img.currentSrc||img.getAttribute('src')||'',name:(img.getAttribute('alt')||img.getAttribute('title')||'').trim()});
- const render=()=>{
-  const groups=[...leagues.querySelectorAll('.league')];
-  const leagueItems=[];const leagueSeen=new Set();
-  groups.forEach(group=>{
-   const heading=group.querySelector('h2,h3,.league-title,strong');
-   const title=(heading?.textContent||group.getAttribute('data-league')||'بطولة كرة القدم').trim();
-   const key=title.toLocaleLowerCase('ar');if(leagueSeen.has(key))return;leagueSeen.add(key);
-   const img=group.querySelector('img');leagueItems.push({title,src:img?imageInfo(img).src:'',target:group});
-  });
-  leagueRail.replaceChildren(...leagueItems.slice(0,24).map(item=>{
-   const b=document.createElement('button');b.type='button';b.title=item.title;
-   if(item.src){const img=document.createElement('img');img.src=item.src;img.alt='';img.loading='lazy';b.append(img)}
-   else{const mark=document.createElement('span');mark.className='league-mark';mark.textContent='🏆';b.append(mark)}
-   const label=document.createElement('span');label.textContent=item.title;b.append(label);
-   b.addEventListener('click',()=>item.target.scrollIntoView({behavior:'smooth',block:'start'}));return b;
+ const clickExisting=id=>{const el=document.getElementById(id);if(el)el.click();else if(id==='installApp'&&'serviceWorker'in navigator)alert('يمكن تثبيت الموقع من قائمة المتصفح إذا كان مؤهلاً.')};
+ install.addEventListener('click',()=>clickExisting('installApp'));notify.addEventListener('click',()=>clickExisting('enableNotifications'));
+ const renderFromData=data=>{
+  const entries=Object.entries(data?.leagues||{});
+  const registry=entries.map(([id,l])=>({id,name:l.name||id,logo:safeImage(l.logo||l.league_logo),matches:l.matches||[],teams:l.teams||[]}));
+  leagueRail.replaceChildren(...registry.slice(0,30).map(item=>{
+   const b=document.createElement('button');b.type='button';b.className='sloom-league-rail-item';b.title=item.name;b.setAttribute('aria-label',item.name);
+   if(item.logo)b.append(makeImage(item.logo,'شعار '+item.name,'sloom-competition-emblem'));
+   else{const fallback=document.createElement('span');fallback.className='sloom-league-emblem-fallback';fallback.textContent='🏆';fallback.setAttribute('aria-label','شعار البطولة غير متوفر من المصدر');b.append(fallback)}
+   const label=document.createElement('span');label.textContent=item.name;label.dir='auto';b.append(label);
+   b.addEventListener('click',()=>{const target=[...leaguesRoot.querySelectorAll('.league')].find(el=>{const h=el.querySelector('h2,h3,.league-title,strong');return h?.textContent.trim()===item.name});target?.scrollIntoView({behavior:'smooth',block:'start'})});
+   return b;
   }));
-  const sources=[...document.querySelectorAll('#teamsDirectory img,.teams-directory img,.team-card img,.club-card img,#leagues .match img')];
-  const clubSeen=new Set(),clubItems=[];
-  sources.forEach(img=>{
-   const info=imageInfo(img);if(!info.src||clubSeen.has(info.src))return;
-   const target=img.closest('.team-card,.club-card,.match,.match-card,.match-item')||img.parentElement;
-   const name=info.name||img.closest('[data-team]')?.getAttribute('data-team')||target?.textContent?.trim().slice(0,55)||'النادي';
-   clubSeen.add(info.src);clubItems.push({src:info.src,name,target});
+  const clubs=new Map();
+  registry.forEach(league=>{
+   league.teams.forEach(t=>{const src=safeImage(t.logo);if(src&&t.name)clubs.set(t.id||t.name,{src,name:arabic(t),original:t.name})});
+   league.matches.forEach(m=>['home','away'].forEach(side=>{const t=m[side]||{},src=safeImage(t.logo);if(src&&t.name)clubs.set(t.id||t.name,{src,name:arabic(t),original:t.name})}));
   });
-  clubRail.replaceChildren(...clubItems.slice(0,40).map(item=>{
-   const b=document.createElement('button');b.type='button';b.title=item.name;
-   const img=document.createElement('img');img.src=item.src;img.alt=item.name;img.loading='lazy';b.append(img);
-   const label=document.createElement('span');label.textContent=item.name;b.append(label);
-   b.addEventListener('click',()=>item.target?.scrollIntoView({behavior:'smooth',block:'center'}));return b;
+  const list=[...clubs.values()].slice(0,48);
+  clubRail.replaceChildren(...list.map(item=>{
+   const b=document.createElement('button');b.type='button';b.className='sloom-club-rail-item';b.title=item.original;b.setAttribute('aria-label',item.name);
+   b.append(makeImage(item.src,'شعار '+item.name,'sloom-club-emblem'));
+   const label=document.createElement('span');label.textContent=item.name;label.dir='auto';b.append(label);
+   b.addEventListener('click',()=>{const target=[...document.querySelectorAll('#leagues .match,[data-team-id]')].find(el=>el.textContent.includes(item.original)||el.getAttribute('data-team-id')===item.original);target?.scrollIntoView({behavior:'smooth',block:'center'})});
+   return b;
   }));
-  clubRail.hidden=!clubItems.length;
+  clubRail.hidden=!list.length;
  };
- const observer=new MutationObserver(render);observer.observe(leagues,{childList:true,subtree:true});
- const directory=document.getElementById('teamsDirectory');if(directory)observer.observe(directory,{childList:true,subtree:true});
- render();[800,1800,3500].forEach(ms=>setTimeout(render,ms));
+ const load=async()=>{try{const res=await fetch('./data.json?rails='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('data');renderFromData(await res.json())}catch(_){leagueRail.replaceChildren();clubRail.replaceChildren()}};
+ load();window.setInterval(load,5*60*1000);
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
