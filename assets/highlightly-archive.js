@@ -1,4 +1,4 @@
-/* SLOOM 365 SPORT — Highlightly archive renderer. Clips open at their original publisher. */
+/* SLOOM 365 SPORT — Highlightly verified clips with an in-page player. */
 (()=>{'use strict';
  const host=document.getElementById('highlightlyArchiveFeed');
  if(!host)return;
@@ -45,12 +45,16 @@
    section=document.createElement('section');section.id='sloomHighlightAutoPlayer';section.className='sloom-highlight-auto-player';section.dir='rtl';
    const heading=document.createElement('div');heading.className='sloom-highlight-auto-head';
    const title=document.createElement('strong');title.textContent='▶ شاشة ملخصات المباريات';
-   const status=document.createElement('small');status.textContent='ملخصات Highlightly الموثّقة — تشغيل صامت';
+   const status=document.createElement('small');status.className='sloom-highlight-player-status';status.textContent='ملخصات Highlightly الموثّقة';
    heading.append(title,status);
    const frame=document.createElement('div');frame.className='sloom-highlight-auto-frame';frame.id='sloomHighlightAutoFrame';
-   section.append(heading,frame);host.parentElement.insertBefore(section,host);
+   const details=document.createElement('div');details.className='sloom-highlight-player-details';
+   const matchTitle=document.createElement('b');matchTitle.className='sloom-highlight-player-title';matchTitle.textContent='اختر ملخصاً من القائمة';
+   const sourceLink=document.createElement('a');sourceLink.className='sloom-highlight-source-link';sourceLink.textContent='فتح الملخص على المصدر';sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';sourceLink.hidden=true;
+   details.append(matchTitle,sourceLink);
+   section.append(heading,frame,details);host.parentElement.insertBefore(section,host);
   }
-  const verified=(Array.isArray(clips)?clips:[]).filter(clip=>String(clip.type||'').toUpperCase()==='VERIFIED'&&getEmbedUrl(clip)).slice(0,40);
+  const verified=(Array.isArray(clips)?clips:[]).filter(clip=>String(clip.type||'').toUpperCase()==='VERIFIED'&&getEmbedUrl(clip));
   const frame=section.querySelector('#sloomHighlightAutoFrame');
   const playClip=clip=>{
    const base=getEmbedUrl(clip);if(!base)return false;
@@ -67,20 +71,28 @@
    iframe.allowFullscreen=true;
    iframe.loading='lazy';
    iframe.referrerPolicy='strict-origin-when-cross-origin';
-   iframe.style.cssText='width:100%;height:100%;aspect-ratio:4/1;border:0';
+   iframe.style.cssText='width:100%;height:100%;border:0';
    frame.replaceChildren(iframe);
-   const status=section.querySelector('.sloom-highlight-auto-head small');
-   if(status)status.textContent=(clip.title||'ملخص المباراة')+' — تشغيل داخل الموقع';
+   const match=clip.match||{};
+   const teams=[ar(match.homeTeam?.name),ar(match.awayTeam?.name)].filter(Boolean).join(' × ');
+   const league=ar(match.league?.name||'');
+   const label=[teams,league].filter(Boolean).join(' — ')||clip.title||'ملخص المباراة';
+   const status=section.querySelector('.sloom-highlight-player-status');
+   const title=section.querySelector('.sloom-highlight-player-title');
+   const source=section.querySelector('.sloom-highlight-source-link');
+   if(status)status.textContent='يعمل داخل الموقع — '+(clip.channel||clip.source||'Highlightly');
+   if(title)title.textContent=label;
+   if(source){const url=safeUrl(clip.url);source.href=url;source.hidden=!url;}
    return true;
   };
   if(!verified.length){frame.textContent='لا تتوفر حالياً ملخصات موثّقة قابلة للتشغيل داخل الموقع.';return;}
-  playClip(verified[0]);
   window.sloomPlayHighlightClip=playClip;
+  playClip(verified[0]);
  };
  const addAutoPlayerStyles=()=>{
   if(document.getElementById('sloom-highlight-auto-style'))return;
   const style=document.createElement('style');style.id='sloom-highlight-auto-style';
-  style.textContent='.sloom-highlight-auto-player{width:100%;margin:10px 0 14px;padding:10px;border:1px solid #76562f;border-radius:14px;background:linear-gradient(145deg,#171020,#090711);box-shadow:0 8px 22px #0005;box-sizing:border-box}.sloom-highlight-auto-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.sloom-highlight-auto-head strong{color:#f1d18c;font:900 13px/1.5 Cairo,Arial,sans-serif}.sloom-highlight-auto-head small{color:#bdaacb;font:700 10px/1.5 Cairo,Arial,sans-serif}.sloom-highlight-auto-frame{width:100%;aspect-ratio:16/4;overflow:hidden;border:1px solid #4c385f;border-radius:10px;background:#030208}.sloom-highlight-auto-frame iframe{display:block;width:100%;height:100%;border:0}@media(max-width:520px){.sloom-highlight-auto-player{padding:7px}.sloom-highlight-auto-head strong{font-size:12px}}';
+  style.textContent='.sloom-highlight-auto-player{width:100%;margin:10px 0 14px;padding:10px;border:1px solid #76562f;border-radius:14px;background:linear-gradient(145deg,#171020,#090711);box-shadow:0 8px 22px #0005;box-sizing:border-box}.sloom-highlight-auto-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.sloom-highlight-auto-head strong{color:#f1d18c;font:900 13px/1.5 Cairo,Arial,sans-serif}.sloom-highlight-auto-head small{color:#bdaacb;font:700 10px/1.5 Cairo,Arial,sans-serif}.sloom-highlight-auto-frame{width:100%;aspect-ratio:4/1;overflow:hidden;border:1px solid #4c385f;border-radius:10px;background:#030208}.sloom-highlight-auto-frame iframe{display:block;width:100%;height:100%;border:0}.sloom-highlight-player-details{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 2px 0}.sloom-highlight-player-title{color:#f4e6c8;font:800 11px/1.7 Cairo,Arial,sans-serif}.sloom-highlight-source-link{color:#e7c477;font:800 10px/1.5 Cairo,Arial,sans-serif;text-decoration:underline}.sloom-highlight-source-link[hidden]{display:none}@media(max-width:520px){.sloom-highlight-auto-player{padding:7px}.sloom-highlight-auto-head strong{font-size:12px}.sloom-highlight-player-title{font-size:10px}}';
   document.head.appendChild(style);
  };
  const render=clips=>{
