@@ -1136,7 +1136,7 @@ if(highlightlyLive.length){
   const grouped=new Map();
   additions.forEach(match=>{
    const leagueName=String(match.league||'مباريات مباشرة').trim()||'مباريات مباشرة';
-   const leagueKey=String(match.league_id||leagueName).toLowerCase().replace(/[^a-z0-9\\u0600-\\u06FF]+/g,'-');
+   const leagueKey=String(match.league_id||leagueName).toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g,'-');
    if(!grouped.has(leagueKey))grouped.set(leagueKey,{name:leagueName,category:'football',logo:match.league_logo||'',matches:[],updated_at:d.highlightly_matches_updated_at||d.generated_at,stale:false,provider:'Highlightly'});
    const group=grouped.get(leagueKey);
    if(!group.logo&&match.league_logo)group.logo=match.league_logo;
