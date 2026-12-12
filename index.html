@@ -2294,6 +2294,74 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <style id="sloom-free-push-ui">.sloom-push-preferences{margin:12px 0 4px;padding:13px;border:1px solid #4d3a69;border-radius:15px;background:linear-gradient(135deg,#171225,#100d18);display:grid;gap:9px}.sloom-push-preferences label{font-size:13px;font-weight:800;color:#f2eaff}.sloom-push-controls{display:flex;gap:8px;flex-wrap:wrap}.sloom-push-controls select{flex:1;min-width:180px;min-height:42px;padding:8px 11px;border:1px solid #665184;border-radius:10px;background:#0e0b16;color:#fff;font:inherit;font-size:13px}.sloom-push-controls button{min-height:42px;padding:8px 14px;border:1px solid #c29b58;border-radius:10px;background:linear-gradient(135deg,#60417f,#352044);color:#ffe8b5;font:inherit;font-size:12px;font-weight:800}#sloomPushStatus{color:#c6b8d8;font-size:11px;line-height:1.6}@media(max-width:520px){.sloom-push-controls{display:grid;grid-template-columns:1fr}.sloom-push-controls select,.sloom-push-controls button{width:100%}}</style>
+
+<!-- SLOOM 365 SPORT — app layout refresh -->
+<style id="sloom-app-layout-refresh-v1">
+:root{--sloom-bg:#07060d;--sloom-panel:#100d1b;--sloom-panel2:#171126;--sloom-violet:#8b5cf6;--sloom-gold:#d9bd76;--sloom-line:#302342}
+html{scroll-padding-bottom:86px;background:var(--sloom-bg)}
+body{background:radial-gradient(ellipse at 50% -12%,#24133d 0%,#0a0811 42%,#050509 100%)!important;color:#f7f3ff!important;padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+main.wrap{width:min(100% - 16px,980px)!important;margin-inline:auto!important;padding-bottom:18px!important}
+.sloom-header-top{position:relative!important;margin:8px auto 12px!important;padding:12px!important;border:1px solid #34234b!important;border-radius:19px!important;background:linear-gradient(135deg,#171025f5,#090811f5)!important;box-shadow:0 10px 28px #0008!important}
+.sloom-brand-stack .brand h1{color:#fff!important;letter-spacing:.1px}
+.sloom-brand-stack .brand small{color:#bca5e8!important}
+.sloom-menu-toggle{border:1px solid #7650a7!important;border-radius:12px!important;background:#211432!important}
+#sloom-header-actions{gap:8px!important}
+#sloom-header-actions button{border:1px solid #594071!important;border-radius:12px!important;background:#211532!important;color:#f8efff!important;padding:9px 12px!important;font-weight:800!important}
+.sloom-header-nav{background:#120d1d!important;border:1px solid var(--sloom-line)!important;border-radius:14px!important;padding:8px!important}
+.sloom-header-nav a{color:#eee5ff!important;border-radius:9px!important}
+.sloom-header-nav a:hover,.sloom-header-nav a:focus{background:#34204e!important;color:#fff!important}
+#newsTicker{margin:10px auto 12px!important;border:1px solid #5b3d24!important;border-radius:13px!important;background:linear-gradient(90deg,#1c1220,#21160d)!important;overflow:hidden!important}
+.sloom-live-priority,.sloom-match-alerts,.sloom-main-match-area,.upcoming-board,.sloom-featured-match-bar,.sloom-video-editorial,.sloom-hero-screen{width:100%!important;margin:10px auto!important;border:1px solid var(--sloom-line)!important;border-radius:17px!important;background:linear-gradient(145deg,#151023,#0b0912)!important;box-shadow:0 8px 24px #0005!important}
+.sloom-live-priority,.sloom-match-alerts{padding:13px!important}
+.sloom-live-priority-head h2,.sloom-match-alerts-head h2,.upcoming-board-head h2{color:#f6edff!important}
+.sloom-live-priority-card{border:1px solid #493260!important;border-radius:14px!important;background:linear-gradient(145deg,#1a1428,#0c0a13)!important}
+.sloom-match-alerts-list{gap:8px!important}
+.sloom-main-match-area{padding:12px!important}
+.sloom-main-match-area .section-head,.upcoming-board-head,.section-head{color:#fff}
+.sloom-featured-match-bar{border-color:#8a6b38!important;background:linear-gradient(110deg,#21182a,#17101d 60%,#2b1c13)!important;color:#fff!important}
+.sloom-video-editorial{padding:12px!important}
+.sloom-summary-screen{border:1px solid #38274e!important;border-radius:14px!important;overflow:hidden!important}
+.sloom-mini-ad{margin:9px auto!important;opacity:.72}
+.sloom-mobile-bottom-nav{position:fixed!important;z-index:100000!important;left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;padding:8px 5px!important;border:1px solid #49345f!important;border-radius:19px!important;background:linear-gradient(145deg,#1c1428f7,#09070ff7)!important;box-shadow:0 10px 35px #000b,0 0 18px #8b5cf622!important;backdrop-filter:blur(16px)!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+.sloom-mobile-bottom-nav a,.sloom-mobile-bottom-nav button{min-width:0!important;min-height:48px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:4px 2px!important;border:0!important;border-radius:12px!important;background:transparent!important;color:#cfc3df!important;text-decoration:none!important;font-size:10px!important;font-weight:800!important;white-space:nowrap!important;pointer-events:auto!important}
+.sloom-mobile-bottom-nav a .nav-icon,.sloom-mobile-bottom-nav a span:first-child,.sloom-mobile-bottom-nav button span:first-child{font-size:19px!important;line-height:1.1!important}
+.sloom-mobile-bottom-nav a[aria-current="page"],.sloom-mobile-bottom-nav a.active{background:linear-gradient(145deg,#55317a,#28183e)!important;color:#fff!important;box-shadow:inset 0 0 0 1px #a77ad5!important}
+.sloom-mobile-bottom-nav a:focus-visible{outline:2px solid var(--sloom-gold)!important;outline-offset:2px!important}
+@media(min-width:761px){.sloom-mobile-bottom-nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(620px,calc(100% - 32px))!important}}
+@media(max-width:600px){main.wrap{width:calc(100% - 12px)!important}.sloom-header-top{gap:8px!important}.sloom-header-top #sloom-header-actions{display:flex!important;flex-wrap:wrap!important}.sloom-header-top #sloom-header-actions button{flex:1 1 calc(50% - 5px)!important;font-size:11px!important}.sloom-live-priority-head,.sloom-match-alerts-head{align-items:flex-start!important}.sloom-live-priority-list{grid-template-columns:1fr!important}}
+</style>
+<nav class="sloom-mobile-bottom-nav" id="sloomAppBottomNav" aria-label="التنقل الرئيسي">
+ <a href="#home" data-nav="home" aria-label="الرئيسية"><span class="nav-icon">⌂</span><span>الرئيسية</span></a>
+ <a href="#matches" data-nav="matches" aria-label="المباريات"><span class="nav-icon">⚽</span><span>المباريات</span></a>
+ <a href="#sloomLivePriority" data-nav="live" aria-label="مباشر"><span class="nav-icon">🔴</span><span>مباشر</span></a>
+ <a href="#standingsTables" data-nav="standings" aria-label="الترتيب"><span class="nav-icon">🏆</span><span>الترتيب</span></a>
+ <a href="#news" data-nav="news" aria-label="الأخبار"><span class="nav-icon">📰</span><span>الأخبار</span></a>
+</nav>
+<script id="sloom-app-layout-refresh-v1-js">
+(()=>{const init=()=>{
+ const header=document.querySelector('.sloom-header-top');
+ const ticker=document.getElementById('newsTicker');
+ const live=document.getElementById('sloomLivePriority');
+ const alerts=document.getElementById('sloomMatchAlerts');
+ const video=document.getElementById('sloom-video-screen');
+ const nav=document.getElementById('sloomAppBottomNav');
+ // Restore a clear top-to-bottom hierarchy without recreating or duplicating data widgets.
+ if(header&&ticker)header.insertAdjacentElement('afterend',ticker);
+ if(ticker&&live)ticker.insertAdjacentElement('afterend',live);
+ if(live&&alerts)live.insertAdjacentElement('afterend',alerts);
+ if(alerts&&video)alerts.insertAdjacentElement('afterend',video);
+ if(nav&&!nav.dataset.bound){
+  nav.dataset.bound='1';
+  const links=[...nav.querySelectorAll('a')];
+  const setActive=()=>{const hash=location.hash||'#home';let key='home';if(hash==='#matches')key='matches';else if(hash==='#sloomLivePriority')key='live';else if(hash==='#standingsTables')key='standings';else if(hash==='#news')key='news';links.forEach(a=>{const active=a.dataset.nav===key;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+  links.forEach(a=>a.addEventListener('click',()=>{setTimeout(setActive,80)}));
+  window.addEventListener('hashchange',setActive);setActive();
+ }
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
 </body>
 </html>
 
