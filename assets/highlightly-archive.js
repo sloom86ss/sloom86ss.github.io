@@ -37,7 +37,7 @@
    const frame=document.createElement('div');frame.className='sloom-highlight-auto-frame';frame.id='sloomHighlightAutoFrame';
    section.append(heading,frame);host.parentElement.insertBefore(section,host);
   }
-  const verified=clips.filter(clip=>String(clip.type||'').toUpperCase()==='VERIFIED'&&youtubeId(clip)).slice(0,20);
+  const verified=(Array.isArray(clips)?clips:[]).filter(clip=>String(clip.type||'').toUpperCase()==='VERIFIED'&&youtubeId(clip)).slice(0,20);
   const frame=section.querySelector('#sloomHighlightAutoFrame');
   if(!verified.length){frame.textContent='لا تتوفر حالياً ملخصات فيديو موثّقة قابلة للتشغيل التلقائي.';return;}
   const ids=verified.map(youtubeId);
