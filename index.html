@@ -192,9 +192,27 @@ main.wrap{padding-top:6px!important}
 <script src="./assets/sloom-editorial-feed.js?v=1" defer></script>
 
   <!-- SLOOM 365 SPORT: supplied Footbleu reference layout, adapted to SLOOM identity -->
-  <link rel="stylesheet" href="./assets/sloom-footbleu-reference.css?v=2">
+  <link rel="stylesheet" href="./assets/sloom-footbleu-reference.css?v=3">
   <script src="./assets/sloom-footbleu-reference.js?v=2" defer></script>
-</head>
+  <link rel="stylesheet" href="./assets/sloom-footbleu-reference.css?v=3">\n<script id="sloom-reference-fidelity-v1">
+(()=>{'use strict';const init=()=>{
+ const header=document.querySelector('.sloom-header-top');if(!header)return;
+ if(!document.getElementById('sloom-reference-header-tools')){
+  const tools=document.createElement('div');tools.id='sloom-reference-header-tools';tools.setAttribute('aria-label','أدوات الموقع');
+  const make=(label,title,action)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.addEventListener('click',action);tools.appendChild(b);};
+  make('AR','اللغة العربية',()=>{document.documentElement.lang='ar';document.documentElement.dir='rtl';});
+  make('⌕','البحث عن نادٍ أو فريق',()=>{const input=document.getElementById('teamSearch');if(input){input.scrollIntoView({behavior:'smooth',block:'center'});input.focus();}});
+  make('☼','تبديل مظهر العرض',()=>document.body.classList.toggle('sloom-day-mode'));
+  header.appendChild(tools);
+ }
+ if(!document.getElementById('sloomPitchMode')){
+  const pitch=document.createElement('button');pitch.id='sloomPitchMode';pitch.type='button';pitch.setAttribute('aria-pressed','false');pitch.innerHTML='<span aria-hidden="true">⚽</span><span>وضع الملعب</span>';
+  pitch.addEventListener('click',()=>{const on=document.body.classList.toggle('sloom-pitch-mode');pitch.setAttribute('aria-pressed',String(on));pitch.lastElementChild.textContent=on?'إيقاف وضع الملعب':'وضع الملعب';});
+  document.body.appendChild(pitch);
+ }
+};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>\n</head>
 <body><main class="wrap" id="home">
 
 <header class="sloom-header-top">
