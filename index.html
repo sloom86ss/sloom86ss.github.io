@@ -1121,12 +1121,12 @@ function renderUpcoming(){
  items.sort((a,b)=>a.ts-b.ts);
  const shown=items.slice(0,12);
  count.textContent=shown.length+' مباراة خلال 30 دقيقة';
- if(!shown.length){list.innerHTML='<div class="upcoming-board-empty">لا توجد مباريات مؤكدة ستبدأ خلال الساعات الـ12 القادمة.</div>';return}
+ if(!shown.length){list.innerHTML='<div class="upcoming-board-empty">لا توجد مباريات مؤكدة ستبدأ خلال الثلاثين دقيقة القادمة.</div>';return}
  list.innerHTML='';
  shown.forEach(({league,match,ts})=>{
   const h=match.home||{},a=match.away||{},mins=Math.max(1,Math.ceil((ts-now)/60000));
   const label=mins<=1?'خلال دقيقة':'بعد '+mins+' دقيقة';
-  const when=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Muscat',hour:'numeric',minute:'2-digit',hourCycle:'h12'}).format(new Date(ts))+' · Oman time';
+  const when=new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(new Date(ts))+' · بتوقيت عُمان';
   const card=document.createElement('article');card.className='upcoming-board-card';
   card.innerHTML='<div class="upcoming-board-league">'+esc(league.name||'بطولة')+'</div><div class="upcoming-board-teams"><div class="upcoming-board-team">'+(h.logo?'<img loading="lazy" src="'+esc(h.logo)+'" alt="">':'')+'<span>'+esc(arTeam(h.name||'الفريق الأول'))+'</span></div><div class="live-board-score">VS</div><div class="upcoming-board-team">'+(a.logo?'<img loading="lazy" src="'+esc(a.logo)+'" alt="">':'')+'<span>'+esc(arTeam(a.name||'الفريق الثاني'))+'</span></div></div><div class="upcoming-board-time"><strong>'+label+'</strong><span>'+esc(when)+' · بتوقيت عُمان</span></div>';
   if(verifiedBroadcastName(match)){const channel=document.createElement('div');channel.className='upcoming-board-broadcast';channel.innerHTML='<b>📺 القناة:</b> '+esc(verifiedBroadcastName(match));card.appendChild(channel)}
@@ -1247,7 +1247,7 @@ highlightlyAll.forEach(m=>{
 });
 // Recover a missing competition crest only when Highlightly confirms the same fixture
 // by both home/away names and a kickoff within three hours.
-const sameFixtureName=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9\\u0600-\\u06ff]/g,'');
+const sameFixtureName=logoName;
 const matchingHighlightlyFixture=match=>{
  const kickoff=Date.parse(match.date||match.time||'');
  if(!Number.isFinite(kickoff))return null;
@@ -1271,7 +1271,7 @@ Object.values(nextSportsData).forEach(league=>{
  });
 });
 if(highlightlyLive.length){
- const normName=v=>String(v||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]/g,'');
+ const normName=logoName;
  const existing=Object.values(nextSportsData).flatMap(l=>l.matches||[]);
  const additions=highlightlyLive.filter(hm=>!existing.some(em=>{
   const sameTeams=normName(em.home?.name)===normName(hm.home?.name)&&normName(em.away?.name)===normName(hm.away?.name);
