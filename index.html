@@ -2458,5 +2458,11 @@ window.showSloomGoalPopup=function(data){
 #newsTicker .ticker-story-link{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:2px 4px;border-radius:5px}
 #newsTicker .ticker-story-link:focus-visible{outline:2px solid #ffd58a!important;outline-offset:2px!important}
 </style>
+<style id="sloom-bottom-nav-restore-v2">
+/* Override the legacy rule that hid the bottom dock; retain the existing navigation markup. */
+body>.sloom-mobile-bottom-nav{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+@media(min-width:761px){body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}}
+</style>
 </body>
 </html>
