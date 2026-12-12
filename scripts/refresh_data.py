@@ -485,6 +485,68 @@ def thesportsdb_team_logo(team_name):
             return logo
     return ""
 
+def thesportsdb_league_logo(league_name):
+    query = urllib.parse.urlencode({"l": league_name})
+    payload = fetch_json(f"{THESPORTSDB_BASE}/search_all_leagues.php?{query}")
+    records = payload.get("countries") or payload.get("leagues") or []
+    wanted = _team_key(league_name)
+    for record in records:
+        if _team_key(record.get("strLeague")) != wanted:
+            continue
+        logo = clean(record.get("strBadge") or record.get("strLogo"))
+        if logo.startswith("https://"):
+            return logo
+    return ""
+
+def enrich_highlightly_match_logos(matches, max_requests=18):
+    # Prioritize missing competition badges, then missing team badges.
+    # Exact-name matching avoids assigning artwork to a similarly named club.
+    league_targets = {}
+    team_targets = {}
+    for match in matches:
+        league_name = clean(match.get("league"))
+        if league_name and not clean(match.get("league_logo")):
+            league_targets.setdefault(_team_key(league_name), (league_name, []))[1].append(match)
+        for side in ("home", "away"):
+            team = match.get(side) or {}
+            name = clean(team.get("name"))
+            if name and not clean(team.get("logo")):
+                team_targets.setdefault(_team_key(name), (name, []))[1].append(team)
+
+    requests_made = 0
+    league_added = 0
+    team_added = 0
+    for key, (name, targets) in league_targets.items():
+        if requests_made >= max_requests:
+            break
+        try:
+            logo = thesportsdb_league_logo(name)
+        except Exception:
+            logo = ""
+        requests_made += 1
+        if logo:
+            for target in targets:
+                target["league_logo"] = logo
+                target["league_logo_source"] = "TheSportsDB"
+            league_added += 1
+
+    for key, (name, targets) in team_targets.items():
+        if requests_made >= max_requests:
+            break
+        try:
+            logo = thesportsdb_team_logo(name)
+        except Exception:
+            logo = ""
+        requests_made += 1
+        if logo:
+            for target in targets:
+                target["logo"] = logo
+                target["logo_source"] = "TheSportsDB"
+            team_added += len(targets)
+
+    print(f"Highlightly artwork fallback: {league_added} league badges and {team_added} team badges added; {requests_made} lookups.")
+    return league_added, team_added
+
 def enrich_missing_team_logos(leagues, max_requests=18):
     # Free TheSportsDB search is limited to one result per team query.
     # Exact normalized-name matching prevents assigning a rival's badge.
@@ -988,6 +1050,7 @@ def main():
     if highlightly_key:
         try:
             highlightly_matches = fetch_highlightly_matches(highlightly_key)
+            enrich_highlightly_match_logos(highlightly_matches, max_requests=18)
             updated["highlightly_matches"] = highlightly_matches
             updated["highlightly_matches_updated_at"] = NOW_ISO
             updated["highlightly_matches_provider"] = "Highlightly"
