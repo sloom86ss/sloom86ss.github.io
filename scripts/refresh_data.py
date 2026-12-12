@@ -649,7 +649,7 @@ def parse_standings(payload):
                 name = clean(team.get("displayName") or team.get("name"))
                 if name:
                     entries.append({
-                        "name": name, "logo": logo_for(team),
+                        "name": name, "name_ar": arabic_team_name(name), "logo": logo_for(team),
                         "rank": str(stats.get("rank") or stats.get("playoffSeed") or len(entries)+1),
                         "played": str(stats.get("gamesPlayed") or stats.get("played") or "—"),
                         "points": str(stats.get("points") or "—"),
