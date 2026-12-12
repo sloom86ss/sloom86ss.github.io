@@ -251,6 +251,8 @@ main.wrap{padding-bottom:12px!important}
 .sloom-live-priority-card.is-derby .sloom-live-priority-teams{margin:8px 0;padding:12px 7px;border:1px solid #b99443;border-radius:15px;box-shadow:inset 0 0 16px rgba(216,180,92,.12),0 0 12px rgba(216,180,92,.12)}
 .sloom-derby-ribbon{width:max-content;max-width:100%;margin:0 auto 7px;padding:4px 14px;border-radius:20px;background:linear-gradient(90deg,#9d6b20,#f0d27a,#9d6b20);color:#201707;font-size:11px;font-weight:1000;letter-spacing:.3px;text-align:center}
 .sloom-live-priority-card.is-derby .sloom-live-priority-score{color:#f5d77d;text-shadow:0 0 10px rgba(245,215,125,.35)}
+.sloom-match-derby-detail{margin:10px 0;padding:9px 12px;border:1px solid #c59a43;border-radius:11px;background:linear-gradient(90deg,#211a10,#3a2a13,#211a10);color:#f2d17b;text-align:center;font-weight:1000;box-shadow:0 0 14px rgba(216,180,92,.16)}
+
 
 .sloom-match-alerts-list{display:grid;gap:7px}
 .sloom-match-alert{display:flex;align-items:center;gap:9px;padding:9px;border-radius:10px;background:#101c2a;border:1px solid #26384d}
@@ -1071,6 +1073,12 @@ function openMatchModal(info,fromAuto=false){
  const score=g.status==='pre'?'لم تبدأ':String(h.score??'—')+' - '+String(a.score??'—');
  const when=g.date||g.time?new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(new Date(g.date||g.time))+' · بتوقيت عُمان':'الوقت غير متاح';
  clubModalBody.innerHTML='<div class="club-modal-head">'+(h.logo?'<img src="'+esc(h.logo)+'" alt="">':'')+'<div><h3 id="clubModalTitle">'+esc(home)+' × '+esc(away)+'</h3><small>'+esc(league)+'</small></div><button class="club-close" data-club-close>إغلاق ✕</button></div><div class="club-facts"><div class="club-fact"><span>النتيجة</span><b>'+esc(score)+'</b></div><div class="club-fact"><span>حالة المباراة</span><b>'+esc(g.status==='in'?(sloomIsHalftime(g)?'استراحة بين الشوطين':'مباشرة'):g.status==='post'?'انتهت':(Date.parse(g.date||g.time||'')>=Date.now()&&Date.parse(g.date||g.time||'')<=Date.now()+30*60*1000?'بعد قليل':'لم تبدأ'))+'</b></div><div class="club-fact"><span>الموعد</span><b>'+esc(when)+'</b></div><div class="club-fact"><span>الملعب</span><b>'+esc(g.venue||'غير متوفر')+'</b></div><div class="club-fact"><span>جميع القنوات الناقلة</span><b>'+esc(verifiedBroadcastName(g)||'لم يذكر المصدر قناة ناقلة')+'</b></div></div><button type="button" id="openSloomMatchWatch" class="sloom-match-watch-button">📺 خيارات المشاهدة والناقلين الرسميين</button><button type="button" id="openSloomMatchHighlights" class="sloom-match-highlights-button">🎬 ملخصات وأهداف المباراة</button><div id="matchModalEvents" class="match-detail-body"><div class="event-muted">جارٍ تحميل التشكيلتين والأحداث…</div></div>';
+ if(sloomIsDerbyMatch(g,{name:league})){
+  const derbyBadge=document.createElement('div');
+  derbyBadge.className='sloom-match-derby-detail';
+  derbyBadge.textContent='🔥 ديربي · مواجهة جماهيرية كبرى 🔥';
+  clubModalBody.querySelector('.club-facts')?.before(derbyBadge);
+ }
  document.getElementById('openSloomMatchWatch')?.addEventListener('click',()=>{if(typeof window.openSloomLiveMatchPage==='function')window.openSloomLiveMatchPage(info);});
  document.getElementById('openSloomMatchHighlights')?.addEventListener('click',()=>{closeClubModal();const archive=document.getElementById('sloom-video-screen');archive?.scrollIntoView({behavior:'smooth',block:'start'});window.setTimeout(()=>window.sloomOpenHighlightsForMatch?.(h.name,a.name),350);});
  clubModal.classList.add('open');document.body.style.overflow='hidden';
