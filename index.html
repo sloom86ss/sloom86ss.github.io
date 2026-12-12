@@ -110,7 +110,6 @@
   <script src="./assets/sloom-live-broadcast-banner.js?v=1" defer></script>
   <!-- Video embeds are disabled here; only verified live-match sources may play. -->
   <script src="./assets/sloom-hero-redesign.js?v=2" defer></script>
-  <script src="./assets/sloom-mobile-navigation.js?v=4" defer></script>
   <script src="./assets/sloom-mobile-declutter.js?v=1" defer></script>
   <script src="./assets/sloom-site-screens.js?v=6" defer></script>
   <script src="./assets/sloom-reference-layout.js?v=2" defer></script>
@@ -221,6 +220,18 @@ main.wrap{padding-top:6px!important}
 }
 </style>
 
+
+<style id="sloom-remove-bottom-navigation-v2">
+/* The user requested one navigation entry point only: keep the top menu, remove the duplicate bottom dock entirely. */
+.sloom-mobile-bottom-nav,
+.sloom-chat-nav-button,
+body>.sloom-mobile-bottom-nav{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+body{padding-bottom:0!important}
+main.wrap{padding-bottom:12px!important}
+.sloom-menu-toggle span{display:block!important;width:20px!important;height:2px!important;margin:4px auto!important;border-radius:3px!important;background:#f0d28a!important}
+.sloom-menu-toggle{min-height:42px!important}
+.sloom-header-nav{scroll-margin-top:12px}
+</style>
 </head>
 <body><main class="wrap" id="home">
 
@@ -609,7 +620,7 @@ function render(){
   // Reference-style competition carousel: show only verified league crests.
   const featured=leagueItems.filter(item=>/^https:\/\//.test(item.logo));
   let strip=document.getElementById('sloomFeaturedLeagues');
-  if(!strip){strip=document.createElement('section');strip.id='sloomFeaturedLeagues';strip.className='sloom-featured-leagues';document.querySelector('.sloom-main-match-area')?.before(strip);}
+  if(!strip){strip=document.createElement('section');strip.id='sloomFeaturedLeagues';strip.className='sloom-featured-leagues';document.getElementById('matches')?.before(strip);}
   strip.replaceChildren();
   if(featured.length){
    const head=document.createElement('div');head.className='sloom-featured-leagues-head';
