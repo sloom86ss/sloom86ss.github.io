@@ -869,6 +869,11 @@ function render(){
    const live=document.getElementById('sloomLivePriority');if(live)spotlight.insertAdjacentElement('afterend',live);
   }else if(spotlight)spotlight.remove();
  }
+ const leagueStrip=document.getElementById('sloomFeaturedLeagues');
+ const derbySpot=document.getElementById('sloomDerbyMatchSpotlight');
+ const livePriority=document.getElementById('sloomLivePriority');
+ const orderAnchor=derbySpot||leagueStrip;
+ if(orderAnchor&&livePriority)orderAnchor.insertAdjacentElement('afterend',livePriority);
  const dayNames={live:'المباريات المباشرة المؤكدة',today:'مباريات اليوم بتوقيت عُمان',yesterday:'مباريات الأمس بتوقيت عُمان',tomorrow:'مباريات الغد بتوقيت عُمان'};document.getElementById('dayLabel').textContent=dayNames[activeDay];
  const root=document.getElementById('leagues');root.innerHTML='';let total=0,live=0,shown=0;const news=[];
  Object.entries(sportsData).forEach(([key,league])=>{if(!isSloomAllowedLeague(key))return;if(activeRegion!=='all'&&activeRegion!==key)return;(league.news||[]).forEach(n=>news.push(n));if(!leagueIsFresh(league))return;const cat=league.category||getCategory(key);if(cat!=='football')return;const games=league.matches||[];if(!games.length&&activeRegion==='all')return;total+=games.length;live+=league.stale?0:games.filter(g=>g.status==='in').length;if(activeFilter!=='all'&&activeFilter!==cat)return;const dayGames=activeDay==='live'?games.filter(g=>g.status==='in'):games.filter(g=>{if(activeDay==='today'&&g.status==='in')return false;const d=new Date(g.date||g.time||'');if(Number.isNaN(d.getTime()))return false;const key=x=>{const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Muscat',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(x);const values=Object.fromEntries(parts.map(p=>[p.type,p.value]));return values.year+'-'+values.month+'-'+values.day};const today=key(new Date());const [yy,mm,dd]=today.split('-').map(Number);const offset=activeDay==='yesterday'?-1:activeDay==='tomorrow'?1:0;const target=new Date(Date.UTC(yy,mm-1,dd+offset)).toISOString().slice(0,10);return key(d)===target});
@@ -2354,6 +2359,65 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @keyframes sloomDerbyPetals{from{opacity:.65;translate:0 2px}to{opacity:1;translate:0 -3px}}
 @media(prefers-reduced-motion:reduce){#sloomGoalPopup.is-derby-goal:before{animation:none}}
 \n#sloomGoalPopup .sgp-scorer em{display:flex;align-items:center;gap:6px}\n#sloomGoalPopup .sgp-scorer em .sgp-assist-photo{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle}\n</style>
+
+<style id="sloom-bottom-team-picker-v1">
+.sloom-push-preferences{display:none!important}
+#sloomTeamPickerShade{position:fixed;inset:0;z-index:100200;display:none;align-items:flex-end;justify-content:center;background:#020812c9;padding:12px}
+#sloomTeamPickerShade.is-open{display:flex}
+#sloomTeamPickerPanel{width:min(100%,560px);max-height:min(78vh,680px);overflow:auto;border:1px solid #b9964d;border-radius:20px 20px 14px 14px;background:linear-gradient(155deg,#14263d,#081321);color:#f7f3e9;padding:15px;box-shadow:0 18px 55px #000b}
+#sloomTeamPickerPanel h2{font-size:17px;margin:0 0 5px;color:#f2d48a}
+#sloomTeamPickerPanel p{font-size:12px;color:#c4cedb;margin:0 0 12px}
+#sloomTeamPickerClose{float:left;border:1px solid #53647a;background:#101e30;color:#fff;border-radius:10px;padding:6px 11px}
+#sloomTeamPickerGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.sloom-team-choice{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 5px;border:1px solid #344b66;border-radius:12px;background:#0b1828;color:#fff;font-size:11px;font-weight:800}
+.sloom-team-choice img{width:34px;height:34px;object-fit:contain}
+.sloom-team-choice.is-selected{border-color:#e4c36f;background:#29334a;box-shadow:0 0 0 1px #e4c36f55}
+#sloomTeamPickerShade .sloom-push-preferences{display:block!important;background:transparent;border:0;padding:0;margin:10px 0 0}
+#sloomTeamPickerShade .sloom-push-preferences label{display:block;font-size:12px;margin-bottom:7px}
+#sloomTeamPickerShade .sloom-push-controls{display:flex;gap:8px}
+#sloomTeamPickerShade .sloom-push-controls select{min-width:0;flex:1}
+#sloomTeamPickerShade .sloom-push-controls button{white-space:nowrap}
+#sloomTeamPickerShade #sloomPushStatus{display:block;margin-top:8px;font-size:11px;color:#e5d6ad}
+#sloomBottomDock{position:fixed;z-index:100150;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;margin:auto;width:min(560px,calc(100% - 20px));display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:7px;border:1px solid #8d713c;border-radius:16px;background:#081321f2;box-shadow:0 8px 30px #0009;backdrop-filter:blur(12px)}
+#sloomBottomDock a,#sloomBottomDock button{min-height:42px;display:flex;align-items:center;justify-content:center;gap:5px;border:0;border-radius:10px;background:#14263b;color:#f4e3b5;text-decoration:none;font-size:11px;font-weight:900}
+#sloomBottomDock button{background:linear-gradient(135deg,#b18a3c,#e4c979);color:#161b25}
+body{padding-bottom:82px!important}
+.sloom-featured-leagues{margin:10px auto!important}
+.sloom-featured-leagues-track{display:flex!important;gap:9px!important;overflow-x:auto!important;scrollbar-width:none!important;padding:5px 2px 9px!important}
+.sloom-featured-league-card{flex:0 0 76px!important;min-width:76px!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important}
+.sloom-featured-league-emblem{width:42px!important;height:42px!important;display:grid!important;place-items:center!important}
+.sloom-featured-league-card strong{font-size:10px!important;line-height:1.3!important;text-align:center!important}
+@media(min-width:761px){#sloomBottomDock{left:auto;right:18px;bottom:18px}#sloomTeamPickerGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<div id="sloomTeamPickerShade" role="dialog" aria-modal="true" aria-labelledby="sloomTeamPickerTitle">
+ <div id="sloomTeamPickerPanel">
+  <button type="button" id="sloomTeamPickerClose">إغلاق ✕</button>
+  <h2 id="sloomTeamPickerTitle">اختر فريقك المفضل</h2>
+  <p>اختر النادي أو المنتخب لتخصيص تنبيهات الأهداف والمباريات.</p>
+  <div id="sloomTeamPickerGrid"><span>جارٍ تحميل الأندية…</span></div>
+  <div id="sloomTeamPickerPreference"></div>
+ </div>
+</div>
+<nav id="sloomBottomDock" aria-label="التنقل السريع">
+ <a href="#home">⌂ الرئيسية</a>
+ <a href="#matches">⚽ المباريات</a>
+ <button type="button" id="sloomOpenTeamPicker">♛ اختر فريقك</button>
+</nav>
+<script id="sloom-bottom-team-picker-script">
+(()=>{const shade=document.getElementById('sloomTeamPickerShade'),grid=document.getElementById('sloomTeamPickerGrid'),open=document.getElementById('sloomOpenTeamPicker'),close=document.getElementById('sloomTeamPickerClose'),prefs=document.getElementById('sloomPushPreferences'),host=document.getElementById('sloomTeamPickerPreference'),select=document.getElementById('sloomFavoriteTeam');
+if(!shade||!grid||!open||!prefs||!select)return;
+host.appendChild(prefs);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function teams(){const map=new Map();Object.values(window.sportsData||{}).forEach(l=>(l.matches||[]).forEach(m=>[['home',m.home],['away',m.away]].forEach(([side,t])=>{if(t?.name){const name=String(t.name);if(!map.has(name))map.set(name,{name,logo:t.logo||''});}})));return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,'ar'));}
+function draw(){const all=teams(),selected=select.value||localStorage.getItem('sloom365FavoriteTeam')||'';if(!all.length){grid.textContent='ستظهر الأندية عند تحميل بيانات المباريات.';return;}grid.innerHTML=all.map(t=>'<button type="button" class="sloom-team-choice'+(t.name===selected?' is-selected':'')+'" data-team="'+esc(t.name)+'">'+(t.logo&&/^https:\/\//i.test(t.logo)?'<img loading="lazy" src="'+esc(t.logo)+'" alt="">':'<span style="font-size:27px">⚽</span>')+'<span>'+esc(t.name)+'</span></button>').join('');}
+function show(){draw();shade.classList.add('is-open');document.body.style.overflow='hidden';}
+function hide(){shade.classList.remove('is-open');document.body.style.overflow='';}
+open.addEventListener('click',show);close.addEventListener('click',hide);shade.addEventListener('click',e=>{if(e.target===shade)hide();});
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-team]');if(!b)return;select.value=b.dataset.team;select.dispatchEvent(new Event('change',{bubbles:true}));localStorage.setItem('sloom365FavoriteTeam',b.dataset.team);draw();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shade.classList.contains('is-open'))hide();});
+const observer=new MutationObserver(()=>{if(shade.classList.contains('is-open'))draw();});observer.observe(select,{childList:true});
+})();
+</script>
 </body>
 </html>
 
