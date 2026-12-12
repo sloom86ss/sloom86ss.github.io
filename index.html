@@ -656,7 +656,7 @@ function renderSloomLivePriorityAndAlerts(){
  matches.sort((a,b)=>{const ah=sloomIsHalftime(a.match)?1:0,bh=sloomIsHalftime(b.match)?1:0;return ah-bh||String(a.league.name||'').localeCompare(String(b.league.name||''),'ar')});
  liveCount.textContent=matches.length+' مباراة مباشرة';
  liveHost.innerHTML=matches.length?'':'<div class="empty">لا توجد مباريات مباشرة مؤكدة الآن. ستظهر المباريات هنا فور بدء اللعب.</div>';
- matches.forEach(({league,match})=>{
+ matches.forEach(({key,league,match})=>{
   const home=match.home||{},away=match.away||{},tile=document.createElement('article');
   tile.className='sloom-live-priority-card';
   tile.innerHTML='<div class="sloom-live-priority-league">'+esc(league.name||'بطولة')+'</div><div class="sloom-live-priority-teams"><div class="sloom-live-priority-team"><img loading="lazy" src="'+esc(home.logo||'')+'" alt="" onerror="this.hidden=true"><b>'+esc(arTeam(home.name||'الفريق الأول'))+'</b></div><strong class="sloom-live-priority-score">'+esc(home.score??'—')+' : '+esc(away.score??'—')+'</strong><div class="sloom-live-priority-team"><img loading="lazy" src="'+esc(away.logo||'')+'" alt="" onerror="this.hidden=true"><b>'+esc(arTeam(away.name||'الفريق الثاني'))+'</b></div></div><div class="sloom-live-priority-status">'+(sloomIsHalftime(match)?'⏸ استراحة بين الشوطين':'🔴 مباشر · '+esc(sloomMatchMinute(match)))+'</div>';
