@@ -813,8 +813,14 @@ def main():
             previous = dict(leagues.get(league_key) or {})
             if not previous:
                 continue
-            if api_football_league_logos.get(league_key):
-                previous["logo"] = api_football_league_logos[league_key]
+            # API-Sports publishes competition artwork by its stable league ID.
+            # Never substitute a club badge or another competition's crest.
+            verified_badge = api_football_league_logos.get(league_key) or (
+                f"https://media.api-sports.io/football/leagues/{api_league_id}.png"
+            )
+            if verified_badge.startswith("https://"):
+                previous["logo"] = verified_badge
+                previous["logo_source"] = "API-Football"
             retained = []
             for match in previous.get("matches") or []:
                 match_date = iso(match.get("date"))
