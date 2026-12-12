@@ -383,6 +383,8 @@ main.wrap{padding-bottom:12px!important}
 <section id="sloom-video-screen" class="sloom-video-editorial" aria-label="تقارير فيديو ولقاءات صحفية">
  <div class="section-head"><h3>🎙️ تقارير فيديو ولقاءات صحفية</h3><small>مؤتمرات وتصريحات من مصادر موثوقة</small></div>
  <div id="sloomPressFeed" class="sloom-press-feed" aria-live="polite"><div class="empty">جارٍ البحث عن تقارير ومقابلات موثوقة…</div></div>
+ <div class="section-head" style="margin-top:16px"><h3>🎬 ملخصات وأهداف المباريات</h3><small>مقاطع من Highlightly — تفتح من المصدر الأصلي</small></div>
+ <div id="highlightlyArchiveFeed" class="sloom-press-feed" aria-live="polite"><div class="empty">جارٍ تحميل الملخصات…</div></div>
 </section>
 
 <button type="button" class="sloom-ai-fab" id="sloomAIButton" aria-label="فتح مساعد سلوم الذكي"><span>✦</span><b>AI</b></button>
@@ -2099,5 +2101,7 @@ body{padding-bottom:0!important}
 }
 </style>
 <link rel="stylesheet" href="./assets/sloom-reference-video.css?v=2">
+<style id="highlightly-archive-style">#highlightlyArchiveFeed{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}#highlightlyArchiveFeed .highlightly-card{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;min-width:0;padding:10px;border:1px solid var(--line,#49345f);border-radius:12px;background:var(--surface,#171020);color:var(--text,#fff);text-decoration:none}#highlightlyArchiveFeed .highlightly-card img{width:104px;height:70px;object-fit:cover;border-radius:8px;background:#090610}#highlightlyArchiveFeed .highlightly-card b{display:block;font-size:12px;line-height:1.7}#highlightlyArchiveFeed .highlightly-card small{display:block;margin-top:5px;color:var(--muted,#aaa);font-size:10px}#highlightlyArchiveFeed .highlightly-type{color:#d8b65c;font-weight:900}</style>
+<script src="./assets/highlightly-archive.js?v=1" defer></script>
 </body>
 </html>
