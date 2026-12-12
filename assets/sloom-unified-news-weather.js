@@ -9,7 +9,7 @@ const matchLabel=m=>{
  const date=Date.parse(m.date||m.time||'');
  const time=Number.isFinite(date)?new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(new Date(date)):'—';
  const home=m.home?.name||'الفريق الأول',away=m.away?.name||'الفريق الثاني';
- const score=(m.home?.score!==undefined&&m.away?.score!==undefined)?' '+m.home.score+' - '+m.away.score:'';
+ const hasScore=['in','live','half','post','final'].includes(status)&&m.home?.score!==undefined&&m.away?.score!==undefined;const score=hasScore?' '+m.home.score+' - '+m.away.score:'';
  let state='موعد '+time,kind='ticker-fixture';
  if(status==='in'||status==='live'||status==='half'){state=detail||'مباشر';kind='ticker-live'}
  else if(status==='post'||status==='final'){state='انتهت';kind='ticker-result'}
