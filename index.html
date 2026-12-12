@@ -793,7 +793,7 @@ function renderSloomLivePriorityAndAlerts(){
     if(old.score!==score&&home.score!==undefined&&away.score!==undefined&&match.status!=='pre'){kind='goal';label='⚽ هدف جديد · '+score}
     else if(old.state!=='halftime'&&state==='halftime'){kind='halftime';label='⏸ نهاية الشوط الأول'}
     else if(old.state!=='post'&&state==='post'){kind='fulltime';label='🏁 نهاية المباراة · '+score}
-    if(kind){alerts.unshift({id:id+'-'+kind+'-'+now,kind,label,score,league:current[id].league,home:current[id].home,away:current[id].away,homeLogo:current[id].homeLogo,awayLogo:current[id].awayLogo,leagueLogo:current[id].leagueLogo,at:now});if(kind==='goal')window.showSloomGoalPopup?.({id:id+'-'+score,league:current[id].league,leagueKey:key,eventId:id,match,home:current[id].home,away:current[id].away,homeLogo:current[id].homeLogo,awayLogo:current[id].awayLogo,score,minute:sloomMatchMinute(match),info:{league:league.name||'بطولة',leagueKey:key,match}})}
+    if(kind){alerts.unshift({id:id+'-'+kind+'-'+now,kind,label,score,league:current[id].league,home:current[id].home,away:current[id].away,homeLogo:current[id].homeLogo,awayLogo:current[id].awayLogo,leagueLogo:current[id].leagueLogo,at:now});if(kind==='goal')window.showSloomGoalPopup?.({id:id+'-'+score,league:current[id].league,leagueKey:key,eventId:id,match,isDerby:isSloomDerbyMatch(match),home:current[id].home,away:current[id].away,homeLogo:current[id].homeLogo,awayLogo:current[id].awayLogo,score,minute:sloomMatchMinute(match),info:{league:league.name||'بطولة',leagueKey:key,match}})}
    }
   });
  });
@@ -801,6 +801,22 @@ function renderSloomLivePriorityAndAlerts(){
  try{localStorage.setItem('sloom365_match_snapshots_v1',JSON.stringify(current));localStorage.setItem('sloom365_match_alerts_v1',JSON.stringify(alerts))}catch(e){}
  alertHost.innerHTML=alerts.length?'':'<div class="empty">لا توجد أحداث جديدة مرصودة بعد. ستظهر تنبيهات الأهداف والاستراحة ونهاية المباراة عند تحديث بيانات المصدر.</div>';
  alerts.forEach(a=>{const el=document.createElement('article');el.className='sloom-match-alert '+(a.kind==='goal'?'is-goal':a.kind==='halftime'?'is-halftime':'is-fulltime');const crest=value=>/^https:\/\//i.test(String(value||''))?'<img loading="lazy" decoding="async" src="'+esc(value)+'" alt="" onerror="this.hidden=true">':'';el.innerHTML='<span class="sloom-match-alert-icon">'+(a.kind==='goal'?'⚽':a.kind==='halftime'?'⏸':'🏁')+'</span><div class="sloom-alert-clubs">'+crest(a.homeLogo)+crest(a.awayLogo)+'<span><b>'+esc(a.label)+'</b><small>'+esc(a.home)+' × '+esc(a.away)+' · '+(crest(a.leagueLogo)?crest(a.leagueLogo)+' ':'')+esc(a.league)+'</small></span></div><time>'+new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(new Date(a.at))+'</time>';alertHost.appendChild(el)});
+}
+function isSloomDerbyMatch(match){
+ const norm=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+ const explicit=match&&(match.is_derby===true||match.derby===true||/derby|rivalry|ديربي|كلاسيكو/i.test(String(match.rivalry||match.derby_name||'')));
+ if(explicit)return true;
+ const pairs=[
+  ['lazio','as roma'],['arsenal','tottenham hotspur'],['manchester united','manchester city'],
+  ['liverpool','everton'],['real madrid','atletico madrid'],['real madrid','barcelona'],
+  ['internazionale','ac milan'],['juventus','torino'],['celtic','rangers'],
+  ['fenerbahce','galatasaray'],['besiktas','fenerbahce'],['besiktas','galatasaray'],
+  ['al hilal','al nassr'],['al ittihad','al ahli'],['al ahly','zamalek'],
+  ['boca juniors','river plate'],['flamengo','fluminense'],['ajax amsterdam','feyenoord rotterdam'],
+  ['paris saint germain','marseille'],['benfica','fc porto']
+ ];
+ const a=norm(match?.home?.name),b=norm(match?.away?.name);
+ return pairs.some(pair=>{const x=norm(pair[0]),y=norm(pair[1]);return(a===x&&b===y)||(a===y&&b===x)});
 }
 function render(){
  {
@@ -832,6 +848,32 @@ function render(){
    if(livePriority&&matchArea)livePriority.insertAdjacentElement('afterend',matchArea);
    if(matchArea&&matchAlerts)matchArea.insertAdjacentElement('afterend',matchAlerts);
   }
+ }
+ {
+  const now=Date.now(),limit=now+36*60*60*1000;
+  const candidates=Object.entries(sportsData||{}).filter(([key])=>isSloomAllowedLeague(key)).flatMap(([key,league])=>(league.matches||[]).filter(match=>{
+   const kickoff=Date.parse(match.date||match.time||'');
+   return isSloomDerbyMatch(match)&&(match.status==='in'||(match.status==='pre'&&Number.isFinite(kickoff)&&kickoff>=now&&kickoff<=limit));
+  }).map(match=>({key,league,match})));
+  candidates.sort((a,b)=>(a.match.status==='in'?0:1)-(b.match.status==='in'?0:1)||Date.parse(a.match.date||a.match.time||'')-Date.parse(b.match.date||b.match.time||''));
+  let spotlight=document.getElementById('sloomDerbyMatchSpotlight');
+  if(candidates.length){
+   if(!spotlight){spotlight=document.createElement('section');spotlight.id='sloomDerbyMatchSpotlight';spotlight.className='sloom-derby-match-spotlight';spotlight.setAttribute('aria-label','مباراة الديربي المميزة');}
+   const item=candidates[0],m=item.match,home=m.home||{},away=m.away||{};
+   const team=(side,label)=>{const node=document.createElement('div');node.className='sloom-derby-spot-team';const logo=document.createElement('img');logo.alt='';logo.loading='lazy';logo.src=/^https:\/\//i.test(String(side.logo||''))?side.logo:'';if(!logo.src)logo.hidden=true;logo.onerror=()=>logo.hidden=true;const name=document.createElement('strong');name.textContent=arTeam(side.name||label);node.append(logo,name);return node};
+   const head=document.createElement('div');head.className='sloom-derby-spot-head';head.innerHTML='<span>🔥 الديربي المميز</span><small>قمة تستحق المتابعة</small>';
+   const matchup=document.createElement('div');matchup.className='sloom-derby-spot-matchup';matchup.append(team(home,'الفريق الأول'));
+   const middle=document.createElement('div');middle.className='sloom-derby-spot-middle';middle.textContent=m.status==='in'?String(home.score??0)+' - '+String(away.score??0):'VS';matchup.append(middle,team(away,'الفريق الثاني'));
+   const meta=document.createElement('div');meta.className='sloom-derby-spot-meta';meta.textContent=m.status==='in'?'🔴 مباشر · '+sloomMatchMinute(m):new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',weekday:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(m.date||m.time));
+   const league=document.createElement('small');league.className='sloom-derby-spot-league';league.textContent=item.league.name||sloomLeagueLabel(item.key,item.league);
+   const open=document.createElement('button');open.type='button';open.className='sloom-derby-spot-open';open.textContent='تفاصيل الديربي';
+   const info={league:item.league.name||item.key,leagueKey:item.key,match:m};
+   const show=()=>{if(typeof window.openSloomLiveMatchPage==='function')window.openSloomLiveMatchPage(info);else if(typeof window.openMatchModal==='function')window.openMatchModal(info)};
+   open.addEventListener('click',show);spotlight.replaceChildren(head,matchup,meta,league,open);
+   const anchor=document.getElementById('sloomFeaturedLeagues')||document.getElementById('sloom-video-screen');
+   if(anchor)anchor.insertAdjacentElement('afterend',spotlight);
+   const live=document.getElementById('sloomLivePriority');if(live)spotlight.insertAdjacentElement('afterend',live);
+  }else if(spotlight)spotlight.remove();
  }
  const dayNames={live:'المباريات المباشرة المؤكدة',today:'مباريات اليوم بتوقيت عُمان',yesterday:'مباريات الأمس بتوقيت عُمان',tomorrow:'مباريات الغد بتوقيت عُمان'};document.getElementById('dayLabel').textContent=dayNames[activeDay];
  const root=document.getElementById('leagues');root.innerHTML='';let total=0,live=0,shown=0;const news=[];
@@ -2398,8 +2440,8 @@ window.showSloomGoalPopup=function(data){
  const crest=url=>safeLogo(url)?'<img src="'+url.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="" onerror="this.hidden=true">':'';
  const minute=String(data.minute||'').trim();
  const clean=value=>String(value||'').replace(/[<>]/g,'');
- el.innerHTML='<span class="sgp-ball" aria-hidden="true">⚽</span><div class="sgp-content"><div class="sgp-title">هدف! <small>'+(minute?'الدقيقة '+clean(minute):'')+'</small></div><div class="sgp-score">'+clean(data.score)+'</div><div class="sgp-clubs">'+crest(data.homeLogo)+ '<span>'+clean(data.home||'الفريق الأول')+' × '+clean(data.away||'الفريق الثاني')+'</span>'+crest(data.awayLogo)+'</div><div class="sgp-scorer" aria-live="polite">'+(data.leagueKey?'جارٍ التحقق من مسجل الهدف…':'')+'</div><div class="sgp-meta">'+clean(data.league||'مباراة مباشرة')+' · اضغط لعرض التفاصيل</div></div><button class="sgp-close" type="button" aria-label="إغلاق">×</button><span class="sgp-progress"></span>';
- if(data.leagueKey&&data.eventId){(async()=>{try{const path=String(data.leagueKey).replace(/^soccer\//,'');const response=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+encodeURIComponent(path)+'/summary?event='+encodeURIComponent(data.eventId)+'&lang=ar',{cache:'no-store'});if(!response.ok)throw new Error('summary unavailable');const payload=await response.json();const list=[payload.keyEvents,payload.plays,payload.commentary].find(items=>Array.isArray(items)&&items.length)||[];const goals=list.filter(event=>/\bgoal\b|هدف|penalty scored|own goal/i.test(String(event.type?.text||event.type?.name||event.type||'')+' '+String(event.text||event.shortText||event.description||'')));if(!el.isConnected||!el.classList.contains('is-visible'))return;const wanted=Number(String(data.minute||'').match(/\d{1,3}/)?.[0]);const ordered=goals.sort((a,b)=>{const m=e=>Number(String(e.clock?.displayValue||e.time?.displayValue||e.minute||'').match(/\d{1,3}/)?.[0]||0);return Math.abs(m(a)-wanted)-Math.abs(m(b)-wanted)});const event=ordered[0];const participants=event?.participants||event?.athletesInvolved||event?.players||[];const chosen=participants.find(p=>/scor|goal|مسجل|هداف/i.test(String(p.role||p.type?.text||p.type?.name||p.description||'')))||participants[0];const athlete=chosen?.athlete||chosen?.player||chosen||{};const player=athlete.displayNameArabic||athlete.localizedName||athlete.displayName||athlete.fullName||athlete.name||event?.text||'';const rawPhoto=athlete.headshot?.href||athlete.headshot?.url||athlete.headshot||athlete.image?.href||athlete.image||'';const photo=safeLogo(rawPhoto);const eventMinute=event?.clock?.displayValue||event?.time?.displayValue||event?.minute||data.minute||'';const host=el.querySelector('.sgp-scorer');if(host){host.innerHTML=(photo?'<img src="'+photo.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="" onerror="this.hidden=true">':'<span class="sgp-scorer-fallback">⚽</span>')+'<span><b>مسجل الهدف</b><small>'+clean(player||'لم يحدد المصدر اسم المسجل')+' · '+(eventMinute?'الدقيقة '+clean(eventMinute):'')+'</small></span>';const title=el.querySelector('.sgp-title small');if(title&&eventMinute)title.textContent='الدقيقة '+clean(eventMinute)}}catch(error){const host=el.querySelector('.sgp-scorer');if(host)host.textContent='تفاصيل مسجل الهدف وصورته غير متاحة من المصدر حالياً.'}})();}
+ el.classList.toggle('is-derby-goal',data.isDerby===true);\n el.innerHTML='<span class="sgp-ball" aria-hidden="true">⚽</span><div class="sgp-content"><div class="sgp-title">هدف! <small>'+(minute?'الدقيقة '+clean(minute):'')+'</small></div><div class="sgp-score">'+clean(data.score)+'</div><div class="sgp-clubs">'+crest(data.homeLogo)+ '<span>'+clean(data.home||'الفريق الأول')+' × '+clean(data.away||'الفريق الثاني')+'</span>'+crest(data.awayLogo)+'</div><div class="sgp-scorer" aria-live="polite">'+(data.leagueKey?'جارٍ التحقق من مسجل الهدف…':'')+'</div><div class="sgp-meta">'+clean(data.league||'مباراة مباشرة')+' · اضغط لعرض التفاصيل</div></div><button class="sgp-close" type="button" aria-label="إغلاق">×</button><span class="sgp-progress"></span>';
+ if(data.leagueKey&&data.eventId){(async()=>{try{const path=String(data.leagueKey).replace(/^soccer\//,'');const response=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+encodeURIComponent(path)+'/summary?event='+encodeURIComponent(data.eventId)+'&lang=ar',{cache:'no-store'});if(!response.ok)throw new Error('summary unavailable');const payload=await response.json();const list=[payload.keyEvents,payload.plays,payload.commentary].find(items=>Array.isArray(items)&&items.length)||[];const goals=list.filter(event=>/\bgoal\b|هدف|penalty scored|own goal/i.test(String(event.type?.text||event.type?.name||event.type||'')+' '+String(event.text||event.shortText||event.description||'')));if(!el.isConnected||!el.classList.contains('is-visible'))return;const wanted=Number(String(data.minute||'').match(/\d{1,3}/)?.[0]);const ordered=goals.sort((a,b)=>{const m=e=>Number(String(e.clock?.displayValue||e.time?.displayValue||e.minute||'').match(/\d{1,3}/)?.[0]||0);return Math.abs(m(a)-wanted)-Math.abs(m(b)-wanted)});const event=ordered[0];const participants=event?.participants||event?.athletesInvolved||event?.players||[];const chosen=participants.find(p=>/scor|goal|مسجل|هداف/i.test(String(p.role||p.type?.text||p.type?.name||p.description||'')))||participants[0];const athlete=chosen?.athlete||chosen?.player||chosen||{};const player=athlete.displayNameArabic||athlete.localizedName||athlete.displayName||athlete.fullName||athlete.name||event?.text||'';const assistEntry=participants.find(p=>/assist|assisted|صنع|مساعد/i.test(String(p.role||p.type?.text||p.type?.name||p.description||'')));const assistAthlete=assistEntry?.athlete||assistEntry?.player||assistEntry||{};const assister=assistAthlete.displayNameArabic||assistAthlete.localizedName||assistAthlete.displayName||assistAthlete.fullName||assistAthlete.name||'';const rawPhoto=athlete.headshot?.href||athlete.headshot?.url||athlete.headshot||athlete.image?.href||athlete.image||'';const photo=safeLogo(rawPhoto);const eventMinute=event?.clock?.displayValue||event?.time?.displayValue||event?.minute||data.minute||'';const host=el.querySelector('.sgp-scorer');if(host){host.innerHTML=(photo?'<img src="'+photo.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="" onerror="this.hidden=true">':'<span class="sgp-scorer-fallback">⚽</span>')+'<span><b>مسجل الهدف</b><small>'+clean(player||'لم يحدد المصدر اسم المسجل')+' · '+(eventMinute?'الدقيقة '+clean(eventMinute):'')+'</small>'+(assister?'<em>صناعة: '+clean(assister)+'</em>':'')+'</span>';const title=el.querySelector('.sgp-title small');if(title&&eventMinute)title.textContent='الدقيقة '+clean(eventMinute)}}catch(error){const host=el.querySelector('.sgp-scorer');if(host)host.textContent='تفاصيل مسجل الهدف وصورته غير متاحة من المصدر حالياً.'}})();}
  el.classList.remove('is-visible');void el.offsetWidth;el.classList.add('is-visible');
  clearTimeout(timer);timer=setTimeout(()=>el.classList.remove('is-visible'),12000);
  el.querySelector('.sgp-close').onclick=e=>{e.stopPropagation();clearTimeout(timer);el.classList.remove('is-visible')};
@@ -2463,6 +2505,24 @@ window.showSloomGoalPopup=function(data){
 body>.sloom-mobile-bottom-nav{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
 @media(min-width:761px){body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}}
+</style>
+<style id="sloom-derby-goal-celebration-v1">
+.sloom-derby-match-spotlight{position:relative;overflow:hidden;margin:10px 0 14px;border:1px solid #b68b3c;border-radius:18px;background:radial-gradient(circle at 50% 0,#473018 0,#1b1420 48%,#0c0a13 100%);box-shadow:0 8px 24px #0007,0 0 18px #d6ad5425;padding:12px;color:#fff}
+.sloom-derby-spot-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 10px;border-bottom:1px solid #d4ad5733;color:#f4d58e;font-weight:1000}
+.sloom-derby-spot-head small{font-size:10px;color:#d7c49c}
+.sloom-derby-spot-matchup{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:14px 4px 8px}
+.sloom-derby-spot-team{display:flex;min-width:0;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.sloom-derby-spot-team img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 3px 8px #0009)}
+.sloom-derby-spot-team strong{font-size:13px;color:#fff;line-height:1.4}
+.sloom-derby-spot-middle{font-size:22px;font-weight:1000;color:#f0d28a;white-space:nowrap}
+.sloom-derby-spot-meta{text-align:center;color:#f4d58e;font-size:12px;font-weight:900}
+.sloom-derby-spot-league{text-align:center;display:block;color:#b8a9c7;font-size:10px;margin-top:4px}
+.sloom-derby-spot-open{display:block;width:100%;margin-top:10px;min-height:38px;border:1px solid #a77c38;border-radius:10px;background:linear-gradient(90deg,#4b3519,#745324);color:#fff2cc;font-weight:900}
+#sloomGoalPopup.is-derby-goal:before{content:"💛  🌹  💗";position:absolute;top:-21px;left:50%;transform:translateX(-50%);font-size:19px;white-space:nowrap;animation:sloomDerbyPetals 1.4s ease-in-out infinite alternate}
+#sloomGoalPopup.is-derby-goal{margin-top:22px}
+#sloomGoalPopup .sgp-scorer em{display:block;margin-top:3px;color:#3e2d08;font-size:11px;font-style:normal;font-weight:1000}
+@keyframes sloomDerbyPetals{from{opacity:.65;translate:0 2px}to{opacity:1;translate:0 -3px}}
+@media(prefers-reduced-motion:reduce){#sloomGoalPopup.is-derby-goal:before{animation:none}}
 </style>
 </body>
 </html>
