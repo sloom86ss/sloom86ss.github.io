@@ -62,31 +62,46 @@ jobs:
           GNEWS_API_KEY: ${{ secrets.GNEWS_API_KEY }}
           HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
         run: python scripts/refresh_data.py
-      - name: Commit updated data
+      - name: Publish Highlightly data without overwriting live scores
         run: |
-          if git diff --quiet -- data.json; then
-            echo "No football data changes."
-            exit 0
-          fi
+          cp data.json /tmp/sloom365-highlightly-refresh.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json
-          git commit -m "Refresh football scores and news"
-          # Another scheduled workflow may publish data while this job is running.
-          # Rebase and retry instead of losing a successfully refreshed dataset.
           for attempt in 1 2 3; do
             git fetch origin main
-            if ! git rebase origin/main; then
-              git rebase --abort || true
-              echo "Rebase conflict while publishing refreshed football data."
-              exit 1
-            fi
-            if git push origin HEAD:main; then
-              echo "Football data refresh published successfully."
+            git reset --hard origin/main
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          latest_path = Path("data.json")
+          refreshed = json.loads(Path("/tmp/sloom365-highlightly-refresh.json").read_text(encoding="utf-8"))
+          latest = json.loads(latest_path.read_text(encoding="utf-8"))
+          keys = (
+              "highlightly_matches",
+              "highlightly_matches_updated_at",
+              "highlightly_matches_provider",
+              "highlights",
+              "highlights_updated_at",
+              "highlights_provider",
+          )
+          for key in keys:
+              if key in refreshed:
+                  latest[key] = refreshed[key]
+          latest_path.write_text(json.dumps(latest, ensure_ascii=False, separators=(",", ":")) + "\\n", encoding="utf-8")
+          print("Merged Highlightly matches and clips into latest live data.json")
+          PY
+            git add data.json
+            if git diff --cached --quiet; then
+              echo "Highlightly data is already up to date."
               exit 0
             fi
-            echo "Push race on attempt $attempt; retrying after fetching main."
+            git commit -m "Publish Highlightly matches and clips"
+            if git push origin HEAD:main; then
+              echo "Highlightly data published successfully."
+              exit 0
+            fi
+            echo "Publish race on attempt $attempt; retrying against latest main."
             sleep $((attempt * 3))
           done
-          echo "Unable to publish football data after three attempts."
+          echo "Unable to publish Highlightly data after three attempts."
           exit 1
