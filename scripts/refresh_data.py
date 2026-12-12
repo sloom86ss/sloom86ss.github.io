@@ -645,6 +645,7 @@ def fetch_gnews_news(api_key):
         })
     return articles
 
+# Highlightly clips are fetched server-side through the scheduled updater.
 def fetch_highlightly_highlights(api_key):
     """Fetch one Muscat-day highlights page; never expose the API key."""
     day = (NOW + dt.timedelta(hours=4)).date().isoformat()
