@@ -36,7 +36,7 @@ jobs:
           else
             echo "API_FOOTBALL_KEY=MISSING"
           fi
-      - name: Check GNews secret availability (never print the key)
+      - name: Check Highlightly secret availability (never print the key)\n        env:\n          HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}\n        run: |\n          if [ -n "$HIGHLIGHTLY_API_KEY" ]; then\n            echo "HIGHLIGHTLY_API_KEY=CONFIGURED"\n          else\n            echo "HIGHLIGHTLY_API_KEY=MISSING"\n          fi\n      - name: Check GNews secret availability (never print the key)
         env:
           GNEWS_API_KEY: ${{ secrets.GNEWS_API_KEY }}
         run: |
