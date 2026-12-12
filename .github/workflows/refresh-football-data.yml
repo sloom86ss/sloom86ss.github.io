@@ -54,6 +54,8 @@ jobs:
           else
             echo "GNEWS_API_KEY=MISSING"
           fi
+      - name: Validate football data refresh script syntax
+        run: python -m py_compile scripts/refresh_data.py
       - name: Refresh scores, tables and football news
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
