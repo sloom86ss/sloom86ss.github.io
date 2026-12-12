@@ -2408,7 +2408,7 @@ body{padding-bottom:82px!important}
 if(!shade||!grid||!open||!prefs||!select)return;
 host.appendChild(prefs);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function teams(){const map=new Map();Object.values(window.sportsData||{}).forEach(l=>(l.matches||[]).forEach(m=>[['home',m.home],['away',m.away]].forEach(([side,t])=>{if(t?.name){const name=String(t.name);if(!map.has(name))map.set(name,{name,logo:t.logo||''});}})));return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,'ar'));}
+function teams(){const map=new Map();Object.values((typeof sportsData!=='undefined'?sportsData:window.sportsData)||{}).forEach(l=>(l.matches||[]).forEach(m=>[['home',m.home],['away',m.away]].forEach(([side,t])=>{if(t?.name){const name=String(t.name);if(!map.has(name))map.set(name,{name,logo:t.logo||''});}})));return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,'ar'));}
 function draw(){const all=teams(),selected=select.value||localStorage.getItem('sloom365FavoriteTeam')||'';if(!all.length){grid.textContent='ستظهر الأندية عند تحميل بيانات المباريات.';return;}grid.innerHTML=all.map(t=>'<button type="button" class="sloom-team-choice'+(t.name===selected?' is-selected':'')+'" data-team="'+esc(t.name)+'">'+(t.logo&&/^https:\/\//i.test(t.logo)?'<img loading="lazy" src="'+esc(t.logo)+'" alt="">':'<span style="font-size:27px">⚽</span>')+'<span>'+esc(t.name)+'</span></button>').join('');}
 function show(){draw();shade.classList.add('is-open');document.body.style.overflow='hidden';}
 function hide(){shade.classList.remove('is-open');document.body.style.overflow='';}
