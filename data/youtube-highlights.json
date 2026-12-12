@@ -1,9 +1,66 @@
 {
-  "updated_at": "2026-12-11T15:24:42.297641+00:00",
+  "updated_at": "2026-12-12T07:46:48.675929+00:00",
   "provider": "Official YouTube channel Atom feeds",
   "source_count": 14,
-  "successful_new_or_seen": 59,
-  "failures": [],
+  "successful_new_or_seen": 0,
+  "failures": [
+    {
+      "channel": "Premier League",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "LALIGA",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "UEFA",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Bundesliga",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Serie A",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Ligue 1",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Saudi Pro League",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Iraq Stars League",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Thai League Official",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "OmanFA",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Liga Profesional de Fútbol de la AFA",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Qatar Stars League",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "J.LEAGUE International",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Confederação Brasileira de Futebol",
+      "error": "HTTP Error 503: Service Unavailable"
+    }
+  ],
   "response": [
     {
       "video_id": "_8wJCmv4yYs",
