@@ -19,7 +19,11 @@ const init=()=>{
    {label:'مباشر',icon:'◎',href:'#liveBoard'},
    {label:'الرئيسية',icon:'⌂',href:'#home'}
   ];
-  items.forEach((item,i)=>{const a=document.createElement('a');a.href=item.href;a.innerHTML='<span class="nav-icon" aria-hidden="true">'+item.icon+'</span><span>'+item.label+'</span>';if(i===0)a.classList.add('is-active');a.addEventListener('click',()=>{nav.querySelectorAll('a').forEach(x=>x.classList.remove('is-active'));a.classList.add('is-active');});nav.appendChild(a);});
+  const activate=href=>{nav.querySelectorAll('a').forEach(a=>{const active=a.getAttribute('href')===href;a.classList.toggle('is-active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+  items.forEach((item,i)=>{const a=document.createElement('a');a.href=item.href;a.innerHTML='<span class="nav-icon" aria-hidden="true">'+item.icon+'</span><span>'+item.label+'</span>';if(i===0){a.classList.add('is-active');a.setAttribute('aria-current','page')}a.addEventListener('click',()=>activate(item.href));nav.appendChild(a);});
+  window.addEventListener('hashchange',()=>{const href=items.find(item=>item.href===location.hash)?.href;if(href)activate(href)});
+  const sections=items.map(item=>({item,el:document.querySelector(item.href)})).filter(x=>x.el);
+  if('IntersectionObserver'in window&&sections.length){const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(visible){const match=sections.find(x=>x.el===visible.target);if(match)activate(match.item.href)}},{rootMargin:'-18% 0px -62% 0px',threshold:[0,.15,.35,.6]});sections.forEach(x=>observer.observe(x.el))}
   document.body.appendChild(nav);
  }
 };
