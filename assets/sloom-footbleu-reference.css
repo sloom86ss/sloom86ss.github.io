@@ -118,3 +118,13 @@ body.sloom-pitch-mode #leagues .match{border-color:#2585e9!important;background:
 body.sloom-pitch-mode #leagues .match .teams{min-height:56px!important}
 @media(max-width:390px){.sloom-header-top{gap:5px!important}.sloom-header-top .brand h1{font-size:12px!important}#sloom-reference-header-tools{gap:3px!important}#sloom-reference-header-tools button{width:28px;height:28px}.sloom-header-top .sloom-logo-animated{width:34px!important;height:34px!important}}
 @media(min-width:760px){#sloomPitchMode{bottom:22px}.sloom-mobile-bottom-nav{display:none!important}}
+
+/* Optional light appearance switch from the reference header. */
+body.sloom-day-mode,body.sloom-day-mode .wrap{background:#eaf1f8!important;color:#10243a!important}
+body.sloom-day-mode .sloom-header-top,body.sloom-day-mode .sloom-mobile-bottom-nav{background:#f7fbff!important;border-color:#b9cde2!important}
+body.sloom-day-mode .sloom-header-top .brand h1,body.sloom-day-mode .section-head#matches h3{color:#10243a!important}
+body.sloom-day-mode #sloom-reference-header-tools button,body.sloom-day-mode #sloomMainMenu.is-open{background:#e1edf8!important;color:#10243a!important;border-color:#9db8d2!important}
+body.sloom-day-mode #sloomFootbleuLeagues button,body.sloom-day-mode #sloomFootbleuClubs button,body.sloom-day-mode #leagues .league,body.sloom-day-mode #leagues .match,body.sloom-day-mode .day-switcher button{background:#f7fbff!important;color:#10243a!important;border-color:#b8cce0!important}
+body.sloom-day-mode #leagues .league-title,body.sloom-day-mode #leagues .match .score{background:#e3eef8!important;color:#10243a!important}
+body.sloom-day-mode .sloom-mobile-bottom-nav a{color:#45627f!important}
+body.sloom-day-mode .sloom-mobile-bottom-nav .is-active{background:#cfe4fa!important;color:#0b3763!important}
