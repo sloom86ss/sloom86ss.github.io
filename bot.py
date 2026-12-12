@@ -616,6 +616,108 @@ def notify_match_changes(previous, current):
     if notices:
         print(f"Sent {min(len(notices), 12)} match notifications (if NTFY_TOPIC is configured).")
 
+def preserve_secondary_provider_data(previous, current):
+    """Keep hourly API-Football fixtures and GNews headlines across 5-minute ESPN refreshes."""
+    now = datetime.now(timezone.utc)
+    muscat_today = (now + timedelta(hours=4)).date()
+    api_leagues = {
+        "soccer/eng.1", "soccer/esp.1", "soccer/ita.1",
+        "soccer/ger.1", "soccer/fra.1", "soccer/ksa.1",
+    }
+
+    def team_key(value):
+        return re.sub(r"[^a-z0-9]+", "", str(value or "").lower())
+
+    def same_team(left, right):
+        a, b = team_key(left), team_key(right)
+        return bool(a and b and (a == b or (min(len(a), len(b)) >= 6 and (a in b or b in a))))
+
+    preserved_fixtures = 0
+    for league_key in api_leagues:
+        old_league = (previous.get("leagues") or {}).get(league_key) or {}
+        new_league = (current.get("leagues") or {}).get(league_key) or {}
+        cached = []
+        for match in old_league.get("matches") or []:
+            if not str(match.get("id") or "").startswith("api-football-"):
+                continue
+            kickoff = parse_published(match.get("date") or match.get("time"))
+            if not kickoff:
+                continue
+            match_day = (kickoff + timedelta(hours=4)).date()
+            if muscat_today <= match_day <= muscat_today + timedelta(days=1):
+                cached.append(match)
+
+        if not cached:
+            continue
+
+        current_matches = list(new_league.get("matches") or [])
+        retained_current = []
+        for match in current_matches:
+            kickoff = parse_published(match.get("date") or match.get("time"))
+            home = (match.get("home") or {}).get("name")
+            away = (match.get("away") or {}).get("name")
+            duplicate = False
+            if kickoff:
+                for api_match in cached:
+                    api_kickoff = parse_published(api_match.get("date") or api_match.get("time"))
+                    api_home = (api_match.get("home") or {}).get("name")
+                    api_away = (api_match.get("away") or {}).get("name")
+                    if (api_kickoff and abs((kickoff - api_kickoff).total_seconds()) <= 900
+                            and same_team(home, api_home) and same_team(away, api_away)):
+                        duplicate = True
+                        break
+            if not duplicate:
+                retained_current.append(match)
+
+        new_league["matches"] = sorted(
+            retained_current + cached, key=lambda item: item.get("date") or ""
+        )
+        current["leagues"][league_key] = new_league
+        preserved_fixtures += len(cached)
+
+    # Keep fresh GNews articles until the next hourly GNews refresh instead of
+    # losing them when the five-minute ESPN collector writes its new dataset.
+    merged_news = {}
+    for item in (current.get("news_sources") or []):
+        link = str(item.get("link") or "")
+        if link:
+            merged_news[link] = item
+
+    cutoff = now - timedelta(days=7)
+    preserved_gnews = 0
+    for item in (previous.get("news_sources") or []):
+        source = str(item.get("discovery_source") or item.get("source") or "").lower()
+        if "gnews" not in source:
+            continue
+        published = parse_published(item.get("published"))
+        link = str(item.get("link") or "")
+        if published and cutoff <= published <= now + timedelta(hours=1) and link:
+            merged_news[link] = item
+            preserved_gnews += 1
+
+    current["news_sources"] = sorted(
+        merged_news.values(),
+        key=lambda item: parse_published(item.get("published")) or datetime.min.replace(tzinfo=timezone.utc),
+        reverse=True,
+    )[:100]
+    if preserved_gnews and previous.get("news_sources_updated_at"):
+        current["news_sources_updated_at"] = previous["news_sources_updated_at"]
+
+    previous_provider = str(previous.get("provider") or "")
+    if "API-Football" in previous_provider or "GNews" in previous_provider:
+        current["provider"] = previous_provider
+    elif not current.get("provider"):
+        current["provider"] = "ESPN public API"
+    if previous.get("artwork_provider"):
+        current["artwork_provider"] = previous["artwork_provider"]
+    current["timezone"] = "Asia/Muscat"
+    print(
+        f"Preserved hourly provider cache: {preserved_fixtures} API-Football fixtures, "
+        f"{preserved_gnews} GNews headlines."
+    )
+    return preserved_fixtures + preserved_gnews
+
+
 def main():
     started_monotonic = time.monotonic()
     started_at = NOW()
@@ -666,6 +768,7 @@ def main():
     output["scoreboard_success_count"] = success
     output["scoreboard_total_count"] = len(FEEDS)
     output["preserved_verified_fields"] = preserve_verified_match_fields(previous, output)
+    output["preserved_secondary_provider_fields"] = preserve_secondary_provider_data(previous, output)
     notify_match_changes(previous, output)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
