@@ -1132,7 +1132,18 @@ if(highlightlyLive.length){
   const hd=Date.parse(hm.date||''),ed=Date.parse(em.date||'');
   return sameTeams&&Number.isFinite(hd)&&Number.isFinite(ed)&&Math.abs(hd-ed)<10800000;
  }));
- if(additions.length)nextSportsData['soccer/highlightly-live']={name:'مباريات مباشرة - Highlightly',category:'football',logo:'',matches:additions,updated_at:d.highlightly_matches_updated_at||d.generated_at,stale:false,provider:'Highlightly'};
+ if(additions.length){
+  const grouped=new Map();
+  additions.forEach(match=>{
+   const leagueName=String(match.league||'مباريات مباشرة').trim()||'مباريات مباشرة';
+   const leagueKey=String(match.league_id||leagueName).toLowerCase().replace(/[^a-z0-9\\u0600-\\u06FF]+/g,'-');
+   if(!grouped.has(leagueKey))grouped.set(leagueKey,{name:leagueName,category:'football',logo:match.league_logo||'',matches:[],updated_at:d.highlightly_matches_updated_at||d.generated_at,stale:false,provider:'Highlightly'});
+   const group=grouped.get(leagueKey);
+   if(!group.logo&&match.league_logo)group.logo=match.league_logo;
+   group.matches.push(match);
+  });
+  grouped.forEach((league,key)=>{nextSportsData['soccer/highlightly-live/'+key]=league;});
+ }
 }
 Object.values(nextSportsData).forEach(league=>(league.matches||[]).forEach(match=>{if(match.status==='in'&&!match.clock_received_at)match.clock_received_at=league.live_checked_at||league.updated_at||d.generated_at||new Date().toISOString()}));
 notifySloomScoreChanges(sportsData,nextSportsData);dataGeneratedAt=d.generated_at||d.news_sources_updated_at||null;leaderData=d.leaders||{};sportsData=nextSportsData;sportsData.news_sources=d.news_sources||[];sportsData.news_sources_updated_at=d.news_sources_updated_at||null;render();tickSloomClocks()}catch(e){showSiteError('تعذر تحميل بيانات المباريات والأخبار. '+(e.message||'تحقق من اتصال الموقع بمصدر البيانات')+' — سنعيد المحاولة تلقائياً.');document.getElementById('leagues').innerHTML='<div class="empty">تعذر تحميل البيانات حالياً. حاول تحديث الصفحة بعد قليل.</div>';console.error(e)}}
