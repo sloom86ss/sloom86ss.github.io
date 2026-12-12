@@ -1245,8 +1245,26 @@ highlightlyAll.forEach(m=>{
  if(m.away?.name&&m.away?.logo)highlightlyTeamLogos.set(logoName(m.away.name),m.away.logo);
  if(m.league&&m.league_logo)highlightlyLeagueLogos.set(logoName(m.league),m.league_logo);
 });
+// Recover a missing competition crest only when Highlightly confirms the same fixture
+// by both home/away names and a kickoff within three hours.
+const sameFixtureName=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9\\u0600-\\u06ff]/g,'');
+const matchingHighlightlyFixture=match=>{
+ const kickoff=Date.parse(match.date||match.time||'');
+ if(!Number.isFinite(kickoff))return null;
+ const home=sameFixtureName(match.home?.name),away=sameFixtureName(match.away?.name);
+ if(!home||!away)return null;
+ return highlightlyAll.find(hm=>{
+  const otherKickoff=Date.parse(hm.date||hm.time||'');
+  return sameFixtureName(hm.home?.name)===home&&sameFixtureName(hm.away?.name)===away&&
+   Number.isFinite(otherKickoff)&&Math.abs(otherKickoff-kickoff)<10800000&&hm.league_logo;
+ })||null;
+};
 Object.values(nextSportsData).forEach(league=>{
  if(!league.logo&&league.name)league.logo=highlightlyLeagueLogos.get(logoName(league.name))||league.logo;
+ if(!league.logo){
+  const confirmed=(league.matches||[]).map(matchingHighlightlyFixture).find(Boolean);
+  if(confirmed)league.logo=confirmed.league_logo;
+ }
  (league.matches||[]).forEach(match=>{
   if(match.home&&!match.home.logo)match.home.logo=highlightlyTeamLogos.get(logoName(match.home.name))||'';
   if(match.away&&!match.away.logo)match.away.logo=highlightlyTeamLogos.get(logoName(match.away.name))||'';
