@@ -1,0 +1,61 @@
+/* SLOOM 365 SPORT — reference-video visual authority (121s source) */
+:root{--ref-bg:#07172d;--ref-panel:#0d1d33;--ref-panel2:#10233c;--ref-line:#203a58;--ref-blue:#1769c2;--ref-cyan:#1688c7;--ref-text:#edf4ff;--ref-muted:#91a4bd;--ref-green:#27a978;--ref-pink:#d51d78;--ref-purple:#8529b9}
+html,body{background:#07172d!important;color:var(--ref-text)!important}
+body{background:linear-gradient(180deg,#061326 0%,#0a1d37 48%,#061326 100%)!important;padding-bottom:76px!important}
+#home{max-width:760px!important;padding-bottom:88px!important}
+#home>.sloom-header-top{display:grid!important;grid-template-columns:40px minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:7px!important;position:relative!important;margin:0 auto 10px!important;padding:8px 10px!important;border:0!important;border-bottom:1px solid #203854!important;border-radius:0 0 12px 12px!important;background:linear-gradient(90deg,#08172a,#0d2340)!important;box-shadow:none!important}
+#home>.sloom-header-top>.sloom-menu-toggle,#home>.sloom-header-top>#sloomMenuToggle{grid-column:1!important;grid-row:1!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;padding:6px!important;gap:4px!important;border:1px solid #294765!important;border-radius:8px!important;background:#0b1d34!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+#home>.sloom-header-top>#sloomMenuToggle span{width:19px!important;height:2px!important;min-height:2px!important;background:#eaf4ff!important}
+#home>.sloom-header-top>.sloom-brand-stack{grid-column:2!important;grid-row:1!important;justify-self:end!important;display:flex!important;align-items:center!important}
+#home>.sloom-header-top .brand h1{font-size:16px!important;color:#edf4ff!important}
+#home>.sloom-header-top .brand small{color:#8ba9c8!important}
+#home>.sloom-header-top .sloom-logo-animated{width:32px!important;height:32px!important}
+#home>.sloom-header-top>#sloom-header-actions{grid-column:1/-1!important;grid-row:2!important;display:flex!important;flex-wrap:wrap!important;gap:6px!important;width:100%!important;margin:0!important}
+#sloom-header-actions button{flex:1 1 0!important;min-width:0!important;min-height:34px!important;padding:6px 7px!important;border:1px solid #254363!important;border-radius:8px!important;background:#0e2948!important;color:#e8f3ff!important;font-size:10px!important;font-weight:800!important}
+#sloom-header-actions #sloom-header-install{background:#145c9f!important;border-color:#267ac1!important}
+#sloom-header-actions #sloom-theme-toggle{background:#102d4c!important}
+#home>.sloom-header-top>#sloomMainMenu{display:none!important;position:absolute!important;top:calc(100% + 5px)!important;left:auto!important;right:8px!important;z-index:10080!important;width:min(84vw,300px)!important;max-height:70vh!important;overflow:auto!important;flex-direction:column!important;gap:6px!important;padding:10px!important;border:1px solid #315779!important;border-radius:12px!important;background:#091a30!important;box-shadow:0 12px 32px #000b!important}
+#home>.sloom-header-top>#sloomMainMenu.is-open{display:flex!important}
+#home>.sloom-header-top>#sloomMainMenu a{display:flex!important;min-height:40px!important;align-items:center!important;padding:9px 12px!important;border:1px solid #203c5a!important;border-radius:8px!important;background:#102640!important;color:#edf4ff!important;font-size:13px!important;font-weight:800!important}
+#newsTicker{min-height:38px!important;margin:8px auto 12px!important;padding:5px 8px!important;border:1px solid #213c5b!important;border-radius:9px!important;background:#0c2039!important;color:#edf4ff!important}
+#newsTicker .ticker-label{background:#0a1a2f!important;color:#8fc7ff!important;border:0!important;font-size:11px!important}
+#newsTicker .ticker-track span{color:#eaf3ff!important}
+#sloomFeaturedLeagues{display:block!important;margin:8px auto 15px!important;padding:0 8px!important}
+.sloom-featured-leagues-head h2{font-size:18px!important;color:#edf4ff!important}
+.sloom-featured-league-card{flex-basis:146px!important;min-height:176px!important;padding:12px 9px!important;border:1px solid #203a58!important;border-radius:15px!important;background:linear-gradient(155deg,#10243d,#09172a 82%)!important}
+.sloom-featured-league-card.is-featured{border:1.5px solid #1769c2!important;box-shadow:0 0 0 1px #1769c244!important;transform:none!important}
+.sloom-featured-league-emblem{width:56px!important;height:56px!important;border-radius:13px!important;background:#edf3fa!important}
+.sloom-featured-league-card strong{color:#edf4ff!important;font-size:13px!important}
+.sloom-featured-league-card>small{color:#91a4bd!important}
+.sloom-featured-league-status{border-color:#175944!important;background:#0b3029!important;color:#48d5a0!important}
+#matches.section-head,.sloom-main-match-area>.section-head,.section-head#matches{min-height:72px!important;margin:12px 0 12px!important;padding:10px 14px!important;border:0!important;border-radius:0!important;border-bottom:1px solid #1d3856!important;background:transparent!important;color:#f1f6ff!important}
+#matches h3{font-size:22px!important;color:#edf4ff!important}
+#matches small{color:#91a4bd!important}
+#dayFilters{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px!important;margin:0 0 13px!important}
+#dayFilters .filter{min-height:56px!important;padding:5px 3px!important;border:1px solid #203a58!important;border-radius:10px!important;background:#0b1b30!important;color:#dbe8f8!important;font-size:12px!important}
+#dayFilters .filter.active{border-color:#247ed1!important;background:#145c9f!important;color:#fff!important;box-shadow:0 0 0 1px #247ed144!important}
+#arabicLeagueNav{display:flex!important;gap:7px!important;overflow-x:auto!important;padding:4px 0 10px!important;margin:0 0 10px!important}
+#arabicLeagueNav button{flex:0 0 auto!important;min-height:38px!important;padding:7px 12px!important;border:1px solid #203a58!important;border-radius:9px!important;background:#0b1c31!important;color:#dce9f8!important;font-size:12px!important}
+#arabicLeagueNav button.active{background:#145c9f!important;border-color:#247ed1!important;color:white!important}
+#leagues .league,.leagues .league{margin:12px 0!important;overflow:hidden!important;border:1px solid #1f3a58!important;border-radius:15px!important;background:#0b1b30!important;color:#edf4ff!important;box-shadow:0 5px 16px #0003!important}
+#leagues .league .league-title{display:flex!important;align-items:center!important;min-height:44px!important;padding:9px 12px!important;border-bottom:1px solid #203b5a!important;background:#10243c!important;color:#eaf3ff!important}
+#leagues .league .league-title b{color:#edf4ff!important;font-size:14px!important}
+#leagues .league .league-title span{color:#8ea8c5!important;font-size:11px!important}
+#leagues .match,.leagues .match,.match-card{display:block!important;margin:8px!important;padding:10px!important;border:1px solid #1e3c5e!important;border-left:3px solid #1769c2!important;border-radius:12px!important;background:#0b1a2d!important;color:#edf4ff!important;box-shadow:none!important}
+.match .teams{display:flex!important;align-items:center!important;justify-content:space-around!important;gap:8px!important;min-height:74px!important}
+.match .team{min-width:0!important;flex:1 1 0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important}
+.match .team img{display:block!important;width:34px!important;height:34px!important;object-fit:contain!important;background:transparent!important;border-radius:0!important;padding:0!important}
+.match .team span,.match .team-name{color:#edf4ff!important;font-size:12px!important;font-weight:800!important}
+.match .team-side-label{display:none!important}
+.match .score{min-width:66px!important;min-height:42px!important;display:grid!important;place-items:center!important;border:0!important;border-radius:8px!important;background:#071629!important;color:#f4f8ff!important;font-size:22px!important;font-weight:900!important}
+.match .match-meta,.match .match-time{margin-top:6px!important;padding:5px!important;border:0!important;border-top:1px solid #1a3551!important;background:transparent!important;color:#92a9c3!important;font-size:11px!important;text-align:center!important}
+.match .live,.match .match-status,.match .status-live{border:1px solid #1c674e!important;border-radius:20px!important;background:#0b3028!important;color:#45d5a0!important}
+#sloomSmartChat{bottom:86px!important}
+#sloomChatLauncher{background:linear-gradient(110deg,#d91b70,#8c28bd)!important;border:1px solid #e65ca2!important;color:white!important;box-shadow:0 5px 18px #d21a704d!important}
+.sloom-reference-bottom-nav{position:fixed!important;z-index:10040!important;left:0!important;right:0!important;bottom:0!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;min-height:68px!important;padding:7px 5px calc(7px + env(safe-area-inset-bottom))!important;border-top:1px solid #203b58!important;background:#0a1b30!important;box-shadow:0 -7px 20px #0005!important}
+.sloom-reference-bottom-nav a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;color:#718aa5!important;text-decoration:none!important;font-size:10px!important;font-weight:700!important}
+.sloom-reference-bottom-nav a .nav-icon{font-size:20px!important;line-height:1.1!important}
+.sloom-reference-bottom-nav a.is-active{color:#e8b82d!important}
+.sloom-reference-bottom-nav a.is-active .nav-icon{filter:drop-shadow(0 0 5px #e8b82d88)!important}
+@media(max-width:520px){#home>.sloom-header-top{grid-template-columns:36px minmax(0,1fr)!important;padding:7px 8px!important}#home>.sloom-header-top>#sloomMenuToggle{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}#home>.sloom-header-top>#sloom-header-actions button{min-height:32px!important;font-size:9px!important}#dayFilters{gap:5px!important}#dayFilters .filter{min-height:52px!important;font-size:10px!important}.match .team img{width:32px!important;height:32px!important}.match .score{min-width:54px!important;font-size:19px!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
