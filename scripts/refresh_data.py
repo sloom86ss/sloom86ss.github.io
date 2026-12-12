@@ -334,6 +334,82 @@ TRUSTED_RSS = [
 ]
 HEADERS = {"User-Agent": "SLOOM360-Football-Data/1.0 (+https://sloom86ss.github.io/)"}
 
+# API-Football is used as a live-score source for competitions with verified IDs.
+# Other competitions continue using the ESPN fallback below.
+API_FOOTBALL_LEAGUES = {
+    "soccer/eng.1": 39,       # Premier League
+    "soccer/esp.1": 140,      # La Liga
+    "soccer/ita.1": 135,      # Serie A
+    "soccer/ger.1": 78,       # Bundesliga
+    "soccer/fra.1": 61,       # Ligue 1
+    "soccer/ksa.1": 307,      # Saudi Pro League
+}
+API_FOOTBALL_URL = "https://v3.football.api-sports.io/fixtures"
+
+def fetch_api_football_fixtures(day, api_key):
+    query = urllib.parse.urlencode({"date": day, "timezone": "Asia/Muscat"})
+    request = urllib.request.Request(
+        API_FOOTBALL_URL + "?" + query,
+        headers={"x-apisports-key": api_key, "User-Agent": HEADERS["User-Agent"]},
+    )
+    with urllib.request.urlopen(request, timeout=20) as response:
+        if response.status != 200:
+            raise RuntimeError(f"API-Football HTTP {response.status}")
+        payload = json.loads(response.read().decode("utf-8"))
+    errors = payload.get("errors")
+    if errors:
+        # Never include request headers or credentials in diagnostics.
+        raise RuntimeError("API-Football returned an API error: " + clean(errors))
+    if not isinstance(payload.get("response"), list):
+        raise RuntimeError("API-Football response has an unexpected format")
+    return payload["response"]
+
+def api_football_match(item, league_name):
+    fixture = item.get("fixture") or {}
+    teams = item.get("teams") or {}
+    home = teams.get("home") or {}
+    away = teams.get("away") or {}
+    if not fixture.get("id") or not home.get("name") or not away.get("name"):
+        return None
+    status_obj = fixture.get("status") or {}
+    short = clean(status_obj.get("short")).upper()
+    live_codes = {"1H", "2H", "HT", "ET", "BT", "P", "INT", "LIVE"}
+    final_codes = {"FT", "AET", "PEN", "AWD", "WO", "ABD", "CANC"}
+    state = "in" if short in live_codes else "post" if short in final_codes else "pre"
+    elapsed = status_obj.get("elapsed")
+    extra = status_obj.get("extra")
+    clock = None
+    if elapsed is not None:
+        clock = str(elapsed) + (f"+{extra}" if extra else "") + "'"
+    goals = item.get("goals") or {}
+    def club(team, score):
+        return {
+            "id": str(team.get("id") or ""),
+            "name": clean(team.get("name")),
+            "short_name": clean(team.get("name")),
+            "logo": clean(team.get("logo")),
+            "score": str(score) if score is not None else None,
+            "abbreviation": "",
+        }
+    venue = fixture.get("venue") or {}
+    return {
+        "id": "api-football-" + str(fixture["id"]),
+        "date": iso(fixture.get("date")),
+        "time": iso(fixture.get("date")),
+        "home": club(home, goals.get("home")),
+        "away": club(away, goals.get("away")),
+        "status": state,
+        "detail": clean(status_obj.get("long") or short),
+        "status_detail": clean(status_obj.get("long") or short),
+        "status_short": short,
+        "period": 1 if short == "1H" else 2 if short in {"2H", "HT"} else None,
+        "clock": clock,
+        "venue": clean(venue.get("name")),
+        "broadcast": None,
+        "league": league_name,
+    }
+
+
 def fetch_json(url):
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=18) as response:
@@ -494,6 +570,40 @@ def main():
     updated = dict(old)
     successful = 0
     errors = []
+
+    # Fetch today's and tomorrow's fixtures in two API calls per run. This keeps
+    # request usage modest on limited API-Football plans while ESPN remains the
+    # fallback for other dates and competitions.
+    api_football_key = os.environ.get("API_FOOTBALL_KEY", "").strip()
+    api_football_by_league = {}
+    api_football_ok = False
+    if api_football_key:
+        try:
+            muscat_today = (NOW + dt.timedelta(hours=4)).date()
+            api_days = [muscat_today.strftime("%Y-%m-%d"),
+                        (muscat_today + dt.timedelta(days=1)).strftime("%Y-%m-%d")]
+            for api_day in api_days:
+                for fixture_item in fetch_api_football_fixtures(api_day, api_football_key):
+                    league_info = fixture_item.get("league") or {}
+                    league_id = league_info.get("id")
+                    slug = next((k for k, value in API_FOOTBALL_LEAGUES.items()
+                                 if value == league_id), None)
+                    if not slug:
+                        continue
+                    old_league = leagues.get(slug) or {}
+                    arabic_league_name = old_league.get("name") or LEAGUE_NAMES.get(slug.split("/")[-1], slug)
+                    match = api_football_match(fixture_item, arabic_league_name)
+                    if match:
+                        api_football_by_league.setdefault(slug, []).append(match)
+            api_football_ok = True
+            print(f"API-Football connected: {len(api_football_by_league)} mapped competitions received fixture data.")
+        except Exception as api_error:
+            errors.append("API-Football unavailable; ESPN fallback retained: " + str(api_error))
+            print("API-Football unavailable; retaining ESPN data for mapped competitions.")
+    else:
+        errors.append("API_FOOTBALL_KEY is not configured; ESPN fallback retained.")
+        print("API_FOOTBALL_KEY=MISSING; ESPN fallback retained.")
+
     for key, slug in LEAGUES.items():
         previous = dict(leagues.get(key) or {})
         league_name = previous.get("name") or LEAGUE_NAMES.get(slug, key)
@@ -564,6 +674,34 @@ def main():
             errors.append(f"{key} scoreboard: {exc}")
         time.sleep(0.15)
 
+    # Prefer API-Football for the supported leagues on today/tomorrow, while
+    # retaining ESPN matches outside those dates and as a full fallback.
+    if api_football_ok:
+        api_window = {
+            (NOW + dt.timedelta(hours=4)).date().isoformat(),
+            ((NOW + dt.timedelta(hours=4)).date() + dt.timedelta(days=1)).isoformat(),
+        }
+        for league_key, api_league_id in API_FOOTBALL_LEAGUES.items():
+            previous = dict(leagues.get(league_key) or {})
+            if not previous:
+                continue
+            retained = []
+            for match in previous.get("matches") or []:
+                match_date = iso(match.get("date"))
+                if match_date:
+                    match_day = dt.datetime.fromisoformat(match_date.replace("Z", "+00:00")).date().isoformat()
+                    # Compare using Muscat calendar dates, matching the API request timezone.
+                    match_day = (dt.datetime.fromisoformat(match_date.replace("Z", "+00:00")) +
+                                 dt.timedelta(hours=4)).date().isoformat()
+                    if match_day not in api_window:
+                        retained.append(match)
+            merged = retained + api_football_by_league.get(league_key, [])
+            unique = {str(match.get("id")): match for match in merged if match.get("id")}
+            previous["matches"] = sorted(unique.values(), key=lambda x: x.get("date") or "")
+            previous["updated_at"] = NOW_ISO
+            previous["stale"] = False
+            leagues[league_key] = previous
+
     news = []
     for source, url in TRUSTED_RSS:
         try:
@@ -618,7 +756,7 @@ def main():
                 recent.append(article)
         league["news"] = sorted(recent, key=lambda x: x.get("published", ""), reverse=True)[:10]
 
-    updated["provider"] = "ESPN public API + BBC Sport + Sky Sports + The Guardian RSS"
+    updated["provider"] = "API-Football (supported leagues) + ESPN fallback + BBC Sport + Sky Sports + The Guardian RSS" if api_football_ok else "ESPN public API + BBC Sport + Sky Sports + The Guardian RSS"
     updated["timezone"] = "Asia/Muscat"
     updated["generated_at"] = NOW_ISO
     updated["leagues"] = leagues
