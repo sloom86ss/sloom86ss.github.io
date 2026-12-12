@@ -381,10 +381,11 @@ body{background:linear-gradient(180deg,#061326 0%,#0a1d37 48%,#061326 100%)!impo
 </script>
 </header>
 
-<section id="sloom-video-screen" class="sloom-video-editorial" aria-label="تقارير فيديو ولقاءات صحفية">
- <div class="section-head"><h3>🎬 ملخصات وأهداف المباريات</h3><small>ScoreBat — تشغيل تلقائي للملخصات المتاحة</small></div>
- <div class="sloom-summary-screen" aria-label="شاشة عرض ملخصات ScoreBat"><div class="sloom-archive-ui" dir="rtl"><div class="sloom-archive-controls"><label>المباراة الحالية<select id="sloomArchiveMatch"><option>جارٍ تحميل الأرشيف…</option></select></label><label>الملخص<select id="sloomArchiveVideo" disabled><option>جارٍ التحميل</option></select></label></div><p class="sloom-archive-match-note" aria-live="polite"></p><div class="sloom-archive-player" id="sloomArchivePlayer">جارٍ تحميل ملخصات ScoreBat…</div></div></div>
-
+<section id="sloom-video-screen" class="sloom-video-editorial" aria-label="ملخصات وأهداف المباريات">
+ <div class="section-head"><h3>🎬 ملخصات وأهداف المباريات</h3><small>Highlightly — تشغيل داخل الموقع للمقاطع الموثّقة</small></div>
+ <div class="sloom-summary-screen" aria-label="شاشة عرض ملخصات Highlightly">
+  <div id="highlightlyArchiveFeed" aria-live="polite"><div class="sloom-archive-player">جارٍ تحميل ملخصات المباريات…</div></div>
+ </div>
 </section>
 
 <div id="sloomSiteError" class="site-error-alert" role="alert" aria-live="assertive"></div>
@@ -2250,6 +2251,7 @@ body{padding-bottom:0!important}
 </style>
 <link rel="stylesheet" href="./assets/sloom-reference-video.css?v=3">
 <style id="highlightly-archive-style">#highlightlyArchiveFeed{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}#highlightlyArchiveFeed .highlightly-card{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;min-width:0;padding:10px;border:1px solid var(--line,#49345f);border-radius:12px;background:var(--surface,#171020);color:var(--text,#fff);text-decoration:none}#highlightlyArchiveFeed .highlightly-card img{width:104px;height:70px;object-fit:cover;border-radius:8px;background:#090610}#highlightlyArchiveFeed .highlightly-card b{display:block;font-size:12px;line-height:1.7}#highlightlyArchiveFeed .highlightly-card small{display:block;margin-top:5px;color:var(--muted,#aaa);font-size:10px}#highlightlyArchiveFeed .highlightly-type{color:#d8b65c;font-weight:900}</style>
+<script src="./assets/highlightly-archive.js?v=2" defer></script>
 <script src="./assets/scorebat-archive.js?v=8" defer></script>
 </body>
 </html>
