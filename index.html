@@ -189,6 +189,37 @@ main.wrap{padding-top:6px!important}
 @media(prefers-reduced-motion:reduce){#newsTicker .ticker-track{animation-duration:120s!important}}
 </style>
 <script src="./assets/sloom-editorial-feed.js?v=1" defer></script>
+
+<style id="sloom-emergency-ui-recovery-v1">
+/* Restore essential controls hidden by conflicting legacy overrides. */
+.sloom-header-top{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:10px!important}
+.sloom-header-top>.sloom-brand-stack{display:flex!important;visibility:visible!important;opacity:1!important}
+.sloom-header-top>.sloom-menu-toggle{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;align-items:center!important;justify-content:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;border:1px solid #6d5684!important;border-radius:10px!important;background:#211631!important;color:#fff!important;cursor:pointer!important}
+.sloom-header-top>.sloom-header-nav{display:flex!important;visibility:visible!important;opacity:1!important;position:static!important;transform:none!important;flex:1 1 100%!important;order:5!important;width:100%!important;max-width:100%!important;flex-wrap:wrap!important;overflow:visible!important;pointer-events:auto!important}
+.sloom-header-nav a{display:inline-flex!important;visibility:visible!important;pointer-events:auto!important}
+.sloom-category-strip{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#liveBoard.upcoming-board{display:block!important;visibility:visible!important;opacity:1!important}
+.sloom-quick-grid{display:grid!important;visibility:visible!important}
+.stats{display:grid!important;visibility:visible!important}
+.sloom-mobile-bottom-nav{display:grid!important;visibility:visible!important;pointer-events:auto!important}
+.sloom-mobile-bottom-nav a,.sloom-mobile-bottom-nav button{pointer-events:auto!important}
+#sloom-video-screen{display:block!important;visibility:visible!important}
+.sloom-header-nav a:focus-visible,.sloom-mobile-bottom-nav a:focus-visible,button:focus-visible{outline:2px solid #e3c477!important;outline-offset:2px!important}
+@media(max-width:760px){
+ .sloom-header-top{display:grid!important;grid-template-columns:auto 1fr!important;align-items:center!important}
+ .sloom-header-top>.sloom-brand-stack{grid-column:1!important;grid-row:1!important}
+ .sloom-header-top>.sloom-menu-toggle{grid-column:2!important;grid-row:1!important;justify-self:end!important}
+ #sloom-header-actions{grid-column:1/-1!important;grid-row:2!important;width:100%!important}
+ .sloom-header-top>.sloom-header-nav{display:none!important;grid-column:1/-1!important;grid-row:3!important}
+ .sloom-header-top>.sloom-header-nav.is-open{display:flex!important}
+ .sloom-header-nav a{flex:1 1 calc(50% - 8px)!important;min-height:40px!important;justify-content:center!important}
+}
+@media(min-width:761px){
+ .sloom-header-top>.sloom-header-nav{display:flex!important}
+ .sloom-header-top>.sloom-menu-toggle{display:none!important}
+}
+</style>
+
 </head>
 <body><main class="wrap" id="home">
 
