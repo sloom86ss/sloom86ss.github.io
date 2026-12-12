@@ -777,21 +777,21 @@ function renderSloomLivePriorityAndAlerts(){
    if(!match.id)return;
    const id=String(match.id),home=match.home||{},away=match.away||{},score=String(home.score??'—')+' : '+String(away.score??'—');
    const state=sloomIsHalftime(match)?'halftime':match.status==='post'?'post':match.status==='in'?'in':match.status||'unknown';
-   current[id]={score,state,league:league.name||'بطولة',home:arTeam(home.name||'الفريق الأول'),away:arTeam(away.name||'الفريق الثاني')};
+   current[id]={score,state,league:league.name||'بطولة',home:arTeam(home.name||'الفريق الأول'),away:arTeam(away.name||'الفريق الثاني'),homeLogo:home.logo||'',awayLogo:away.logo||'',leagueLogo:league.logo||''};
    const old=previous[id];
    if(old){
     let kind='',label='';
     if(old.score!==score&&home.score!==undefined&&away.score!==undefined&&match.status!=='pre'){kind='goal';label='⚽ هدف جديد · '+score}
     else if(old.state!=='halftime'&&state==='halftime'){kind='halftime';label='⏸ نهاية الشوط الأول'}
     else if(old.state!=='post'&&state==='post'){kind='fulltime';label='🏁 نهاية المباراة · '+score}
-    if(kind){alerts.unshift({id:id+'-'+kind+'-'+now,kind,label,score,league:current[id].league,home:current[id].home,away:current[id].away,at:now})}
+    if(kind){alerts.unshift({id:id+'-'+kind+'-'+now,kind,label,score,league:current[id].league,home:current[id].home,away:current[id].away,homeLogo:current[id].homeLogo,awayLogo:current[id].awayLogo,leagueLogo:current[id].leagueLogo,at:now})}
    }
   });
  });
  alerts=alerts.filter(a=>now-Number(a.at||0)<24*60*60*1000).slice(0,18);
  try{localStorage.setItem('sloom365_match_snapshots_v1',JSON.stringify(current));localStorage.setItem('sloom365_match_alerts_v1',JSON.stringify(alerts))}catch(e){}
  alertHost.innerHTML=alerts.length?'':'<div class="empty">لا توجد أحداث جديدة مرصودة بعد. ستظهر تنبيهات الأهداف والاستراحة ونهاية المباراة عند تحديث بيانات المصدر.</div>';
- alerts.forEach(a=>{const el=document.createElement('article');el.className='sloom-match-alert '+(a.kind==='goal'?'is-goal':a.kind==='halftime'?'is-halftime':'is-fulltime');el.innerHTML='<span class="sloom-match-alert-icon">'+(a.kind==='goal'?'⚽':a.kind==='halftime'?'⏸':'🏁')+'</span><div><b>'+esc(a.label)+'</b><small>'+esc(a.home)+' × '+esc(a.away)+' · '+esc(a.league)+'</small></div><time>'+new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(new Date(a.at))+'</time>';alertHost.appendChild(el)});
+ alerts.forEach(a=>{const el=document.createElement('article');el.className='sloom-match-alert '+(a.kind==='goal'?'is-goal':a.kind==='halftime'?'is-halftime':'is-fulltime');const crest=value=>/^https:\/\//i.test(String(value||''))?'<img loading="lazy" decoding="async" src="'+esc(value)+'" alt="" onerror="this.hidden=true">':'';el.innerHTML='<span class="sloom-match-alert-icon">'+(a.kind==='goal'?'⚽':a.kind==='halftime'?'⏸':'🏁')+'</span><div class="sloom-alert-clubs">'+crest(a.homeLogo)+crest(a.awayLogo)+'<span><b>'+esc(a.label)+'</b><small>'+esc(a.home)+' × '+esc(a.away)+' · '+(crest(a.leagueLogo)?crest(a.leagueLogo)+' ':'')+esc(a.league)+'</small></span></div><time>'+new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(new Date(a.at))+'</time>';alertHost.appendChild(el)});
 }
 function render(){
  const leagueNav=document.getElementById('arabicLeagueNav');
