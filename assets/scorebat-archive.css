@@ -211,3 +211,97 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 #sloom-video-screen .sloom-archive-player{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/4!important;overflow:hidden!important}
 #sloom-video-screen .sloom-archive-player iframe{display:block!important;width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:auto!important}
 #sloom-video-screen .sloom-archive-autoplay{display:none!important}
+
+
+/* SLOOM 365 SPORT — organized editorial video and ScoreBat archive layout */
+#sloom-video-screen.sloom-video-editorial{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:12px!important;
+  width:min(100%,900px)!important;
+  margin:14px auto 18px!important;
+  padding:0!important;
+}
+#sloom-video-screen.sloom-video-editorial>.section-head{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:10px 12px!important;
+  border:1px solid #49345f!important;
+  border-radius:12px!important;
+  background:linear-gradient(110deg,#1b1228,#100b18)!important;
+}
+#sloom-video-screen.sloom-video-editorial>.section-head h3{
+  min-width:0!important;
+  color:#f8edda!important;
+  font-size:13px!important;
+  font-weight:900!important;
+}
+#sloom-video-screen.sloom-video-editorial>.section-head small{
+  flex:0 1 auto!important;
+  color:#d7b979!important;
+  font-size:10px!important;
+  text-align:left!important;
+}
+#sloom-video-screen .sloom-press-feed{
+  min-width:0!important;
+  padding:10px!important;
+  border:1px solid #30213f!important;
+  border-radius:13px!important;
+  background:#0d0914!important;
+}
+#sloom-video-screen .sloom-summary-screen{
+  position:relative!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  padding:10px!important;
+  border:1px solid rgba(213,177,104,.55)!important;
+  border-radius:16px!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(125,76,159,.22),transparent 58%),
+    linear-gradient(145deg,#171020,#09070e)!important;
+  box-shadow:0 9px 24px #0007, inset 0 1px 0 #ffffff0b!important;
+}
+#sloom-video-screen .sloom-archive-player{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  width:100%!important;
+  aspect-ratio:16/4!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  border:1px solid #72518c!important;
+  border-radius:11px!important;
+  background:
+    radial-gradient(ellipse at center,#241631 0%,#100b18 58%,#07050c 100%)!important;
+  color:#e7d5f5!important;
+  font:800 12px/1.7 Cairo,Arial,sans-serif!important;
+  text-align:center!important;
+}
+#sloom-video-screen .sloom-archive-player iframe{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  border:0!important;
+}
+#sloom-video-screen .sloom-archive-player.is-empty{
+  padding:12px!important;
+  color:#c7b6d6!important;
+}
+#sloom-video-screen .sloom-auto-finished-highlight{
+  margin:0 0 10px!important;
+}
+@media(max-width:520px){
+  #sloom-video-screen.sloom-video-editorial{gap:9px!important;margin:10px auto 14px!important}
+  #sloom-video-screen.sloom-video-editorial>.section-head{padding:9px!important;align-items:flex-start!important}
+  #sloom-video-screen.sloom-video-editorial>.section-head h3{font-size:12px!important}
+  #sloom-video-screen.sloom-video-editorial>.section-head small{max-width:42%;font-size:9px!important}
+  #sloom-video-screen .sloom-summary-screen{padding:7px!important;border-radius:13px!important}
+  #sloom-video-screen .sloom-archive-player{border-radius:9px!important}
+}
