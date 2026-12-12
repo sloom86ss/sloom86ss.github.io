@@ -400,6 +400,11 @@ body{background:linear-gradient(180deg,#061326 0%,#0a1d37 48%,#061326 100%)!impo
 <section class="sloom-match-alerts" id="sloomMatchAlerts" aria-label="تنبيهات أحداث المباريات">
  <div class="sloom-match-alerts-head"><h2>🔔 إشعارات المباريات</h2><span>الأهداف · نهاية الشوط الأول · نهاية المباراة</span></div>
  <div class="sloom-match-alerts-list" id="sloomMatchAlertsList"><div class="empty">ستظهر هنا التنبيهات عند رصد أحداث جديدة.</div></div>
+ <div class="sloom-push-preferences" id="sloomPushPreferences">
+  <label for="sloomFavoriteTeam">اختر فريقك المفضل لوصول إشعارات الأهداف حتى عند إغلاق الموقع</label>
+  <div class="sloom-push-controls"><select id="sloomFavoriteTeam"><option value="">اختر النادي أو المنتخب</option></select><button type="button" id="sloomPushSubscribe">تفعيل إشعارات الفريق</button></div>
+  <small id="sloomPushStatus" role="status" aria-live="polite">مجاني — اختر فريقك ثم فعّل التنبيهات.</small>
+ </div>
 </section>
 <section class="sloom-match-marquee" aria-label="شريط المباريات المتحرك"><div class="sloom-match-marquee-window"><div class="sloom-match-marquee-track" id="sloomMatchTicker"><span class="sloom-match-ticker-empty">⚽ متابعة مباريات كرة القدم</span></div></div></section>
 <section class="sloom-hero-screen" aria-label="شاشة المباراة الرئيسية">
@@ -1468,6 +1473,13 @@ sloomNotificationButton?.addEventListener('click',async()=>{
   if(sloomNotificationHelp)sloomNotificationHelp.textContent=permission==='granted'?'تم تفعيل إشعارات الأهداف والصوت أثناء فتح الموقع.':'لم يتم السماح بالإشعارات. يمكنك تفعيلها من إعدادات المتصفح.';
  }catch(error){if(sloomNotificationHelp)sloomNotificationHelp.textContent='تعذر تفعيل الإشعارات؛ تحقق من إذن المتصفح.';}
 });
+const SLOOM_PUSH_API='https://sloom365-push.sloom86ss.workers.dev';
+const sloomPushTeamSelect=document.getElementById('sloomFavoriteTeam'),sloomPushButton=document.getElementById('sloomPushSubscribe'),sloomPushStatus=document.getElementById('sloomPushStatus');
+function refreshSloomPushTeamOptions(){if(!sloomPushTeamSelect)return;const current=sloomPushTeamSelect.value||localStorage.getItem('sloom365FavoriteTeam')||'',names=new Set();Object.values(sportsData||{}).forEach(l=>(l.matches||[]).forEach(m=>{if(m.home?.name)names.add(String(m.home.name));if(m.away?.name)names.add(String(m.away.name));}));if(!names.size)return;const sorted=[...names].sort((a,b)=>a.localeCompare(b)),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),html='<option value="">اختر النادي أو المنتخب</option>'+sorted.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');if(sloomPushTeamSelect.dataset.options!==html){sloomPushTeamSelect.innerHTML=html;sloomPushTeamSelect.dataset.options=html;}if(current&&names.has(current))sloomPushTeamSelect.value=current;}
+sloomPushTeamSelect?.addEventListener('change',()=>localStorage.setItem('sloom365FavoriteTeam',sloomPushTeamSelect.value));
+async function enableSloomBackgroundPush(){if(!sloomPushTeamSelect||!sloomPushButton)return;const team=sloomPushTeamSelect.value||localStorage.getItem('sloom365FavoriteTeam')||'';if(!team){sloomPushStatus.textContent='اختر فريقك المفضل أولاً.';sloomPushTeamSelect.focus();return;}if(!('serviceWorker'in navigator)||!('PushManager'in window)){sloomPushStatus.textContent='هذا المتصفح لا يدعم إشعارات الخلفية.';return;}if(!('Notification'in window)){sloomPushStatus.textContent='الإشعارات غير مدعومة في هذا المتصفح.';return;}sloomPushButton.disabled=true;sloomPushButton.textContent='جارٍ التفعيل…';try{const permission=await Notification.requestPermission();if(permission!=='granted')throw Error('لم يتم السماح بالإشعارات.');const reg=await navigator.serviceWorker.ready,config=await fetch(SLOOM_PUSH_API+'/vapid',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تجهيز مفتاح الإشعارات');return r.json();}),decode=s=>{const p='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob((s+p).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));};let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:decode(config.publicKey)});const saved=await fetch(SLOOM_PUSH_API+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub.toJSON(),team})});if(!saved.ok)throw Error('تعذر حفظ اشتراك الجهاز.');localStorage.setItem('sloom365FavoriteTeam',team);sloomNotificationEnabled=true;updateSloomNotificationButton();sloomPushStatus.textContent='✓ تم تفعيل إشعارات '+team+' على هذا الجهاز. يتم فحص النتائج كل دقيقة.';sloomPushButton.textContent='✓ إشعارات الفريق مفعّلة';}catch(e){sloomPushStatus.textContent=e.message||'تعذر تفعيل الإشعارات.';sloomPushButton.textContent='إعادة المحاولة';}finally{sloomPushButton.disabled=false;}}
+sloomPushButton?.addEventListener('click',enableSloomBackgroundPush);
+if(sloomPushTeamSelect){refreshSloomPushTeamOptions();setInterval(refreshSloomPushTeamOptions,15000);}
 function notifySloomScoreChanges(previous,next){
  if(!sloomNotificationEnabled||!('Notification' in window)||Notification.permission!=='granted')return;
  const oldMatches=new Map();
@@ -2281,6 +2293,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
+<style id="sloom-free-push-ui">.sloom-push-preferences{margin:12px 0 4px;padding:13px;border:1px solid #4d3a69;border-radius:15px;background:linear-gradient(135deg,#171225,#100d18);display:grid;gap:9px}.sloom-push-preferences label{font-size:13px;font-weight:800;color:#f2eaff}.sloom-push-controls{display:flex;gap:8px;flex-wrap:wrap}.sloom-push-controls select{flex:1;min-width:180px;min-height:42px;padding:8px 11px;border:1px solid #665184;border-radius:10px;background:#0e0b16;color:#fff;font:inherit;font-size:13px}.sloom-push-controls button{min-height:42px;padding:8px 14px;border:1px solid #c29b58;border-radius:10px;background:linear-gradient(135deg,#60417f,#352044);color:#ffe8b5;font:inherit;font-size:12px;font-weight:800}#sloomPushStatus{color:#c6b8d8;font-size:11px;line-height:1.6}@media(max-width:520px){.sloom-push-controls{display:grid;grid-template-columns:1fr}.sloom-push-controls select,.sloom-push-controls button{width:100%}}</style>
 </body>
 </html>
 
