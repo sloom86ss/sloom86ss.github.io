@@ -36,9 +36,19 @@ jobs:
           else
             echo "API_FOOTBALL_KEY=MISSING"
           fi
+      - name: Check GNews secret availability (never print the key)
+        env:
+          GNEWS_API_KEY: ${{ secrets.GNEWS_API_KEY }}
+        run: |
+          if [ -n "$GNEWS_API_KEY" ]; then
+            echo "GNEWS_API_KEY=CONFIGURED"
+          else
+            echo "GNEWS_API_KEY=MISSING"
+          fi
       - name: Refresh scores, tables and football news
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          GNEWS_API_KEY: ${{ secrets.GNEWS_API_KEY }}
         run: python scripts/refresh_data.py
       - name: Commit updated data
         run: |
