@@ -276,6 +276,20 @@
         playerUrl.searchParams.set('autoplay','0');
       }
       const playerOrigin=playerUrl.origin;
+      const showPlaybackFallback=()=>{
+        if(!iframe.isConnected)return;
+        iframe.remove();
+        player.replaceChildren();
+        player.classList.add('is-empty');
+        const message=document.createElement('p');
+        message.textContent='تعذّر تشغيل التضمين داخل الصفحة حالياً. يمكنك فتح الملخص من مصدر ScoreBat.';
+        const link=document.createElement('a');
+        let fallbackUrl=String(match.source_url||match.video_id||url);
+        try{const fallback=new URL(fallbackUrl);if(fallback.protocol!=='https:'||!/(^|\\.)scorebat\\.com$/i.test(fallback.hostname))fallbackUrl=url;}catch(_){fallbackUrl=url;}
+        link.href=fallbackUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='فتح الملخص على ScoreBat';
+        link.style.cssText='display:inline-flex;margin:8px auto;padding:9px 14px;border:1px solid #d9b66b;border-radius:9px;color:#f4d995;font-weight:800;text-decoration:none';
+        player.append(message,link);
+      };
       activeFailureHandler=(event)=>{
         if(event.origin!==playerOrigin||event.source!==iframe.contentWindow)return;
         let message;
@@ -284,12 +298,10 @@
         if(!['provider-error','timeout'].includes(message.reason))return;
         window.removeEventListener('message',activeFailureHandler);
         activeFailureHandler=null;
-        if(iframe.isConnected){
-          iframe.remove();
-          player.textContent='تعذّر تشغيل الفيديو حالياً. يمكنك اختيار ملخص آخر.';
-        }
+        showPlaybackFallback();
       };
       window.addEventListener('message',activeFailureHandler);
+      iframe.addEventListener('error',showPlaybackFallback,{once:true});
       iframe.src=playerUrl.href;
       iframe.title=video.title||'ملخص المباراة';
       iframe.allow='autoplay; fullscreen; picture-in-picture';
