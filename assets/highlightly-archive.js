@@ -26,33 +26,56 @@
   }
   return '';
  };
+ const getEmbedUrl=clip=>{
+  const raw=String(clip?.embedUrl||clip?.embed_url||clip?.url||'').trim();
+  if(!raw)return '';
+  try{
+   const u=new URL(raw);
+   if(u.protocol!=='https:')return '';
+   const hosts=['youtube.com','www.youtube.com','m.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'];
+   if(!hosts.includes(u.hostname))return '';
+   const id=u.pathname.match(/\/embed\/([A-Za-z0-9_-]{6,})/)?.[1]||u.searchParams.get('v');
+   if(!id||!/^[A-Za-z0-9_-]{6,}$/.test(id))return '';
+   return 'https://www.youtube-nocookie.com/embed/'+id;
+  }catch(_){return '';}
+ };
  const renderAutoPlayer=clips=>{
   let section=document.getElementById('sloomHighlightAutoPlayer');
   if(!section){
    section=document.createElement('section');section.id='sloomHighlightAutoPlayer';section.className='sloom-highlight-auto-player';section.dir='rtl';
    const heading=document.createElement('div');heading.className='sloom-highlight-auto-head';
    const title=document.createElement('strong');title.textContent='▶ شاشة ملخصات المباريات';
-   const status=document.createElement('small');status.textContent='تشغيل تلقائي صامت — ملخصات موثّقة';
+   const status=document.createElement('small');status.textContent='ملخصات Highlightly الموثّقة — تشغيل صامت';
    heading.append(title,status);
    const frame=document.createElement('div');frame.className='sloom-highlight-auto-frame';frame.id='sloomHighlightAutoFrame';
    section.append(heading,frame);host.parentElement.insertBefore(section,host);
   }
-  const verified=(Array.isArray(clips)?clips:[]).filter(clip=>String(clip.type||'').toUpperCase()==='VERIFIED'&&youtubeId(clip)).slice(0,20);
+  const verified=(Array.isArray(clips)?clips:[]).filter(clip=>String(clip.type||'').toUpperCase()==='VERIFIED'&&getEmbedUrl(clip)).slice(0,40);
   const frame=section.querySelector('#sloomHighlightAutoFrame');
-  if(!verified.length){frame.textContent='لا تتوفر حالياً ملخصات فيديو موثّقة قابلة للتشغيل التلقائي.';return;}
-  const ids=verified.map(youtubeId);
-  const first=ids[0];
-  const playlist=ids.slice(1).join(',');
-  const params=new URLSearchParams({autoplay:'1',mute:'1',playsinline:'1',controls:'1',rel:'0',modestbranding:'1',loop:'1'});
-  if(playlist)params.set('playlist',playlist);
-  const src='https://www.youtube-nocookie.com/embed/'+first+'?'+params.toString();
-  const existing=frame.querySelector('iframe');
-  if(existing&&existing.src===src)return;
-  frame.replaceChildren();
-  const iframe=document.createElement('iframe');iframe.src=src;iframe.title='ملخصات كرة القدم — سلوم 365 سبورت';
-  iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;
-  iframe.loading='lazy';iframe.referrerPolicy='strict-origin-when-cross-origin';
-  frame.appendChild(iframe);
+  const playClip=clip=>{
+   const base=getEmbedUrl(clip);if(!base)return false;
+   const playerUrl=new URL(base);
+   playerUrl.searchParams.set('autoplay','1');
+   playerUrl.searchParams.set('mute','1');
+   playerUrl.searchParams.set('playsinline','1');
+   playerUrl.searchParams.set('controls','1');
+   playerUrl.searchParams.set('rel','0');
+   const iframe=document.createElement('iframe');
+   iframe.src=playerUrl.href;
+   iframe.title=clip.title||'Football video';
+   iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+   iframe.allowFullscreen=true;
+   iframe.loading='lazy';
+   iframe.referrerPolicy='strict-origin-when-cross-origin';
+   iframe.style.cssText='width:100%;height:100%;aspect-ratio:4/1;border:0';
+   frame.replaceChildren(iframe);
+   const status=section.querySelector('.sloom-highlight-auto-head small');
+   if(status)status.textContent=(clip.title||'ملخص المباراة')+' — تشغيل داخل الموقع';
+   return true;
+  };
+  if(!verified.length){frame.textContent='لا تتوفر حالياً ملخصات موثّقة قابلة للتشغيل داخل الموقع.';return;}
+  playClip(verified[0]);
+  window.sloomPlayHighlightClip=playClip;
  };
  const addAutoPlayerStyles=()=>{
   if(document.getElementById('sloom-highlight-auto-style'))return;
@@ -78,7 +101,8 @@
    const type=String(clip.type||'').toUpperCase()==='VERIFIED'?'مصدر موثّق':'مقطع غير موثّق';
    const teams=[home,away].filter(Boolean).join(' × ');
    card.innerHTML=thumb+'<div><b dir="auto">'+esc(teams||title)+'</b><small class="highlightly-type">'+esc(type)+'</small><small>'+esc(clip.channel||clip.source||'Highlightly')+'</small></div>';
-   card.setAttribute('aria-label','فتح المقطع الأصلي: '+title);
+   card.setAttribute('aria-label','تشغيل الملخص داخل سلوم 365 سبورت: '+title);
+   if(String(clip.type||'').toUpperCase()==='VERIFIED'&&getEmbedUrl(clip)){card.addEventListener('click',event=>{event.preventDefault();window.sloomPlayHighlightClip?.(clip);document.getElementById('sloomHighlightAutoPlayer')?.scrollIntoView({behavior:'smooth',block:'center'});});}
    host.appendChild(card);
   });
  };
