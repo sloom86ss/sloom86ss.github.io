@@ -719,7 +719,7 @@ def fetch_highlightly_matches(api_key):
         score = state.get("score") if isinstance(state.get("score"), dict) else {}
         description = clean(state.get("description"))
         status_lower = description.lower()
-        if status_lower in ("first half", "second half", "extra time", "penalties", "in progress"):
+        if status_lower in ("first half", "half time", "halftime", "second half", "extra time", "penalties", "in progress", "break"):
             status = "in"
         elif status_lower in ("finished", "finished after penalties", "finished after extra time", "awarded"):
             status = "post"
