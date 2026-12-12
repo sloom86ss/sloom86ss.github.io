@@ -640,8 +640,8 @@ function renderLeaderboard(){
  select.disabled=!available.length;
  const data=leaderData[activeLeaderLeague]||{},rows=data[activeLeaderMetric]||[];
  document.querySelectorAll('[data-leader-metric]').forEach(button=>{const active=button.dataset.leaderMetric===activeLeaderMetric;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
- if(!available.length){host.innerHTML='<div class="empty">لا تتوفر حالياً قائمة هدافين موثقة لهذه البطولات. ستظهر عند وصول بيانات المصدر.</div>';return;}
- if(!rows.length){host.innerHTML='<div class="empty">لا توجد بيانات '+(activeLeaderMetric==='goals'?'للأهداف':'للصناعة')+' منشورة لهذه البطولة حالياً.</div>';return;}
+ if(!available.length){host.closest('section')?.setAttribute('hidden','');return;}host.closest('section')?.removeAttribute('hidden');
+ if(!rows.length){host.innerHTML='';return;}
  host.innerHTML='<div class="sloom-leaderboard-list">'+rows.slice(0,20).map((player,index)=>'<article class="sloom-leader-row"><span class="sloom-leader-rank">'+esc(player.rank||index+1)+'</span><div class="sloom-leader-identity">'+(player.photo?'<img class="sloom-leader-photo" loading="lazy" src="'+esc(player.photo)+'" alt="" onerror="this.style.display=\'none\'">':'<span class="sloom-leader-photo-placeholder">⚽</span>')+'<div class="sloom-leader-player"><b>'+esc(player.name)+'</b><small>'+(player.team_logo?'<img class="sloom-leader-team-logo" loading="lazy" src="'+esc(player.team_logo)+'" alt="" onerror="this.style.display=\'none\'">':'')+esc(arTeam(player.team||'—'))+'</small></div></div><span class="sloom-leader-matches">'+esc(player.matches??'—')+' <small>مباراة</small></span><strong class="sloom-leader-value">'+esc(player.value??'—')+'</strong></article>').join('')+'</div><p class="sloom-leader-source">المصدر: ESPN · آخر جلب: '+esc(data.updated_at?new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',dateStyle:'medium',timeStyle:'short'}).format(new Date(data.updated_at)):'غير محدد')+'</p>';
 }
 function renderSloomLivePriorityAndAlerts(){
@@ -1539,7 +1539,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
    return;
   }
   host.dataset.scoreaxisPrimary='1';
-  host.innerHTML='<div class="scoreaxis-frame" style="background:#100b18;color:#f5e9c8;border:1px solid #6d4b8f;border-radius:14px;overflow:hidden"><div id="widget-1et7mx51dfw3" class="scoreaxis-widget" style="width:auto;height:auto;font-size:21px;background-color:#100b18;color:#f5e9c8;border:1px solid;border-color:#6d4b8f;overflow:auto;"></div><div class="widget-main-link" style="padding:6px 12px;font-weight:500;color:#e4c36a">Live data by <a href="https://www.scoreaxis.com/" style="color:#e4c36a">Scoreaxis</a></div></div>';
+  host.innerHTML='<div class="scoreaxis-frame" style="background:#100b18;color:#f5e9c8;border:1px solid #6d4b8f;border-radius:14px;overflow:hidden"><div id="widget-1et7mx51dfw3" class="scoreaxis-widget" style="width:auto;height:auto;font-size:21px;background-color:#100b18;color:#f5e9c8;border:1px solid;border-color:#6d4b8f;overflow:auto;"></div></div>';
   const widget=host.querySelector('#widget-1et7mx51dfw3');
   const loadScoreAxis=()=>{
    if(widget.dataset.loaded==='1')return;
@@ -1556,34 +1556,6 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
    },{rootMargin:'500px 0px'});
    observer.observe(host);
   }else loadScoreAxis();
-  const arabLeagues=[
-   {flag:'🇸🇦',name:'دوري روشن السعودي',url:'https://www.footlivescores.com/ar/saudi-pro-league/',source:'FootLiveScores'},
-   {flag:'🇶🇦',name:'دوري نجوم قطر',url:'https://qsl.qa/ar/doha-bank-stars-league-fixtures-results',source:'رابطة الدوري القطري'},
-   {flag:'🇴🇲',name:'الدوري العُماني',url:'https://new.ofa.om/results',source:'الاتحاد العُماني لكرة القدم'},
-   {flag:'🇮🇶',name:'دوري نجوم العراق',url:'https://iraqstarsleague.com/en/standings',source:'Iraq Stars League'},
-   {flag:'🇰🇼',name:'الدوري الكويتي الممتاز',url:'https://kuwait-fa.org/%D8%A7%D9%84%D9%86%D8%AA%D8%A7%D8%A6%D8%AC/',source:'الاتحاد الكويتي لكرة القدم'},
-   {flag:'🇦🇪',name:'دوري المحترفين الإماراتي',url:'https://www.footlivescores.com/ar/uae-pro-league/',source:'FootLiveScores'},
-   {flag:'🇲🇦',name:'البطولة الاحترافية المغربية',url:'https://frmf.ma/fr/botola-pro/d1',source:'الجامعة الملكية المغربية لكرة القدم'}
-  ];
-  const leaguePanel=document.createElement('section');
-  leaguePanel.className='scoreaxis-frame sloom-arab-leagues';
-  leaguePanel.style.marginTop='14px';
-  leaguePanel.innerHTML='<div class="sloom-arab-leagues-head"><strong>🌍 الدوريات العربية</strong><span>جداول الترتيب الخارجية</span></div><div class="sloom-arab-leagues-grid"></div><p class="sloom-arab-leagues-note">تُفتح الجداول من مزوّديها مباشرةً. يختلف توقيت التحديث حسب كل مصدر.</p>';
-  const leagueGrid=leaguePanel.querySelector('.sloom-arab-leagues-grid');
-  arabLeagues.forEach(league=>{
-   const link=document.createElement('a');
-   link.className='sloom-arab-league-link';
-   link.href=league.url;
-   link.target='_blank';
-   link.rel='noopener noreferrer';
-   link.innerHTML='<span class="sloom-arab-league-flag">'+league.flag+'</span><span class="sloom-arab-league-name">'+league.name+'</span><span class="sloom-arab-league-source">'+league.source+'</span><span class="sloom-arab-league-arrow">عرض الجدول ↗</span>';
-   leagueGrid.appendChild(link);
-  });
-  const builderHelp=document.createElement('div');
-  builderHelp.className='sloom-scoreaxis-builder-help';
-  builderHelp.innerHTML='<strong>🛠️ إضافة جداول مباشرة للدوريات</strong><p>لإظهار جدول كل دوري داخل سلوم كورة، نحتاج كود التضمين الرسمي الخاص به. اختر البطولة من منشئ ScoreAxis، واجعل اللغة عربية والعرض والارتفاع تلقائيين، ثم أضف الكود المعتمد.</p><a href="https://www.scoreaxis.com/widgets/football/league-tables-widget/" target="_blank" rel="noopener noreferrer">فتح منشئ جداول ScoreAxis ↗</a>';
-  leaguePanel.appendChild(builderHelp);
-  host.appendChild(leaguePanel);
   const livePanel=document.createElement('section');
   livePanel.className='sloom-live-standings-panel';
   livePanel.innerHTML='<div class="sloom-arab-leagues-head"><strong>📊 جداول البطولات المتاحة مباشرة</strong><span>من بيانات الموقع</span></div><div id="sloom-live-standings"></div>';
