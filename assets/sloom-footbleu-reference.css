@@ -128,3 +128,19 @@ body.sloom-day-mode #sloomFootbleuLeagues button,body.sloom-day-mode #sloomFootb
 body.sloom-day-mode #leagues .league-title,body.sloom-day-mode #leagues .match .score{background:#e3eef8!important;color:#10243a!important}
 body.sloom-day-mode .sloom-mobile-bottom-nav a{color:#45627f!important}
 body.sloom-day-mode .sloom-mobile-bottom-nav .is-active{background:#cfe4fa!important;color:#0b3763!important}
+
+
+/* SLOOM editorial + match ticker: immediately below the brand header. */
+#newsTicker{display:flex!important;align-items:center!important;gap:9px!important;min-height:44px!important;margin:8px 0 12px!important;padding:7px 10px!important;overflow:hidden!important;border:1px solid #9b3445!important;border-radius:11px!important;background:linear-gradient(100deg,#301321,#142b49 72%,#0b1d35)!important;box-shadow:0 5px 16px #0004!important}
+#newsTicker .ticker-label{z-index:1!important;flex:0 0 auto!important;padding:6px 8px!important;border-radius:7px!important;background:#9f1836!important;color:#fff!important;font-size:10px!important;font-weight:900!important;white-space:nowrap!important}
+#newsTicker .ticker-window{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important}
+#newsTicker .ticker-track{position:relative!important;display:flex!important;align-items:center!important;gap:22px!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;animation:sloomUnifiedTicker 78s linear infinite!important;will-change:transform!important}
+#newsTicker .ticker-track:hover{animation-play-state:paused!important}
+#newsTicker .ticker-track>span,#newsTicker .ticker-track>a{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;gap:5px!important;color:#f3f7ff!important;font-size:11px!important;font-weight:700!important;text-decoration:none!important}
+#newsTicker .ticker-track .ticker-news-item b{padding:2px 6px!important;border-radius:5px!important;background:#a51c35!important;color:#fff!important;font-size:10px!important}
+#newsTicker .ticker-track .ticker-breaking{color:#ffe1e5!important}
+#newsTicker .ticker-track .ticker-live{color:#ff9eaa!important}
+#newsTicker .ticker-track .ticker-result{color:#9dd4ff!important}
+#newsTicker .ticker-track .ticker-fixture{color:#ffe2a0!important}
+@media(max-width:520px){#newsTicker{min-height:42px!important;margin:6px 0 10px!important;padding:6px 7px!important;gap:6px!important}#newsTicker .ticker-label{font-size:9px!important;padding:6px!important}#newsTicker .ticker-track>span,#newsTicker .ticker-track>a{font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){#newsTicker .ticker-track{animation-duration:150s!important}}
