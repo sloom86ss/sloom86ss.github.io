@@ -792,7 +792,7 @@ function renderSloomLivePriorityAndAlerts(){
     if(old.score!==score&&home.score!==undefined&&away.score!==undefined&&match.status!=='pre'){kind='goal';label='⚽ هدف جديد · '+score}
     else if(old.state!=='halftime'&&state==='halftime'){kind='halftime';label='⏸ نهاية الشوط الأول'}
     else if(old.state!=='post'&&state==='post'){kind='fulltime';label='🏁 نهاية المباراة · '+score}
-    if(kind){alerts.unshift({id:id+'-'+kind+'-'+now,kind,label,score,league:current[id].league,home:current[id].home,away:current[id].away,homeLogo:current[id].homeLogo,awayLogo:current[id].awayLogo,leagueLogo:current[id].leagueLogo,at:now});if(kind==='goal')window.showSloomGoalPopup?.({id,league:current[id].league,home:current[id].home,away:current[id].away,homeLogo:current[id].homeLogo,awayLogo:current[id].awayLogo,score,minute:sloomMatchMinute(match),info:{league:league.name||'بطولة',leagueKey:key,match}})}
+    if(kind){alerts.unshift({id:id+'-'+kind+'-'+now,kind,label,score,league:current[id].league,home:current[id].home,away:current[id].away,homeLogo:current[id].homeLogo,awayLogo:current[id].awayLogo,leagueLogo:current[id].leagueLogo,at:now});if(kind==='goal')window.showSloomGoalPopup?.({id,league:current[id].league,leagueKey:key,eventId:id,match,home:current[id].home,away:current[id].away,homeLogo:current[id].homeLogo,awayLogo:current[id].awayLogo,score,minute:sloomMatchMinute(match),info:{league:league.name||'بطولة',leagueKey:key,match}})}
    }
   });
  });
@@ -818,9 +818,9 @@ function render(){
    leagueNav.appendChild(button);
   });
   // Reference-style competition carousel: show only verified league crests.
-  const featured=leagueItems.filter(item=>/^https:\/\//.test(item.logo));
+  const featured=[{key:'all',name:'كل الدوريات',logo:''},...leagueItems.filter(item=>/^https:\/\//.test(item.logo))];
   let strip=document.getElementById('sloomFeaturedLeagues');
-  if(!strip){strip=document.createElement('section');strip.id='sloomFeaturedLeagues';strip.className='sloom-featured-leagues';document.getElementById('matches')?.before(strip);}
+  if(!strip){strip=document.createElement('section');strip.id='sloomFeaturedLeagues';strip.className='sloom-featured-leagues';}
   strip.replaceChildren();
   if(featured.length){
    const head=document.createElement('div');head.className='sloom-featured-leagues-head';
@@ -829,17 +829,17 @@ function render(){
    head.append(title,all);strip.appendChild(head);
    const track=document.createElement('div');track.className='sloom-featured-leagues-track';
    featured.forEach(item=>{
-    const card=document.createElement('button');card.type='button';card.className='sloom-featured-league-card';card.dataset.region=item.key;
+    const card=document.createElement('button');card.type='button';card.className='sloom-featured-league-card'+(activeRegion===item.key?' is-featured':'');card.dataset.region=item.key;
     const emblem=document.createElement('span');emblem.className='sloom-featured-league-emblem';
-    const img=document.createElement('img');img.src=item.logo;img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.style.cssText='width:100%;height:100%;object-fit:contain';
-    img.addEventListener('error',()=>{emblem.hidden=true;},{once:true});emblem.appendChild(img);
+    if(item.logo){const img=document.createElement('img');img.src=item.logo;img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.style.cssText='width:100%;height:100%;object-fit:contain';img.addEventListener('error',()=>{emblem.textContent='⚽';},{once:true});emblem.appendChild(img);}else{emblem.textContent='🏆';emblem.setAttribute('aria-label','كل الدوريات');}
     const name=document.createElement('strong');name.textContent=item.name;
-    const count=document.createElement('small');const league=sportsData[item.key]||{};count.textContent=(league.matches||[]).length+' مباراة ضمن البيانات';
+    const count=document.createElement('small');const league=sportsData[item.key]||{};count.textContent=item.key==='all'?'عرض جميع البطولات':(league.matches||[]).length+' مباراة ضمن البيانات';
     card.append(emblem,name,count);
     card.addEventListener('click',()=>{activeRegion=item.key;render();document.getElementById('matches')?.scrollIntoView({behavior:'smooth',block:'start'});});
     track.appendChild(card);
    });
    strip.appendChild(track);
+   document.getElementById('sloom-video-screen')?.insertAdjacentElement('afterend',strip);
   }
  }
  const dayNames={live:'المباريات المباشرة المؤكدة',today:'مباريات اليوم بتوقيت عُمان',yesterday:'مباريات الأمس بتوقيت عُمان',tomorrow:'مباريات الغد بتوقيت عُمان'};document.getElementById('dayLabel').textContent=dayNames[activeDay];
@@ -2221,7 +2221,7 @@ body{background:radial-gradient(ellipse at 52% 38%,#12365c 0%,#0a2341 43%,#06152
 #dayFilters .filter.active{background:#d9b65b!important;border:1px solid #f0d17a!important;color:#201a0d!important;box-shadow:0 5px 18px #d9b65b33!important}
 #arabicLeagueNav{display:flex!important;gap:10px!important;overflow-x:auto!important;white-space:nowrap!important;padding:4px 0 14px!important;margin-bottom:16px!important;scrollbar-width:thin!important}
 #arabicLeagueNav button{flex:0 0 auto!important;min-height:66px!important;padding:10px 20px!important;border-radius:36px!important;border:1px solid #315f87!important;background:#0c2340!important;color:#dcecff!important;font-size:16px!important}
-#arabicLeagueNav button.active,#arabicLeagueNav button[data-region="all"]{background:#176fae!important;border-color:#65b7ed!important;color:#fff!important}
+#arabicLeagueNav{display:none!important}#arabicLeagueNav button.active,#arabicLeagueNav button[data-region="all"]{background:#176fae!important;border-color:#65b7ed!important;color:#fff!important}
 #leagues .league,.leagues .league{overflow:hidden!important;margin:22px 0!important;border:1px solid #34482d!important;border-radius:24px!important;background:#111d12!important;color:#eff5e8!important;box-shadow:0 7px 20px #0004!important}
 #leagues .league>h2,#leagues .league>.league-header,#leagues .league .league-header,.leagues .league>h2{background:#17251a!important;color:#d8ef5b!important;border-bottom:1px solid #34482d!important}
 #leagues .match,.leagues .match,.match-card{margin:14px!important;padding:16px!important;border:1px solid #657b35!important;border-left:5px solid #d7b85d!important;border-radius:22px!important;background:#101a10!important;color:#f3f5ee!important;box-shadow:0 4px 14px #0004!important}
