@@ -105,6 +105,7 @@
   <link rel="stylesheet" href="./assets/sloom-mobile-declutter.css?v=1">
   <link rel="stylesheet" href="./assets/sloom-site-screens.css?v=4">
   <link rel="stylesheet" href="./assets/sloom-reference-layout.css?v=2">
+  <link rel="stylesheet" href="./assets/sloom-featured-leagues.css?v=1">
   <script src="./assets/sloom-live-player.js?v=22" defer></script>
   <script src="./assets/sloom-live-broadcast-banner.js?v=1" defer></script>
   <!-- Video embeds are disabled here; only verified live-match sources may play. -->
@@ -594,7 +595,7 @@ function render(){
  if(leagueNav){
   const leagueItems=Object.entries(sportsData)
    .filter(([key,league])=>isSloomAllowedLeague(key)&&leagueIsFresh(league))
-   .map(([key,league])=>({key,name:sloomLeagueLabel(key,league)}))
+   .map(([key,league])=>({key,name:sloomLeagueLabel(key,league),logo:league.logo||''}))
    .sort((a,b)=>a.key==='soccer/uefa.champions'?-1:b.key==='soccer/uefa.champions'?1:a.name.localeCompare(b.name,'ar'));
   const navItems=[{key:'all',name:'كل الدوريات'},...leagueItems];
   leagueNav.innerHTML='';
@@ -605,6 +606,30 @@ function render(){
    button.textContent=item.name;
    leagueNav.appendChild(button);
   });
+  // Reference-style competition carousel: show only verified league crests.
+  const featured=leagueItems.filter(item=>/^https:\/\//.test(item.logo));
+  let strip=document.getElementById('sloomFeaturedLeagues');
+  if(!strip){strip=document.createElement('section');strip.id='sloomFeaturedLeagues';strip.className='sloom-featured-leagues';document.querySelector('.sloom-main-match-area')?.before(strip);}
+  strip.replaceChildren();
+  if(featured.length){
+   const head=document.createElement('div');head.className='sloom-featured-leagues-head';
+   const title=document.createElement('h2');title.textContent='أبرز الدوريات والبطولات';
+   const all=document.createElement('a');all.href='#arabicLeagueNav';all.textContent='كل البطولات';
+   head.append(title,all);strip.appendChild(head);
+   const track=document.createElement('div');track.className='sloom-featured-leagues-track';
+   featured.forEach(item=>{
+    const card=document.createElement('button');card.type='button';card.className='sloom-featured-league-card';card.dataset.region=item.key;
+    const emblem=document.createElement('span');emblem.className='sloom-featured-league-emblem';
+    const img=document.createElement('img');img.src=item.logo;img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.style.cssText='width:100%;height:100%;object-fit:contain';
+    img.addEventListener('error',()=>{emblem.hidden=true;},{once:true});emblem.appendChild(img);
+    const name=document.createElement('strong');name.textContent=item.name;
+    const count=document.createElement('small');const league=sportsData[item.key]||{};count.textContent=(league.matches||[]).length+' مباراة ضمن البيانات';
+    card.append(emblem,name,count);
+    card.addEventListener('click',()=>{activeRegion=item.key;render();document.getElementById('matches')?.scrollIntoView({behavior:'smooth',block:'start'});});
+    track.appendChild(card);
+   });
+   strip.appendChild(track);
+  }
  }
  const dayNames={live:'المباريات المباشرة المؤكدة',today:'مباريات اليوم بتوقيت عُمان',yesterday:'مباريات الأمس بتوقيت عُمان',tomorrow:'مباريات الغد بتوقيت عُمان'};document.getElementById('dayLabel').textContent=dayNames[activeDay];
  const root=document.getElementById('leagues');root.innerHTML='';let total=0,live=0,shown=0;const news=[];
