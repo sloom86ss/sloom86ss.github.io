@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-sports-data
+  group: refresh-sloom360-data
   cancel-in-progress: false
 
 jobs:
