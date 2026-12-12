@@ -7,13 +7,13 @@
   const matchSelect=root.querySelector('#sloomArchiveMatch');
   const videoSelect=root.querySelector('#sloomArchiveVideo');
   const player=root.querySelector('#sloomArchivePlayer');
-  let autoplayEnabled=false;
+  let autoplayEnabled=true;
   let autoplayTimer=null;
   const autoplayButton=document.createElement('button');
   autoplayButton.type='button';
   autoplayButton.className='sloom-archive-autoplay';
-  autoplayButton.setAttribute('aria-pressed','false');
-  autoplayButton.textContent='Ⅱ التشغيل التلقائي متوقف';
+  autoplayButton.setAttribute('aria-pressed','true');
+  autoplayButton.textContent='▶ التشغيل التلقائي: مفعّل (بدون صوت)';
   autoplayButton.addEventListener('click',()=>{
     autoplayEnabled=!autoplayEnabled;
     autoplayButton.setAttribute('aria-pressed',String(autoplayEnabled));
@@ -296,7 +296,7 @@
       iframe.allowFullscreen=true;
       iframe.loading='eager';
       iframe.referrerPolicy='strict-origin-when-cross-origin';
-      iframe.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block';
+      iframe.style.cssText='width:100%;height:100%;min-height:0;aspect-ratio:auto;border:0;display:block';
       player.appendChild(iframe);
       // Keep the display moving through the archive automatically while the page is visible.
       if(autoplayEnabled){
@@ -329,30 +329,13 @@
       videoSelect.appendChild(option);
     });
     videoSelect.disabled=!match?.videos?.length;
-    if(match?.videos?.length){videoSelect.value='0';player.replaceChildren();player.classList.add('is-empty');player.textContent='اختر الفيديو يدوياً لبدء المشاهدة؛ لن يعمل أي فيديو تلقائياً.';}
+    if(match?.videos?.length){videoSelect.value='0';player.replaceChildren();player.classList.remove('is-empty');showVideo();}
     else {player.replaceChildren();player.classList.add('is-empty');player.textContent='لا توجد فيديوهات متاحة لهذه المباراة حالياً.';}
   }
 
-  Promise.allSettled([
-    fetch('./data/scorebat-highlights.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{response:[]}),
-    Promise.resolve({response:[]})
-  ]).then(results=>{
-    const scorebat=results[0].status==='fulfilled'?results[0].value:{response:[]};
-    const youtube=results[1].status==='fulfilled'?results[1].value:{response:[]};
+  fetch('./data/scorebat-highlights.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{response:[]}).then(scorebat=>{
     const scorebatFeed=Array.isArray(scorebat)?scorebat:(Array.isArray(scorebat.response)?scorebat.response:[]);
-    const youtubeFeed=Array.isArray(youtube.response)?youtube.response:[];
-    const officialMatches=youtubeFeed.map(item=>({
-      video_id:'youtube:'+item.video_id,
-      title:item.title,
-      competition:item.competition,
-      date:item.date,
-      source:item.source,
-      official:true,
-      summary_text:item.summary_text||('ملخص نصي مختصر: '+(item.title||'')),
-      source_url:item.source_url,
-      videos:[{title:'ملخص فيديو — '+(item.source||'قناة رسمية'),url:item.embed_url||('https://www.youtube-nocookie.com/embed/'+item.video_id)}]
-    }));
-    matches=deduplicateMatches([...scorebatFeed,...officialMatches]);
+    matches=deduplicateMatches(scorebatFeed);
     matches.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
     matchSelect.replaceChildren();
     matches.forEach((match,index)=>{
@@ -380,21 +363,10 @@
     if(refreshInFlight||document.hidden)return;
     refreshInFlight=true;
     try{
-      const results=await Promise.allSettled([
-        fetch('./data/scorebat-highlights.json?refresh='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{response:[]}),
-        Promise.resolve({response:[]})
-      ]);
-      const scorebat=results[0].status==='fulfilled'?results[0].value:{response:[]};
-      const youtube=results[1].status==='fulfilled'?results[1].value:{response:[]};
+      const response=await fetch('./data/scorebat-highlights.json?refresh='+Date.now(),{cache:'no-store'});
+      const scorebat=response.ok?await response.json():{response:[]};
       const scorebatFeed=Array.isArray(scorebat)?scorebat:(Array.isArray(scorebat.response)?scorebat.response:[]);
-      const youtubeFeed=Array.isArray(youtube.response)?youtube.response:[];
-      const officialMatches=youtubeFeed.map(item=>({
-        video_id:'youtube:'+item.video_id,title:item.title,competition:item.competition,date:item.date,
-        source:item.source,official:true,summary_text:item.summary_text||('ملخص نصي مختصر: '+(item.title||'')),
-        source_url:item.source_url,
-        videos:[{title:'ملخص فيديو — '+(item.source||'قناة رسمية'),url:item.embed_url||('https://www.youtube-nocookie.com/embed/'+item.video_id)}]
-      }));
-      const updated=deduplicateMatches([...scorebatFeed,...officialMatches])
+      const updated=deduplicateMatches(scorebatFeed)
         .sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
       if(!updated.length)return;
       const newestKey=getMatchKey(updated[0]);
