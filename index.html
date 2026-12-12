@@ -1795,5 +1795,64 @@ button:active,.filter:active,.arabic-league-nav button:active{transform:scale(.9
 .sloom-match-marquee{display:none!important}
 #sloom-video-screen .sloom-summary-heading{display:none!important}
 </style>
+
+<!-- SLOOM 365 SPORT: final reference-style masthead and bottom navigation -->
+<style id="sloom-video-reference-final-v2">
+#home>.sloom-header-top{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important;width:100%!important;max-width:900px!important;min-height:64px!important;margin:0 auto 10px!important;padding:10px 12px!important;background:linear-gradient(120deg,#151021,#0b0a12)!important;border:1px solid #40314f!important;border-radius:14px!important;box-shadow:0 7px 22px #0006!important;position:relative!important}
+#home>.sloom-header-top>.sloom-brand-stack{display:flex!important;grid-column:1!important;grid-row:1!important;visibility:visible!important;opacity:1!important;min-width:0!important}
+#home>.sloom-header-top>.sloom-brand-stack .brand{display:flex!important;align-items:center!important;gap:9px!important}
+#home>.sloom-header-top>.sloom-menu-toggle{display:flex!important;grid-column:3!important;grid-row:1!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;width:42px!important;height:42px!important;border:1px solid #6b5480!important;border-radius:10px!important;background:#211631!important;color:#fff!important}
+#home>.sloom-header-top>.sloom-header-nav{display:none!important;position:absolute!important;top:calc(100% + 6px)!important;right:8px!important;left:8px!important;z-index:10060!important;flex-direction:column!important;gap:5px!important;width:auto!important;max-width:none!important;padding:10px!important;border:1px solid #57416c!important;border-radius:12px!important;background:#100b1a!important;box-shadow:0 12px 28px #000b!important}
+#home>.sloom-header-top>.sloom-header-nav.is-open{display:flex!important}
+#home>.sloom-header-top>.sloom-header-nav a{display:flex!important;align-items:center!important;min-height:42px!important;padding:9px 12px!important;border-radius:8px!important;color:#f4edfa!important}
+#home>.sloom-header-top>#sloom-header-actions{display:flex!important;grid-column:2!important;grid-row:1!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:wrap!important;width:auto!important;margin:0!important}
+#home>.sloom-header-top>#sloom-header-actions button{min-height:38px!important;padding:7px 10px!important;border:1px solid #6d5684!important;border-radius:9px!important;background:#211631!important;color:#f8f1ff!important;font-size:11px!important;font-weight:800!important}
+#home>.sloom-header-top>#sloom-header-actions #sloom-header-install{background:#d7b56d!important;color:#171020!important;border-color:#f1d99e!important}
+#home>.sloom-header-top>.sloom-menu-toggle span{display:block!important;width:19px!important;height:2px!important;margin:3px!important;border-radius:2px!important;background:#f7e9c8!important}
+.sloom-category-strip{display:flex!important;visibility:visible!important;opacity:1!important}
+#liveBoard.upcoming-board{display:block!important;visibility:visible!important;opacity:1!important}
+.sloom-quick-grid,.stats{display:grid!important;visibility:visible!important;opacity:1!important}
+#sloom-video-screen{display:block!important;visibility:visible!important}
+#sloom-video-bottom-nav-v2{position:fixed!important;inset:auto 0 0!important;z-index:10030!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px))!important;background:#10091b!important;border-top:1px solid #6c5434!important;box-sizing:border-box!important}
+#sloom-video-bottom-nav-v2 a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;min-height:51px!important;border:1px solid transparent!important;border-radius:10px!important;color:#cfc3dc!important;font-size:11px!important;text-decoration:none!important}
+#sloom-video-bottom-nav-v2 a span:first-child{font-size:19px!important;line-height:1.2!important}
+#sloom-video-bottom-nav-v2 a.is-active{border-color:#e0bf79!important;background:linear-gradient(145deg,#b98b3e,#e1c477)!important;color:#201529!important;font-weight:900!important}
+body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
+@media(min-width:761px){
+ #home>.sloom-header-top>.sloom-menu-toggle{display:none!important}
+ #home>.sloom-header-top>.sloom-header-nav{display:flex!important;position:static!important;grid-column:1/-1!important;grid-row:2!important;flex-direction:row!important;flex-wrap:wrap!important;gap:6px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+ #home>.sloom-header-top>.sloom-header-nav a{display:inline-flex!important;flex:1 1 auto!important;justify-content:center!important;min-height:36px!important;background:#211631!important;border:1px solid #40314f!important}
+ #sloom-video-bottom-nav-v2{max-width:680px!important;right:50%!important;left:auto!important;transform:translateX(50%)!important;border:1px solid #6c5434!important;border-bottom:0!important;border-radius:14px 14px 0 0!important}
+}
+@media(max-width:600px){
+ #home>.sloom-header-top{grid-template-columns:auto minmax(0,1fr) auto!important;gap:6px!important;padding:8px!important}
+ #home>.sloom-header-top>.sloom-brand-stack .brand h1{font-size:15px!important}
+ #home>.sloom-header-top>.sloom-brand-stack .brand small{font-size:8px!important}
+ #home>.sloom-header-top>.sloom-brand-stack img{width:34px!important;height:34px!important}
+ #home>.sloom-header-top>#sloom-header-actions{grid-column:1/-1!important;grid-row:2!important;justify-content:stretch!important}
+ #home>.sloom-header-top>#sloom-header-actions button{flex:1 1 0!important}
+ #home>.sloom-header-top>.sloom-menu-toggle{grid-column:3!important;grid-row:1!important}
+}
+</style>
+<nav id="sloom-video-bottom-nav-v2" aria-label="التنقل الرئيسي">
+ <a href="#matches" data-sloom-nav="matches"><span>⚽</span><b>المباريات</b></a>
+ <a href="#standingsTables" data-sloom-nav="standings"><span>🏆</span><b>البطولات</b></a>
+ <a href="#liveBoard" data-sloom-nav="live"><span>📡</span><b>مباشر وقريباً</b></a>
+ <a href="#news" data-sloom-nav="news"><span>📰</span><b>الأخبار</b></a>
+</nav>
+<script id="sloom-video-bottom-nav-v2-js">
+(()=>{const init=()=>{
+ const nav=document.getElementById('sloom-video-bottom-nav-v2');if(!nav||nav.dataset.ready)return;nav.dataset.ready='1';
+ const links=[...nav.querySelectorAll('a')];
+ const setActive=()=>{const y=window.scrollY+window.innerHeight*.38;let chosen=links[0];for(const a of links){const el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top+window.scrollY<=y)chosen=a;}links.forEach(a=>a.classList.toggle('is-active',a===chosen));};
+ links.forEach(a=>a.addEventListener('click',()=>{links.forEach(x=>x.classList.toggle('is-active',x===a));}));
+ window.addEventListener('scroll',setActive,{passive:true});setActive();
+ const menu=document.getElementById('sloomMenuToggle'),panel=document.getElementById('sloomMainMenu');
+ if(menu&&panel&&!menu.dataset.bound){menu.dataset.bound='1';menu.addEventListener('click',()=>{const open=!panel.classList.contains('is-open');panel.classList.toggle('is-open',open);menu.setAttribute('aria-expanded',String(open));});panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{panel.classList.remove('is-open');menu.setAttribute('aria-expanded','false');}));}
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
 </body>
 </html>
