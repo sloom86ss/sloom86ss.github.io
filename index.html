@@ -2362,6 +2362,46 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
+
+<style id="sloom-league-logos-grid-v2">
+#sloomFeaturedLeagues{display:block!important;width:100%!important;margin:12px auto 16px!important;padding:14px!important;border:1px solid #293b54!important;border-radius:18px!important;background:linear-gradient(145deg,#101b2b,#091321)!important;box-shadow:0 8px 24px #0005!important}
+#sloomFeaturedLeagues .sloom-featured-leagues-head{display:flex!important;align-items:center!important;justify-content:center!important;margin:0 0 12px!important}
+#sloomFeaturedLeagues .sloom-featured-leagues-head h2{margin:0!important;color:#f3f6fc!important;font-size:16px!important;font-weight:900!important}
+#sloomFeaturedLeagues .sloom-featured-leagues-track{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;overflow:visible!important;padding:0!important;scroll-snap-type:none!important}
+#sloomFeaturedLeagues .sloom-featured-league-card{width:100%!important;min-width:0!important;min-height:100px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:10px 5px!important;border:1px solid #31455f!important;border-radius:14px!important;background:linear-gradient(155deg,#17253a,#0c1727)!important;color:#f1f5fb!important;scroll-snap-align:none!important;transition:border-color .18s,background .18s,transform .18s!important}
+#sloomFeaturedLeagues .sloom-featured-league-card:active{transform:scale(.97)!important}
+#sloomFeaturedLeagues .sloom-featured-league-card.is-featured{border:1px solid #d4b36b!important;background:linear-gradient(155deg,#302a22,#172235)!important;box-shadow:0 0 0 1px #d4b36b33!important}
+#sloomFeaturedLeagues .sloom-featured-league-emblem{width:52px!important;height:52px!important;display:grid!important;place-items:center!important;font-size:28px!important}
+#sloomFeaturedLeagues .sloom-featured-league-emblem img{width:100%!important;height:100%!important;object-fit:contain!important}
+#sloomFeaturedLeagues .sloom-featured-league-card strong{font-size:11px!important;line-height:1.4!important;text-align:center!important;white-space:normal!important;color:#edf3fb!important}
+@media(min-width:700px){#sloomFeaturedLeagues .sloom-featured-leagues-track{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important}#sloomFeaturedLeagues .sloom-featured-league-card{min-height:112px!important}#sloomFeaturedLeagues .sloom-featured-league-emblem{width:60px!important;height:60px!important}}
+@media(max-width:380px){#sloomFeaturedLeagues .sloom-featured-leagues-track{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* Home priority: highlights screen, league logo grid, matches, then upcoming fixtures. */
+.sloom-match-alerts{margin:12px auto!important}
+.sloom-live-priority{margin:12px auto!important}
+.sloom-featured-match-bar{margin:10px auto!important}
+</style>
+<script id="sloom-league-home-order-v2">
+(()=>{const arrange=()=>{
+ const video=document.getElementById('sloom-video-screen');
+ const leagues=document.getElementById('sloomFeaturedLeagues');
+ const matches=document.querySelector('.sloom-main-match-area');
+ const live=document.getElementById('sloomLivePriority');
+ const alerts=document.getElementById('sloomMatchAlerts');
+ const featured=document.getElementById('sloomFeaturedMatch');
+ const matchTicker=document.querySelector('.sloom-match-marquee');
+ const upcoming=document.getElementById('liveBoard');
+ // Keep the news ticker at the top; then video, league-logo grid and match centre.
+ if(video&&leagues)video.insertAdjacentElement('afterend',leagues);
+ if(leagues&&live)leagues.insertAdjacentElement('afterend',live);
+ if(live&&alerts)live.insertAdjacentElement('afterend',alerts);
+ if(alerts&&featured)alerts.insertAdjacentElement('afterend',featured);
+ if(featured&&matchTicker)matchTicker.insertAdjacentElement('afterend',matches);
+ else if(featured&&matches)featured.insertAdjacentElement('afterend',matches);
+ if(matches&&upcoming)matches.insertAdjacentElement('afterend',upcoming);
+};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});else arrange();})();
+</script>
+
 </body>
 </html>
 
