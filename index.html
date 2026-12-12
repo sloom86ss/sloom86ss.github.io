@@ -825,6 +825,12 @@ function render(){
     track.appendChild(card);
    });
    strip.appendChild(track);document.getElementById('sloom-video-screen')?.insertAdjacentElement('afterend',strip);
+   const livePriority=document.getElementById('sloomLivePriority');
+   const matchArea=document.querySelector('.sloom-main-match-area');
+   const matchAlerts=document.getElementById('sloomMatchAlerts');
+   if(livePriority)strip.insertAdjacentElement('afterend',livePriority);
+   if(livePriority&&matchArea)livePriority.insertAdjacentElement('afterend',matchArea);
+   if(matchArea&&matchAlerts)matchArea.insertAdjacentElement('afterend',matchAlerts);
   }
  }
  const dayNames={live:'المباريات المباشرة المؤكدة',today:'مباريات اليوم بتوقيت عُمان',yesterday:'مباريات الأمس بتوقيت عُمان',tomorrow:'مباريات الغد بتوقيت عُمان'};document.getElementById('dayLabel').textContent=dayNames[activeDay];
@@ -2347,9 +2353,7 @@ main.wrap{width:min(100% - 16px,980px)!important;margin-inline:auto!important;pa
  const nav=document.getElementById('sloomAppBottomNav');
  // Restore a clear top-to-bottom hierarchy without recreating or duplicating data widgets.
  if(header&&ticker)header.insertAdjacentElement('afterend',ticker);
- if(ticker&&live)ticker.insertAdjacentElement('afterend',live);
- if(live&&alerts)live.insertAdjacentElement('afterend',alerts);
- if(alerts&&video)alerts.insertAdjacentElement('afterend',video);
+ if(ticker&&video)ticker.insertAdjacentElement('afterend',video);
  if(nav&&!nav.dataset.bound){
   nav.dataset.bound='1';
   const links=[...nav.querySelectorAll('a')];
