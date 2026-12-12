@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: sloom365-safe-repair
+  group: refresh-sloom360-data
   cancel-in-progress: false
 
 jobs:
