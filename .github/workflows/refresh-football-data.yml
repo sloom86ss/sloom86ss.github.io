@@ -87,7 +87,7 @@ jobs:
           for key in keys:
               if key in refreshed:
                   latest[key] = refreshed[key]
-          latest_path.write_text(json.dumps(latest, ensure_ascii=False, separators=(",", ":")) + "\\n", encoding="utf-8")
+          latest_path.write_text(json.dumps(latest, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
           print("Merged Highlightly matches and clips into latest live data.json")
           PY
             git add data.json
