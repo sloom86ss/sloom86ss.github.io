@@ -88,7 +88,28 @@ jobs:
           cp data.json /tmp/sloom365-data.json
           git fetch origin main
           git reset --hard origin/main
+          cp data.json /tmp/sloom365-latest-main.json
           cp /tmp/sloom365-data.json data.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          generated_path = Path("data.json")
+          generated = json.loads(generated_path.read_text(encoding="utf-8"))
+          latest = json.loads(Path("/tmp/sloom365-latest-main.json").read_text(encoding="utf-8"))
+          preserved_keys = (
+              "highlightly_matches",
+              "highlightly_matches_updated_at",
+              "highlightly_matches_provider",
+              "highlights",
+              "highlights_updated_at",
+              "highlights_provider",
+          )
+          for key in preserved_keys:
+              if key in latest:
+                  generated[key] = latest[key]
+          generated_path.write_text(json.dumps(generated, ensure_ascii=False, separators=(",", ":")) + "\\n", encoding="utf-8")
+          print("Preserved Highlightly matches and clips while publishing refreshed live scores.")
+          PY
           python -u scripts/generate_seo_pages.py
           git add data.json seo sitemap.xml
           git diff --cached --quiet && echo "No football data changes" && exit 0
