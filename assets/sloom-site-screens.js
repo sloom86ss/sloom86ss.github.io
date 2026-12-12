@@ -3,17 +3,14 @@
    hidden screen wrappers. Native anchors remain usable if any enhancement fails. */
 (()=>{'use strict';
  const init=()=>{
-  const menu=document.getElementById('sloomMenuToggle');
   const panel=document.getElementById('sloomMainMenu');
+  const menu=document.getElementById('sloomMenuToggle');
   const closeMenu=()=>{
    if(!panel||!menu)return;
    panel.classList.remove('is-open');
    menu.setAttribute('aria-expanded','false');
+   menu.setAttribute('aria-label','فتح القائمة');
   };
-  menu?.addEventListener('click',()=>{
-   const open=panel?.classList.toggle('is-open')||false;
-   menu.setAttribute('aria-expanded',String(open));
-  });
   document.querySelectorAll('.sloom-header-nav a,.sloom-mobile-bottom-nav a,.sloom-category-strip a,.sloom-quick-grid a').forEach(link=>{
    link.addEventListener('click',()=>{
     closeMenu();
