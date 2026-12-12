@@ -754,12 +754,17 @@ def main():
                     successful_days.append(day)
                 # Competition artwork is metadata on the scoreboard response;
                 # capture it independently of whether any fixtures exist today.
+                # Discard ESPN's generic placeholder badge; it is not a competition crest.
+                if "default-team-logo" in clean(previous.get("logo")).lower():
+                    previous.pop("logo", None)
+                    previous.pop("logo_source", None)
                 for competition_meta in scoreboard.get("leagues") or []:
                     logo_candidates = competition_meta.get("logos") or []
                     logo_url = next((clean(item.get("href") or item.get("url"))
                                      for item in logo_candidates
                                      if isinstance(item, dict)
-                                     and clean(item.get("href") or item.get("url")).startswith("https://")), "")
+                                     and clean(item.get("href") or item.get("url")).startswith("https://")
+                                     and "default-team-logo" not in clean(item.get("href") or item.get("url")).lower()), "")
                     if logo_url:
                         previous["logo"] = logo_url
                         previous["logo_source"] = "ESPN"
