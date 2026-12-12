@@ -601,6 +601,32 @@ def parse_standings(payload):
         unique[row["name"]] = row
     return sorted(unique.values(), key=lambda x: int(x["rank"]) if x["rank"].isdigit() else 999)
 
+def fetch_gnews_news(api_key):
+    """Fetch up to 10 Arabic sports headlines from the GNews free tier."""
+    query = urllib.parse.urlencode({"category": "sports", "lang": "ar", "max": 10})
+    request = urllib.request.Request(
+        "https://gnews.io/api/v4/top-headlines?" + query,
+        headers={"X-Api-Key": api_key, "User-Agent": HEADERS["User-Agent"]},
+    )
+    with urllib.request.urlopen(request, timeout=18) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    articles = []
+    for item in payload.get("articles") or []:
+        headline = clean(item.get("title"))
+        link = clean(item.get("url"))
+        published = iso(item.get("publishedAt"))
+        source = clean((item.get("source") or {}).get("name")) or "GNews"
+        description = clean(item.get("description"))
+        if not headline or not link.startswith("https://") or not published:
+            continue
+        articles.append({
+            "headline": headline, "description": description[:450], "link": link,
+            "published": published, "fetched_at": NOW_ISO,
+            "source": source + " عبر GNews", "discovery_source": "GNews",
+            "category": "news",
+        })
+    return articles
+
 def parse_rss(source, url):
     raw = fetch_text(url)
     root = ET.fromstring(raw)
@@ -766,6 +792,17 @@ def main():
     thesportsdb_logos_added = enrich_missing_team_logos(leagues)
 
     news = []
+    gnews_key = os.environ.get("GNEWS_API_KEY", "").strip()
+    if gnews_key:
+        try:
+            gnews_items = fetch_gnews_news(gnews_key)
+            news.extend(gnews_items)
+            print(f"GNews connected: {len(gnews_items)} Arabic sports headlines received.")
+        except Exception as exc:
+            errors.append("GNews: " + str(exc))
+            print("GNews request failed; existing news sources retained.")
+    else:
+        print("GNEWS_API_KEY=MISSING; GNews news source skipped.")
     for source, url in TRUSTED_RSS:
         try:
             news.extend(parse_rss(source, url))
@@ -820,7 +857,7 @@ def main():
         league["news"] = sorted(recent, key=lambda x: x.get("published", ""), reverse=True)[:10]
 
     score_provider = "API-Football (supported leagues) + ESPN fallback" if api_football_ok else "ESPN public API"
-    updated["provider"] = score_provider + " + TheSportsDB artwork fallback + BBC Sport + Sky Sports + The Guardian RSS"
+    updated["provider"] = score_provider + " + TheSportsDB artwork fallback + GNews + BBC Sport + Sky Sports + The Guardian RSS"
     updated["artwork_provider"] = "TheSportsDB (missing club logos only; exact team-name match)" if thesportsdb_logos_added else "ESPN/API-Football logos; TheSportsDB fallback enabled"
     updated["timezone"] = "Asia/Muscat"
     updated["generated_at"] = NOW_ISO
