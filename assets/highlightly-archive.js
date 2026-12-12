@@ -20,7 +20,7 @@
    try{
     const u=new URL(String(value||''));
     if(!['youtube.com','www.youtube.com','m.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(u.hostname))continue;
-    const id=u.pathname.match(/\\/embed\\/([A-Za-z0-9_-]{6,})/)?.[1]||u.searchParams.get('v');
+    const id=u.pathname.match(/\/embed\/([A-Za-z0-9_-]{6,})/)?.[1]||u.searchParams.get('v');
     if(id&&/^[A-Za-z0-9_-]{6,}$/.test(id))return id;
    }catch(_){}
   }
