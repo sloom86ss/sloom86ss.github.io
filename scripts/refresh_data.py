@@ -601,6 +601,7 @@ def parse_standings(payload):
         unique[row["name"]] = row
     return sorted(unique.values(), key=lambda x: int(x["rank"]) if x["rank"].isdigit() else 999)
 
+# GNews free-tier guard: at most 10 Arabic sports articles per hourly run (24 calls/day).
 def fetch_gnews_news(api_key):
     """Fetch up to 10 Arabic sports headlines from the GNews free tier."""
     query = urllib.parse.urlencode({"category": "sports", "lang": "ar", "max": 10})
