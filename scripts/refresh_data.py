@@ -520,7 +520,8 @@ TEAM_NAMES_AR = {
     "LASK Linz": "لاسـك لينتس",
     "Slovan Bratislava": "سلوفان براتيسلافا"
 }
-\nTRUSTED_RSS = [
+
+TRUSTED_RSS = [
     ("BBC Sport", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("The Guardian", "https://www.theguardian.com/football/rss"),
     ("Sky Sports", "https://www.skysports.com/rss/12040"),
