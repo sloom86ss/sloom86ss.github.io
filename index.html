@@ -2163,7 +2163,7 @@ body{padding-bottom:0!important}
 @media(max-width:520px){#home>.sloom-header-top{margin:6px auto 10px!important;padding:10px!important}#home>.sloom-header-top>.sloom-brand-stack .brand h1{font-size:16px!important}#sloom-header-actions{gap:6px!important}#sloom-header-actions button{font-size:10px!important;min-height:37px!important}}
 </style>
 <script id="sloom-remove-obsolete-floating-ui-v5">
-(()=>{'use strict';const remove=()=>{document.querySelectorAll('.sloom-live-broadcast-banner,.sloom-mobile-bottom-nav,.sloom-chat-nav-button,.sloom-category-strip').forEach(node=>node.remove())};const start=()=>{remove();if('MutationObserver'in window)new MutationObserver(remove).observe(document.body,{childList:true,subtree:true})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()})();
+(()=>{'use strict';const remove=()=>{document.querySelectorAll('.sloom-live-broadcast-banner,.sloom-chat-nav-button,.sloom-category-strip').forEach(node=>node.remove())};const start=()=>{remove();if('MutationObserver'in window)new MutationObserver(remove).observe(document.body,{childList:true,subtree:true})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()})();
 </script>
 
 <style id="sloom-hamburger-visible-v6">
@@ -2369,9 +2369,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 
-</body>
-</html>
-
 <style id="sloom-goal-popup-v1">
 #sloomGoalPopup{position:fixed;z-index:100050;left:14px;right:14px;bottom:calc(82px + env(safe-area-inset-bottom));max-width:620px;margin:auto;display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:10px;padding:13px 14px;border:1px solid #e5c84c;border-radius:22px;background:linear-gradient(125deg,#f5d323 0%,#c99d08 58%,#8f6b00 100%);color:#101522;box-shadow:0 10px 35px #0009,0 0 0 3px #f5d32333;direction:rtl;opacity:0;transform:translateY(22px) scale(.97);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
 #sloomGoalPopup.is-visible{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
@@ -2455,3 +2452,11 @@ window.showSloomGoalPopup=function(data){
 #dayFilters .filter{flex:1 1 0!important;min-height:44px!important;font-size:13px!important;border-radius:11px!important}
 @media(max-width:520px){#sloomFeaturedLeagues{padding:9px!important}#sloomFeaturedLeagues .sloom-featured-league-card{flex-basis:78px!important;min-width:78px!important;min-height:88px!important}#sloomFeaturedLeagues .sloom-featured-league-emblem{width:38px!important;height:38px!important}#dayFilters .filter{min-height:40px!important;font-size:12px!important}}
 </style>
+
+<style id="sloom-readable-ticker-pause-v1">
+#newsTicker .ticker-track:hover,#newsTicker:focus-within .ticker-track,#newsTicker:active .ticker-track{animation-play-state:paused!important}
+#newsTicker .ticker-story-link{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:2px 4px;border-radius:5px}
+#newsTicker .ticker-story-link:focus-visible{outline:2px solid #ffd58a!important;outline-offset:2px!important}
+</style>
+</body>
+</html>
