@@ -13,7 +13,13 @@
   'Paris Saint-Germain':'باريس سان جيرمان','Al Hilal':'الهلال','Al Nassr':'النصر',
   'Al Ittihad':'الاتحاد','Al Ahli':'الأهلي','Al Ahly':'الأهلي المصري'
  };
- const ar=name=>arabic[name]||name||'';
+ const leagueArabic={
+  'Süper Lig':'الدوري التركي','Liga I':'الدوري الروماني','Premier League':'الدوري الإنجليزي الممتاز',
+  'LaLiga':'الدوري الإسباني','Serie A':'الدوري الإيطالي','Bundesliga':'الدوري الألماني',
+  'Ligue 1':'الدوري الفرنسي','Saudi Pro League':'دوري روشن السعودي','Oman Professional League':'الدوري العُماني'
+ };
+ const ar=name=>arabic[name]||leagueArabic[name]||name||'';
+ const safeImage=value=>safeUrl(value);
  const youtubeId=clip=>{
   const candidates=[clip?.embedUrl,clip?.embed_url,clip?.url];
   for(const value of candidates){
@@ -93,6 +99,7 @@
   if(document.getElementById('sloom-highlight-auto-style'))return;
   const style=document.createElement('style');style.id='sloom-highlight-auto-style';
   style.textContent='.sloom-highlight-auto-player{width:100%;margin:10px 0 14px;padding:10px;border:1px solid #76562f;border-radius:14px;background:linear-gradient(145deg,#171020,#090711);box-shadow:0 8px 22px #0005;box-sizing:border-box}.sloom-highlight-auto-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.sloom-highlight-auto-head strong{color:#f1d18c;font:900 13px/1.5 Cairo,Arial,sans-serif}.sloom-highlight-auto-head small{color:#bdaacb;font:700 10px/1.5 Cairo,Arial,sans-serif}.sloom-highlight-auto-frame{width:100%;aspect-ratio:4/1;overflow:hidden;border:1px solid #4c385f;border-radius:10px;background:#030208}.sloom-highlight-auto-frame iframe{display:block;width:100%;height:100%;border:0}.sloom-highlight-player-details{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 2px 0}.sloom-highlight-player-title{color:#f4e6c8;font:800 11px/1.7 Cairo,Arial,sans-serif}.sloom-highlight-source-link{color:#e7c477;font:800 10px/1.5 Cairo,Arial,sans-serif;text-decoration:underline}.sloom-highlight-source-link[hidden]{display:none}@media(max-width:520px){.sloom-highlight-auto-player{padding:7px}.sloom-highlight-auto-head strong{font-size:12px}.sloom-highlight-player-title{font-size:10px}}';
+  style.textContent+='.highlightly-card{display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;align-items:center!important;gap:10px!important}.highlightly-thumb{width:104px;aspect-ratio:16/10;overflow:hidden;border-radius:9px;background:#071629;display:grid;place-items:center}.highlightly-thumb img{width:100%;height:100%;object-fit:cover}.highlightly-card-info{min-width:0;display:flex;flex-direction:column;gap:5px}.highlightly-card-info>b{color:#edf4ff;font:800 12px/1.6 Cairo,Arial,sans-serif}.highlightly-card-badges{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.highlightly-league-row{display:flex;align-items:center;gap:5px;color:#b8c7da}.highlightly-league-row img{width:17px;height:17px;object-fit:contain}.highlightly-league-row small{font:700 10px/1.5 Cairo,Arial,sans-serif}.highlightly-club-logos{display:flex;align-items:center;gap:6px}.highlightly-club-logos img{width:22px;height:22px;object-fit:contain}@media(max-width:520px){.highlightly-card{grid-template-columns:88px minmax(0,1fr)!important;gap:8px!important}.highlightly-thumb{width:88px}.highlightly-card-info>b{font-size:11px}.highlightly-club-logos img{width:20px;height:20px}}';
   document.head.appendChild(style);
  };
  const render=clips=>{
@@ -105,16 +112,29 @@
   clips.slice(0,40).forEach(clip=>{
    const url=safeUrl(clip.url);if(!url)return;
    const match=clip.match||{},home=ar(match.homeTeam?.name),away=ar(match.awayTeam?.name);
+   const league=ar(match.league?.name||'');
    const title=clip.title||([home,away].filter(Boolean).join(' × ')||'ملخص مباراة');
+   const verified=String(clip.type||'').toUpperCase()==='VERIFIED'&&!!getEmbedUrl(clip);
    const card=document.createElement('a');card.className='highlightly-card';
    card.href=url;card.target='_blank';card.rel='noopener noreferrer';
-   const image=safeUrl(clip.imgUrl);
-   const thumb=image?'<img loading="lazy" decoding="async" src="'+esc(image)+'" alt="">':'<div class="highlightly-thumb" aria-hidden="true">🎬</div>';
-   const type=String(clip.type||'').toUpperCase()==='VERIFIED'?'مصدر موثّق':'مقطع غير موثّق';
-   const teams=[home,away].filter(Boolean).join(' × ');
-   card.innerHTML=thumb+'<div><b dir="auto">'+esc(teams||title)+'</b><small class="highlightly-type">'+esc(type)+'</small><small>'+esc(clip.channel||clip.source||'Highlightly')+'</small></div>';
-   card.setAttribute('aria-label','تشغيل الملخص داخل سلوم 365 سبورت: '+title);
-   if(String(clip.type||'').toUpperCase()==='VERIFIED'&&getEmbedUrl(clip)){card.addEventListener('click',event=>{event.preventDefault();window.sloomPlayHighlightClip?.(clip);document.getElementById('sloomHighlightAutoPlayer')?.scrollIntoView({behavior:'smooth',block:'center'});});}
+   const thumb=document.createElement('div');thumb.className='highlightly-thumb';
+   const image=safeImage(clip.imgUrl);
+   if(image){const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.src=image;img.alt='';img.onerror=()=>img.remove();thumb.appendChild(img);}
+   const info=document.createElement('div');info.className='highlightly-card-info';
+   const teams=document.createElement('b');teams.dir='auto';teams.textContent=[home,away].filter(Boolean).join(' × ')||title;
+   const badges=document.createElement('div');badges.className='highlightly-card-badges';
+   const type=document.createElement('small');type.className='highlightly-type';type.textContent=verified?'مصدر موثّق':'مقطع غير موثّق';badges.appendChild(type);
+   const source=document.createElement('small');source.textContent=clip.channel||clip.source||'Highlightly';badges.appendChild(source);
+   const leagueRow=document.createElement('div');leagueRow.className='highlightly-league-row';
+   const leagueLogo=safeImage(match.league?.logo);
+   if(leagueLogo){const logo=document.createElement('img');logo.src=leagueLogo;logo.alt='';logo.loading='lazy';logo.onerror=()=>logo.remove();leagueRow.appendChild(logo);}
+   const leagueName=document.createElement('small');leagueName.textContent=league||'ملخصات كرة القدم';leagueRow.appendChild(leagueName);
+   const clubRow=document.createElement('div');clubRow.className='highlightly-club-logos';
+   [[match.homeTeam?.logo,home],[match.awayTeam?.logo,away]].forEach(([src,name])=>{const safe=safeImage(src);if(!safe)return;const logo=document.createElement('img');logo.src=safe;logo.alt=name||'';logo.title=name||'';logo.loading='lazy';logo.onerror=()=>logo.remove();clubRow.appendChild(logo);});
+   info.append(teams,clubRow,badges,leagueRow);
+   card.append(thumb,info);
+   card.setAttribute('aria-label',(verified?'تشغيل':'فتح')+' ملخص '+title);
+   if(verified){card.addEventListener('click',event=>{event.preventDefault();window.sloomPlayHighlightClip?.(clip);document.getElementById('sloomHighlightAutoPlayer')?.scrollIntoView({behavior:'smooth',block:'center'});});}
    host.appendChild(card);
   });
  };
