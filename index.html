@@ -583,7 +583,7 @@ function renderStandings(targetRoot){
  if(!selected.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='جدول الترتيب غير متاح حالياً من مصدر البيانات.';root.appendChild(empty);return;}
  selected.forEach(([key,league])=>{
   const card=document.createElement('section');card.className='league standings-league';
-  const title=document.createElement('div');title.className='league-title';title.innerHTML='<b>'+esc(sloomLeagueLabel(key,league))+'</b><span>'+league.standings.length+' فريق</span>';card.appendChild(title);
+  const title=document.createElement('div');title.className='league-title';title.innerHTML=(league.logo?'<img loading="lazy" decoding="async" src="'+esc(league.logo)+'" alt="" referrerpolicy="no-referrer" style="width:28px;height:28px;object-fit:contain;vertical-align:middle;margin-inline-end:8px" onerror="this.hidden=true">':'')+'<b>'+esc(sloomLeagueLabel(key,league))+'</b><span>'+league.standings.length+' فريق</span>';card.appendChild(title);
   const wrap=document.createElement('div');wrap.className='standings-table-wrap';
   const table=document.createElement('table');table.className='full-standings-table';
   table.innerHTML='<thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>الفارق</th><th>النقاط</th></tr></thead>';
