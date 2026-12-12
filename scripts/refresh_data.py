@@ -327,7 +327,36 @@ LEAGUE_NAMES = {
     "generic.ussf": "مباريات الاتحاد الأمريكي",
 }
 
-TRUSTED_RSS = [
+TEAM_NAMES_AR = {
+    "Arsenal":"أرسنال", "Manchester City":"مانشستر سيتي", "Manchester United":"مانشستر يونايتد",
+    "Liverpool":"ليفربول", "Chelsea":"تشيلسي", "Tottenham Hotspur":"توتنهام", "Tottenham":"توتنهام",
+    "Newcastle United":"نيوكاسل يونايتد", "Aston Villa":"أستون فيلا", "West Ham United":"وست هام يونايتد",
+    "Brighton and Hove Albion":"برايتون", "Brighton":"برايتون", "Everton":"إيفرتون", "Fulham":"فولهام",
+    "Brentford":"برينتفورد", "Crystal Palace":"كريستال بالاس", "Nottingham Forest":"نوتنغهام فورست",
+    "Wolverhampton Wanderers":"وولفرهامبتون", "Wolves":"وولفرهامبتون", "Leicester City":"ليستر سيتي",
+    "Bournemouth":"بورنموث", "Ipswich Town":"إيبسويتش تاون", "Southampton":"ساوثهامبتون",
+    "Real Madrid":"ريال مدريد", "Barcelona":"برشلونة", "Atletico Madrid":"أتلتيكو مدريد",
+    "Atlético Madrid":"أتلتيكو مدريد", "Girona":"جيرونا", "Sevilla":"إشبيلية", "Real Sociedad":"ريال سوسيداد",
+    "Athletic Club":"أتلتيك بلباو", "Valencia":"فالنسيا", "Villarreal":"فياريال", "Real Betis":"ريال بيتيس",
+    "AC Milan":"ميلان", "Inter":"إنتر ميلان", "Inter Milan":"إنتر ميلان", "Juventus":"يوفنتوس",
+    "Napoli":"نابولي", "Roma":"روما", "Lazio":"لاتسيو", "Atalanta":"أتالانتا", "Fiorentina":"فيورنتينا",
+    "Bayern Munich":"بايرن ميونخ", "Borussia Dortmund":"بوروسيا دورتموند", "RB Leipzig":"لايبزيغ",
+    "Bayer Leverkusen":"باير ليفركوزن", "Eintracht Frankfurt":"آينتراخت فرانكفورت",
+    "Paris Saint-Germain":"باريس سان جيرمان", "PSG":"باريس سان جيرمان", "Marseille":"مارسيليا",
+    "Monaco":"موناكو", "Lyon":"ليون", "Lille":"ليل",
+    "Al Hilal":"الهلال", "Al Nassr":"النصر", "Al Ittihad":"الاتحاد", "Al Ahli":"الأهلي",
+    "Al Shabab":"الشباب", "Al Qadsiah":"القادسية", "Al Fateh":"الفتح", "Al Ettifaq":"الاتفاق",
+    "Al Taawoun":"التعاون", "Al Raed":"الرائد", "Al Fayha":"الفيحاء", "Abha":"أبها",
+    "Al Sadd":"السد", "Al Duhail":"الدحيل", "Al Rayyan":"الريان",
+    "Al Ain":"العين", "Shabab Al Ahli":"شباب الأهلي", "Sharjah":"الشارقة",
+    "Hamburg SV":"هامبورغ", "Schalke 04":"شالكه", "1. FC Union Berlin":"يونيون برلين",
+    "Ajax":"أياكس", "PSV":"آيندهوفن", "Feyenoord":"فينورد", "Porto":"بورتو",
+    "Benfica":"بنفيكا", "Sporting CP":"سبورتينغ لشبونة", "Celtic":"سيلتيك", "Rangers":"رينجرز",
+    "Galatasaray":"غلطة سراي", "Fenerbahce":"فنربخشة", "Fenerbahçe":"فنربخشة",
+    "Besiktas":"بشكتاش", "Beşiktaş":"بشكتاش", "Flamengo":"فلامنغو", "Palmeiras":"بالميراس",
+    "Boca Juniors":"بوكا جونيورز", "River Plate":"ريفر بليت", "Urawa Red Diamonds":"أوراوا ريد دايموندز",
+}
+\nTRUSTED_RSS = [
     ("BBC Sport", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("The Guardian", "https://www.theguardian.com/football/rss"),
     ("Sky Sports", "https://www.skysports.com/rss/12040"),
@@ -367,10 +396,18 @@ def clean(value):
     return re.sub(r"\s+", " ", str(value or "")).strip()
 
 def logo_for(team):
+    direct = team.get("logo")
+    if isinstance(direct, str) and direct.startswith("https://"):
+        return direct
     logos = team.get("logos") or []
     if logos:
-        return logos[0].get("href") or ""
+        first = logos[0]
+        return first.get("href") or "" if isinstance(first, dict) else ""
     return ""
+
+def arabic_team_name(name):
+    name = clean(name)
+    return TEAM_NAMES_AR.get(name, "")
 
 def event_match(event, league_name):
     competitions = event.get("competitions") or []
@@ -393,7 +430,9 @@ def event_match(event, league_name):
         return {
             "id": str(t.get("id") or ""),
             "name": clean(t.get("displayName") or t.get("name")),
+            "name_ar": arabic_team_name(t.get("displayName") or t.get("name")),
             "short_name": clean(t.get("shortDisplayName") or t.get("abbreviation") or t.get("name")),
+            "short_name_ar": arabic_team_name(t.get("displayName") or t.get("name")),
             "logo": logo_for(t),
             "score": str(score) if score is not None else None,
             "abbreviation": clean(t.get("abbreviation")),
@@ -430,7 +469,9 @@ def parse_teams(payload):
                 name = clean(t.get("displayName") or t.get("name"))
                 if name:
                     result.append({"id": str(t.get("id") or ""), "name": name,
+                                   "name_ar": arabic_team_name(name),
                                    "short_name": clean(t.get("shortDisplayName") or t.get("abbreviation") or name),
+                                   "short_name_ar": arabic_team_name(name),
                                    "logo": logo_for(t), "abbreviation": clean(t.get("abbreviation"))})
     return result
 
@@ -502,6 +543,7 @@ def main():
             # Query one calendar day at a time. ESPN rejects some multi-day
             # date ranges for selected competitions (notably UEFA Conference League).
             day_events = {}
+            league_logo = ""
             successful_days = []
             failed_days = []
             date_fallback_used = False
@@ -526,6 +568,9 @@ def main():
                     continue
                 else:
                     successful_days.append(day)
+                if not league_logo:
+                    meta = (scoreboard.get("leagues") or [{}])[0]
+                    league_logo = logo_for(meta)
                 for event in scoreboard.get("events") or []:
                     if isinstance(event, dict) and event.get("id"):
                         day_events[str(event["id"])] = event
@@ -539,6 +584,8 @@ def main():
             previous["matches"] = sorted(matches, key=lambda x: x.get("date") or "")
             # Keep the site's Arabic competition label; ESPN's provider label is often English.
             previous["name"] = league_name
+            if league_logo:
+                previous["logo"] = league_logo
             previous["category"] = "football"
             previous["updated_at"] = NOW_ISO
             previous["stale"] = False
