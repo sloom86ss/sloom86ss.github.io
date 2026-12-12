@@ -402,6 +402,19 @@ def fetch_feed(item):
                 errors.append(f"scoreboard[{day}]: " + str(exc)[:120])
                 continue
             successful_days += 1
+            # ESPN exposes competition artwork separately from club crests.
+            # Keep only a real HTTPS competition badge; never accept its generic team placeholder.
+            if not result.get("logo"):
+                for competition_meta in payload.get("leagues") or []:
+                    for artwork in competition_meta.get("logos") or []:
+                        candidate = str(artwork.get("href") or artwork.get("url") or "").strip()
+                        if (candidate.startswith("https://")
+                                and "default-team-logo" not in candidate.lower()):
+                            result["logo"] = candidate
+                            result["logo_source"] = "ESPN"
+                            break
+                    if result.get("logo"):
+                        break
             for event in payload.get("events", []):
                 event_id = str(event.get("id", ""))
                 if event_id:
@@ -753,8 +766,13 @@ def main():
                             data[field] = old[field]
                     data["updated_at"] = old.get("updated_at")
                     data["stale"] = True
+                old = old_leagues.get(key, {})
+                # A temporary metadata omission must not erase a previously verified league crest.
+                if not data.get("logo") and old.get("logo"):
+                    data["logo"] = old["logo"]
+                    data["logo_source"] = old.get("logo_source") or "preserved"
                 output["leagues"][key] = data
-                print(f"{key}: matches={len(data['matches'])}, teams={len(data['teams'])}, stale={data['stale']}, errors={'; '.join(str(e) for e in data['errors']) or 'none'}")
+                print(f"{key}: matches={len(data['matches'])}, teams={len(data['teams'])}, logo={'yes' if data.get('logo') else 'no'}, stale={data['stale']}, errors={'; '.join(str(e) for e in data['errors']) or 'none'}")
             except Exception as exc:
                 print("Feed task failed:", str(exc)[:200])
     if success == 0:
