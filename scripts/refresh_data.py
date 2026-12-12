@@ -364,6 +364,23 @@ def fetch_api_football_fixtures(day, api_key):
         raise RuntimeError("API-Football response has an unexpected format")
     return payload["response"]
 
+def fetch_api_football_league_logo(league_id, api_key):
+    """Fetch one competition badge independently of whether it has fixtures today."""
+    query = urllib.parse.urlencode({"id": league_id})
+    request = urllib.request.Request(
+        "https://v3.football.api-sports.io/leagues?" + query,
+        headers={"x-apisports-key": api_key, "User-Agent": HEADERS["User-Agent"]},
+    )
+    with urllib.request.urlopen(request, timeout=15) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    if payload.get("errors"):
+        raise RuntimeError("API-Football league lookup returned an API error")
+    rows = payload.get("response") or []
+    if not rows:
+        return ""
+    logo = clean((rows[0].get("league") or {}).get("logo"))
+    return logo if logo.startswith("https://") else ""
+
 def api_football_match(item, league_name):
     fixture = item.get("fixture") or {}
     teams = item.get("teams") or {}
@@ -670,6 +687,14 @@ def main():
             muscat_today = (NOW + dt.timedelta(hours=4)).date()
             api_days = [muscat_today.strftime("%Y-%m-%d"),
                         (muscat_today + dt.timedelta(days=1)).strftime("%Y-%m-%d")]
+            # Competition badges must not depend on a fixture being scheduled today.
+            for badge_slug, badge_id in API_FOOTBALL_LEAGUES.items():
+                try:
+                    badge_url = fetch_api_football_league_logo(badge_id, api_football_key)
+                    if badge_url:
+                        api_football_league_logos[badge_slug] = badge_url
+                except Exception as badge_error:
+                    errors.append(f"{badge_slug} league badge: {badge_error}")
             for api_day in api_days:
                 for fixture_item in fetch_api_football_fixtures(api_day, api_football_key):
                     league_info = fixture_item.get("league") or {}
