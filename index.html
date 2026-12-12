@@ -107,7 +107,6 @@
   <link rel="stylesheet" href="./assets/sloom-reference-layout.css?v=2">
   <link rel="stylesheet" href="./assets/sloom-featured-leagues.css?v=1">
   <script src="./assets/sloom-live-player.js?v=22" defer></script>
-  <script src="./assets/sloom-live-broadcast-banner.js?v=1" defer></script>
   <!-- Video embeds are disabled here; only verified live-match sources may play. -->
   <script src="./assets/sloom-hero-redesign.js?v=2" defer></script>
   <script src="./assets/sloom-mobile-declutter.js?v=1" defer></script>
@@ -1832,63 +1831,49 @@ button:active,.filter:active,.arabic-league-nav button:active{transform:scale(.9
 #sloom-video-screen .sloom-summary-heading{display:none!important}
 </style>
 
-<!-- SLOOM 365 SPORT: final reference-style masthead and bottom navigation -->
-<style id="sloom-video-reference-final-v2">
-#home>.sloom-header-top{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important;width:100%!important;max-width:900px!important;min-height:64px!important;margin:0 auto 10px!important;padding:10px 12px!important;background:linear-gradient(120deg,#151021,#0b0a12)!important;border:1px solid #40314f!important;border-radius:14px!important;box-shadow:0 7px 22px #0006!important;position:relative!important}
-#home>.sloom-header-top>.sloom-brand-stack{display:flex!important;grid-column:1!important;grid-row:1!important;visibility:visible!important;opacity:1!important;min-width:0!important}
-#home>.sloom-header-top>.sloom-brand-stack .brand{display:flex!important;align-items:center!important;gap:9px!important}
-#home>.sloom-header-top>.sloom-menu-toggle{display:flex!important;grid-column:3!important;grid-row:1!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;width:42px!important;height:42px!important;border:1px solid #6b5480!important;border-radius:10px!important;background:#211631!important;color:#fff!important}
-#home>.sloom-header-top>.sloom-header-nav{display:none!important;position:absolute!important;top:calc(100% + 6px)!important;right:8px!important;left:8px!important;z-index:10060!important;flex-direction:column!important;gap:5px!important;width:auto!important;max-width:none!important;padding:10px!important;border:1px solid #57416c!important;border-radius:12px!important;background:#100b1a!important;box-shadow:0 12px 28px #000b!important}
-#home>.sloom-header-top>.sloom-header-nav.is-open{display:flex!important}
-#home>.sloom-header-top>.sloom-header-nav a{display:flex!important;align-items:center!important;min-height:42px!important;padding:9px 12px!important;border-radius:8px!important;color:#f4edfa!important}
-#home>.sloom-header-top>#sloom-header-actions{display:flex!important;grid-column:2!important;grid-row:1!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:wrap!important;width:auto!important;margin:0!important}
-#home>.sloom-header-top>#sloom-header-actions button{min-height:38px!important;padding:7px 10px!important;border:1px solid #6d5684!important;border-radius:9px!important;background:#211631!important;color:#f8f1ff!important;font-size:11px!important;font-weight:800!important}
-#home>.sloom-header-top>#sloom-header-actions #sloom-header-install{background:#d7b56d!important;color:#171020!important;border-color:#f1d99e!important}
-#home>.sloom-header-top>.sloom-menu-toggle span{display:block!important;width:19px!important;height:2px!important;margin:3px!important;border-radius:2px!important;background:#f7e9c8!important}
-.sloom-category-strip{display:flex!important;visibility:visible!important;opacity:1!important}
-#liveBoard.upcoming-board{display:block!important;visibility:visible!important;opacity:1!important}
-.sloom-quick-grid,.stats{display:grid!important;visibility:visible!important;opacity:1!important}
-#sloom-video-screen{display:block!important;visibility:visible!important}
-#sloom-video-bottom-nav-v2{position:fixed!important;inset:auto 0 0!important;z-index:10030!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px))!important;background:#10091b!important;border-top:1px solid #6c5434!important;box-sizing:border-box!important}
-#sloom-video-bottom-nav-v2 a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;min-height:51px!important;border:1px solid transparent!important;border-radius:10px!important;color:#cfc3dc!important;font-size:11px!important;text-decoration:none!important}
-#sloom-video-bottom-nav-v2 a span:first-child{font-size:19px!important;line-height:1.2!important}
-#sloom-video-bottom-nav-v2 a.is-active{border-color:#e0bf79!important;background:linear-gradient(145deg,#b98b3e,#e1c477)!important;color:#201529!important;font-weight:900!important}
-body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
-@media(min-width:761px){
- #home>.sloom-header-top>.sloom-menu-toggle{display:none!important}
- #home>.sloom-header-top>.sloom-header-nav{display:flex!important;position:static!important;grid-column:1/-1!important;grid-row:2!important;flex-direction:row!important;flex-wrap:wrap!important;gap:6px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
- #home>.sloom-header-top>.sloom-header-nav a{display:inline-flex!important;flex:1 1 auto!important;justify-content:center!important;min-height:36px!important;background:#211631!important;border:1px solid #40314f!important}
- #sloom-video-bottom-nav-v2{max-width:680px!important;right:50%!important;left:auto!important;transform:translateX(50%)!important;border:1px solid #6c5434!important;border-bottom:0!important;border-radius:14px 14px 0 0!important}
-}
-@media(max-width:600px){
- #home>.sloom-header-top{grid-template-columns:auto minmax(0,1fr) auto!important;gap:6px!important;padding:8px!important}
- #home>.sloom-header-top>.sloom-brand-stack .brand h1{font-size:15px!important}
- #home>.sloom-header-top>.sloom-brand-stack .brand small{font-size:8px!important}
- #home>.sloom-header-top>.sloom-brand-stack img{width:34px!important;height:34px!important}
- #home>.sloom-header-top>#sloom-header-actions{grid-column:1/-1!important;grid-row:2!important;justify-content:stretch!important}
- #home>.sloom-header-top>#sloom-header-actions button{flex:1 1 0!important}
- #home>.sloom-header-top>.sloom-menu-toggle{grid-column:3!important;grid-row:1!important}
-}
-</style>
-<nav id="sloom-video-bottom-nav-v2" aria-label="التنقل الرئيسي">
- <a href="#matches" data-sloom-nav="matches"><span>⚽</span><b>المباريات</b></a>
- <a href="#standingsTables" data-sloom-nav="standings"><span>🏆</span><b>البطولات</b></a>
- <a href="#liveBoard" data-sloom-nav="live"><span>📡</span><b>مباشر وقريباً</b></a>
- <a href="#news" data-sloom-nav="news"><span>📰</span><b>الأخبار</b></a>
-</nav>
-<script id="sloom-video-bottom-nav-v2-js">
-(()=>{const init=()=>{
- const nav=document.getElementById('sloom-video-bottom-nav-v2');if(!nav||nav.dataset.ready)return;nav.dataset.ready='1';
- const links=[...nav.querySelectorAll('a')];
- const setActive=()=>{const y=window.scrollY+window.innerHeight*.38;let chosen=links[0];for(const a of links){const el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top+window.scrollY<=y)chosen=a;}links.forEach(a=>a.classList.toggle('is-active',a===chosen));};
- links.forEach(a=>a.addEventListener('click',()=>{links.forEach(x=>x.classList.toggle('is-active',x===a));}));
- window.addEventListener('scroll',setActive,{passive:true});setActive();
- const menu=document.getElementById('sloomMenuToggle'),panel=document.getElementById('sloomMainMenu');
- if(menu&&panel&&!menu.dataset.bound){menu.dataset.bound='1';menu.addEventListener('click',()=>{const open=!panel.classList.contains('is-open');panel.classList.toggle('is-open',open);menu.setAttribute('aria-expanded',String(open));});panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{panel.classList.remove('is-open');menu.setAttribute('aria-expanded','false');}));}
-};
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-</script>
 
-</body>
+<style id="sloom-footbleu-reference-theme-v3">
+:root{--sloom-bg:#071426;--sloom-panel:#0d2038;--sloom-border:#244b70;--sloom-blue:#1677c8;--sloom-text:#edf6ff;--sloom-muted:#a9bfd4}
+html,body{background:var(--sloom-bg)!important;color:var(--sloom-text)!important}
+body{padding-bottom:0!important;background-image:radial-gradient(ellipse at 50% 0%,#12345a 0%,var(--sloom-bg) 58%)!important}
+#home>.sloom-header-top{background:linear-gradient(120deg,#102b49,#091a30)!important;border:1px solid #244b70!important;border-radius:16px!important;box-shadow:0 8px 26px #0006!important}
+#home>.sloom-header-top .brand h1{color:#eaf5ff!important}#home>.sloom-header-top .brand small{color:#91bce2!important}
+#home>.sloom-header-top .sloom-menu-toggle{background:#12385e!important;border-color:#367cb5!important}
+#home>.sloom-header-top .sloom-menu-toggle span{background:#eaf5ff!important}
+#home>.sloom-header-top>.sloom-header-nav{background:#0a1c32!important;border-color:#2a5a83!important}
+#home>.sloom-header-top>.sloom-header-nav a{color:#eaf5ff!important}
+#home>.sloom-header-top>.sloom-header-nav a:hover,#home>.sloom-header-top>.sloom-header-nav a.active{background:#174c7b!important}
+#sloom-header-actions button{background:#12385e!important;color:#edf7ff!important;border:1px solid #367cb5!important;border-radius:10px!important}
+#sloom-header-actions #sloom-header-install{background:linear-gradient(135deg,#176fb5,#248fdf)!important;color:white!important;border-color:#55b4ff!important}
+#newsTicker{background:linear-gradient(100deg,#12385e,#0d2947)!important;border:1px solid #28577e!important;color:#eff8ff!important;border-radius:12px!important}
+#newsTicker .ticker-label{background:#07182b!important;color:#8dcaff!important}#newsTicker .ticker-track span{color:#eaf5ff!important}
+#matches .section-head,.section-head,.sloom-section-title{background:linear-gradient(110deg,#102b49,#0b1e35)!important;color:#eff7ff!important;border-color:#2a5278!important}
+.sloom-filter-pills .filter,.filter{background:#0e2742!important;border:1px solid #2b5278!important;color:#c6d9eb!important}
+.sloom-filter-pills .filter.active,.filter.active{background:linear-gradient(135deg,#176fb5,#248fdf)!important;border-color:#69bdff!important;color:#fff!important}
+#arabicLeagueNav button,.sloom-category-strip button,.sloom-category-strip a{background:#0d2440!important;border-color:#2a5278!important;color:#dcecff!important}
+#arabicLeagueNav button.active,.sloom-category-strip .active{background:#176fb5!important;color:#fff!important;border-color:#69bdff!important}
+.sloom-featured-leagues-head h2{color:#eaf5ff!important}.sloom-featured-leagues-head a{color:#65baff!important}
+.sloom-featured-league-card{background:linear-gradient(155deg,#12385e,#0b1e35 80%)!important;border-color:#28577e!important;color:#eff8ff!important}
+.sloom-featured-league-card strong{color:#eff8ff!important}.sloom-featured-league-card>small{color:#a9c5df!important}
+.league,.upcoming-board,.sloom-standings-section,.teams-directory,.sloom-leaderboard-section{background:#0c2038!important;border:1px solid #254c70!important;border-radius:16px!important;color:#edf6ff!important}
+.league>h2,.league-header,.league-title,.standings-league h3{background:#102b49!important;color:#9bd1ff!important;border-color:#28577e!important}
+.match,.match-card{background:#0a1a2e!important;border:1px solid #244666!important;border-radius:13px!important;color:#edf6ff!important}
+.match .score{background:#061426!important;border:1px solid #315b80!important;color:#f4faff!important}
+.match .team span,.match .team-name{color:#edf6ff!important}.match .team-side-label{color:#79bdf1!important}
+.match .match-meta,.match .match-time{color:#a9bfd4!important}
+.sloom-live-broadcast-banner,.sloom-mobile-bottom-nav,.sloom-chat-nav-button{display:none!important}
+#home{padding-bottom:12px!important}#sloom-theme-toggle{min-width:92px!important;font-weight:900!important}
+[data-sloom-theme="light"] body{background:#edf4fb!important;color:#12283d!important;background-image:linear-gradient(180deg,#e6f2fc,#f7faff 55%)!important}
+[data-sloom-theme="light"] #home>.sloom-header-top,[data-sloom-theme="light"] .league,[data-sloom-theme="light"] .upcoming-board,[data-sloom-theme="light"] .sloom-standings-section,[data-sloom-theme="light"] .teams-directory,[data-sloom-theme="light"] .sloom-leaderboard-section{background:#fff!important;border-color:#c4d9eb!important;color:#12283d!important}
+[data-sloom-theme="light"] #home>.sloom-header-top .brand h1,[data-sloom-theme="light"] .match .team span{color:#12283d!important}
+[data-sloom-theme="light"] .match{background:#f7fbff!important;border-color:#c8dced!important;color:#12283d!important}
+[data-sloom-theme="light"] .match .score{background:#e7f1fa!important;color:#12283d!important;border-color:#b7d0e5!important}
+[data-sloom-theme="light"] #newsTicker{background:#dcecf9!important;color:#163550!important;border-color:#b7d2e8!important}
+[data-sloom-theme="light"] #newsTicker .ticker-track span{color:#163550!important}
+[data-sloom-theme="light"] .sloom-featured-league-card{background:#fff!important;border-color:#c4d9eb!important}
+[data-sloom-theme="light"] .sloom-featured-league-card strong{color:#12283d!important}
+[data-sloom-theme="light"] .sloom-filter-pills .filter{background:#fff!important;color:#24425d!important;border-color:#c2d7e9!important}
+[data-sloom-theme="light"] .sloom-filter-pills .filter.active{background:#176fb5!important;color:#fff!important}
+@media(max-width:520px){#home>.sloom-header-top{grid-template-columns:auto minmax(0,1fr)!important;gap:7px!important}#home>.sloom-header-top>.sloom-menu-toggle{grid-column:2!important;grid-row:1!important;justify-self:end!important}#home>.sloom-header-top>#sloom-header-actions{grid-column:1/-1!important;grid-row:2!important;display:flex!important;flex-wrap:wrap!important;justify-content:stretch!important;gap:6px!important}#home>.sloom-header-top>#sloom-header-actions button{flex:1 1 auto!important;min-height:38px!important;font-size:11px!important}}
+</style><script id="sloom-theme-toggle-v3">(()=>{'use strict';const init=()=>{const actions=document.getElementById('sloom-header-actions');if(!actions||document.getElementById('sloom-theme-toggle'))return;let mode='dark';try{mode=localStorage.getItem('sloom365-theme')==='light'?'light':'dark'}catch(_){}const btn=document.createElement('button');btn.id='sloom-theme-toggle';btn.type='button';const apply=()=>{document.documentElement.dataset.sloomTheme=mode;btn.textContent=mode==='dark'?'☀️ الوضع الفاتح':'🌙 الوضع الداكن';btn.setAttribute('aria-pressed',String(mode==='light'))};btn.addEventListener('click',()=>{mode=mode==='dark'?'light':'dark';try{localStorage.setItem('sloom365-theme',mode)}catch(_){}apply()});actions.appendChild(btn);apply()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();</script></body>
 </html>
