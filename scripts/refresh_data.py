@@ -727,7 +727,7 @@ def fetch_highlightly_matches(api_key):
             status = "pre"
         current_score = clean(score.get("current"))
         home_score, away_score = (None, None)
-        score_parts = re.split(r"\\s*[-–:]\\s*", current_score, maxsplit=1) if current_score else []
+        score_parts = re.split(r"\s*[-–:]\s*", current_score, maxsplit=1) if current_score else []
         if len(score_parts) == 2:
             home_score, away_score = score_parts
         def team_record(team, team_score):
