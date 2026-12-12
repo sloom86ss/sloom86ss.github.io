@@ -448,6 +448,66 @@ def logo_for(team):
         return logos[0].get("href") or ""
     return ""
 
+# TheSportsDB is a secondary artwork source only. ESPN/API-Football remain
+# responsible for fixtures and scores; never replace a valid provider logo.
+THESPORTSDB_BASE = "https://www.thesportsdb.com/api/v1/json/123"
+
+def _team_key(value):
+    return re.sub(r"[^a-z0-9]+", "", clean(value).lower())
+
+def thesportsdb_team_logo(team_name):
+    query = urllib.parse.urlencode({"t": team_name})
+    payload = fetch_json(f"{THESPORTSDB_BASE}/searchteams.php?{query}")
+    records = payload.get("teams") or []
+    wanted = _team_key(team_name)
+    for record in records:
+        if _team_key(record.get("strTeam")) != wanted:
+            continue
+        logo = clean(record.get("strTeamBadge") or record.get("strTeamLogo"))
+        if logo.startswith("https://"):
+            return logo
+    return ""
+
+def enrich_missing_team_logos(leagues, max_requests=18):
+    # Free TheSportsDB search is limited to one result per team query.
+    # Exact normalized-name matching prevents assigning a rival's badge.
+    cache = {}
+    requests_made = 0
+    enriched = 0
+    targets = []
+    for league in leagues.values():
+        for match in league.get("matches") or []:
+            for side in ("home", "away"):
+                club = match.get(side) or {}
+                if not club.get("logo") and club.get("name"):
+                    targets.append(club)
+        for team in league.get("teams") or []:
+            if not team.get("logo") and team.get("name"):
+                targets.append(team)
+        for row in league.get("standings") or []:
+            if not row.get("logo") and row.get("name"):
+                targets.append(row)
+    for target in targets:
+        name = clean(target.get("name"))
+        key = _team_key(name)
+        if not key:
+            continue
+        if key not in cache:
+            if requests_made >= max_requests:
+                break
+            try:
+                cache[key] = thesportsdb_team_logo(name)
+            except Exception:
+                cache[key] = ""
+            requests_made += 1
+            time.sleep(0.12)
+        if cache[key]:
+            target["logo"] = cache[key]
+            target["logo_source"] = "TheSportsDB"
+            enriched += 1
+    print(f"TheSportsDB artwork fallback: {enriched} missing team logos filled; {requests_made} lookups.")
+    return enriched
+
 def event_match(event, league_name):
     competitions = event.get("competitions") or []
     if not competitions:
@@ -702,6 +762,9 @@ def main():
             previous["stale"] = False
             leagues[league_key] = previous
 
+    # Fill only missing club badges from TheSportsDB; scores and fixtures are untouched.
+    thesportsdb_logos_added = enrich_missing_team_logos(leagues)
+
     news = []
     for source, url in TRUSTED_RSS:
         try:
@@ -756,7 +819,9 @@ def main():
                 recent.append(article)
         league["news"] = sorted(recent, key=lambda x: x.get("published", ""), reverse=True)[:10]
 
-    updated["provider"] = "API-Football (supported leagues) + ESPN fallback + BBC Sport + Sky Sports + The Guardian RSS" if api_football_ok else "ESPN public API + BBC Sport + Sky Sports + The Guardian RSS"
+    score_provider = "API-Football (supported leagues) + ESPN fallback" if api_football_ok else "ESPN public API"
+    updated["provider"] = score_provider + " + TheSportsDB artwork fallback + BBC Sport + Sky Sports + The Guardian RSS"
+    updated["artwork_provider"] = "TheSportsDB (missing club logos only; exact team-name match)" if thesportsdb_logos_added else "ESPN/API-Football logos; TheSportsDB fallback enabled"
     updated["timezone"] = "Asia/Muscat"
     updated["generated_at"] = NOW_ISO
     updated["leagues"] = leagues
