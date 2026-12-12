@@ -1,7 +1,9 @@
-name: Refresh SLOOM360 football data (manual fallback)
+name: Refresh SLOOM 365 football data
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '13 * * * *'
   push:
     paths:
       - "scripts/refresh_data.py"
@@ -25,7 +27,18 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Check API-Football secret availability (never print the key)
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          if [ -n "$API_FOOTBALL_KEY" ]; then
+            echo "API_FOOTBALL_KEY=CONFIGURED"
+          else
+            echo "API_FOOTBALL_KEY=MISSING"
+          fi
       - name: Refresh scores, tables and football news
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: python scripts/refresh_data.py
       - name: Commit updated data
         run: |
