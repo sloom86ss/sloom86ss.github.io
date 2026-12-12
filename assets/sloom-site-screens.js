@@ -1,72 +1,35 @@
-/* SLOOM 365 SPORT — clean screen architecture; highlights lead the home screen. */
+/* SLOOM 365 SPORT — stable navigation recovery.
+   Keep the original page sections in the document: do not move them into
+   hidden screen wrappers. Native anchors remain usable if any enhancement fails. */
 (()=>{'use strict';
  const init=()=>{
-  const main=document.querySelector('main.wrap');
-  if(!main||main.dataset.sloomScreensReady)return;
-  main.dataset.sloomScreensReady='1';
-  const $=s=>main.querySelector(s);
-  const video=$('#sloom-video-screen');
-  const newsFeed=$('.sloom-editorial-layout');
-  const hero=$('.sloom-hero-screen');
-  const marquee=$('.sloom-match-marquee');
-  const matchArea=$('.sloom-main-match-area');
-  const ticker=main.querySelector('#newsTicker');
-  const make=(name,nodes,title)=>{
-   const list=nodes.filter(Boolean);
-   if(!list.length)return null;
-   const screen=document.createElement('section');
-   screen.className='sloom-screen';
-   screen.dataset.screen=name;
-   screen.setAttribute('aria-label',title);
-   list[0].parentNode.insertBefore(screen,list[0]);
-   list.forEach(node=>screen.appendChild(node));
-   return screen;
+  const menu=document.getElementById('sloomMenuToggle');
+  const panel=document.getElementById('sloomMainMenu');
+  const closeMenu=()=>{
+   if(!panel||!menu)return;
+   panel.classList.remove('is-open');
+   menu.setAttribute('aria-expanded','false');
   };
-  const clubHeading=[...main.querySelectorAll('.section-head')].find(el=>el.textContent.includes('دليل الأندية'));
-  const newsHeading=$('#news');
-  const screens={
-   matches:make('matches',[ticker,marquee,hero,matchArea],'شاشة المباريات والنتائج'),
-   standings:make('standings',[$('.sloom-standings-section')],'ترتيب الدوريات'),
-   goals:make('goals',[$('#leagueLeaders')],'الهدافون وصناع الأهداف'),
-   clubs:make('clubs',[clubHeading,$('#teamSearch'),$('#teamsDirectory')],'الأندية'),
-   news:make('news',[newsHeading,newsFeed,video],'الأخبار والمقالات والتقارير المصورة')
-  };
-  const nav=document.querySelector('.sloom-mobile-bottom-nav');
-  const map={
-   '#matches':'matches','#home':'matches','#standingsTables':'standings',
-   '#leagueLeaders':'goals','#sloom-video-screen':'news',
-   '#teamsDirectory':'clubs','#news':'news','#liveBoard':'matches'
-  };
-  const activate=(key,anchor,scroll=true)=>{
-   if(!screens[key])key='matches';
-   document.body.dataset.sloomView=key;
-   Object.entries(screens).forEach(([name,node])=>node?.classList.toggle('is-active',name===key));
-   nav?.querySelectorAll('a').forEach(a=>a.classList.toggle('is-active',a.getAttribute('href')===(anchor||({matches:'#matches',standings:'#standingsTables',goals:'#leagueLeaders'}[key]||''))));
-   document.querySelectorAll('.sloom-header-nav a').forEach(a=>a.classList.toggle('active',map[a.getAttribute('href')]===key));
-   if(scroll){
-    if(anchor==='#sloom-video-screen')video?.scrollIntoView({behavior:'smooth',block:'start'});
-    else window.scrollTo({top:0,behavior:'smooth'});
-   }
-   const hash=anchor||({matches:'#home',standings:'#standingsTables',goals:'#leagueLeaders',clubs:'#teamsDirectory',news:'#news'}[key]||'#home');
-   history.replaceState(null,'',hash);
-  };
-  const bind=a=>{
-   const href=a.getAttribute('href'),key=map[href];
-   if(!key)return;
-   a.addEventListener('click',event=>{
-    event.preventDefault();
-    document.getElementById('sloomMainMenu')?.classList.remove('is-open');
-    activate(key,href);
-   });
-  };
-  nav?.querySelectorAll('a').forEach(bind);
-  document.querySelectorAll('.sloom-header-nav a').forEach(bind);
-  const menu=document.getElementById('sloomMenuToggle'),menuPanel=document.getElementById('sloomMainMenu');
   menu?.addEventListener('click',()=>{
-   const open=menuPanel?.classList.toggle('is-open')||false;
+   const open=panel?.classList.toggle('is-open')||false;
    menu.setAttribute('aria-expanded',String(open));
   });
-  activate('matches','#matches',false);
+  document.querySelectorAll('.sloom-header-nav a,.sloom-mobile-bottom-nav a,.sloom-category-strip a,.sloom-quick-grid a').forEach(link=>{
+   link.addEventListener('click',()=>{
+    closeMenu();
+    const href=link.getAttribute('href');
+    if(!href||href.charAt(0)!=='#')return;
+    document.querySelectorAll('.sloom-header-nav a,.sloom-mobile-bottom-nav a').forEach(item=>{
+     item.classList.toggle('is-active',item.getAttribute('href')===href);
+     item.classList.toggle('active',item.getAttribute('href')===href);
+    });
+   });
+  });
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
+  document.addEventListener('click',event=>{
+   if(!panel||!menu||!panel.classList.contains('is-open'))return;
+   if(!panel.contains(event.target)&&!menu.contains(event.target))closeMenu();
+  });
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
  else init();
