@@ -1,7 +1,7 @@
-/* SLOOM reference-video navigation: working three-line menu and five-item bottom dock. */
+/* SLOOM 365 SPORT — navigation aligned to the supplied FOOTBLEU reference frames. */
 (()=>{'use strict';
 const init=()=>{
- const header=document.querySelector('.sloom-header-top'),toggle=document.getElementById('sloomMenuToggle'),menu=document.getElementById('sloomMainMenu');
+ const toggle=document.getElementById('sloomMenuToggle'),menu=document.getElementById('sloomMainMenu');
  if(toggle&&menu&&!toggle.dataset.referenceBound){
   toggle.dataset.referenceBound='1';
   const setOpen=open=>{menu.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');};
@@ -13,13 +13,13 @@ const init=()=>{
  if(!document.querySelector('.sloom-reference-bottom-nav')){
   const nav=document.createElement('nav');nav.className='sloom-reference-bottom-nav';nav.setAttribute('aria-label','التنقل الرئيسي');
   const items=[
-   {label:'الإشعارات',icon:'♧',href:'#news'},
-   {label:'المسابقات',icon:'🏆',href:'#standingsTables'},
-   {label:'اختيار',icon:'ϟ',href:'#matches'},
-   {label:'المباراة',icon:'◎',href:'#liveBoard'},
+   {label:'إشعارات',icon:'♧',href:'#sloomNewsFeed'},
+   {label:'مسابقات',icon:'🏆',href:'#standingsTables'},
+   {label:'اليوم',icon:'⚡',href:'#matches'},
+   {label:'مباشر',icon:'◎',href:'#liveBoard'},
    {label:'الرئيسية',icon:'⌂',href:'#home'}
   ];
-  items.forEach((item,i)=>{const a=document.createElement('a');a.href=item.href;a.innerHTML='<span class="nav-icon" aria-hidden="true">'+item.icon+'</span><span>'+item.label+'</span>';if(i===2)a.classList.add('is-active');a.addEventListener('click',()=>{nav.querySelectorAll('a').forEach(x=>x.classList.remove('is-active'));a.classList.add('is-active');});nav.appendChild(a);});
+  items.forEach((item,i)=>{const a=document.createElement('a');a.href=item.href;a.innerHTML='<span class="nav-icon" aria-hidden="true">'+item.icon+'</span><span>'+item.label+'</span>';if(i===0)a.classList.add('is-active');a.addEventListener('click',()=>{nav.querySelectorAll('a').forEach(x=>x.classList.remove('is-active'));a.classList.add('is-active');});nav.appendChild(a);});
   document.body.appendChild(nav);
  }
 };
