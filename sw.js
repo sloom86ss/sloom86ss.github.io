@@ -1,5 +1,5 @@
 /* SLOOM 365 SPORT — resilient offline shell */
-const CACHE_NAME="sloom365-shell-v34";
+const CACHE_NAME="sloom365-shell-v35";
 const SHELL=["/","/index.html","/manifest.webmanifest","/assets/sloom360-logo.svg","/assets/sloom-icon-192.svg","/assets/sloom-icon-512.svg"];
 
 self.addEventListener("install",event=>{
@@ -20,6 +20,14 @@ self.addEventListener("activate",event=>{
  })());
 });
 
+self.addEventListener("push",event=>{
+ let data={};try{data=event.data?event.data.json():{};}catch(_){data={body:event.data?.text?.()||"يوجد تحديث جديد في سلوم سبورت"};}
+ event.waitUntil(self.registration.showNotification(data.title||"سلوم سبورت",{body:data.body||"حدث جديد في مباراة فريقك المفضل",icon:"/assets/sloom-icon-192.svg",badge:"/assets/sloom-icon-192.svg",tag:data.tag||"sloom-sports-update",data:{url:data.url||"/"},renotify:true}));
+});
+self.addEventListener("notificationclick",event=>{
+ event.notification.close();const target=new URL(event.notification.data?.url||"/",self.location.origin).href;
+ event.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(list=>{for(const client of list){if(client.url.startsWith(self.location.origin)&&"focus"in client)return client.focus();}return clients.openWindow(target);}));
+});
 self.addEventListener("fetch",event=>{
  const request=event.request;
  if(request.method!=="GET")return;
