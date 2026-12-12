@@ -645,6 +645,53 @@ def fetch_gnews_news(api_key):
         })
     return articles
 
+def fetch_highlightly_highlights(api_key):
+    """Fetch one Muscat-day highlights page; never expose the API key."""
+    day = (NOW + dt.timedelta(hours=4)).date().isoformat()
+    query = urllib.parse.urlencode({"date": day, "timezone": "Asia/Muscat", "limit": 40, "offset": 0})
+    request = urllib.request.Request(
+        "https://soccer.highlightly.net/highlights?" + query,
+        headers={"x-rapidapi-key": api_key, "User-Agent": HEADERS["User-Agent"]},
+    )
+    with urllib.request.urlopen(request, timeout=18) as response:
+        if response.status != 200:
+            raise RuntimeError(f"Highlightly HTTP {response.status}")
+        payload = json.loads(response.read().decode("utf-8"))
+    if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+        raise RuntimeError("Highlightly returned an unexpected highlights format")
+    clips = []
+    for item in payload.get("data") or []:
+        if not isinstance(item, dict):
+            continue
+        url = clean(item.get("url"))
+        if not url.startswith("https://"):
+            continue
+        match = item.get("match") if isinstance(item.get("match"), dict) else {}
+        home = match.get("homeTeam") if isinstance(match.get("homeTeam"), dict) else {}
+        away = match.get("awayTeam") if isinstance(match.get("awayTeam"), dict) else {}
+        league = match.get("league") if isinstance(match.get("league"), dict) else {}
+        clips.append({
+            "id": str(item.get("id") or ""),
+            "type": clean(item.get("type")) or "UNVERIFIED",
+            "title": clean(item.get("title")),
+            "description": clean(item.get("description"))[:500],
+            "url": url,
+            "embedUrl": clean(item.get("embedUrl")) if clean(item.get("embedUrl")).startswith("https://") else "",
+            "imgUrl": clean(item.get("imgUrl")) if clean(item.get("imgUrl")).startswith("https://") else "",
+            "channel": clean(item.get("channel")),
+            "source": clean(item.get("source")),
+            "match": {
+                "id": str(match.get("id") or ""),
+                "date": iso(match.get("date")),
+                "homeTeam": {"name": clean(home.get("name")), "logo": clean(home.get("logo")) if clean(home.get("logo")).startswith("https://") else ""},
+                "awayTeam": {"name": clean(away.get("name")), "logo": clean(away.get("logo")) if clean(away.get("logo")).startswith("https://") else ""},
+                "league": {"name": clean(league.get("name")), "logo": clean(league.get("logo")) if clean(league.get("logo")).startswith("https://") else ""},
+            },
+            "fetched_at": NOW_ISO,
+            "provider": "Highlightly",
+        })
+    return clips
+
 def parse_rss(source, url):
     raw = fetch_text(url)
     root = ET.fromstring(raw)
@@ -860,6 +907,22 @@ def main():
     # Fill only missing club badges from TheSportsDB; scores and fixtures are untouched.
     thesportsdb_logos_added = enrich_missing_team_logos(leagues)
 
+    # Highlightly: one request per hourly refresh to respect the free daily quota.
+    # The key is supplied only to this server-side workflow and never enters data.json.
+    highlightly_key = os.environ.get("HIGHLIGHTLY_API_KEY", "").strip()
+    if highlightly_key:
+        try:
+            clips = fetch_highlightly_highlights(highlightly_key)
+            updated["highlights"] = clips
+            updated["highlights_updated_at"] = NOW_ISO
+            updated["highlights_provider"] = "Highlightly"
+            print(f"Highlightly connected: {len(clips)} clips received.")
+        except Exception as exc:
+            errors.append("Highlightly: " + str(exc))
+            print("Highlightly request failed; retaining previously published clips.")
+    else:
+        print("HIGHLIGHTLY_API_KEY=MISSING; Highlightly highlights skipped.")
+
     news = []
     gnews_key = os.environ.get("GNEWS_API_KEY", "").strip()
     if gnews_key:
@@ -926,7 +989,7 @@ def main():
         league["news"] = sorted(recent, key=lambda x: x.get("published", ""), reverse=True)[:10]
 
     score_provider = "API-Football (supported leagues) + ESPN fallback" if api_football_ok else "ESPN public API"
-    updated["provider"] = score_provider + " + TheSportsDB artwork fallback + GNews + BBC Sport + Sky Sports + The Guardian RSS"
+    updated["provider"] = score_provider + " + Highlightly highlights + TheSportsDB artwork fallback + GNews + BBC Sport + Sky Sports + The Guardian RSS"
     updated["artwork_provider"] = "TheSportsDB (missing club logos only; exact team-name match)" if thesportsdb_logos_added else "ESPN/API-Football logos; TheSportsDB fallback enabled"
     updated["timezone"] = "Asia/Muscat"
     updated["generated_at"] = NOW_ISO
