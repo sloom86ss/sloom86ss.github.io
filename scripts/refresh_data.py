@@ -6,6 +6,7 @@ payload and marks that league stale so the website can hide it.
 """
 import datetime as dt
 import email.utils
+import html
 import json
 import os
 import re
@@ -439,6 +440,31 @@ def fetch_text(url):
     with urllib.request.urlopen(req, timeout=18) as response:
         return response.read()
 
+def extract_news_image(article_url):
+    """Read the publisher's own Open Graph image for a trusted football article."""
+    try:
+        parsed = urllib.parse.urlparse(str(article_url or ""))
+        host = (parsed.hostname or "").lower()
+        trusted_hosts = ("bbc.co.uk", "bbci.co.uk", "theguardian.com", "skysports.com", "espn.com", "espn.co.uk")
+        if parsed.scheme != "https" or not any(host == domain or host.endswith("." + domain) for domain in trusted_hosts):
+            return ""
+        request = urllib.request.Request(article_url, headers=HEADERS)
+        with urllib.request.urlopen(request, timeout=7) as response:
+            page = response.read(512 * 1024).decode("utf-8", errors="replace")
+        for tag in re.findall(r"<meta\\b[^>]*>", page, flags=re.IGNORECASE):
+            if not re.search(r"""(?:property|name)\\s*=\\s*["'](?:og:image|twitter:image)["']""", tag, flags=re.IGNORECASE):
+                continue
+            match = re.search(r"""content\\s*=\\s*["']([^"']+)["']""", tag, flags=re.IGNORECASE)
+            if not match:
+                continue
+            image_url = urllib.parse.urljoin(article_url, html.unescape(match.group(1).strip()))
+            image = urllib.parse.urlparse(image_url)
+            if image.scheme == "https" and image.hostname:
+                return image_url
+    except Exception:
+        return ""
+    return ""
+
 def iso(value):
     if not value:
         return None
@@ -699,8 +725,10 @@ def fetch_gnews_news(api_key):
         description = clean(item.get("description"))
         if not headline or not link.startswith("https://") or not published:
             continue
+        image_url = clean(item.get("image"))
         articles.append({
             "headline": headline, "description": description[:450], "link": link,
+            "image": image_url if image_url.startswith("https://") else "",
             "published": published, "fetched_at": NOW_ISO,
             "source": source + " عبر GNews", "discovery_source": "GNews",
             "category": "news",
@@ -845,8 +873,17 @@ def parse_rss(source, url):
         publisher_node = item.find("source")
         publisher = clean(publisher_node.text) if source == "Google News" and publisher_node is not None else ""
         display_source = (publisher + " عبر Google News") if publisher else source
+        image_url = ""
+        for child in item.iter():
+            if child is item:
+                continue
+            if child.tag.lower().endswith(("thumbnail", "content", "enclosure")):
+                candidate = clean(child.attrib.get("url") or child.attrib.get("href"))
+                if candidate.startswith("https://"):
+                    image_url = candidate
+                    break
         items.append({"headline": headline, "description": description[:900], "link": link,
-                      "published": published, "fetched_at": NOW_ISO, "source": display_source,
+                      "image": image_url, "published": published, "fetched_at": NOW_ISO, "source": display_source,
                       "discovery_source": source, "category": category})
     return items
 
@@ -1117,6 +1154,19 @@ def main():
             if published and dt.datetime.fromisoformat(published.replace("Z", "+00:00")) >= cutoff:
                 fresh_news.append(item)
         fresh_news = sorted(fresh_news, key=lambda x: x.get("published", ""), reverse=True)[:100]
+
+    # The mobile news screen displays the newest 12 stories; enrich those cards
+    # with the publishers' own preview images instead of unrelated stock photos.
+    image_lookups = 0
+    for item in fresh_news[:12]:
+        image_url = clean(item.get("image"))
+        if image_url.startswith("https://"):
+            continue
+        extracted = extract_news_image(item.get("link"))
+        image_lookups += 1
+        if extracted:
+            item["image"] = extracted
+    print(f"News image enrichment: {sum(1 for item in fresh_news[:12] if clean(item.get('image')).startswith('https://'))}/12 top stories have publisher images; {image_lookups} page lookups.")
 
     if successful == 0:
         raise SystemExit("All scoreboard sources failed; keeping the previous data.json unchanged.")
