@@ -24,7 +24,7 @@ const init=()=>{
    if(panel)a.dataset.sloomPanel=panel;
    menu.appendChild(a);
   };
-  addLink('#matches','📋 تفاصيل المباريات','');
+  const matchLink=menu.querySelector('a[href="#matches"]');if(matchLink)matchLink.textContent='📋 تفاصيل المباريات';else addLink('#matches','📋 تفاصيل المباريات','');
   addLink('#sloomMatchAlerts','🔔 إشعارات المباريات','alerts');
   addLink('#sloomLivePriority','🔴 المباريات المباشرة','match-details');
  }
