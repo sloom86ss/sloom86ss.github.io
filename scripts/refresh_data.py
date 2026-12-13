@@ -451,10 +451,10 @@ def extract_news_image(article_url):
         request = urllib.request.Request(article_url, headers=HEADERS)
         with urllib.request.urlopen(request, timeout=7) as response:
             page = response.read(512 * 1024).decode("utf-8", errors="replace")
-        for tag in re.findall(r"<meta\\b[^>]*>", page, flags=re.IGNORECASE):
-            if not re.search(r"""(?:property|name)\\s*=\\s*["'](?:og:image|twitter:image)["']""", tag, flags=re.IGNORECASE):
+        for tag in re.findall(r"<meta\b[^>]*>", page, flags=re.IGNORECASE):
+            if not re.search(r"""(?:property|name)\s*=\s*["'](?:og:image|twitter:image)["']""", tag, flags=re.IGNORECASE):
                 continue
-            match = re.search(r"""content\\s*=\\s*["']([^"']+)["']""", tag, flags=re.IGNORECASE)
+            match = re.search(r"""content\s*=\s*["']([^"']+)["']""", tag, flags=re.IGNORECASE)
             if not match:
                 continue
             image_url = urllib.parse.urljoin(article_url, html.unescape(match.group(1).strip()))
