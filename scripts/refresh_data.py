@@ -900,11 +900,11 @@ def parse_rss(source, url):
             tag_name = child.tag.lower()
             if tag_name.endswith(("thumbnail", "content", "enclosure")):
                 candidate = clean(child.attrib.get("url") or child.attrib.get("href"))
-                if candidate.startswith("https://") and re.search(r"\\.(?:jpe?g|png|webp)(?:[?#]|$)", candidate, re.I):
+                if candidate.startswith("https://") and re.search(r"\.(?:jpe?g|png|webp)(?:[?#]|$)", candidate, re.I):
                     image_url = candidate
                     break
         if not image_url:
-            image_match = re.search(r"""<img\\b[^>]*?src\\s*=\\s*["']([^"']+)["']""", raw_description, re.I)
+            image_match = re.search(r"""<img\b[^>]*?src\s*=\s*["']([^"']+)["']""", raw_description, re.I)
             if image_match:
                 candidate = urllib.parse.urljoin(link, html.unescape(image_match.group(1).strip()))
                 if candidate.startswith("https://"):
