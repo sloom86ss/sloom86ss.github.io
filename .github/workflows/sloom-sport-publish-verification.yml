@@ -112,11 +112,11 @@ jobs:
               throw new Error('Mobile browser smoke test failed: '+errors.join(' | '));
             }
             const destinations=[
-              {href:'#matches',label:'المباريات'},
-              {href:'#news',label:'الأخبار'},
-              {href:'#teamsDirectory',label:'فريقي'},
-              {href:'#sloom-header-notify',label:'التنبيهات'},
-              {href:'#standingsTables',label:'المزيد'}
+              {href:'#matches',screen:'matches'},
+              {href:'#news',screen:'news'},
+              {href:'#teamsDirectory',screen:'clubs'},
+              {href:'#sloom-header-notify',screen:null},
+              {href:'#standingsTables',screen:'standings'}
             ];
             const bottomNav=page.locator('nav.sloom-mobile-bottom-nav');
             if(await bottomNav.count()!==1) throw new Error('Expected exactly one mobile bottom navigation');
@@ -131,7 +131,14 @@ jobs:
               },{x:box.x+box.width/2,y:box.y+box.height/2});
               if(!hit) throw new Error('Another element blocks mobile touch target: '+destination.href);
               await link.click();
-              await page.waitForTimeout(150);
+              await page.waitForTimeout(200);
+              if(destination.screen){
+                const active=await page.locator('.sloom-screen[data-screen="'+destination.screen+'"]').evaluate(el=>el.classList.contains('is-active'));
+                if(!active) throw new Error('Mobile navigation did not open '+destination.screen+' screen');
+              }else{
+                const notificationButton=page.locator('#enableNotifications');
+                if(await notificationButton.count()!==1) throw new Error('Notification action is missing');
+              }
             }
             await browser.close();
             console.log('PASS: homepage visible after 12 seconds and all four mobile destinations navigate correctly at 393x873');
