@@ -7,13 +7,13 @@
   const matchSelect=root.querySelector('#sloomArchiveMatch');
   const videoSelect=root.querySelector('#sloomArchiveVideo');
   const player=root.querySelector('#sloomArchivePlayer');
-  let autoplayEnabled=false;
+  let autoplayEnabled=true;
   let autoplayTimer=null;
   const autoplayButton=document.createElement('button');
   autoplayButton.type='button';
   autoplayButton.className='sloom-archive-autoplay';
-  autoplayButton.setAttribute('aria-pressed','false');
-  autoplayButton.textContent='Ⅱ التشغيل التلقائي متوقف';
+  autoplayButton.setAttribute('aria-pressed','true');
+  autoplayButton.textContent='▶ التشغيل التلقائي: مفعّل (بدون صوت)';
   autoplayButton.addEventListener('click',()=>{
     autoplayEnabled=!autoplayEnabled;
     autoplayButton.setAttribute('aria-pressed',String(autoplayEnabled));
@@ -329,7 +329,7 @@
       videoSelect.appendChild(option);
     });
     videoSelect.disabled=!match?.videos?.length;
-    if(match?.videos?.length){videoSelect.value='0';player.replaceChildren();player.classList.add('is-empty');player.textContent='اختر الفيديو يدوياً لبدء المشاهدة؛ لن يعمل أي فيديو تلقائياً.';}
+    if(match?.videos?.length){videoSelect.value='0';player.replaceChildren();player.classList.add('is-empty');player.textContent='جارٍ تجهيز الملخص للتشغيل التلقائي الصامت…';showVideo();}
     else {player.replaceChildren();player.classList.add('is-empty');player.textContent='لا توجد فيديوهات متاحة لهذه المباراة حالياً.';}
   }
 
