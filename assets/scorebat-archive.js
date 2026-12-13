@@ -275,14 +275,16 @@
       showVideo();
       return;
     }
-    if(matchIndex+1<matches.length){
-      matchSelect.value=String(matchIndex+1);
+    const visibleIndexes=[...matchSelect.options].map(option=>Number(option.value)).filter(Number.isInteger);
+    const currentPosition=visibleIndexes.indexOf(matchIndex);
+    if(currentPosition>=0&&currentPosition+1<visibleIndexes.length){
+      matchSelect.value=String(visibleIndexes[currentPosition+1]);
       fillVideos();
       return;
     }
-    // Cycle back to the first available highlight so the display never stays idle.
-    if(matches.length){
-      matchSelect.value='0';
+    // Cycle within the selected club filter so Barcelona playback never jumps to another club.
+    if(visibleIndexes.length){
+      matchSelect.value=String(visibleIndexes[0]);
       fillVideos();
     }
   }
