@@ -1131,8 +1131,17 @@ def main():
             link = clean(item.get("links", {}).get("web", {}).get("href"))
             published = iso(item.get("published") or item.get("lastModified"))
             if headline and link.startswith("https://") and published:
+                images = item.get("images") or []
+                image_url = ""
+                if isinstance(images, list):
+                    for image_item in images:
+                        if isinstance(image_item, dict):
+                            candidate = clean(image_item.get("url") or image_item.get("href"))
+                            if candidate.startswith("https://"):
+                                image_url = candidate
+                                break
                 news.append({"headline": headline, "description": clean(item.get("description"))[:900],
-                             "link": link, "published": published, "fetched_at": NOW_ISO,
+                             "link": link, "image": image_url, "published": published, "fetched_at": NOW_ISO,
                              "source": "ESPN", "category": "transfers" if "transfer" in headline.lower() else "news"})
     except Exception as exc:
         errors.append(f"ESPN news: {exc}")
