@@ -880,9 +880,33 @@ function renderLeaderboard(){
  host.innerHTML='<div class="sloom-leaderboard-list">'+rows.slice(0,20).map((player,index)=>'<article class="sloom-leader-row"><span class="sloom-leader-rank">'+esc(player.rank||index+1)+'</span><div class="sloom-leader-identity">'+(player.photo?'<img class="sloom-leader-photo" loading="lazy" src="'+esc(player.photo)+'" alt="" onerror="this.style.display=\'none\'">':'<span class="sloom-leader-photo-placeholder">⚽</span>')+'<div class="sloom-leader-player"><b>'+esc(player.name)+'</b><small>'+(player.team_logo?'<img class="sloom-leader-team-logo" loading="lazy" src="'+esc(player.team_logo)+'" alt="" onerror="this.style.display=\'none\'">':'')+esc(arTeam(player.team||'—'))+'</small></div></div><span class="sloom-leader-matches">'+esc(player.matches??'—')+' <small>مباراة</small></span><strong class="sloom-leader-value">'+esc(player.value??'—')+'</strong></article>').join('')+'</div><p class="sloom-leader-source">المصدر: ESPN · آخر جلب: '+esc(data.updated_at?new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',dateStyle:'medium',timeStyle:'short'}).format(new Date(data.updated_at)):'غير محدد')+'</p>';
 }
 function sloomIsDerbyMatch(match,league){
- const values=[match?.derby,match?.is_derby,match?.fixture_type,match?.round,match?.stage,match?.name,match?.description,match?.event,match?.tags,league?.name]
+ const values=[match?.derby,match?.is_derby,match?.fixture_type,match?.round,match?.stage,match?.name,match?.description,match?.event,match?.tags]
   .flatMap(v=>Array.isArray(v)?v:[v]).filter(v=>v!==undefined&&v!==null).map(v=>typeof v==='object'?JSON.stringify(v):String(v)).join(' ').toLowerCase();
- return /\bderby\b|\bcl[aá]sico\b|\bclassico\b|el clasico|supercl[aá]sico|old firm|ديربي|كلاسيكو|قمة الديربي/i.test(values);
+ if(/\\bderby\\b|\\bcl[aá]sico\\b|\\bclassico\\b|el clasico|supercl[aá]sico|old firm|ديربي|كلاسيكو|قمة الديربي/i.test(values))return true;
+ const normalize=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\\u0600-\\u06ff]+/g,'');
+ const home=normalize(match?.home?.name),away=normalize(match?.away?.name);
+ if(!home||!away)return false;
+ const derbies=[
+  [['realmadrid','real madrid'],['barcelona','fcbarcelona']],
+  [['manchestercity','mancity'],['manchesterunited','manutd']],
+  [['arsenal'],['tottenham','tottenhamhotspur','spurs']],
+  [['liverpool'],['everton']],
+  [['inter','internazionale'],['milan','acmilan']],
+  [['roma','asroma'],['lazio']],
+  [['celtic'],['rangers']],
+  [['galatasaray'],['fenerbahce'],['besiktas']],
+  [['alhilal','hilal'],['alnassr','annassr']],
+  [['alittihad','ittihad'],['alahli','ahli']],
+  [['bocarjuniors','boca'],['riverplate','river']],
+  [['flamengo'],['fluminense']],
+  [['palmeiras'],['corinthians']],
+  [['benfica'],['porto']],
+  [['ajax'],['feyenoord']],
+  [['parissaintgermain','psg'],['marseille','olympiquemarseille']]
+ ];
+ const has=(name,aliases)=>aliases.some(alias=>name===normalize(alias)||name.includes(normalize(alias)));
+ return derbies.some(pair=>pair.length===2&&((has(home,pair[0])&&has(away,pair[1]))||(has(home,pair[1])&&has(away,pair[0])))) ||
+  derbies.some(pair=>pair.length===3&&pair.filter(aliases=>has(home,aliases)||has(away,aliases)).length>=2);
 }
 function renderSloomLivePriorityAndAlerts(){
  const liveHost=document.getElementById('sloomLivePriorityList');
@@ -891,10 +915,10 @@ function renderSloomLivePriorityAndAlerts(){
  if(!liveHost||!liveCount||!alertHost)return;
  const matches=[];
  Object.entries(sportsData||{}).forEach(([key,league])=>{
-  if(!isSloomAllowedLeague(key)||!leagueIsFresh(league)||league.stale)return;
+  if(!leagueIsFresh(league)||league.stale)return;
   (league.matches||[]).forEach(match=>{if(match.status==='in')matches.push({key,league,match})});
  });
- matches.sort((a,b)=>{const ah=sloomIsHalftime(a.match)?1:0,bh=sloomIsHalftime(b.match)?1:0;return ah-bh||String(a.league.name||'').localeCompare(String(b.league.name||''),'ar')});
+ matches.sort((a,b)=>{const ad=sloomIsDerbyMatch(a.match,a.league)?0:1,bd=sloomIsDerbyMatch(b.match,b.league)?0:1;if(ad!==bd)return ad-bd;const ah=sloomIsHalftime(a.match)?1:0,bh=sloomIsHalftime(b.match)?1:0;return ah-bh||String(a.league.name||'').localeCompare(String(b.league.name||''),'ar')});
  liveCount.textContent=matches.length+' مباراة مباشرة';
  liveHost.innerHTML=matches.length?'':'<div class="empty">لا توجد مباريات مباشرة مؤكدة الآن. ستظهر المباريات هنا فور بدء اللعب.</div>';
  matches.forEach(({key,league,match})=>{
@@ -909,7 +933,7 @@ function renderSloomLivePriorityAndAlerts(){
  try{previous=JSON.parse(localStorage.getItem('sloom365_match_snapshots_v1')||'{}')||{};alerts=JSON.parse(localStorage.getItem('sloom365_match_alerts_v1')||'[]')||[]}catch(e){previous={};alerts=[]}
  const current={},now=Date.now();
  Object.entries(sportsData||{}).forEach(([key,league])=>{
-  if(!isSloomAllowedLeague(key)||!leagueIsFresh(league))return;
+  if(!leagueIsFresh(league))return;
   (league.matches||[]).forEach(match=>{
    if(!match.id)return;
    const id=String(match.id),home=match.home||{},away=match.away||{},score=String(home.score??'—')+' : '+String(away.score??'—');
@@ -2810,4 +2834,14 @@ html,body{background:#050505!important;background-image:none!important;color:#f7
 #sloomTeamPickerPanel h2{color:#f1d58c!important}
 .sloom-match-alerts,.sloom-live-priority{background:#11100d!important;border-color:#665126!important;color:#f7f0df!important}
 @media(max-width:520px){.match,.match-card{padding:13px 10px!important}.match .team img{width:43px!important;height:43px!important}#sloomGoalPopup{max-width:calc(100% - 18px)!important;left:9px!important;right:9px!important}}
+</style>
+
+<style id="sloom-derby-celebration-v1">
+.sloom-live-priority-card.is-derby{position:relative;overflow:hidden;border:1px solid #e1c16c!important;background:radial-gradient(ellipse at 50% 0%,#3a2b12 0%,#17130b 54%,#080808 100%)!important;box-shadow:0 0 0 1px #d7b45c44,0 10px 28px #000b,0 0 18px #d7b45c25!important}
+.sloom-live-priority-card.is-derby:before{content:"♥";position:absolute;inset-inline-end:14px;top:12px;color:#e5c574;font-size:15px;opacity:.7;animation:sloomDerbyHeart 2.8s ease-in-out infinite;pointer-events:none}
+.sloom-live-priority-card.is-derby:after{content:"✦";position:absolute;inset-inline-start:16px;top:18px;color:#f4df9c;font-size:13px;opacity:.75;animation:sloomDerbySpark 3.2s ease-in-out infinite;pointer-events:none}
+.sloom-live-priority-card.is-derby .sloom-derby-ribbon{background:linear-gradient(90deg,#8b6825,#f4df9c,#a77e2d)!important;color:#181208!important;box-shadow:0 0 14px #e5c57444}
+@keyframes sloomDerbyHeart{0%,100%{transform:scale(.85);opacity:.48}50%{transform:scale(1.25);opacity:1}}
+@keyframes sloomDerbySpark{0%,100%{transform:rotate(0) scale(.8);opacity:.35}50%{transform:rotate(45deg) scale(1.25);opacity:1}}
+@media(prefers-reduced-motion:reduce){.sloom-live-priority-card.is-derby:before,.sloom-live-priority-card.is-derby:after{animation:none}}
 </style>
