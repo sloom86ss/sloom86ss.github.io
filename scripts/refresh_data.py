@@ -883,7 +883,8 @@ def parse_rss(source, url):
         headline = clean(item.findtext("title"))
         link = clean(item.findtext("link"))
         published = iso(item.findtext("pubDate"))
-        description = clean(re.sub(r"<[^>]+>", " ", item.findtext("description") or ""))
+        raw_description = item.findtext("description") or ""
+        description = clean(re.sub(r"<[^>]+>", " ", raw_description))
         if not headline or not link.startswith("https://") or not published:
             continue
         category_text = (headline + " " + description).lower()
@@ -892,14 +893,22 @@ def parse_rss(source, url):
         publisher = clean(publisher_node.text) if source == "Google News" and publisher_node is not None else ""
         display_source = (publisher + " عبر Google News") if publisher else source
         image_url = ""
+        # Prefer publisher-supplied RSS artwork (Media RSS, Atom enclosure, or an image in the feed description).
         for child in item.iter():
             if child is item:
                 continue
-            if child.tag.lower().endswith(("thumbnail", "content", "enclosure")):
+            tag_name = child.tag.lower()
+            if tag_name.endswith(("thumbnail", "content", "enclosure")):
                 candidate = clean(child.attrib.get("url") or child.attrib.get("href"))
-                if candidate.startswith("https://"):
+                if candidate.startswith("https://") and re.search(r"\\.(?:jpe?g|png|webp)(?:[?#]|$)", candidate, re.I):
                     image_url = candidate
                     break
+        if not image_url:
+            image_match = re.search(r"""<img\\b[^>]*?src\\s*=\\s*["']([^"']+)["']""", raw_description, re.I)
+            if image_match:
+                candidate = urllib.parse.urljoin(link, html.unescape(image_match.group(1).strip()))
+                if candidate.startswith("https://"):
+                    image_url = candidate
         items.append({"headline": headline, "description": description[:900], "link": link,
                       "image": image_url, "published": published, "fetched_at": NOW_ISO, "source": display_source,
                       "discovery_source": source, "category": category})
@@ -1195,10 +1204,10 @@ def main():
             item["original_description"] = original_description
             item["description"] = arabic_description
 
-    # The mobile news screen displays the newest 12 stories; enrich those cards
-    # with the publishers' own preview images instead of unrelated stock photos.
+    # Enrich the first 24 visible stories with the publisher's own Open Graph image.
+    # Keep lookups bounded and sequential; no paid image API or third-party hotlink catalog is used.
     image_lookups = 0
-    for item in fresh_news[:12]:
+    for item in fresh_news[:24]:
         image_url = clean(item.get("image"))
         if image_url.startswith("https://"):
             continue
@@ -1206,7 +1215,9 @@ def main():
         image_lookups += 1
         if extracted:
             item["image"] = extracted
-    print(f"News image enrichment: {sum(1 for item in fresh_news[:12] if clean(item.get('image')).startswith('https://'))}/12 top stories have publisher images; {image_lookups} page lookups.")
+        if image_lookups >= 16:
+            break
+    print(f"News image enrichment: {sum(1 for item in fresh_news[:24] if clean(item.get('image')).startswith('https://'))}/24 top stories have publisher/RSS images; {image_lookups} bounded page lookups.")
 
     if successful == 0:
         raise SystemExit("All scoreboard sources failed; keeping the previous data.json unchanged.")
