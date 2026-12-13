@@ -16,7 +16,7 @@
   };
   const clubHeading=[...main.querySelectorAll('.section-head')].find(el=>el.textContent.includes('دليل الأندية'));
   const screens={
-   matches:make('matches',[ticker,$('#sloomFeaturedLeagues'),hero,marquee,matchArea],'الرئيسية والمباريات'),
+   matches:make('matches',[video,matchArea],'الرئيسية والمباريات'),
    standings:make('standings',[$('.sloom-standings-section')],'المسابقات والترتيب'),
    goals:make('goals',[$('#leagueLeaders')],'الهدافون وصناع الأهداف'),
    clubs:make('clubs',[clubHeading,$('#teamSearch'),$('#teamsDirectory')],'الأندية والفرق'),
@@ -47,11 +47,10 @@
   };
   nav?.querySelectorAll('a').forEach(bind);
   document.querySelectorAll('.sloom-header-nav a').forEach(bind);
-  const toolbar=document.createElement('div');toolbar.className='sloom-home-tools';
-  const highlights=document.createElement('button');highlights.type='button';highlights.className='sloom-tool-highlights';highlights.textContent='🎬 مشاهدة الملخصات';
-  highlights.addEventListener('click',()=>activate('highlights','#sloom-video-screen'));
-  toolbar.append(highlights);
-  const first=screens.matches;if(first)first.insertBefore(toolbar,first.querySelector('.sloom-main-match-area')||first.firstChild);
+  const first=screens.matches;
+  if(first){first.classList.add('sloom-home-screen');}
+  const videoScreen=document.getElementById('sloom-video-screen');
+  if(videoScreen){videoScreen.setAttribute('aria-label','ملخصات ScoreBat التلقائية');}
   // News remains a compact headline ticker only. No speech synthesis and no news chat.
   document.querySelectorAll('.sloom-chat-nav-button,#sloomSmartChat,#sloomChatLauncher,#sloomChatPanel').forEach(node=>node.hidden=true);
   activate('matches','#home',false);
