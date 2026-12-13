@@ -356,7 +356,13 @@ body{background:linear-gradient(180deg,#061326 0%,#0a1d37 48%,#061326 100%)!impo
 .sloom-match-derby-detail{border-color:#d9b65b!important}
 </style>
 
-<style id="sloom-black-gold-final">
+<style id="sloom-black-gold-final">/* Final mobile declutter: three agreed destinations only. */
+.sloom-mobile-bottom-nav{display:none!important}
+.sloom-reference-bottom-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.sloom-category-strip,.sloom-quick-grid{display:none!important}
+.sloom-derby-match-spotlight{display:none!important}
+#sloomLivePriority,#sloomMatchAlerts{display:none!important}
+
 :root{
  --sloom-ink:#050505!important;--sloom-night:#090909!important;--sloom-panel:#101010!important;
  --sloom-panel-2:#171717!important;--sloom-line:#453719!important;--sloom-gold:#d4af37!important;
@@ -684,7 +690,7 @@ function verifiedBroadcastName(match){
  return broadcastChannelNames(match).join('، ');
 }
 function getCategory(key){if(key.startsWith('soccer/'))return'football';if(key.startsWith('basketball/'))return'basketball';if(key.startsWith('football/'))return'americanfootball';if(key.startsWith('hockey/'))return'hockey';if(key.startsWith('baseball/'))return'baseball';return'other'}
-function leagueIsFresh(league){const t=Date.parse(league.updated_at||'');const age=Date.now()-t;/* A source timestamp slightly ahead of the device clock is not stale data. */return !league.stale&&Number.isFinite(t)&&age>=-2*60*1000&&age<=35*60*1000}
+function leagueIsFresh(league){const t=Date.parse(league.updated_at||'');const age=Date.now()-t;/* Scoreboard refresh is hourly; tolerate delayed Actions runs while rejecting explicitly stale feeds. */return !league.stale&&Number.isFinite(t)&&age>=-5*60*1000&&age<=2*60*60*1000}
 function sloomLeagueLabel(key,league){
  const labels={'soccer/uefa.champions':'دوري أبطال أوروبا','soccer/eng.1':'الدوري الإنجليزي الممتاز','soccer/esp.1':'الدوري الإسباني','soccer/ita.1':'الدوري الإيطالي','soccer/ger.1':'الدوري الألماني','soccer/fra.1':'الدوري الفرنسي'};
  return labels[key]||league?.name||key;
