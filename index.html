@@ -1225,8 +1225,10 @@ function notifySloomScoreChanges(previous,next){
   document.querySelector('.sloom-goal-toast')?.remove();document.body.appendChild(toast);setTimeout(()=>toast.remove(),10000);
   const title='⚽ هدف جديد — سلوم 365 سبورت';
   const body=(m.home?.name||'الفريق الأول')+' '+(m.home?.score??0)+' - '+(m.away?.score??0)+' '+(m.away?.name||'الفريق الثاني');
-  if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(reg=>reg.showNotification(title,{body,icon:'/assets/sloom-icon-192.svg',tag:'sloom-goal-'+m.id+'-'+newTotal,renotify:true})).catch(()=>{});
-  else new Notification(title,{body});
+  if(sloomNotificationEnabled&&'Notification' in window&&Notification.permission==='granted'){
+   if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(reg=>reg.showNotification(title,{body,icon:'/assets/sloom-icon-192.svg',tag:'sloom-goal-'+m.id+'-'+newTotal,renotify:true})).catch(()=>{});
+   else new Notification(title,{body});
+  }
  }));
 }
 updateSloomNotificationButton();
