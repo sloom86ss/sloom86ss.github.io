@@ -192,6 +192,7 @@ main.wrap{padding-top:6px!important}
 @media(prefers-reduced-motion:reduce){#newsTicker .ticker-track{animation-duration:120s!important}}
 </style>
 <script src="./assets/sloom-editorial-feed.js?v=1" defer></script>
+<script src="./assets/scorebat-archive.js?v=1" defer></script>
 </head>
 <body><main class="wrap" id="home">
 
@@ -217,6 +218,11 @@ main.wrap{padding-top:6px!important}
 (()=>{const bind=()=>{const install=document.getElementById('installApp'),notify=document.getElementById('enableNotifications'),a=document.getElementById('sloom-header-install'),b=document.getElementById('sloom-header-notify');if(!install||!notify||!a||!b)return false;a.addEventListener('click',()=>install.click());b.addEventListener('click',()=>notify.click());const sync=()=>{a.textContent=install.textContent.includes('مثبت')?'✓ التطبيق مثبت':'📲 تنزيل التطبيق';b.textContent=notify.textContent.includes('مفعّلة')?'🔔 التنبيهات مفعّلة':notify.textContent.includes('محظورة')?'🔔 التنبيهات محظورة':'🔔 تفعيل التنبيهات';};sync();new MutationObserver(sync).observe(install,{childList:true,characterData:true,subtree:true});new MutationObserver(sync).observe(notify,{childList:true,characterData:true,subtree:true});return true;};if(!bind())document.addEventListener('DOMContentLoaded',bind,{once:true});})();
 </script>
 </header>
+
+<section id="sloom-video-screen" class="sloom-video-editorial" aria-label="ملخصات المباريات من ScoreBat">
+ <div class="sloom-summary-heading"><strong>🎬 ملخصات المباريات</strong><small>فيديوهات ScoreBat فقط</small></div>
+ <div class="sloom-summary-screen" aria-live="polite"><div class="empty">جارٍ تحميل ملخصات المباريات…</div></div>
+</section>
 
 <div id="sloomSiteError" class="site-error-alert" role="alert" aria-live="assertive"></div>
 <section id="newsTicker" class="ticker" aria-label="شريط أخبار كرة القدم">
@@ -252,15 +258,16 @@ main.wrap{padding-top:6px!important}
 
  <div class="leagues" id="leagues"><div class="empty">جارٍ تحميل النتائج الرياضية…</div></div>
 </section>
-<!-- أرشيف الملخصات moved below match data and news; never display as the current match. -->
+<!-- ScoreBat summary screen is placed above the ticker and match center. -->
 
 
 <aside class="sloom-mini-ad" aria-label="مساحة إعلانية" data-ad-slot="after-matches"><span class="sloom-mini-ad-label">إعلان</span><span class="sloom-mini-ad-content">مساحة إعلانية صغيرة — ادعم منصة سلوم 365 سبورت</span></aside>
-<nav class="sloom-category-strip" aria-label="اختصارات الأقسام">
+<nav class="sloom-category-strip" aria-label="التنقل الرئيسي">
  <a href="#matches"><span>⚽</span><b>المباريات</b></a>
- <a href="#liveBoard"><span>📡</span><b>مباشر</b></a>
- <a href="#teamsDirectory"><span>🛡️</span><b>الأندية</b></a>
  <a href="#news"><span>📰</span><b>الأخبار</b></a>
+ <a href="#teamsDirectory"><span>❤️</span><b>فريقي</b></a>
+ <a href="#sloom-header-notify"><span>🔔</span><b>التنبيهات</b></a>
+ <a href="#standingsTables"><span>☰</span><b>المزيد</b></a>
 </nav>
 
 
@@ -314,10 +321,7 @@ main.wrap{padding-top:6px!important}
  </section>
 </section>
 
-<section id="sloom-video-screen" class="sloom-video-editorial" aria-label="تقارير فيديو ولقاءات صحفية">
- <div class="section-head"><h3>🎙️ تقارير فيديو ولقاءات صحفية</h3><small>مؤتمرات وتصريحات من مصادر موثوقة</small></div>
- <div id="sloomPressFeed" class="sloom-press-feed" aria-live="polite"><div class="empty">جارٍ البحث عن تقارير ومقابلات موثوقة…</div></div>
-</section>
+
 
 <button type="button" class="sloom-ai-fab" id="sloomAIButton" aria-label="فتح مساعد سلوم الذكي"><span>✦</span><b>AI</b></button>
 <section class="sloom-ai-modal" id="sloomAIModal" role="dialog" aria-modal="false" aria-labelledby="sloomAITitle" hidden><div class="sloom-ai-modal-head"><strong id="sloomAITitle">سلوم AI 👑</strong><button type="button" id="sloomAIClose" aria-label="إغلاق">×</button></div><p>واجهة المساعد الذكي قيد التجهيز والربط بمصدر مجاني موثوق. لن نعرض إجابات وهمية أو نطلب منك اشتراكاً مدفوعاً.</p></section>
@@ -1790,6 +1794,47 @@ button:active,.filter:active,.arabic-league-nav button:active{transform:scale(.9
 #newsTicker .ticker-track{animation-name:sloomUnifiedTicker!important;animation-duration:78s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important}
 .sloom-match-marquee{display:none!important}
 #sloom-video-screen .sloom-summary-heading{display:none!important}
+</style>
+
+<style id="sloom-clean-home-layout-v1">
+/* SLOOM SPORT: compact ScoreBat-first home, keeping existing data and match handlers intact. */
+#sloom-video-screen{display:block!important;order:1;width:100%!important;max-width:760px!important;margin:6px auto 8px!important;padding:9px!important;border:1px solid rgba(169,104,213,.38)!important;border-radius:15px!important;background:linear-gradient(145deg,#171020,#090610)!important;box-shadow:0 7px 22px #0005!important}
+#sloom-video-screen .sloom-summary-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0 0 7px!important}
+#sloom-video-screen .sloom-summary-heading strong{font-size:14px!important;color:#fff!important}
+#sloom-video-screen .sloom-summary-heading small{font-size:10px!important;color:#c5b4d7!important}
+#sloom-video-screen .sloom-summary-screen{position:relative!important;width:100%!important;aspect-ratio:16/9!important;min-height:0!important;overflow:hidden!important;border-radius:10px!important;background:#030208!important}
+#sloom-video-screen .sloom-archive-ui,#sloom-video-screen .sloom-archive-player{width:100%!important;max-width:100%!important}
+#sloom-video-screen .sloom-archive-player{aspect-ratio:16/9!important;min-height:0!important;overflow:hidden!important;background:#030208!important}
+#sloom-video-screen iframe{display:block!important;width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:16/9!important;border:0!important}
+#newsTicker{margin:7px auto 9px!important;max-width:100%!important;min-height:39px!important}
+#sloomFeaturedLeagues{margin:8px 0!important}
+.sloom-hero-screen,.sloom-mini-ad,.sloom-featured-match-bar,.sloom-match-marquee{display:none!important}
+.sloom-main-match-area{margin-top:7px!important}
+.sloom-main-match-area>.section-head{margin-bottom:8px!important}
+.sloom-category-strip{position:fixed!important;z-index:999!important;inset:auto 0 0!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;padding:7px 5px calc(7px + env(safe-area-inset-bottom,0px))!important;border-top:1px solid rgba(232,199,125,.3)!important;background:rgba(12,8,19,.97)!important;backdrop-filter:blur(16px)!important}
+.sloom-category-strip a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;min-height:48px!important;padding:4px 2px!important;border-radius:9px!important;color:#e8dff1!important;text-decoration:none!important}
+.sloom-category-strip a span{font-size:17px!important;line-height:1!important}
+.sloom-category-strip a b{font-size:10px!important;white-space:nowrap!important}
+.sloom-editorial-layout{display:none!important}
+#news{scroll-margin-top:85px}
+#sloomNewsFeed{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#sloomNewsFeed .news-card{display:flex!important;flex-direction:column!important;overflow:hidden!important;border:1px solid rgba(169,104,213,.25)!important;border-radius:12px!important;background:#140e1d!important}
+#sloomNewsFeed .news-card img{width:100%!important;aspect-ratio:16/9!important;object-fit:cover!important}
+#sloomNewsFeed .news-card>div{padding:9px!important;display:grid!important;gap:6px!important}
+#sloomNewsFeed .news-card b{font-size:12px!important;line-height:1.65!important}
+#sloomNewsFeed .news-card small{font-size:10px!important;color:#c4b5d0!important}
+@media(max-width:520px){
+ main.wrap,.wrap{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
+ #sloom-video-screen{margin:4px auto 7px!important;padding:7px!important}
+ #sloom-video-screen .sloom-summary-heading strong{font-size:12px!important}
+ #newsTicker{min-height:37px!important}
+ #sloomNewsFeed{grid-template-columns:1fr!important}
+ #sloomNewsFeed .news-card{display:grid!important;grid-template-columns:112px minmax(0,1fr)!important;align-items:stretch!important}
+ #sloomNewsFeed .news-card img{height:100%!important;min-height:94px!important;aspect-ratio:auto!important}
+ #sloomNewsFeed .news-card>div{padding:8px!important}
+ .sloom-category-strip a b{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){#newsTicker .ticker-track{animation:none!important}}
 </style>
 </body>
 </html>
