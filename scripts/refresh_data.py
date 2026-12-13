@@ -329,6 +329,9 @@ LEAGUE_NAMES = {
 }
 
 TRUSTED_RSS = [
+    ("Google News", "https://news.google.com/rss/search?q=كرة+القدم&hl=ar&gl=OM&ceid=OM:ar"),
+    ("Google News", "https://news.google.com/rss/search?q=الدوري+السعودي+كرة+القدم&hl=ar&gl=SA&ceid=SA:ar"),
+    ("Google News", "https://news.google.com/rss/search?q=برشلونة+كرة+القدم&hl=ar&gl=OM&ceid=OM:ar"),
     ("BBC Sport", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("The Guardian", "https://www.theguardian.com/football/rss"),
     ("Sky Sports", "https://www.skysports.com/rss/12040"),
@@ -484,6 +487,21 @@ def iso(value):
 
 def clean(value):
     return re.sub(r"\s+", " ", str(value or "")).strip()
+
+def translate_news_to_arabic(value):
+    """Translate an English news field to Arabic; preserve source text on failure."""
+    value = clean(value)
+    if not value or re.search(r"[\u0600-\u06FF]", value):
+        return value
+    try:
+        query = urllib.parse.urlencode({"client": "gtx", "sl": "auto", "tl": "ar", "dt": "t", "q": value[:1200]})
+        request = urllib.request.Request("https://translate.googleapis.com/translate_a/single?" + query, headers=HEADERS)
+        with urllib.request.urlopen(request, timeout=7) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        translated = "".join(part[0] for part in (payload[0] or []) if part and part[0])
+        return translated if re.search(r"[\u0600-\u06FF]", translated) else value
+    except Exception:
+        return value
 
 def logo_for(team):
     logos = team.get("logos") or []
@@ -1163,6 +1181,19 @@ def main():
             if published and dt.datetime.fromisoformat(published.replace("Z", "+00:00")) >= cutoff:
                 fresh_news.append(item)
         fresh_news = sorted(fresh_news, key=lambda x: x.get("published", ""), reverse=True)[:100]
+
+    # Translate the stories shown on the first news screen; keep original text and publisher attribution.
+    for item in fresh_news[:12]:
+        original_headline = clean(item.get("headline"))
+        original_description = clean(item.get("description"))
+        arabic_headline = translate_news_to_arabic(original_headline)
+        arabic_description = translate_news_to_arabic(original_description) if original_description else ""
+        if arabic_headline != original_headline:
+            item["original_headline"] = original_headline
+            item["headline"] = arabic_headline
+        if arabic_description and arabic_description != original_description:
+            item["original_description"] = original_description
+            item["description"] = arabic_description
 
     # The mobile news screen displays the newest 12 stories; enrich those cards
     # with the publishers' own preview images instead of unrelated stock photos.

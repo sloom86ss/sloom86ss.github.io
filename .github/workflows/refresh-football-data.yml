@@ -5,6 +5,8 @@ on:
   schedule:
     - cron: '13 * * * *'
   push:
+    branches:
+      - main
     paths:
       - "scripts/refresh_data.py"
       - ".github/workflows/refresh-football-data.yml"
