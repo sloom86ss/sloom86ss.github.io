@@ -882,8 +882,8 @@ function renderLeaderboard(){
 function sloomIsDerbyMatch(match,league){
  const values=[match?.derby,match?.is_derby,match?.fixture_type,match?.round,match?.stage,match?.name,match?.description,match?.event,match?.tags]
   .flatMap(v=>Array.isArray(v)?v:[v]).filter(v=>v!==undefined&&v!==null).map(v=>typeof v==='object'?JSON.stringify(v):String(v)).join(' ').toLowerCase();
- if(/\\bderby\\b|\\bcl[aá]sico\\b|\\bclassico\\b|el clasico|supercl[aá]sico|old firm|ديربي|كلاسيكو|قمة الديربي/i.test(values))return true;
- const normalize=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\\u0600-\\u06ff]+/g,'');
+ if(/\bderby\b|\bcl[aá]sico\b|\bclassico\b|el clasico|supercl[aá]sico|old firm|ديربي|كلاسيكو|قمة الديربي/i.test(values))return true;
+ const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g,'');
  const home=normalize(match?.home?.name),away=normalize(match?.away?.name);
  if(!home||!away)return false;
  const derbies=[
