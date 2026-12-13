@@ -1221,7 +1221,7 @@ function notifySloomScoreChanges(previous,next){
   const minute=scorer?.minute||scorer?.clock||scorer?.time||'';
   const assist=scorer?.assist?.name||scorer?.assistedBy?.name||'';
   const scorerImage=scorer?.player?.image||scorer?.athlete?.headshot?.href||'';
-  toast.innerHTML=(scorerImage&&/^https:\\/\\//i.test(scorerImage)?'<img src="'+esc(scorerImage)+'" alt="">':'')+'<div class="sloom-goal-toast-copy"><b>⚽ هدف جديد</b><strong>'+esc(scorerName)+'</strong><small>'+esc(minute?String(minute):'')+(assist?' · صناعة '+esc(assist):'')+'</small><small>'+esc((m.home?.name||'الفريق الأول')+' '+(m.home?.score??0)+' - '+(m.away?.score??0)+' '+(m.away?.name||'الفريق الثاني'))+'</small></div>';
+  toast.innerHTML=(scorerImage&&String(scorerImage).startsWith('https://')?'<img src="'+esc(scorerImage)+'" alt="">':'')+'<div class="sloom-goal-toast-copy"><b>⚽ هدف جديد</b><strong>'+esc(scorerName)+'</strong><small>'+esc(minute?String(minute):'')+(assist?' · صناعة '+esc(assist):'')+'</small><small>'+esc((m.home?.name||'الفريق الأول')+' '+(m.home?.score??0)+' - '+(m.away?.score??0)+' '+(m.away?.name||'الفريق الثاني'))+'</small></div>';
   document.querySelector('.sloom-goal-toast')?.remove();document.body.appendChild(toast);setTimeout(()=>toast.remove(),10000);
   const title='⚽ هدف جديد — سلوم 365 سبورت';
   const body=(m.home?.name||'الفريق الأول')+' '+(m.home?.score??0)+' - '+(m.away?.score??0)+' '+(m.away?.name||'الفريق الثاني');
