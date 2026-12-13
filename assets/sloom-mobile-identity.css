@@ -151,3 +151,43 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .sloom-standings-league-shortcuts button.active{background:linear-gradient(135deg,#d6ad55,#8c682b);border-color:#f0d28b;color:#171020}
 .sloom-standings-root .standings-league{margin:0!important}
 @media(max-width:520px){.sloom-standings-heading{align-items:flex-start;flex-direction:column}.sloom-mobile-bottom-nav a,.sloom-mobile-bottom-nav button{font-size:9px!important}}
+
+
+/* SLOOM home: a focused ScoreBat-first match experience */
+body[data-sloom-view="matches"] .sloom-screen[data-screen="matches"]{
+ display:flex!important;flex-direction:column!important;gap:10px!important;
+}
+body[data-sloom-view="matches"] .sloom-screen[data-screen="matches"] #sloom-video-screen{
+ order:0!important;width:100%!important;max-width:760px!important;margin:2px auto 8px!important;
+ padding:8px!important;border-radius:17px!important;
+}
+body[data-sloom-view="matches"] .sloom-screen[data-screen="matches"] .sloom-main-match-area{
+ order:1!important;width:100%!important;margin:0!important;padding:8px 0 18px!important;
+}
+body[data-sloom-view="matches"] #newsTicker,
+body[data-sloom-view="matches"] #sloomFeaturedLeagues,
+body[data-sloom-view="matches"] .sloom-hero-screen,
+body[data-sloom-view="matches"] .sloom-match-marquee,
+body[data-sloom-view="matches"] .sloom-mini-ad,
+body[data-sloom-view="matches"] #sloomFeaturedMatch,
+body[data-sloom-view="matches"] #liveBoard,
+body[data-sloom-view="matches"] .stats,
+body[data-sloom-view="matches"] .sloom-quick-grid,
+body[data-sloom-view="matches"] .sloom-quick-tile,
+body[data-sloom-view="matches"] .watch-guide,
+body[data-sloom-view="matches"] .sloom-standings-section,
+body[data-sloom-view="matches"] #leagueLeaders,
+body[data-sloom-view="matches"] #teamsDirectory,
+body[data-sloom-view="matches"] .sloom-editorial-layout,
+body[data-sloom-view="matches"] #news{
+ display:none!important;
+}
+body[data-sloom-view="matches"] .sloom-main-match-area>.section-head{margin:4px 0 9px!important}
+body[data-sloom-view="matches"] #dayFilters{display:flex!important;gap:6px!important;overflow-x:auto!important;flex-wrap:nowrap!important;padding:5px 0 10px!important}
+body[data-sloom-view="matches"] #dayFilters .filter{flex:1 0 auto!important;min-width:62px!important;min-height:40px!important;border-radius:12px!important}
+body[data-sloom-view="matches"] .sloom-main-match-area .leagues{grid-template-columns:1fr!important;gap:10px!important}
+body[data-sloom-view="matches"] .sloom-main-match-area .league{padding:12px!important;border-radius:15px!important}
+body[data-sloom-view="matches"] .sloom-main-match-area .match{padding:12px 4px!important}
+body[data-sloom-view="matches"] #sloom-video-screen .sloom-archive-player,
+body[data-sloom-view="matches"] #sloom-video-screen .sloom-summary-screen{aspect-ratio:16/9!important;min-height:0!important}
+body[data-sloom-view="matches"] #sloom-video-screen .sloom-archive-autoplay{border:1px solid #a56ad0!important;border-radius:10px!important;background:#241435!important;color:#fff!important;padding:8px 12px!important;font-weight:800!important}
