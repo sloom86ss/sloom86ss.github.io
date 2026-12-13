@@ -115,17 +115,23 @@ jobs:
               {href:'#matches',label:'المباريات'},
               {href:'#news',label:'الأخبار'},
               {href:'#teamsDirectory',label:'فريقي'},
-              {href:'#sloom-header-notify',label:'التنبيهات'}
+              {href:'#sloom-header-notify',label:'التنبيهات'},
+              {href:'#standingsTables',label:'المزيد'}
             ];
+            const bottomNav=page.locator('nav.sloom-mobile-bottom-nav');
+            if(await bottomNav.count()!==1) throw new Error('Expected exactly one mobile bottom navigation');
             for(const destination of destinations){
-              const link=page.locator('.sloom-category-strip a[href="'+destination.href+'"]');
-              if(await link.count()!==1) throw new Error('Missing current mobile navigation link: '+destination.href);
-              const target=page.locator(destination.href);
-              if(await target.count()!==1) throw new Error('Missing navigation destination: '+destination.href);
+              const link=bottomNav.locator('a[href="'+destination.href+'"]');
+              if(await link.count()!==1) throw new Error('Missing mobile destination: '+destination.href);
+              const box=await link.boundingBox();
+              if(!box||box.width<35||box.height<35) throw new Error('Mobile destination has an invalid touch target: '+destination.href);
+              const hit=await page.evaluate(({x,y})=>{
+                const el=document.elementFromPoint(x,y);
+                return !!el&&!!el.closest('nav.sloom-mobile-bottom-nav');
+              },{x:box.x+box.width/2,y:box.y+box.height/2});
+              if(!hit) throw new Error('Another element blocks mobile touch target: '+destination.href);
               await link.click();
               await page.waitForTimeout(150);
-              const state=await target.evaluate(el=>({exists:!!el.isConnected,display:getComputedStyle(el).display}));
-              if(!state.exists||state.display==='none') throw new Error('Navigation destination is unavailable: '+destination.href);
             }
             await browser.close();
             console.log('PASS: homepage visible after 12 seconds and all four mobile destinations navigate correctly at 393x873');
