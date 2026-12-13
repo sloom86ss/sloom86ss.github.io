@@ -8,7 +8,7 @@ main.wrap>.sloom-screen.is-active{display:block!important}
 .sloom-screen .section-head small{font-size:11px!important;color:#bcaecb!important}
 .sloom-main-match-area{width:100%!important;max-width:100%!important;margin:12px auto 18px!important;padding:0 0 16px!important;box-sizing:border-box!important}
 .sloom-main-match-area>.section-head{margin:0 0 10px!important}
-.sloom-main-match-area .day-switcher{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:0 0 9px!important;padding:0!important}
+.sloom-main-match-area .day-switcher{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;margin:0 0 9px!important;padding:0!important}
 .sloom-main-match-area .day-switcher .filter{min-width:0!important;min-height:38px!important;width:100%!important;padding-inline:3px!important;border-radius:9px!important;font-size:12px!important}
 .sloom-main-match-area .arabic-league-nav{display:flex!important;flex-wrap:nowrap!important;gap:7px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:3px 1px 10px!important;scrollbar-width:thin!important}
 .sloom-main-match-area .arabic-league-nav button{flex:0 0 auto!important;min-height:34px!important;padding:7px 11px!important;border:1px solid #493b5c!important;border-radius:18px!important;background:#171222!important;color:#e9e0f2!important;font-size:11px!important;white-space:nowrap!important}
