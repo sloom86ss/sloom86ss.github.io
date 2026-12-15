@@ -79,19 +79,7 @@ function competitionsScreen(){
  render();
  const source=$('#sloomFootbleuLeagues');if(source)new MutationObserver(render).observe(source,{childList:true,subtree:true});
 }
-function scorebatScreen(){
- const hero=$('.sloom-hero-screen');if(!hero||$('#sloomScoreBatPlayer'))return;
- const player=document.createElement('div');player.id='sloomScoreBatPlayer';player.className='sloom-scorebat-player';
- player.innerHTML='<div class="sloom-scorebat-heading"><b>🎬 شاشة الفيديو من ScoreBat</b><span>16:9</span></div><div class="sloom-scorebat-frame" id="sloomScoreBatFrame"><div class="sloom-scorebat-empty">بانتظار رابط فيديو رسمي من ScoreBat. لا يتم تشغيل YouTube أو أي مصدر غير موثّق.</div></div>';
- hero.append(player);
- fetch('./data/scorebat-current.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
-  const url=safeUrl(data?.video?.url||data?.url);if(!url)return;
-  const frame=$('#sloomScoreBatFrame');if(!frame)return;
-  const u=new URL(url);u.searchParams.set('autoplay','1');
-  const iframe=document.createElement('iframe');iframe.src=u.href;iframe.title=data.video?.title||'ScoreBat football highlights';
-  iframe.allow='autoplay; fullscreen';iframe.allowFullscreen=true;iframe.loading='eager';frame.replaceChildren(iframe);
- }).catch(()=>{});
-}
+
 function favoriteButton(){
  const modal=$('#clubModalBody');if(!modal||modal.dataset.favoriteBound)return;
  const mo=new MutationObserver(()=>{
@@ -105,7 +93,7 @@ function favoriteButton(){
  mo.observe(modal,{childList:true,subtree:true});modal.dataset.favoriteBound='1';
 }
 function init(){
- makeNav();favoritesScreen();competitionsScreen();scorebatScreen();favoriteButton();derbyDecorate();orderHome();activate('matches');
+ makeNav();favoritesScreen();competitionsScreen();favoriteButton();derbyDecorate();orderHome();activate('matches');
  const root=$('#leagues');if(root)new MutationObserver(derbyDecorate).observe(root,{childList:true,subtree:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
