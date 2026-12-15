@@ -13,6 +13,7 @@ permissions:
 jobs:
   mobile-smoke:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Validate published homepage assets
