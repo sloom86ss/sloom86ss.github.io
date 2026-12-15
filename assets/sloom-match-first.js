@@ -41,8 +41,13 @@ function orderHome(){
  if(hero)matchScreen.insertBefore(hero,matchScreen.firstChild);
  if(marquee&&hero)hero.insertAdjacentElement('afterend',marquee);
  const liveBoard=ensureLiveBoard(matchScreen);
- if(upcoming){matchScreen.insertBefore(liveBoard,upcoming);matchScreen.append(upcoming);}
- else matchScreen.append(liveBoard);
+ // Normalize both nodes into the same parent before using insertBefore.
+ // Existing markup may place either board in a wrapper outside matchScreen.
+ if(liveBoard.parentNode!==matchScreen)matchScreen.append(liveBoard);
+ if(upcoming&&upcoming!==liveBoard){
+  if(upcoming.parentNode!==matchScreen)matchScreen.append(upcoming);
+  matchScreen.insertBefore(liveBoard,upcoming);
+ }
  if(ticker)matchScreen.append(ticker);
  if(ticker&&leagueRail)ticker.insertAdjacentElement('afterend',leagueRail);
 }
