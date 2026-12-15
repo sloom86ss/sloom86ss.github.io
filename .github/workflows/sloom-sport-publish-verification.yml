@@ -60,6 +60,7 @@ jobs:
           node --check assets/scorebat-archive.js
           node --check assets/sloom-hero-redesign.js
           node --check assets/sloom-mobile-navigation.js
+          node --check assets/sloom-match-first.js
       - name: Test Android-sized browser for 12 seconds
         run: |
           npm init -y
@@ -91,6 +92,32 @@ jobs:
             if(state.ready!=='complete'||state.visibility!=='visible'||state.display==='none'||Number(state.opacity)<0.1||state.text<80||state.width!==393||state.height!==873||state.scrollWidth>395||errors.length){
               throw new Error('Mobile browser smoke test failed: '+errors.join(' | '));
             }
+            const matchBoards=await page.evaluate(()=>{
+              const live=document.querySelector('#sloomLiveBoard');
+              const upcoming=document.querySelector('.upcoming-board');
+              const list=live?.querySelector('#liveBoardList');
+              const count=live?.querySelector('#liveBoardCount');
+              const liveCards=list?[...list.querySelectorAll('.live-board-card')]:[];
+              const upcomingCards=upcoming?[...upcoming.querySelectorAll('.upcoming-board-card')]:[];
+              return {
+                liveBoard:!!live,upcomingBoard:!!upcoming,
+                liveBeforeUpcoming:!!(live&&upcoming&&live.compareDocumentPosition(upcoming)&Node.DOCUMENT_POSITION_FOLLOWING),
+                liveHeading:live?.querySelector('.live-board-head h2')?.textContent||'',
+                liveCount:count?.textContent||'',
+                liveListHasContent:!!list&&list.children.length>0,
+                liveCardCount:liveCards.length,
+                upcomingCardCount:upcomingCards.length,
+                emptyState:!!list?.querySelector('.live-board-empty')
+              };
+            });
+            console.log('Match boards:',JSON.stringify(matchBoards));
+            if(!matchBoards.liveBoard||!matchBoards.upcomingBoard||!matchBoards.liveBeforeUpcoming||!matchBoards.liveHeading.includes('المباريات المباشرة')||!matchBoards.liveListHasContent){
+              throw new Error('Live/upcoming match board structure or ordering failed');
+            }
+            if(matchBoards.liveCardCount===0&&!matchBoards.emptyState){
+              throw new Error('Live board has neither verified match cards nor an explicit empty state');
+            }
+            console.log('PASS: live matches board is mounted before upcoming fixtures and has a valid populated/empty state');
             const navTargets=['matches','highlights','news','clubs','competitions','standings'];
             for (const target of navTargets) {
               const button=page.locator('[data-sloom-screen="'+target+'"]');
