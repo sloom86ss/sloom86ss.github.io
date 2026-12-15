@@ -1,0 +1,19 @@
+/* Match-first homepage, independent sections and derby treatment. */
+.sloom-section-hidden{display:none!important}
+.sloom-scorebat-player{width:100%;margin-top:10px;overflow:hidden;border:1px solid #2c70bd;border-radius:13px;background:#061326}
+.sloom-scorebat-heading{display:flex;align-items:center;justify-content:space-between;padding:8px 11px;color:#eaf4ff;background:#0c2543;font-size:12px}
+.sloom-scorebat-heading span{color:#83bdff}
+.sloom-scorebat-frame{width:100%;aspect-ratio:16/9;min-height:180px;background:#020914;display:grid;place-items:center}
+.sloom-scorebat-frame iframe{display:block;width:100%;height:100%;min-height:180px;aspect-ratio:16/9;border:0}
+.sloom-scorebat-empty{max-width:440px;padding:18px;text-align:center;color:#a8bfdc;font-size:12px;line-height:1.8}
+.sloom-derby-card{position:relative!important;overflow:hidden!important;border:1px solid #f0b94a!important;box-shadow:0 0 0 1px #f0b94a22,0 6px 24px #0008!important}
+.sloom-derby-label{display:inline-flex;align-items:center;gap:5px;margin:0 0 6px;padding:4px 9px;border-radius:20px;background:linear-gradient(110deg,#7d1b56,#c13d79,#d89c38);color:#fff;font-size:10px;font-weight:900;box-shadow:0 0 14px #e34c9444}
+.sloom-derby-card:after{content:"♥  ♥  ♥";position:absolute;top:5px;left:8px;color:#f18ab5;opacity:0;pointer-events:none;font-size:15px;animation:sloomHearts 3.5s ease-in-out infinite}
+@keyframes sloomHearts{0%,100%{opacity:0;transform:translateY(8px) scale(.8)}40%{opacity:.55;transform:translateY(-2px) scale(1)}}
+.sloom-mobile-bottom-nav{background:#061326f5!important;border-top:1px solid #22518a!important;backdrop-filter:blur(14px)!important}
+.sloom-mobile-bottom-nav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent;border:0;color:#8ea7c5;font:800 10px Cairo,Arial,sans-serif}
+.sloom-mobile-bottom-nav button.is-active{color:#68b5ff!important}
+.sloom-mobile-bottom-nav .nav-icon{font-size:19px;line-height:1}
+.sloom-favorites-screen{margin:14px 0;padding:14px;border:1px solid #1c4772;border-radius:14px;background:#091a2e;color:#edf5ff}
+.sloom-favorite-toggle{margin:8px;padding:9px 12px;border:1px solid #3487dc;border-radius:10px;background:#0d2c50;color:#fff;font:800 12px Cairo,Arial,sans-serif}
+@media(prefers-reduced-motion:reduce){.sloom-derby-card:after{animation:none}}
