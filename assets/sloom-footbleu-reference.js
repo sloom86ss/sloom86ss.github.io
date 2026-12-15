@@ -32,7 +32,7 @@ const init=()=>{
    if(item.logo)b.append(makeImage(item.logo,'شعار '+item.name,'sloom-competition-emblem'));
    else{const fallback=document.createElement('span');fallback.className='sloom-league-emblem-fallback';fallback.textContent='🏆';fallback.setAttribute('aria-label','شعار البطولة غير متوفر من المصدر');b.append(fallback)}
    const label=document.createElement('span');label.textContent=item.name;label.dir='auto';b.append(label);
-   b.addEventListener('click',()=>{const all=[...leaguesRoot.querySelectorAll('.league')];const target=all.find(el=>{const h=el.querySelector('h2,h3,.league-title,strong');const title=(h?.textContent||'').trim();return title===item.name||title.includes(item.name)||item.name.includes(title)});if(!target)return;all.forEach(el=>el.hidden=el!==target);leagueRail.querySelectorAll('button').forEach(x=>x.classList.toggle('is-selected',x===b));target.scrollIntoView({behavior:'smooth',block:'start'});});
+   b.addEventListener('click',()=>{const all=[...leaguesRoot.querySelectorAll('.league')];const target=all.find(el=>{const h=el.querySelector('.league-title b')||el.querySelector('h2,h3,.league-title,strong');const title=(h?.textContent||'').replace(/\\s+/g,' ').trim();const wanted=String(item.name||'').replace(/\\s+/g,' ').trim();return !!title&&!!wanted&&(title===wanted||title.includes(wanted)||wanted.includes(title))});if(!target)return;all.forEach(el=>el.hidden=el!==target);leagueRail.querySelectorAll('button').forEach(x=>x.classList.toggle('is-selected',x===b));target.scrollIntoView({behavior:'smooth',block:'start'});});
    return b;
   }));
   const clubs=new Map();
@@ -45,7 +45,7 @@ const init=()=>{
    const b=document.createElement('button');b.type='button';b.className='sloom-club-rail-item';b.title=item.original;b.setAttribute('aria-label',item.name);
    b.append(makeImage(item.src,'شعار '+item.name,'sloom-club-emblem'));
    const label=document.createElement('span');label.textContent=item.name;label.dir='auto';b.append(label);
-   b.addEventListener('click',()=>{const target=[...document.querySelectorAll('#leagues .match,[data-team-id]')].find(el=>el.textContent.includes(item.original)||el.getAttribute('data-team-id')===item.original);target?.scrollIntoView({behavior:'smooth',block:'center'})});
+   b.addEventListener('click',()=>{const directory=[...document.querySelectorAll('#teamsDirectory [data-club]')];const profile=directory.find(el=>el.dataset.club===item.original)||directory.find(el=>el.textContent.trim()===item.name);if(profile){profile.click();return;}const target=[...document.querySelectorAll('#leagues .match,[data-team-id]')].find(el=>el.textContent.includes(item.original)||el.getAttribute('data-team-id')===item.original);target?.scrollIntoView({behavior:'smooth',block:'center'});});
    return b;
   }));
   clubRail.hidden=!list.length;
