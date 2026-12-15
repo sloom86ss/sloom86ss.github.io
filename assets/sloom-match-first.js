@@ -23,13 +23,26 @@ function derbyDecorate(){
   }
  });
 }
+function ensureLiveBoard(matchScreen){
+ let board=$('#sloomLiveBoard');
+ if(board)return board;
+ board=document.createElement('section');
+ board.id='sloomLiveBoard';
+ board.className='live-board sloom-live-board';
+ board.setAttribute('aria-live','polite');
+ board.setAttribute('aria-label','المباريات المباشرة');
+ board.innerHTML='<div class="live-board-head"><h2>🔴 المباريات المباشرة الآن</h2><span id="liveBoardCount">جارٍ التحقق من المباريات…</span></div><div class="live-board-list" id="liveBoardList"><div class="live-board-empty">جارٍ تحميل المباريات المباشرة…</div></div>';
+ return board;
+}
 function orderHome(){
  const hero=$('.sloom-hero-screen'),ticker=$('#newsTicker'),marquee=$('.sloom-match-marquee');
  const upcoming=$('.upcoming-board'),matchScreen=$('.sloom-screen[data-screen="matches"]'),leagueRail=$('#sloomFootbleuLeagues');
  if(!matchScreen)return;
  if(hero)matchScreen.insertBefore(hero,matchScreen.firstChild);
  if(marquee&&hero)hero.insertAdjacentElement('afterend',marquee);
- if(upcoming)matchScreen.append(upcoming);
+ const liveBoard=ensureLiveBoard(matchScreen);
+ if(upcoming){matchScreen.insertBefore(liveBoard,upcoming);matchScreen.append(upcoming);}
+ else matchScreen.append(liveBoard);
  if(ticker)matchScreen.append(ticker);
  if(ticker&&leagueRail)ticker.insertAdjacentElement('afterend',leagueRail);
 }
