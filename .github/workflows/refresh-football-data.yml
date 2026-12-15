@@ -1,6 +1,10 @@
 name: Refresh SLOOM360 football data (manual fallback)
 
 on:
+  # Keep the public scoreboard snapshot fresh; the browser then polls only
+  # near-kickoff/live fixtures instead of requesting every league constantly.
+  schedule:
+    - cron: '*/30 * * * *'
   workflow_dispatch:
   push:
     paths:
