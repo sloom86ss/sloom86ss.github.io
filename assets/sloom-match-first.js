@@ -33,9 +33,11 @@ function orderHome(){
  if(ticker)matchScreen.append(ticker);
 }
 function activate(key){
- const screenKey=key==='competitions'?'standings':key;
+ const screenKey=key==='competitions'?'matches':key;
  document.querySelectorAll('.sloom-screen').forEach(el=>el.classList.toggle('is-active',el.dataset.screen===screenKey));
  const fav=$('#sloomFavoritesScreen');if(fav)fav.classList.toggle('sloom-section-hidden',key!=='favorites');
+ const comps=$('#sloomCompetitionsScreen');if(comps)comps.classList.toggle('sloom-section-hidden',key!=='competitions');
+ const comps=$('#sloomCompetitionsScreen');if(comps)comps.classList.toggle('sloom-section-hidden',key!=='competitions');
  document.querySelectorAll('[data-sloom-screen]').forEach(b=>b.classList.toggle('is-active',b.dataset.sloomScreen===key));
  document.body.dataset.sloomView=key;
  window.scrollTo({top:0,behavior:'smooth'});
@@ -58,6 +60,23 @@ function favoritesScreen(){
  const s=document.createElement('section');s.id='sloomFavoritesScreen';s.className='sloom-favorites-screen sloom-section-hidden';s.dir='rtl';
  s.innerHTML='<h2>♥ الفرق المفضلة</h2><p>أضف فريقك المفضل من صفحة النادي.</p><div id="sloomFavoriteTeams">'+(saved.length?saved.join(' · '):'لم تتم إضافة فرق مفضلة بعد.')+'</div>';
  $('.wrap')?.append(s);
+}
+
+function competitionsScreen(){
+ if($('#sloomCompetitionsScreen'))return;
+ const s=document.createElement('section');s.id='sloomCompetitionsScreen';s.className='sloom-favorites-screen sloom-section-hidden';s.dir='rtl';
+ s.innerHTML='<h2>🏆 البطولات</h2><p>اختر بطولة للانتقال إلى مبارياتِها.</p><div id="sloomCompetitionChoices">جارٍ تحميل البطولات المعتمدة…</div>';
+ $('.wrap')?.append(s);
+ const render=()=>{
+  const source=$('#sloomFootbleuLeagues'),host=$('#sloomCompetitionChoices');if(!source||!host||!source.children.length)return;
+  host.replaceChildren(...[...source.children].map(item=>{
+   const b=document.createElement('button');b.type='button';b.className='sloom-favorite-toggle';b.textContent=item.textContent.trim()||item.getAttribute('aria-label')||'بطولة';
+   b.addEventListener('click',()=>{activate('matches');const label=item.getAttribute('aria-label')||item.title;const target=[...document.querySelectorAll('#leagues .league')].find(x=>x.textContent.includes(label));target?.scrollIntoView({behavior:'smooth',block:'start'});});
+   return b;
+  }));
+ };
+ render();
+ const source=$('#sloomFootbleuLeagues');if(source)new MutationObserver(render).observe(source,{childList:true,subtree:true});
 }
 function scorebatScreen(){
  const hero=$('.sloom-hero-screen');if(!hero||$('#sloomScoreBatPlayer'))return;
@@ -85,7 +104,7 @@ function favoriteButton(){
  mo.observe(modal,{childList:true,subtree:true});modal.dataset.favoriteBound='1';
 }
 function init(){
- makeNav();favoritesScreen();scorebatScreen();favoriteButton();derbyDecorate();orderHome();activate('matches');
+ makeNav();favoritesScreen();competitionsScreen();scorebatScreen();favoriteButton();derbyDecorate();orderHome();activate('matches');
  const root=$('#leagues');if(root)new MutationObserver(derbyDecorate).observe(root,{childList:true,subtree:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
