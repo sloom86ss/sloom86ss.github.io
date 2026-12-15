@@ -81,3 +81,22 @@
 
 #sloom-highlights-screen.sloom-screen:not(.is-active){display:none!important}
 #sloom-highlights-screen.sloom-screen.is-active{display:block!important}
+
+/* SLOOM competition directory */
+#sloomCompetitionsScreen .sloom-directory-head h2{margin:0 0 5px;color:#f8edff;font-size:19px;font-weight:900}
+#sloomCompetitionsScreen .sloom-directory-head p{margin:0 0 13px;color:#b9a8ca;font-size:12px;line-height:1.7}
+#sloomCompetitionsScreen .sloom-directory-search{display:grid;gap:6px;margin:0 0 10px;color:#d9c8eb;font-size:11px;font-weight:800}
+#sloomCompetitionsScreen .sloom-directory-search input{width:100%;min-height:42px;padding:9px 12px;border:1px solid #49345f;border-radius:10px;background:#100c1b;color:#fff;font:700 13px Cairo,Arial,sans-serif;outline:none}
+#sloomCompetitionsScreen .sloom-directory-search input:focus{border-color:#c49a55;box-shadow:0 0 0 2px #c49a5528}
+#sloomCompetitionsScreen .sloom-competition-summary{margin:0 0 10px;color:#c49a55;font-size:11px;font-weight:900}
+#sloomCompetitionsScreen .sloom-competition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#sloomCompetitionsScreen .sloom-competition-card{display:flex;align-items:center;gap:9px;min-width:0;min-height:76px;padding:10px;border:1px solid #39284d;border-radius:12px;background:linear-gradient(145deg,#191326,#0b0912);color:#fff;text-align:right;cursor:pointer}
+#sloomCompetitionsScreen .sloom-competition-card>img,#sloomCompetitionsScreen .sloom-competition-fallback{width:38px;height:38px;flex:0 0 38px;object-fit:contain;border-radius:9px;background:#fff;padding:4px}
+#sloomCompetitionsScreen .sloom-competition-fallback{display:grid;place-items:center;background:#241b32;color:#d7b878;font-size:20px}
+#sloomCompetitionsScreen .sloom-competition-card-copy{display:grid;gap:4px;min-width:0;flex:1}
+#sloomCompetitionsScreen .sloom-competition-card-copy b{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+#sloomCompetitionsScreen .sloom-competition-card-copy small{font-size:9px;line-height:1.5;color:#b7a5c9}
+#sloomCompetitionsScreen .sloom-competition-card-arrow{color:#d7b878;font-size:17px}
+#sloomCompetitionsScreen .sloom-competition-card:active{transform:scale(.985);border-color:#c49a55}
+#sloomCompetitionsScreen .sloom-directory-empty{grid-column:1/-1;padding:18px;text-align:center;color:#b7a5c9;border:1px dashed #49345f;border-radius:10px}
+@media(max-width:520px){#sloomCompetitionsScreen .sloom-competition-grid{grid-template-columns:minmax(0,1fr)}#sloomCompetitionsScreen .sloom-competition-card{min-height:68px}}
