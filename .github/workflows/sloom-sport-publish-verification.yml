@@ -107,6 +107,18 @@ jobs:
                 return !!node&&node.classList.contains('is-active');
               },target);
               if(!active) throw new Error('Navigation did not activate screen: '+target);
+              if(target==='highlights') {
+                const archive=await page.evaluate(()=>{
+                  const root=document.querySelector('#sloom-highlights-screen .sloom-summary-screen');
+                  const player=root?.querySelector('.sloom-archive-player');
+                  if(!root||!root.querySelector('.sloom-archive-ui')||!player)return {ok:false,reason:'ScoreBat archive player was not initialized'};
+                  const style=getComputedStyle(player);
+                  const iframe=player.querySelector('iframe');
+                  return {ok:style.aspectRatio==='16 / 9',aspectRatio:style.aspectRatio,width:Math.round(player.getBoundingClientRect().width),height:Math.round(player.getBoundingClientRect().height),iframe:!!iframe,iframeAspectRatio:iframe?getComputedStyle(iframe).aspectRatio:null};
+                });
+                if(!archive.ok||archive.width<100||archive.height<50) throw new Error('ScoreBat archive 16:9 layout failed: '+JSON.stringify(archive));
+                console.log('PASS: ScoreBat archive initialized with responsive 16:9 player: '+JSON.stringify(archive));
+              }
             }
             console.log('PASS: bottom navigation opens matches, highlights, news, clubs, competitions, and standings');
             await browser.close();
