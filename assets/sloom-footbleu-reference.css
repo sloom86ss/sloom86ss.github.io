@@ -156,3 +156,15 @@ body.sloom-day-mode .sloom-mobile-bottom-nav .is-active{background:#cfe4fa!impor
 #sloomFootbleuLeagues .sloom-league-emblem-fallback{display:grid!important;place-items:center!important;width:48px!important;height:48px!important;border-radius:10px!important;background:#172b45!important;font-size:26px!important}
 #sloomFootbleuLeagues button:focus-visible,#sloomFootbleuClubs button:focus-visible{outline:2px solid #80baff!important;outline-offset:2px!important}
 @media(max-width:520px){#sloomFootbleuToolbar{gap:6px!important;margin:7px 0 10px!important}#sloomFootbleuLeagues button{flex-basis:94px!important;min-height:96px!important}#sloomFootbleuLeagues button img{width:43px!important;height:43px!important}#sloomFootbleuClubs button{flex-basis:76px!important;min-height:80px!important}#sloomFootbleuClubs button img{width:40px!important;height:40px!important}}
+
+/* Editorial news page: readable category controls and image-safe cards. */
+.sloom-news-filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px;direction:rtl}
+.sloom-news-filters button{min-height:36px;padding:7px 12px;border:1px solid #49345f;border-radius:999px;background:#151023;color:#d9c8eb;font:800 11px Cairo,Arial,sans-serif;cursor:pointer}
+.sloom-news-filters button.active{border-color:#c49a55;background:linear-gradient(120deg,#6d4b20,#352412);color:#fff}
+#sloomNewsFeed .news-card[hidden]{display:none!important}
+#sloomNewsFeed .news-card{min-height:88px;align-items:center;gap:12px}
+#sloomNewsFeed .news-card>img,#sloomNewsFeed .news-card-placeholder{width:104px;height:76px;flex:0 0 104px;object-fit:cover;border-radius:10px;background:#171126;border:1px solid #49345f}
+#sloomNewsFeed .news-card-placeholder{display:grid;place-items:center;color:#c49a55;font-size:28px;background:radial-gradient(circle at 30% 25%,#35234a,#0b0815 72%)}
+#sloomNewsFeed .news-card>div{min-width:0;flex:1}
+.sloom-news-filter-empty{padding:14px;border:1px dashed #49345f;border-radius:10px;color:#c8b6d8;text-align:center}
+@media(max-width:520px){#sloomNewsFeed .news-card>img,#sloomNewsFeed .news-card-placeholder{width:84px;height:68px;flex-basis:84px}}
