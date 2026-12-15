@@ -47,7 +47,7 @@ function makeNav(){
  let nav=$('.sloom-mobile-bottom-nav');
  if(!nav){nav=document.createElement('nav');nav.className='sloom-mobile-bottom-nav';document.body.append(nav)}
  nav.setAttribute('aria-label','اختصارات أقسام سلوم');
- const items=[['الرئيسية','⌂','matches'],['الأخبار','▤','news'],['الفرق','🛡','clubs'],['البطولات','🏆','competitions'],['الترتيب','▤','standings']];
+ const items=[['الرئيسية','⌂','matches'],['الملخصات','▶','highlights'],['الأخبار','▤','news'],['الفرق','🛡','clubs'],['البطولات','🏆','competitions'],['الترتيب','▤','standings']];
  nav.replaceChildren(...items.map(([label,icon,key])=>{
   const b=document.createElement('button');b.type='button';b.dataset.sloomScreen=key;
   const i=document.createElement('span');i.className='nav-icon';i.textContent=icon;
