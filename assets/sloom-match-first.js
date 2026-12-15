@@ -88,7 +88,7 @@ function competitionsScreen(){
    b.addEventListener('click',()=>{
     activate('matches');
     const rail=$('#sloomFootbleuLeagues');
-    const button=rail&&[...rail.querySelectorAll('button')].find(x=>(x.title||x.getAttribute('aria-label')||'').trim()===item.name);
+    const button=rail&&[...rail.querySelectorAll('button')].find(x=>x.dataset.leagueKey===item.id)||(rail&&[...rail.querySelectorAll('button')].find(x=>(x.title||x.getAttribute('aria-label')||'').trim()===item.name));
     if(button)button.click();
     else{
      const leagues=[...document.querySelectorAll('#leagues .league')];
