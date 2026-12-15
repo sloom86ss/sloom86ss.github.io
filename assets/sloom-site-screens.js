@@ -6,6 +6,7 @@
   main.dataset.sloomScreensReady='1';
   const $=s=>main.querySelector(s);
   const video=$('#sloom-video-screen');
+  const highlights=$('#sloom-highlights-screen');
   const newsFeed=$('.sloom-editorial-layout');
   const hero=$('.sloom-hero-screen');
   const marquee=$('.sloom-match-marquee');
@@ -29,12 +30,13 @@
    standings:make('standings',[$('.sloom-standings-section')],'ترتيب الدوريات'),
    goals:make('goals',[$('#leagueLeaders')],'الهدافون وصناع الأهداف'),
    clubs:make('clubs',[clubHeading,$('#teamSearch'),$('#teamsDirectory')],'الأندية'),
-   news:make('news',[newsHeading,newsFeed,video],'الأخبار والمقالات والتقارير المصورة')
+   news:make('news',[newsHeading,newsFeed,video],'الأخبار والمقالات والتقارير المصورة'),
+   highlights:make('highlights',[highlights],'أرشيف ملخصات المباريات')
   };
   const nav=document.querySelector('.sloom-mobile-bottom-nav');
   const map={
    '#matches':'matches','#home':'matches','#standingsTables':'standings',
-   '#leagueLeaders':'goals','#sloom-video-screen':'news',
+   '#leagueLeaders':'goals','#sloom-video-screen':'news','#sloom-highlights-screen':'highlights',
    '#teamsDirectory':'clubs','#news':'news','#liveBoard':'matches'
   };
   const activate=(key,anchor,scroll=true)=>{
@@ -45,6 +47,7 @@
    document.querySelectorAll('.sloom-header-nav a').forEach(a=>a.classList.toggle('active',map[a.getAttribute('href')]===key));
    if(scroll){
     if(anchor==='#sloom-video-screen')video?.scrollIntoView({behavior:'smooth',block:'start'});
+    else if(anchor==='#sloom-highlights-screen')highlights?.scrollIntoView({behavior:'smooth',block:'start'});
     else window.scrollTo({top:0,behavior:'smooth'});
    }
    const hash=anchor||({matches:'#home',standings:'#standingsTables',goals:'#leagueLeaders',clubs:'#teamsDirectory',news:'#news'}[key]||'#home');
