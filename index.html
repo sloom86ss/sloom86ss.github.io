@@ -1108,9 +1108,13 @@ async function openClubDetails(team){
 window.openSloomClubDetails = openClubDetails;
 document.getElementById('teamsDirectory').addEventListener('click',e=>{const btn=e.target.closest('[data-club]');if(!btn)return;const name=btn.dataset.club;const team=Object.entries(sportsData).filter(([key])=>isSloomAllowedLeague(key)).flatMap(([,l])=>l.teams||[]).find(t=>t.name===name);if(team)openClubDetails(team)});
 
+let sloomNationalReturnFocus=null;
+let sloomNationalPreviousOverflow='';
 function openSloomNationalProfile(team){
  const modal=document.getElementById('sloomNationalModal'),body=document.getElementById('sloomNationalModalBody');
  if(!modal||!body||!team)return;
+ sloomNationalReturnFocus=document.activeElement;
+ sloomNationalPreviousOverflow=document.body.style.overflow;
  const id=String(team.id||team.name);
  const appearances=[];
  const matches=[];
@@ -1133,11 +1137,14 @@ function openSloomNationalProfile(team){
  }).join(''):'<p class="sloom-national-empty">لا توجد مباريات مسجلة لهذا المنتخب في البيانات المتاحة حالياً.</p>';
  body.innerHTML='<header class="sloom-national-profile-head">'+(team.logo?'<img src="'+esc(team.logo)+'" alt="">':'')+'<div><h3 id="sloomNationalModalTitle">'+esc(arTeam(team.name_ar||team.name))+'</h3><small>'+esc(team.name)+'</small></div></header><section><h4>بيانات المنتخب</h4><div class="sloom-national-profile-facts"><div><small>الاختصار الدولي</small><b>'+esc(team.abbreviation||'غير متوفر')+'</b></div><div><small>المعرّف</small><b>'+esc(team.id||'غير متوفر')+'</b></div></div></section><section><h4>البطولات المدرج فيها</h4><div class="sloom-national-tags">'+(appearances.length?appearances.map(x=>'<span>'+esc(x)+'</span>').join(''):'<span>لا توجد مشاركة مدرجة حالياً</span>')+'</div></section><section><h4>المباريات والنتائج المسجلة</h4><div class="sloom-national-fixtures">'+matchMarkup+'</div></section><p class="sloom-national-source">المصدر: بيانات البطولات المتاحة في سلوم 365. لا تُعرض نتائج غير موجودة في المصدر.</p>';
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ document.getElementById('sloomNationalClose')?.focus();
 }
 function closeSloomNationalProfile(){
  const modal=document.getElementById('sloomNationalModal');if(!modal)return;
- modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';
+ modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=sloomNationalPreviousOverflow;
+ if(sloomNationalReturnFocus?.isConnected)sloomNationalReturnFocus.focus();
 }
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('sloomNationalModal')?.classList.contains('open'))closeSloomNationalProfile()});
 document.getElementById('nationalTeamsDirectory')?.addEventListener('click',e=>{
  const card=e.target.closest('[data-national-team]');if(!card)return;
  const wanted=card.dataset.nationalTeam;
