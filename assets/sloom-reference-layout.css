@@ -97,3 +97,85 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
  .sloom-main-match-area .match .team-side-label{font-size:8px!important}
  .sloom-main-match-area .match .score{min-width:48px!important;padding:6px!important;font-size:17px!important}
 }
+
+
+/* FOOTBLEU-inspired visual pass for SLOOM 365 SPORT — original SLOOM branding */
+:root{
+ --sloom-navy:#061326;--sloom-navy-2:#0b1b32;--sloom-card:#101f35;
+ --sloom-blue:#2878f0;--sloom-blue-soft:#65a6ff;--sloom-line:#243a58;
+ --sloom-text:#f2f6ff;--sloom-muted:#9eacc1;
+}
+html,body{background:#050d1b!important;color:var(--sloom-text)!important}
+body{background:radial-gradient(ellipse at 50% -15%,#102d58 0%,#07162b 42%,#040b18 85%)!important}
+.sloom-header-top{
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+ justify-content:space-between!important;gap:10px!important;
+ width:100%!important;max-width:1100px!important;min-height:66px!important;
+ margin:0 auto 8px!important;padding:9px 14px!important;
+ background:linear-gradient(110deg,#0b1b32,#102542)!important;
+ border:1px solid var(--sloom-line)!important;border-radius:0 0 16px 16px!important;
+ box-shadow:0 8px 26px #0008!important
+}
+.sloom-header-top>.sloom-brand-stack{display:flex!important;visibility:visible!important;align-items:center!important}
+.sloom-header-top .brand{display:flex!important;align-items:center!important;gap:9px!important}
+.sloom-header-top .brand h1{color:#fff!important;font-size:17px!important;font-weight:900!important}
+.sloom-header-top .brand small{color:#83b5ff!important}
+.sloom-header-top>.sloom-menu-toggle{
+ display:flex!important;visibility:visible!important;order:3!important;
+ width:42px!important;height:42px!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:5px!important;
+ border:1px solid #31527a!important;border-radius:11px!important;
+ background:#102744!important
+}
+.sloom-menu-toggle span{display:block!important;width:20px!important;height:2px!important;background:#dceaff!important;border-radius:3px!important}
+.sloom-header-top>.sloom-header-nav{
+ display:none!important;position:absolute!important;z-index:500!important;
+ top:72px!important;right:12px!important;left:12px!important;
+ flex-direction:column!important;gap:0!important;padding:8px!important;
+ background:#0b1b32!important;border:1px solid #31527a!important;
+ border-radius:14px!important;box-shadow:0 14px 35px #000b!important
+}
+.sloom-header-top>.sloom-header-nav.is-open,
+.sloom-header-top>.sloom-header-nav.open,
+.sloom-header-top>.sloom-header-nav[aria-expanded="true"]{display:flex!important}
+.sloom-header-nav a{padding:13px 12px!important;color:#eaf2ff!important;border-bottom:1px solid #203650!important;text-decoration:none!important}
+#sloom-header-actions{order:2!important;display:flex!important;flex:1 1 100%!important;justify-content:center!important;gap:8px!important}
+#sloom-header-actions button{background:#142b49!important;color:#eaf3ff!important;border:1px solid #3a6598!important;border-radius:10px!important}
+#sloom-header-install{background:linear-gradient(135deg,#1765d1,#2d8cff)!important;color:#fff!important;border-color:#5ba4ff!important}
+#newsTicker{background:linear-gradient(100deg,#0d2b50,#123c70)!important;border:1px solid #2b68b4!important;border-radius:12px!important;color:#fff!important}
+#newsTicker .ticker-label{background:#0a1a30!important;color:#9fc8ff!important}
+#newsTicker .ticker-track .ticker-transfer{background:#1c5ca8!important;color:#fff!important}
+.sloom-match-marquee{background:#081a30!important;border-color:#24456d!important}
+.sloom-hero-screen{background:linear-gradient(145deg,#0e2745,#071529)!important;border:1px solid #3478c9!important;box-shadow:0 8px 28px #0009,0 0 18px #2878f033!important}
+.sloom-hero-live,.sloom-hero-quality{color:#9cc8ff!important}
+.sloom-hero-play{background:linear-gradient(135deg,#1765d1,#318cff)!important;color:white!important;border:0!important}
+.sloom-featured-match-bar{background:#102541!important;border:1px solid #2b4f78!important;color:#eaf3ff!important;border-radius:12px!important}
+.sloom-main-match-area .section-head h3{color:#f2f6ff!important}
+.sloom-main-match-area .league,.sloom-main-match-area .match,
+.sloom-standings-section,.sloom-leaderboard-section,.teams-directory{
+ background:#0d1d33!important;border-color:#263e5d!important;color:#eaf2ff!important
+}
+.sloom-main-match-area .match{border-left:3px solid #2878f0!important;border-radius:14px!important}
+.sloom-main-match-area .match .score{color:#8fc0ff!important}
+.sloom-main-match-area .match .team span{color:#edf4ff!important}
+.sloom-reference-tabs{background:#08182c!important;border-color:#24466e!important}
+.sloom-reference-tabs a{background:#102541!important;border-color:#2a4568!important;color:#dceaff!important}
+.sloom-reference-tabs a.is-active,.sloom-reference-tabs a:hover{background:#1765d1!important;border-color:#65a6ff!important;color:#fff!important;box-shadow:0 0 15px #2878f044!important}
+.sloom-mobile-bottom-nav{background:#08182c!important;border-top:1px solid #27476c!important}
+.sloom-mobile-bottom-nav a,.sloom-mobile-bottom-nav button{color:#91a8c5!important}
+.sloom-mobile-bottom-nav .is-active{color:#67aaff!important}
+.sloom-ai-fab{background:linear-gradient(145deg,#1765d1,#12345b)!important;border-color:#76b5ff!important;color:#fff!important}
+#sloomPitchMode{background:#1765d1!important;color:#fff!important;border:1px solid #69aaff!important}
+body.sloom-pitch-mode{background:#020813!important}
+@media(min-width:760px){
+ .sloom-header-top{flex-wrap:nowrap!important}
+ #sloom-header-actions{flex:0 1 auto!important;width:auto!important}
+ .sloom-header-top>.sloom-header-nav{position:static!important;display:flex!important;flex-direction:row!important;flex:1 1 auto!important;justify-content:center!important;gap:5px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+ .sloom-header-nav a{padding:8px!important;border:0!important}
+ .sloom-header-top>.sloom-menu-toggle{display:none!important}
+}
+@media(max-width:520px){
+ .sloom-header-top{padding:8px!important;min-height:58px!important}
+ .sloom-header-top .brand h1{font-size:14px!important}
+ #sloom-header-actions button{font-size:11px!important;min-height:36px!important}
+}
