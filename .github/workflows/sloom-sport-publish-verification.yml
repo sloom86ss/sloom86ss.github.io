@@ -91,6 +91,24 @@ jobs:
             if(state.ready!=='complete'||state.visibility!=='visible'||state.display==='none'||Number(state.opacity)<0.1||state.text<80||state.width!==393||state.height!==873||state.scrollWidth>395||errors.length){
               throw new Error('Mobile browser smoke test failed: '+errors.join(' | '));
             }
+            const navTargets=['matches','highlights','news','clubs','competitions','standings'];
+            for (const target of navTargets) {
+              const button=page.locator('[data-sloom-screen="'+target+'"]');
+              if (await button.count()!==1) throw new Error('Missing navigation control: '+target);
+              await button.click();
+              await page.waitForTimeout(150);
+              const active=await page.evaluate((key)=>{
+                if(document.body.dataset.sloomView!==key)return false;
+                if(key==='competitions') {
+                  const node=document.querySelector('#sloomCompetitionsScreen');
+                  return !!node&&!node.classList.contains('sloom-section-hidden');
+                }
+                const node=document.querySelector('.sloom-screen[data-screen="'+key+'"]');
+                return !!node&&node.classList.contains('is-active');
+              },target);
+              if(!active) throw new Error('Navigation did not activate screen: '+target);
+            }
+            console.log('PASS: bottom navigation opens matches, highlights, news, clubs, competitions, and standings');
             await browser.close();
             console.log('PASS: homepage visible and populated after 12 seconds at 393x873');
           })().catch(e=>{console.error(e);process.exit(1)});
