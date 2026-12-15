@@ -66,20 +66,47 @@ function favoritesScreen(){
 function competitionsScreen(){
  if($('#sloomCompetitionsScreen'))return;
  const s=document.createElement('section');s.id='sloomCompetitionsScreen';s.className='sloom-favorites-screen sloom-section-hidden';s.dir='rtl';
- s.innerHTML='<h2>🏆 البطولات</h2><p>اختر بطولة للانتقال إلى مبارياتِها.</p><div id="sloomCompetitionChoices">جارٍ تحميل البطولات المعتمدة…</div>';
+ s.innerHTML='<header class="sloom-directory-head"><h2>🏆 دليل البطولات</h2><p>اختر بطولة لعرض مبارياتها ونتائجها وترتيبها.</p></header><label class="sloom-directory-search"><span>ابحث عن بطولة</span><input id="sloomCompetitionSearch" type="search" placeholder="اسم الدوري أو الدولة…" autocomplete="off"></label><div class="sloom-competition-summary" id="sloomCompetitionSummary">جارٍ تحميل البطولات…</div><div class="sloom-competition-grid" id="sloomCompetitionChoices"></div>';
  $('.wrap')?.append(s);
- const render=()=>{
-  const source=$('#sloomFootbleuLeagues'),host=$('#sloomCompetitionChoices');if(!source||!host||!source.children.length)return;
-  host.replaceChildren(...[...source.children].map(item=>{
-   const b=document.createElement('button');b.type='button';b.className='sloom-favorite-toggle';b.textContent=item.textContent.trim()||item.getAttribute('aria-label')||'بطولة';
-   b.addEventListener('click',()=>{activate('matches');const label=item.getAttribute('aria-label')||item.title;const target=[...document.querySelectorAll('#leagues .league')].find(x=>x.textContent.includes(label));target?.scrollIntoView({behavior:'smooth',block:'start'});});
+ const host=$('#sloomCompetitionChoices'),search=$('#sloomCompetitionSearch'),summary=$('#sloomCompetitionSummary');
+ let registry=[];
+ const safeImage=value=>{try{const u=new URL(value,location.href);return u.protocol==='https:'?u.href:''}catch(_){return ''}};
+ const draw=()=>{
+  const q=(search?.value||'').trim().toLocaleLowerCase();
+  const items=registry.filter(x=>(x.name+' '+x.id+' '+x.category).toLocaleLowerCase().includes(q));
+  summary.textContent=items.length+' بطولة متاحة';
+  host.replaceChildren(...items.map(item=>{
+   const b=document.createElement('button');b.type='button';b.className='sloom-competition-card';b.title='عرض '+item.name;
+   const image=safeImage(item.logo);
+   if(image){const img=document.createElement('img');img.src=image;img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{img.hidden=true};b.append(img)}
+   else{const fallback=document.createElement('span');fallback.className='sloom-competition-fallback';fallback.textContent='🏆';b.append(fallback)}
+   const details=document.createElement('span');details.className='sloom-competition-card-copy';
+   const name=document.createElement('b');name.textContent=item.name;
+   const meta=document.createElement('small');meta.textContent=(item.category||'كرة القدم')+' · '+item.matchCount+' مباراة · '+item.teamCount+' فريق';
+   details.append(name,meta);b.append(details);
+   const arrow=document.createElement('span');arrow.className='sloom-competition-card-arrow';arrow.textContent='←';b.append(arrow);
+   b.addEventListener('click',()=>{
+    activate('matches');
+    const rail=$('#sloomFootbleuLeagues');
+    const button=rail&&[...rail.querySelectorAll('button')].find(x=>(x.title||x.getAttribute('aria-label')||'').trim()===item.name);
+    if(button)button.click();
+    else{
+     const leagues=[...document.querySelectorAll('#leagues .league')];
+     const target=leagues.find(el=>el.textContent.includes(item.name));
+     if(target){leagues.forEach(el=>el.hidden=el!==target);target.scrollIntoView({behavior:'smooth',block:'start'})}
+    }
+   });
    return b;
   }));
+  if(!items.length)host.append(textNode('لا توجد بطولة بهذا الاسم.'));
  };
- render();
- const source=$('#sloomFootbleuLeagues');if(source)new MutationObserver(render).observe(source,{childList:true,subtree:true});
+ function textNode(value){const p=document.createElement('p');p.className='sloom-directory-empty';p.textContent=value;return p}
+ search?.addEventListener('input',draw);
+ fetch('./data.json?competitions='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(data=>{
+  registry=Object.entries(data.leagues||{}).map(([id,l])=>({id,name:l.name||id,logo:l.logo||l.league_logo,category:l.category||'كرة القدم',matchCount:(l.matches||[]).length,teamCount:(l.teams||[]).length})).sort((a,b)=>a.name.localeCompare(b.name));
+  draw();
+ }).catch(()=>{summary.textContent='تعذر تحميل قائمة البطولات حالياً.';host.replaceChildren(textNode('تحقق من اتصال البيانات ثم أعد المحاولة.'))});
 }
-
 function favoriteButton(){
  const modal=$('#clubModalBody');if(!modal||modal.dataset.favoriteBound)return;
  const mo=new MutationObserver(()=>{
