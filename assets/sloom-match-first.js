@@ -31,7 +31,7 @@ function orderHome(){
  if(hero)home.insertBefore(hero,marquee||ticker||main);
  if(marquee)home.insertBefore(marquee,main);
  const bottom=upcoming||live||main;
- if(ticker&&bottom&&ticker.parentElement===home)bottom.insertAdjacentElement('afterend',ticker);
+ if(ticker&&bottom&&ticker.parentElement===home)bottom.insertAdjacentElement('afterend',ticker);\n const matchScreen=document.querySelector('.sloom-screen[data-screen="matches"]');\n if(matchScreen){if(upcoming)matchScreen.append(upcoming);if(ticker)matchScreen.append(ticker);}
 }
 function makeNav(){
  let nav=$('.sloom-mobile-bottom-nav');
@@ -57,7 +57,7 @@ function activate(key){
 function favoritesScreen(){
  if($('#sloomFavoritesScreen'))return;
  const s=document.createElement('section');s.id='sloomFavoritesScreen';s.className='sloom-favorites-screen sloom-section-hidden';s.dir='rtl';
- s.innerHTML='<h2>♥ الفرق المفضلة</h2><p>اختر فريقك من تفاصيل المباراة ليظهر هنا، ويمكن تفعيل تنبيهات الأهداف والتشكيلات عند دعم مصدر الإشعارات.</p><div id="sloomFavoriteTeams">لم تتم إضافة فرق مفضلة بعد.</div>';
+ let saved=[];try{saved=JSON.parse(localStorage.getItem('sloom365-favorites')||'[]')}catch(_){};\n s.innerHTML='<h2>♥ الفرق المفضلة</h2><p>اختر فريقك من تفاصيل النادي لإضافته هنا.</p><div id="sloomFavoriteTeams">'+(saved.length?saved.join(' · '):'لم تتم إضافة فرق مفضلة بعد.')+'</div>';
  $('.wrap')?.append(s);
 }
 function scorebatScreen(){
