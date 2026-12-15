@@ -693,6 +693,7 @@ def parse_rss(source, url):
     return items
 
 def main():
+    run_started = time.monotonic()
     if not DATA_FILE.exists():
         raise SystemExit("data.json is missing; refusing to create an incomplete dataset.")
     old = json.loads(DATA_FILE.read_text(encoding="utf-8"))
@@ -833,6 +834,11 @@ def main():
     updated["provider"] = "ESPN public API + BBC Sport + Sky Sports + The Guardian RSS"
     updated["timezone"] = "Asia/Muscat"
     updated["generated_at"] = NOW_ISO
+    updated["collector_started_at"] = NOW_ISO
+    updated["collector_completed_at"] = dt.datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
+    updated["collection_duration_seconds"] = round(time.monotonic() - run_started, 1)
+    updated["scoreboard_success_count"] = successful
+    updated["scoreboard_total_count"] = len(LEAGUES)
     updated["leagues"] = leagues
     updated["news_sources"] = fresh_news
     updated["news_sources_updated_at"] = NOW_ISO if fresh_news else old.get("news_sources_updated_at")
