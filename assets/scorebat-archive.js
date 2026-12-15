@@ -1,7 +1,7 @@
 /* SLOOM KORA 365 — shared ScoreBat archive player */
 (function(){
   'use strict';
-  const root=document.querySelector('#sloom-video-screen .sloom-summary-screen');
+  const root=document.querySelector('#sloom-highlights-screen .sloom-summary-screen');
   if(!root)return;
   root.innerHTML='<div class="sloom-archive-ui" dir="rtl"><div class="sloom-archive-controls"><label>المباراة الحالية<select id="sloomArchiveMatch"><option>جارٍ تحميل الأرشيف…</option></select></label><label>الملخص<select id="sloomArchiveVideo" disabled><option>جارٍ التحميل</option></select></label></div><p class="sloom-archive-match-note" aria-live="polite"></p><div class="sloom-archive-player" id="sloomArchivePlayer"><span>جارٍ تحميل فيديوهات الملخصات…</span></div></div>';
   const matchSelect=root.querySelector('#sloomArchiveMatch');
@@ -45,7 +45,7 @@
     })||null;
   }
   function renderAutoFinishedHighlight(match,highlight){
-    const archiveRoot=document.querySelector('#sloom-video-screen .sloom-summary-screen');
+    const archiveRoot=document.querySelector('#sloom-highlights-screen .sloom-summary-screen');
     if(!archiveRoot)return;
     let card=document.getElementById('sloomAutoFinishedHighlight');
     if(!card){
@@ -70,7 +70,7 @@
     button.type='button';
     button.textContent='▶ مشاهدة الملخص';
     button.addEventListener('click',()=>{
-      document.getElementById('sloom-video-screen')?.scrollIntoView({behavior:'smooth',block:'start'});
+      document.getElementById('sloom-highlights-screen')?.scrollIntoView({behavior:'smooth',block:'start'});
       window.setTimeout(()=>window.sloomOpenHighlightsForMatch?.(home,away),350);
     });
     card.append(heading,teams,source,button);
@@ -106,7 +106,7 @@
         if(waitingForVisibility){waitingForVisibility=false;showVideo();}
       }
     },{rootMargin:'120px 0px',threshold:0.01});
-    visibilityObserver.observe(document.getElementById('sloom-video-screen')||root);
+    visibilityObserver.observe(document.getElementById('sloom-highlights-screen')||root);
   }else{archiveVisible=true;}
 
   function renderHighlightsTicker(){
@@ -126,7 +126,7 @@
       item.className='sloom-highlight-ticker-item';
       const link=document.createElement('a');
       link.className='sloom-highlight-ticker-link';
-      link.href='#sloom-video-screen';
+      link.href='#sloom-highlights-screen';
       link.dataset.matchIndex=String(index);
       link.textContent='🎬 '+(match.summary_text||('ملخص: '+(match.title||'مباراة')))+' — '+(match.competition||'دوري عالمي');
       link.setAttribute('aria-label','افتح ملخص المباراة '+(match.title||''));
@@ -161,7 +161,7 @@
     if(!Number.isInteger(index)||!matches[index])return;
     matchSelect.value=String(index);
     fillVideos();
-    const videoScreen=document.getElementById('sloom-video-screen');
+    const videoScreen=document.getElementById('sloom-highlights-screen');
     videoScreen?.scrollIntoView({behavior:'smooth',block:'start'});
   });
 
