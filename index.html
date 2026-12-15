@@ -971,6 +971,7 @@ async function openClubDetails(team){
   clubModalBody.innerHTML='<div class="club-modal-head">'+(logo?'<img src="'+esc(logo)+'" alt="">':'')+'<div><h3 id="clubModalTitle">'+esc(name)+'</h3><small>'+esc(team.name)+'</small></div><button class="club-close" data-club-close>إغلاق ✕</button></div><div class="club-facts"><div class="club-fact"><span>تاريخ التأسيس</span><b>'+esc(founded)+'</b></div><div class="club-fact"><span>المصدر</span><b>'+(lang==='ar'?'ويكيبيديا العربية':'ويكيبيديا الإنجليزية')+'</b></div></div><h4>نبذة وتاريخ النادي</h4><div class="club-story">'+esc(intro||'لا تتوفر نبذة كافية في المصدر.')+'</div><h4>إنجازات ونتائج بارزة مذكورة بالمصدر</h4><div class="club-story">'+esc(honours.join('\n\n')||'لم يذكر ملخص المقال إنجازات محددة. نفضّل عدم تخمين عدد البطولات أو الألقاب.')+'</div><a class="club-source" href="https://'+lang+'.wikipedia.org/?curid='+page.pageid+'" target="_blank" rel="noopener">فتح المصدر والتحقق من التفاصيل ↗</a>';
  }catch(e){clubModalBody.innerHTML='<div class="club-loading">تعذر تحميل التفاصيل الآن. حاول مرة أخرى لاحقاً.</div>'}
 }
+window.openSloomClubDetails = openClubDetails;
 document.getElementById('teamsDirectory').addEventListener('click',e=>{const btn=e.target.closest('[data-club]');if(!btn)return;const name=btn.dataset.club;const team=Object.entries(sportsData).filter(([key])=>isSloomAllowedLeague(key)).flatMap(([,l])=>l.teams||[]).find(t=>t.name===name);if(team)openClubDetails(team)});
 
 document.getElementById('teamSearch').addEventListener('input',render);
