@@ -59,6 +59,9 @@ jobs:
           node --check assets/scorebat-archive.js
           node --check assets/sloom-hero-redesign.js
           node --check assets/sloom-mobile-navigation.js
+          node --check assets/sloom-match-first.js
+          node --check assets/sloom-footbleu-reference.js
+          node --check assets/sloom-news-enhancements.js
       - name: Test Android-sized browser for 12 seconds
         run: |
           npm init -y
