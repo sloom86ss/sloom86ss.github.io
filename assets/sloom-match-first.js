@@ -1,7 +1,7 @@
 /* SLOOM 365 SPORT — match-first experience, derby identity and ScoreBat slot. */
 (()=>{'use strict';
 const $=s=>document.querySelector(s);
-const safeUrl=v=>{try{const u=new URL(v,location.href);return u.protocol==='https:'?u.href:''}catch(_){return ''}};
+const safeUrl=v=>{try{const u=new URL(v,location.href);return u.protocol==='https:'&&/(^|\\.)scorebat\\.com$/i.test(u.hostname)?u.href:''}catch(_){return ''}};
 const pairs=[
  ['ريال مدريد','برشلونة'],['برشلونة','ريال مدريد'],
  ['مانشستر سيتي','مانشستر يونايتد'],['مانشستر يونايتد','مانشستر سيتي'],
@@ -38,7 +38,7 @@ function makeNav(){
  if(!nav){nav=document.createElement('nav');nav.className='sloom-mobile-bottom-nav';document.body.append(nav)}
  nav.setAttribute('aria-label','اختصارات أقسام سلوم');
  const items=[
-  ['الرئيسية','⌂','matches'],['الأخبار','▤','news'],['البطولات','🏆','standings'],['الأندية','⚽','clubs'],['المفضلة','♥','favorites']
+  ['الرئيسية','⌂','matches'],['الأخبار','▤','news'],['البطولات','🏆','competitions'],['الترتيب','▤','standings'],['المفضلة','♥','favorites']
  ];
  nav.replaceChildren(...items.map(([label,icon,key])=>{
   const b=document.createElement('button');b.type='button';b.dataset.sloomScreen=key;b.className=key==='matches'?'is-active':'';
@@ -47,7 +47,7 @@ function makeNav(){
   b.addEventListener('click',()=>activate(key));return b;
  }));
 }
-const screenMap={matches:['.sloom-main-match-area','#liveBoard','.upcoming-board','.sloom-hero-screen','.sloom-match-marquee','#newsTicker'],news:['.news-section-head','.sloom-editorial-layout','#sloom-video-screen'],standings:['.sloom-standings-section','.sloom-leaderboard-section'],clubs:['.section-head:not(#matches)','#teamSearch','#teamsDirectory'],favorites:['#sloomFavoritesScreen']};
+const screenMap={matches:[],news:[],competitions:[],standings:[],favorites:['#sloomFavoritesScreen']};
 function activate(key){
  Object.entries(screenMap).forEach(([name,selectors])=>selectors.forEach(sel=>document.querySelectorAll(sel).forEach(el=>el.classList.toggle('sloom-section-hidden',name!==key))));
  document.querySelectorAll('[data-sloom-screen]').forEach(b=>b.classList.toggle('is-active',b.dataset.sloomScreen===key));
@@ -87,7 +87,7 @@ function favoriteButton(){
  mo.observe(modal,{childList:true,subtree:true});modal.dataset.favoriteBound='1';
 }
 function init(){
- orderHome();favoritesScreen();makeNav();scorebatScreen();favoriteButton();derbyDecorate();
+ orderHome();favoritesScreen();makeNav();scorebatScreen();favoriteButton();derbyDecorate();activate('matches');
  const obs=new MutationObserver(()=>{derbyDecorate();favoriteButton()});
  const root=$('#leagues');if(root)obs.observe(root,{childList:true,subtree:true});
  window.addEventListener('sloom:screen',e=>activate(e.detail));
