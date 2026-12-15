@@ -26,7 +26,7 @@
       const away=currentMatchInfo?.match?.away?.name||'';
       closePage();
       window.setTimeout(()=>{
-        document.getElementById('sloom-video-screen')?.scrollIntoView({behavior:'smooth',block:'start'});
+        document.getElementById('sloom-highlights-screen')?.scrollIntoView({behavior:'smooth',block:'start'});
         window.sloomOpenHighlightsForMatch?.(home,away);
       },350);
     });
