@@ -1,7 +1,7 @@
 /* SLOOM 365 SPORT — match-first experience, derby identity and ScoreBat slot. */
 (()=>{'use strict';
 const $=s=>document.querySelector(s);
-const safeUrl=v=>{try{const u=new URL(v,location.href);return u.protocol==='https:'&&/(^|\\.)scorebat\\.com$/i.test(u.hostname)?u.href:''}catch(_){return ''}};
+const safeUrl=v=>{try{const u=new URL(v,location.href);const host=u.hostname.toLowerCase();return u.protocol==='https:'&&(host==='scorebat.com'||host.endsWith('.scorebat.com'))?u.href:''}catch(_){return ''}};
 const pairs=[
  ['ريال مدريد','برشلونة'],['برشلونة','ريال مدريد'],
  ['مانشستر سيتي','مانشستر يونايتد'],['مانشستر يونايتد','مانشستر سيتي'],
@@ -11,7 +11,7 @@ const pairs=[
  ['الزمالك','الأهلي'],['بوكا جونيورز','ريفر بليت']
 ];
 function isDerby(card){
- const t=(card.textContent||'').replace(/\\s+/g,' ');
+ const t=card.textContent||'';
  return pairs.some(([a,b])=>t.includes(a)&&t.includes(b))||/ديربي|كلاسيكو|كلاسيك/i.test(t);
 }
 function derbyDecorate(){
