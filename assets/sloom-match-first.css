@@ -65,3 +65,16 @@
  #sloomFootbleuLeagues{margin:7px auto 12px!important;padding:8px 6px!important;gap:7px!important}
  #sloomFootbleuLeagues .sloom-league-rail-item{flex-basis:78px!important;min-height:88px!important;font-size:9px!important}
 }
+
+/* Dedicated ScoreBat archive screen — separate from editorial news. */
+#sloom-highlights-screen{display:block!important;width:100%!important;max-width:900px!important;margin:12px auto 18px!important;padding:12px!important;border:1px solid #49345f!important;border-radius:15px!important;background:linear-gradient(145deg,#171020,#090610)!important;box-shadow:0 7px 22px #0005!important}
+#sloom-highlights-screen .sloom-summary-screen{position:relative!important;width:100%!important;min-width:0!important}
+#sloom-highlights-screen .sloom-archive-ui{display:grid!important;gap:12px!important;width:100%!important}
+#sloom-highlights-screen .sloom-archive-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#sloom-highlights-screen .sloom-archive-controls label{display:grid!important;gap:5px!important;color:#e9dcf7!important;font:800 11px Cairo,Arial,sans-serif!important}
+#sloom-highlights-screen .sloom-archive-controls select,#sloom-highlights-screen .sloom-archive-autoplay{min-width:0!important;min-height:42px!important;padding:8px!important;border:1px solid #68468a!important;border-radius:9px!important;background:#1a1327!important;color:#fff!important;font:700 11px Cairo,Arial,sans-serif!important}
+#sloom-highlights-screen .sloom-archive-match-note{margin:0!important;color:#c8b6d8!important;font:700 11px/1.7 Cairo,Arial,sans-serif!important}
+#sloom-highlights-screen .sloom-archive-player{width:100%!important;aspect-ratio:16/9!important;min-height:180px!important;overflow:hidden!important;border:1px solid #76509a!important;border-radius:12px!important;background:#030207!important;color:#e8dcf5!important}
+#sloom-highlights-screen .sloom-archive-player iframe{display:block!important;width:100%!important;height:100%!important;min-height:180px!important;aspect-ratio:16/9!important;border:0!important}
+.sloom-mobile-bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+@media(max-width:520px){#sloom-highlights-screen{margin:8px auto 14px!important;padding:9px!important}#sloom-highlights-screen .sloom-archive-controls{grid-template-columns:minmax(0,1fr)!important}.sloom-mobile-bottom-nav button{font-size:8px!important}}
