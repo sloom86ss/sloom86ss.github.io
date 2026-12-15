@@ -217,6 +217,18 @@ main.wrap{padding-top:6px!important}
 </script>\n<link rel="stylesheet" href="./assets/sloom-reference-layout.css?v=3">
 <link rel="stylesheet" href="./assets/sloom-match-first.css?v=4">
 <script src="./assets/sloom-match-first.js?v=5" defer></script>
+<style id="sloom-club-profile-enhancements-v1">
+.club-profile-section{margin:14px 0;padding:13px;border:1px solid #49345f;border-radius:13px;background:linear-gradient(145deg,#211936,#151024)}
+.club-profile-section h4{margin:4px 0 10px;color:#d7a6ff;font-size:13px}
+.club-profile-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.club-profile-facts>div{display:grid;gap:5px;min-width:0;padding:9px;border:1px solid #49345f;border-radius:9px;background:#171126}
+.club-profile-facts small{color:#bda5d2;font-size:10px}
+.club-profile-facts b{color:#f7efff;font-size:12px;overflow-wrap:anywhere}
+.club-competition-list{display:flex;flex-wrap:wrap;gap:7px}
+.club-competition-chip{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #76539a;border-radius:999px;background:#2a1c3b;color:#f0dcff;font-size:11px;font-weight:800}
+.club-story{white-space:pre-line;line-height:1.9}
+@media(max-width:420px){.club-profile-facts{grid-template-columns:1fr}}
+</style>
 </head>
 <body><main class="wrap" id="home">
 
@@ -950,26 +962,33 @@ function openMatchModal(info,fromAuto=false){
 }
 clubModal.addEventListener('click',e=>{if(e.target===clubModal||e.target.closest('[data-club-close]'))closeClubModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeClubModal()});
+let clubProfileRequestId=0;
 async function openClubDetails(team){
+ const requestId=++clubProfileRequestId;
  stopSloomAutoMatch();
  clubModal.classList.add('open');document.body.style.overflow='hidden';
  const name=arTeam(team.name),logo=team.logo||'';
  clubModalBody.innerHTML='<div class="club-loading">جارٍ البحث عن تاريخ '+esc(name)+' وإنجازاته من ويكيبيديا وويكي بيانات…</div>';
  let page=null,lang='ar';
  const search=async(wiki,q)=>{const u='https://'+wiki+'.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(q)+'&srnamespace=0&srlimit=1&format=json&origin=*';const r=await fetch(u);if(!r.ok)throw Error('wiki search');const j=await r.json();return j.query?.search?.[0]||null};
- try{page=await search('ar',name);if(!page){lang='en';page=await search('en',team.name)}}
- catch(e){clubModalBody.innerHTML='<div class="club-loading">تعذر الاتصال بمصدر المعلومات حالياً. حاول مرة أخرى لاحقاً.</div>';return}
+ try{page=await search('ar',name);if(requestId!==clubProfileRequestId)return;if(!page){lang='en';page=await search('en',team.name);if(requestId!==clubProfileRequestId)return}}
+ catch(e){if(requestId!==clubProfileRequestId)return;clubModalBody.innerHTML='<div class="club-loading">تعذر الاتصال بمصدر المعلومات حالياً. حاول مرة أخرى لاحقاً.</div>';return}
+ if(requestId!==clubProfileRequestId)return;
  if(!page){clubModalBody.innerHTML='<div class="club-loading">لم نعثر على صفحة موثوقة لهذا النادي. لن نعرض تاريخاً أو إنجازات غير مؤكدة.</div>';return}
  try{
   const api='https://'+lang+'.wikipedia.org/w/api.php?action=query&prop=extracts|pageprops&explaintext=1&exchars=10000&ppprop=wikibase_item&pageids='+page.pageid+'&format=json&origin=*';
-  const rr=await fetch(api);if(!rr.ok)throw Error('article');const jj=await rr.json();const article=jj.query?.pages?.[page.pageid]||{};const extract=(article.extract||'').replace(/\n{3,}/g,'\n\n');
+  const rr=await fetch(api);if(!rr.ok)throw Error('article');const jj=await rr.json();if(requestId!==clubProfileRequestId)return;const article=jj.query?.pages?.[page.pageid]||{};const extract=(article.extract||'').replace(/\n{3,}/g,'\n\n');
   let founded='غير موثق في المصدر';const qid=article.pageprops?.wikibase_item;
-  if(qid){try{const wr=await fetch('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+qid+'&props=claims&format=json&origin=*');const wj=await wr.json();const claims=wj.entities?.[qid]?.claims?.P571||[];const v=claims[0]?.mainsnak?.datavalue?.value?.time;if(v){const m=v.match(/[+-](\d{4})-(\d{2})-(\d{2})/);if(m)founded=m[3]+'/'+m[2]+'/'+m[1]+' (ميلادي)'}}catch(e){}}
+  if(qid){try{const wr=await fetch('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+qid+'&props=claims&format=json&origin=*');const wj=await wr.json();if(requestId!==clubProfileRequestId)return;const claims=wj.entities?.[qid]?.claims?.P571||[];const v=claims[0]?.mainsnak?.datavalue?.value?.time;if(v){const m=v.match(/[+-](\d{4})-(\d{2})-(\d{2})/);if(m)founded=m[3]+'/'+m[2]+'/'+m[1]+' (ميلادي)'}}catch(e){}}
+  if(requestId!==clubProfileRequestId)return;
   const lines=extract.split(/(?<=[.!؟])\s+|\n+/).map(x=>x.trim()).filter(Boolean);
   const honours=lines.filter(x=>/(بطولة|بطولات|دوري|كأس|لقب|ألقاب|بطل|champion|title|trophy|league|cup|honou?r)/i.test(x)).slice(0,5);
   const intro=lines.slice(0,4).join(' ');
+  const appearances=Object.entries(sportsData||{}).filter(([key,l])=>isSloomAllowedLeague(key)&&(l.teams||[]).some(t=>t.name===team.name)).map(([,l])=>l.name).filter(Boolean);
+  const competitionHtml=appearances.length?appearances.map(x=>'<span class="club-competition-chip">'+esc(x)+'</span>').join(''):'<span class="club-competition-chip">لا توجد مشاركة مدرجة حالياً في بيانات البطولات</span>';
+  const localFacts='<section class="club-profile-section"><h4>معلومات النادي في سلوم 365</h4><div class="club-profile-facts"><div><small>الاسم المسجل</small><b>'+esc(team.name)+'</b></div><div><small>الاسم المختصر</small><b>'+esc(team.short_name||team.abbreviation||'غير متوفر')+'</b></div><div><small>معرّف الفريق</small><b>'+esc(team.id||'غير متوفر')+'</b></div></div><h4>البطولات المدرجة</h4><div class="club-competition-list">'+competitionHtml+'</div></section>';
   clubModalBody.innerHTML='<div class="club-modal-head">'+(logo?'<img src="'+esc(logo)+'" alt="">':'')+'<div><h3 id="clubModalTitle">'+esc(name)+'</h3><small>'+esc(team.name)+'</small></div><button class="club-close" data-club-close>إغلاق ✕</button></div><div class="club-facts"><div class="club-fact"><span>تاريخ التأسيس</span><b>'+esc(founded)+'</b></div><div class="club-fact"><span>المصدر</span><b>'+(lang==='ar'?'ويكيبيديا العربية':'ويكيبيديا الإنجليزية')+'</b></div></div><h4>نبذة وتاريخ النادي</h4><div class="club-story">'+esc(intro||'لا تتوفر نبذة كافية في المصدر.')+'</div><h4>إنجازات ونتائج بارزة مذكورة بالمصدر</h4><div class="club-story">'+esc(honours.join('\n\n')||'لم يذكر ملخص المقال إنجازات محددة. نفضّل عدم تخمين عدد البطولات أو الألقاب.')+'</div><a class="club-source" href="https://'+lang+'.wikipedia.org/?curid='+page.pageid+'" target="_blank" rel="noopener">فتح المصدر والتحقق من التفاصيل ↗</a>';
- }catch(e){clubModalBody.innerHTML='<div class="club-loading">تعذر تحميل التفاصيل الآن. حاول مرة أخرى لاحقاً.</div>'}
+ }catch(e){if(requestId!==clubProfileRequestId)return;clubModalBody.innerHTML='<div class="club-loading">تعذر تحميل التفاصيل الآن. حاول مرة أخرى لاحقاً.</div>'}
 }
 window.openSloomClubDetails = openClubDetails;
 document.getElementById('teamsDirectory').addEventListener('click',e=>{const btn=e.target.closest('[data-club]');if(!btn)return;const name=btn.dataset.club;const team=Object.entries(sportsData).filter(([key])=>isSloomAllowedLeague(key)).flatMap(([,l])=>l.teams||[]).find(t=>t.name===name);if(team)openClubDetails(team)});
