@@ -156,6 +156,8 @@
   function renderHighlightsTicker(){
     const track=document.getElementById('tickerTrack');
     if(!track||!matches.length)return;
+    // Ignore mutations produced by this renderer; otherwise its observer can retrigger itself forever.
+    if(tickerObserver)tickerObserver.disconnect();
     track.querySelectorAll('.sloom-highlight-ticker-item').forEach(node=>node.remove());
     const grouped=new Map();
     matches.forEach((match,index)=>{
@@ -180,6 +182,7 @@
     });
     created.forEach(node=>track.appendChild(node.cloneNode(true)));
     track.classList.add('ticker-loop-ready');
+    if(tickerObserver)tickerObserver.observe(track,{childList:true});
   }
 
   function observeHighlightsTicker(){
