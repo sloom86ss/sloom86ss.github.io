@@ -229,6 +229,18 @@ main.wrap{padding-top:6px!important}
 .club-story{white-space:pre-line;line-height:1.9}
 @media(max-width:420px){.club-profile-facts{grid-template-columns:1fr}}
 </style>
+<style id="sloom-club-profile-enhancements-v2">
+.club-match-list{display:grid;gap:8px}
+.club-match-row{padding:9px;border:1px solid #49345f;border-radius:10px;background:#171126}
+.club-match-league{margin-bottom:7px;color:#d7b878;font-size:10px;font-weight:900}
+.club-match-teams{display:grid;grid-template-columns:22px minmax(0,1fr) auto minmax(0,1fr) 22px;align-items:center;gap:5px}
+.club-match-teams img{width:20px;height:20px;object-fit:contain}
+.club-match-teams b{font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+.club-match-teams b:nth-of-type(2){text-align:left}
+.club-match-teams strong{padding:4px 6px;border-radius:6px;background:#2b203b;color:#fff;font-size:11px;white-space:nowrap}
+.club-match-meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;color:#bda5d2;font-size:9px}
+.club-profile-muted{margin:0;color:#bda5d2;font-size:11px;line-height:1.7}
+</style>
 </head>
 <body><main class="wrap" id="home">
 
@@ -986,7 +998,15 @@ async function openClubDetails(team){
   const intro=lines.slice(0,4).join(' ');
   const appearances=Object.entries(sportsData||{}).filter(([key,l])=>isSloomAllowedLeague(key)&&(l.teams||[]).some(t=>t.name===team.name)).map(([,l])=>l.name).filter(Boolean);
   const competitionHtml=appearances.length?appearances.map(x=>'<span class="club-competition-chip">'+esc(x)+'</span>').join(''):'<span class="club-competition-chip">لا توجد مشاركة مدرجة حالياً في بيانات البطولات</span>';
-  const localFacts='<section class="club-profile-section"><h4>معلومات النادي في سلوم 365</h4><div class="club-profile-facts"><div><small>الاسم المسجل</small><b>'+esc(team.name)+'</b></div><div><small>الاسم المختصر</small><b>'+esc(team.short_name||team.abbreviation||'غير متوفر')+'</b></div><div><small>معرّف الفريق</small><b>'+esc(team.id||'غير متوفر')+'</b></div></div><h4>البطولات المدرجة</h4><div class="club-competition-list">'+competitionHtml+'</div></section>';
+  const clubMatches=Object.entries(sportsData||{}).filter(([key])=>isSloomAllowedLeague(key)).flatMap(([,l])=>(l.matches||[]).filter(m=>m.home?.name===team.name||m.away?.name===team.name).map(m=>({...m,leagueName:l.name||m.league||''}))).sort((a,b)=>Date.parse(b.date||b.time||0)-Date.parse(a.date||a.time||0)).slice(0,6).reverse();
+  const matchHtml=clubMatches.length?clubMatches.map(m=>{
+   const home=m.home||{},away=m.away||{},date=Date.parse(m.date||m.time||'');
+   const dateLabel=Number.isFinite(date)?new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(date)):'موعد غير متوفر';
+   const score=m.status==='pre'?'لم تبدأ':(m.status==='post'?(home.score??'—')+' - '+(away.score??'—'):(home.score??'0')+' - '+(away.score??'0'));
+   const status=m.status==='in'?'مباشر':m.status==='post'?'انتهت':m.status==='pre'?'قادمة':(m.detail||m.status||'');
+   return '<article class="club-match-row"><div class="club-match-league">'+esc(m.leagueName)+'</div><div class="club-match-teams">'+(home.logo?'<img src="'+esc(home.logo)+'" alt="" loading="lazy">':'')+'<b>'+esc(arTeam(home.name_ar||home.name))+'</b><strong>'+esc(score)+'</strong><b>'+esc(arTeam(away.name_ar||away.name))+'</b>'+(away.logo?'<img src="'+esc(away.logo)+'" alt="" loading="lazy">':'')+'</div><div class="club-match-meta"><span>'+esc(dateLabel)+'</span><span>'+esc(status)+'</span></div></article>';
+  }).join(''):'<p class="club-profile-muted">لا توجد مباريات لهذا النادي ضمن البيانات المتاحة حالياً.</p>';
+  const localFacts='<section class="club-profile-section"><h4>معلومات النادي في سلوم 365</h4><div class="club-profile-facts"><div><small>الاسم المسجل</small><b>'+esc(team.name)+'</b></div><div><small>الاسم المختصر</small><b>'+esc(team.short_name||team.abbreviation||'غير متوفر')+'</b></div><div><small>معرّف الفريق</small><b>'+esc(team.id||'غير متوفر')+'</b></div></div><h4>البطولات المدرجة</h4><div class="club-competition-list">'+competitionHtml+'</div><h4>آخر المباريات والمواعيد</h4><div class="club-match-list">'+matchHtml+'</div></section>';
   clubModalBody.innerHTML='<div class="club-modal-head">'+(logo?'<img src="'+esc(logo)+'" alt="">':'')+'<div><h3 id="clubModalTitle">'+esc(name)+'</h3><small>'+esc(team.name)+'</small></div><button class="club-close" data-club-close>إغلاق ✕</button></div><div class="club-facts"><div class="club-fact"><span>تاريخ التأسيس</span><b>'+esc(founded)+'</b></div><div class="club-fact"><span>المصدر</span><b>'+(lang==='ar'?'ويكيبيديا العربية':'ويكيبيديا الإنجليزية')+'</b></div></div><h4>نبذة وتاريخ النادي</h4><div class="club-story">'+esc(intro||'لا تتوفر نبذة كافية في المصدر.')+'</div><h4>إنجازات ونتائج بارزة مذكورة بالمصدر</h4><div class="club-story">'+esc(honours.join('\n\n')||'لم يذكر ملخص المقال إنجازات محددة. نفضّل عدم تخمين عدد البطولات أو الألقاب.')+'</div><a class="club-source" href="https://'+lang+'.wikipedia.org/?curid='+page.pageid+'" target="_blank" rel="noopener">فتح المصدر والتحقق من التفاصيل ↗</a>';
  }catch(e){if(requestId!==clubProfileRequestId)return;clubModalBody.innerHTML='<div class="club-loading">تعذر تحميل التفاصيل الآن. حاول مرة أخرى لاحقاً.</div>'}
 }
