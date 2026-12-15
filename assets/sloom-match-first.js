@@ -37,7 +37,6 @@ function activate(key){
  document.querySelectorAll('.sloom-screen').forEach(el=>el.classList.toggle('is-active',el.dataset.screen===screenKey));
  const fav=$('#sloomFavoritesScreen');if(fav)fav.classList.toggle('sloom-section-hidden',key!=='favorites');
  const comps=$('#sloomCompetitionsScreen');if(comps)comps.classList.toggle('sloom-section-hidden',key!=='competitions');
- const comps=$('#sloomCompetitionsScreen');if(comps)comps.classList.toggle('sloom-section-hidden',key!=='competitions');
  document.querySelectorAll('[data-sloom-screen]').forEach(b=>b.classList.toggle('is-active',b.dataset.sloomScreen===key));
  document.body.dataset.sloomView=key;
  window.scrollTo({top:0,behavior:'smooth'});
