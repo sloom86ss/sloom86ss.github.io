@@ -45,7 +45,7 @@ const init=()=>{
    const b=document.createElement('button');b.type='button';b.className='sloom-club-rail-item';b.title=item.original;b.setAttribute('aria-label',item.name);
    b.append(makeImage(item.src,'شعار '+item.name,'sloom-club-emblem'));
    const label=document.createElement('span');label.textContent=item.name;label.dir='auto';b.append(label);
-   b.addEventListener('click',()=>{const directory=[...document.querySelectorAll('#teamsDirectory [data-club]')];const profile=directory.find(el=>el.dataset.club===item.original)||directory.find(el=>el.textContent.trim()===item.name);if(profile){profile.click();return;}const target=[...document.querySelectorAll('#leagues .match,[data-team-id]')].find(el=>el.textContent.includes(item.original)||el.getAttribute('data-team-id')===item.original);target?.scrollIntoView({behavior:'smooth',block:'center'});});
+   b.addEventListener('click',()=>{if(typeof window.openSloomClubDetails==='function'){window.openSloomClubDetails({name:item.original,name_ar:item.name,logo:item.src});return;}const profile=[...document.querySelectorAll('#teamsDirectory [data-club]')].find(el=>el.dataset.club===item.original);profile?.click();});
    return b;
   }));
   clubRail.hidden=!list.length;
