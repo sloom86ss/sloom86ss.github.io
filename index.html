@@ -253,6 +253,38 @@ main.wrap{padding-top:6px!important}
 .sloom-national-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
 .sloom-national-tags span{padding:3px 6px;border:1px solid #624681;border-radius:999px;background:#241632;color:#e8c77d;font-size:9px;line-height:1.4}
 @media(max-width:420px){.sloom-national-directory{padding:10px}.sloom-national-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sloom-national-card{gap:7px;padding:8px}.sloom-national-card>img{width:30px;height:30px;flex-basis:30px}.sloom-national-info>b{font-size:11px}.sloom-national-tags span{font-size:8px}}
+<style id="sloom-national-profile-style">
+.sloom-national-card{width:100%;text-align:right;color:inherit;font:inherit;cursor:pointer}
+.sloom-national-card:focus-visible,.sloom-national-close:focus-visible{outline:2px solid #e8c77d;outline-offset:3px}
+.sloom-national-card:hover{border-color:#a17ac0;background:#241632}
+.sloom-national-modal{display:none;position:fixed;inset:0;z-index:10050;align-items:center;justify-content:center;padding:12px;background:rgba(4,2,8,.82);backdrop-filter:blur(5px)}
+.sloom-national-modal.open{display:flex}
+.sloom-national-dialog{position:relative;width:min(100%,620px);max-height:92dvh;overflow:auto;padding:18px;border:1px solid #624681;border-radius:17px;background:linear-gradient(155deg,#1a1025,#09070e);color:#f7efff;box-shadow:0 20px 70px #000b}
+.sloom-national-close{display:block;margin-inline-start:auto;margin-bottom:12px;padding:8px 12px;border:1px solid #624681;border-radius:9px;background:#241632;color:#f0d18b;font:inherit;font-size:12px;font-weight:800}
+.sloom-national-profile-head{display:flex;align-items:center;gap:12px;padding:10px 0 16px;border-bottom:1px solid #49315f}
+.sloom-national-profile-head img{width:58px;height:58px;object-fit:contain;padding:5px;border-radius:50%;background:#fff}
+.sloom-national-profile-head h3{margin:0;color:#f0d18b;font-size:19px}
+.sloom-national-profile-head small{display:block;margin-top:4px;color:#c2afd4}
+.sloom-national-dialog section{margin-top:16px}
+.sloom-national-dialog h4{margin:0 0 9px;color:#e8c77d;font-size:13px}
+.sloom-national-profile-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sloom-national-profile-facts>div{display:grid;gap:4px;padding:10px;border:1px solid #49315f;border-radius:10px;background:#171020}
+.sloom-national-profile-facts small{color:#c2afd4;font-size:10px}
+.sloom-national-profile-facts b{color:#fff;font-size:12px;overflow-wrap:anywhere}
+.sloom-national-fixtures{display:grid;gap:8px}
+.sloom-national-fixture{padding:10px;border:1px solid #49315f;border-radius:11px;background:#171020}
+.sloom-national-fixture>small{color:#e8c77d;font-size:10px;font-weight:800}
+.sloom-national-fixture>div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:9px 0}
+.sloom-national-fixture>div>span{display:flex;align-items:center;gap:6px;min-width:0}
+.sloom-national-fixture>div>span:last-child{justify-content:flex-end;text-align:left}
+.sloom-national-fixture img{width:22px;height:22px;object-fit:contain;flex:0 0 auto}
+.sloom-national-fixture b{font-size:11px;overflow-wrap:anywhere}
+.sloom-national-fixture strong{padding:5px 8px;border-radius:7px;background:#30213f;color:#fff;font-size:11px;white-space:nowrap}
+.sloom-national-fixture footer{display:flex;justify-content:space-between;gap:8px;color:#c2afd4;font-size:10px}
+.sloom-national-fixture footer b{color:#e8c77d}
+.sloom-national-empty,.sloom-national-source{color:#c2afd4;font-size:11px;line-height:1.7}
+@media(max-width:420px){.sloom-national-dialog{padding:12px}.sloom-national-profile-head img{width:46px;height:46px}.sloom-national-profile-head h3{font-size:16px}.sloom-national-fixture>div{gap:5px}.sloom-national-fixture img{width:18px;height:18px}.sloom-national-fixture b{font-size:10px}}
+</style>
 </style>
 </head>
 <body><main class="wrap" id="home">
@@ -359,6 +391,9 @@ main.wrap{padding-top:6px!important}
  <p class="sloom-national-note">يعرض هذا الدليل المنتخبات الواردة فعلياً في بيانات البطولات الدولية، ولا يخلطها مع أندية الدوريات.</p>
  <input class="team-search" id="nationalTeamSearch" type="search" placeholder="ابحث عن منتخب بالعربية أو الإنجليزية أو الاختصار..." aria-label="البحث في دليل المنتخبات الوطنية" autocomplete="off" spellcheck="false">
  <div class="teams-directory sloom-national-grid" id="nationalTeamsDirectory"><div class="empty">جارٍ تحميل المنتخبات…</div></div>
+ <section class="sloom-national-modal" id="sloomNationalModal" role="dialog" aria-modal="true" aria-labelledby="sloomNationalModalTitle" aria-hidden="true">
+  <div class="sloom-national-dialog"><button type="button" class="sloom-national-close" id="sloomNationalClose" aria-label="إغلاق">إغلاق ✕</button><div id="sloomNationalModalBody"></div></div>
+ </section>
 </section>
 <div class="section-head"><h3>🏟️ دليل الأندية</h3><small id="teamCount">من البطولات المدعومة</small></div><input class="team-search" id="teamSearch" type="search" placeholder="ابحث باسم النادي أو اسمه المختصر بالعربية أو الإنجليزية..." aria-label="البحث في دليل الأندية" autocomplete="off" spellcheck="false"><div class="teams-directory" id="teamsDirectory"><div class="empty">جارٍ تحميل الأندية…</div></div><section class="club-modal" id="clubModal" role="dialog" aria-modal="true" aria-label="تفاصيل النادي والمباراة"><div class="club-dialog"><div id="clubModalBody" class="club-loading">جارٍ تحميل معلومات النادي…</div></div></section>
 <div class="section-head news-section-head" id="news"><h3>📰 آخر الأخبار</h3><small class="news-source-note">أخبار من مصادر موثوقة</small>
@@ -664,12 +699,12 @@ function renderNationalTeams(){
   directory.appendChild(empty);return;
  }
  filtered.slice(0,180).forEach(({team,competitions})=>{
-  const card=document.createElement('article');card.className='sloom-national-card';
+  const card=document.createElement('button');card.type='button';card.className='sloom-national-card';card.dataset.nationalTeam=String(team.id||team.name);card.setAttribute('aria-label','عرض تفاصيل منتخب '+arTeam(team.name_ar||team.name));
   const img=document.createElement('img');img.loading='lazy';img.src=team.logo;img.alt='';img.onerror=()=>img.remove();
-  const info=document.createElement('div');info.className='sloom-national-info';
+  const info=document.createElement('span');info.className='sloom-national-info';
   const title=document.createElement('b');title.textContent=arTeam(team.name_ar||team.name);
   const short=document.createElement('small');short.textContent=[team.abbreviation,team.short_name].filter(Boolean).join(' · ')||'منتخب وطني';
-  const tags=document.createElement('div');tags.className='sloom-national-tags';
+  const tags=document.createElement('span');tags.className='sloom-national-tags';
   competitions.forEach(name=>{const tag=document.createElement('span');tag.textContent=name;tags.appendChild(tag)});
   info.append(title,short,tags);card.append(img,info);directory.appendChild(card);
  });
@@ -1072,6 +1107,47 @@ async function openClubDetails(team){
 }
 window.openSloomClubDetails = openClubDetails;
 document.getElementById('teamsDirectory').addEventListener('click',e=>{const btn=e.target.closest('[data-club]');if(!btn)return;const name=btn.dataset.club;const team=Object.entries(sportsData).filter(([key])=>isSloomAllowedLeague(key)).flatMap(([,l])=>l.teams||[]).find(t=>t.name===name);if(team)openClubDetails(team)});
+
+function openSloomNationalProfile(team){
+ const modal=document.getElementById('sloomNationalModal'),body=document.getElementById('sloomNationalModalBody');
+ if(!modal||!body||!team)return;
+ const id=String(team.id||team.name);
+ const appearances=[];
+ const matches=[];
+ SLOOM_NATIONAL_COMPETITIONS.forEach(key=>{
+  const league=sportsData?.[key];if(!league||!leagueIsFresh(league))return;
+  const member=(league.teams||[]).some(t=>String(t.id||t.name)===id||t.name===team.name);
+  if(member&&league.name)appearances.push(league.name);
+  (league.matches||[]).forEach(match=>{
+   if(match.home?.name===team.name||match.away?.name===team.name||String(match.home?.id||'')===id||String(match.away?.id||'')===id)matches.push({...match,leagueName:league.name||match.league||''});
+  });
+ });
+ matches.sort((a,b)=>Date.parse(b.date||b.time||0)-Date.parse(a.date||a.time||0));
+ const escText=value=>String(value??'');
+ const matchMarkup=matches.length?matches.slice(0,8).map(m=>{
+  const h=m.home||{},a=m.away||{},ts=Date.parse(m.date||m.time||'');
+  const date=Number.isFinite(ts)?new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',dateStyle:'medium',timeStyle:'short'}).format(new Date(ts)):'موعد غير متوفر';
+  const score=m.status==='pre'?'لم تبدأ':(h.score??'—')+' - '+(a.score??'—');
+  const status=m.status==='in'?'مباشر':m.status==='post'?'انتهت':m.status==='pre'?'قادمة':(m.detail||'الحالة غير محددة');
+  return '<article class="sloom-national-fixture"><small>'+esc(m.leagueName)+'</small><div><span>'+(h.logo?'<img src="'+esc(h.logo)+'" alt="" loading="lazy">':'')+'<b>'+esc(arTeam(h.name_ar||h.name||'—'))+'</b></span><strong>'+esc(score)+'</strong><span>'+(a.logo?'<img src="'+esc(a.logo)+'" alt="" loading="lazy">':'')+'<b>'+esc(arTeam(a.name_ar||a.name||'—'))+'</b></span></div><footer><span>'+esc(date)+'</span><b>'+esc(status)+'</b></footer></article>';
+ }).join(''):'<p class="sloom-national-empty">لا توجد مباريات مسجلة لهذا المنتخب في البيانات المتاحة حالياً.</p>';
+ body.innerHTML='<header class="sloom-national-profile-head">'+(team.logo?'<img src="'+esc(team.logo)+'" alt="">':'')+'<div><h3 id="sloomNationalModalTitle">'+esc(arTeam(team.name_ar||team.name))+'</h3><small>'+esc(team.name)+'</small></div></header><section><h4>بيانات المنتخب</h4><div class="sloom-national-profile-facts"><div><small>الاختصار الدولي</small><b>'+esc(team.abbreviation||'غير متوفر')+'</b></div><div><small>المعرّف</small><b>'+esc(team.id||'غير متوفر')+'</b></div></div></section><section><h4>البطولات المدرج فيها</h4><div class="sloom-national-tags">'+(appearances.length?appearances.map(x=>'<span>'+esc(x)+'</span>').join(''):'<span>لا توجد مشاركة مدرجة حالياً</span>')+'</div></section><section><h4>المباريات والنتائج المسجلة</h4><div class="sloom-national-fixtures">'+matchMarkup+'</div></section><p class="sloom-national-source">المصدر: بيانات البطولات المتاحة في سلوم 365. لا تُعرض نتائج غير موجودة في المصدر.</p>';
+ modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+}
+function closeSloomNationalProfile(){
+ const modal=document.getElementById('sloomNationalModal');if(!modal)return;
+ modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';
+}
+document.getElementById('nationalTeamsDirectory')?.addEventListener('click',e=>{
+ const card=e.target.closest('[data-national-team]');if(!card)return;
+ const wanted=card.dataset.nationalTeam;
+ for(const key of SLOOM_NATIONAL_COMPETITIONS){
+  const team=(sportsData?.[key]?.teams||[]).find(t=>String(t.id||t.name)===wanted);
+  if(team){openSloomNationalProfile(team);return;}
+ }
+});
+document.getElementById('sloomNationalClose')?.addEventListener('click',closeSloomNationalProfile);
+document.getElementById('sloomNationalModal')?.addEventListener('click',e=>{if(e.target.id==='sloomNationalModal')closeSloomNationalProfile()});
 
 document.getElementById('teamSearch').addEventListener('input',render);
 document.getElementById('nationalTeamSearch')?.addEventListener('input',renderNationalTeams);
