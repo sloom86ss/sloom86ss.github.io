@@ -24,73 +24,11 @@ function derbyDecorate(){
  });
 }
 function orderHome(){
- const header=$('.sloom-header-top'),hero=$('.sloom-hero-screen'),ticker=$('#newsTicker'),marquee=$('.sloom-match-marquee');
- const main=$('.sloom-main-match-area'),upcoming=$('.upcoming-board');
- if(!header||!main)return;
- const home=header.parentElement;
- if(hero)home.insertBefore(hero,marquee||ticker||main);
- if(marquee)home.insertBefore(marquee,main);
- const matchScreen=$('.sloom-screen[data-screen="matches"]');
- if(matchScreen){
-  if(upcoming)matchScreen.append(upcoming);
-  if(ticker)matchScreen.append(ticker);
- }
-}
-function activate(key){
- const screenKey=key==='competitions'?'standings':key;
- document.querySelectorAll('.sloom-screen').forEach(el=>el.classList.toggle('is-active',el.dataset.screen===screenKey));
- const fav=$('#sloomFavoritesScreen');if(fav)fav.classList.toggle('sloom-section-hidden',key!=='favorites');
- document.querySelectorAll('[data-sloom-screen]').forEach(b=>b.classList.toggle('is-active',b.dataset.sloomScreen===key));
- document.body.dataset.sloomView=key;
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function makeNav(){
- let nav=$('.sloom-mobile-bottom-nav');
- if(!nav){nav=document.createElement('nav');nav.className='sloom-mobile-bottom-nav';document.body.append(nav)}
- nav.setAttribute('aria-label','اختصارات أقسام سلوم');
- const items=[['الرئيسية','⌂','matches'],['الأخبار','▤','news'],['البطولات','🏆','competitions'],['الترتيب','▤','standings'],['المفضلة','♥','favorites']];
- nav.replaceChildren(...items.map(([label,icon,key])=>{
-  const b=document.createElement('button');b.type='button';b.dataset.sloomScreen=key;
-  const i=document.createElement('span');i.className='nav-icon';i.textContent=icon;
-  const t=document.createElement('span');t.textContent=label;b.append(i,t);
-  b.addEventListener('click',()=>activate(key));return b;
- }));
-}
-function favoritesScreen(){
- if($('#sloomFavoritesScreen'))return;
- let saved=[];try{saved=JSON.parse(localStorage.getItem('sloom365-favorites')||'[]')}catch(_){}
- const s=document.createElement('section');s.id='sloomFavoritesScreen';s.className='sloom-favorites-screen sloom-section-hidden';s.dir='rtl';
- s.innerHTML='<h2>♥ الفرق المفضلة</h2><p>أضف فريقك المفضل من صفحة النادي.</p><div id="sloomFavoriteTeams">'+(saved.length?saved.join(' · '):'لم تتم إضافة فرق مفضلة بعد.')+'</div>';
- $('.wrap')?.append(s);
-}
-function scorebatScreen(){
- const hero=$('.sloom-hero-screen');if(!hero||$('#sloomScoreBatPlayer'))return;
- const player=document.createElement('div');player.id='sloomScoreBatPlayer';player.className='sloom-scorebat-player';
- player.innerHTML='<div class="sloom-scorebat-heading"><b>🎬 شاشة الفيديو من ScoreBat</b><span>16:9</span></div><div class="sloom-scorebat-frame" id="sloomScoreBatFrame"><div class="sloom-scorebat-empty">بانتظار رابط فيديو رسمي من ScoreBat. لا يتم تشغيل YouTube أو أي مصدر غير موثّق.</div></div>';
- hero.append(player);
- fetch('./data/scorebat-current.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
-  const url=safeUrl(data?.video?.url||data?.url);if(!url)return;
-  const frame=$('#sloomScoreBatFrame');if(!frame)return;
-  const u=new URL(url);u.searchParams.set('autoplay','1');
-  const iframe=document.createElement('iframe');iframe.src=u.href;iframe.title=data.video?.title||'ScoreBat football highlights';
-  iframe.allow='autoplay; fullscreen';iframe.allowFullscreen=true;iframe.loading='eager';frame.replaceChildren(iframe);
- }).catch(()=>{});
-}
-function favoriteButton(){
- const modal=$('#clubModalBody');if(!modal||modal.dataset.favoriteBound)return;
- const mo=new MutationObserver(()=>{
-  const title=modal.querySelector('.club-modal-head h3');if(!title||modal.querySelector('.sloom-favorite-toggle'))return;
-  const b=document.createElement('button');b.type='button';b.className='sloom-favorite-toggle';
-  const name=title.textContent.trim(),get=()=>{try{return JSON.parse(localStorage.getItem('sloom365-favorites')||'[]')}catch(_){return []}};
-  const render=()=>{const on=get().includes(name);b.textContent=on?'♥ تمت إضافة الفريق للمفضلة':'♡ أضف الفريق للمفضلة';b.setAttribute('aria-pressed',String(on))};
-  b.addEventListener('click',()=>{let a=get();a=a.includes(name)?a.filter(x=>x!==name):[...a,name];localStorage.setItem('sloom365-favorites',JSON.stringify(a));render();const list=$('#sloomFavoriteTeams');if(list)list.textContent=a.length?a.join(' · '):'لم تتم إضافة فرق مفضلة بعد.'});
-  modal.querySelector('.club-modal-head')?.append(b);render();
- });
- mo.observe(modal,{childList:true,subtree:true});modal.dataset.favoriteBound='1';
-}
-function init(){
- orderHome();favoritesScreen();makeNav();scorebatScreen();favoriteButton();derbyDecorate();activate('matches');
- const obs=new MutationObserver(derbyDecorate),root=$('#leagues');if(root)obs.observe(root,{childList:true,subtree:true});
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
+ const hero=$('.sloom-hero-screen'),ticker=$('#newsTicker'),marquee=$('.sloom-match-marquee');
+ const upcoming=$('.upcoming-board'),matchScreen=$('.sloom-screen[data-screen="matches"]');
+ if(!matchScreen)return;
+ if(hero)matchScreen.insertBefore(hero,matchScreen.firstChild);
+ if(marquee&&hero)hero.insertAdjacentElement('afterend',marquee);
+ if(upcoming)matchScreen.append(upcoming);
+ if(ticker)matchScreen.append(ticker);
+};
