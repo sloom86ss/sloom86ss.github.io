@@ -17,3 +17,14 @@
 .sloom-favorites-screen{margin:14px 0;padding:14px;border:1px solid #1c4772;border-radius:14px;background:#091a2e;color:#edf5ff}
 .sloom-favorite-toggle{margin:8px;padding:9px 12px;border:1px solid #3487dc;border-radius:10px;background:#0d2c50;color:#fff;font:800 12px Cairo,Arial,sans-serif}
 @media(prefers-reduced-motion:reduce){.sloom-derby-card:after{animation:none}}
+
+/* Keep the match landing page uncluttered; other content is reached from bottom shortcuts. */
+.sloom-category-strip,.sloom-quick-grid,.stats,.sloom-mini-ad{display:none!important}
+.sloom-screen{display:none!important}
+.sloom-screen.is-active{display:block!important}
+.sloom-screen[data-screen="matches"]{width:100%}
+.sloom-screen[data-screen="matches"]>.upcoming-board{margin-top:12px!important}
+#newsTicker{margin:12px auto 8px!important}
+.sloom-screen[data-screen="news"] .news-card{overflow:hidden!important}
+.sloom-screen[data-screen="news"] .news-card img{display:block!important;width:100%!important;aspect-ratio:16/9!important;height:auto!important;object-fit:cover!important}
+.sloom-screen[data-screen="news"] .news-card b{display:block!important;line-height:1.7!important}
