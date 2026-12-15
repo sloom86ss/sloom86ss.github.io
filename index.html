@@ -241,6 +241,19 @@ main.wrap{padding-top:6px!important}
 .club-match-meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;color:#bda5d2;font-size:9px}
 .club-profile-muted{margin:0;color:#bda5d2;font-size:11px;line-height:1.7}
 </style>
+<style id="sloom-national-directory-style">
+.sloom-national-directory{margin:18px 0;padding:14px;border:1px solid #49315f;border-radius:15px;background:linear-gradient(145deg,#171020,#0d0914);color:#f7efff}
+.sloom-national-note{margin:0 0 10px;color:#c2afd4;font-size:11px;line-height:1.7}
+.sloom-national-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px;margin-top:10px}
+.sloom-national-card{display:flex;align-items:center;gap:10px;min-width:0;padding:10px;border:1px solid #49315f;border-radius:11px;background:#171020}
+.sloom-national-card>img{width:38px;height:38px;flex:0 0 38px;object-fit:contain;padding:3px;border-radius:50%;background:#f7f7f7}
+.sloom-national-info{display:grid;gap:3px;min-width:0}
+.sloom-national-info>b{color:#f6e8ff;font-size:12px;overflow-wrap:anywhere}
+.sloom-national-info>small{color:#c2afd4;font-size:10px}
+.sloom-national-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.sloom-national-tags span{padding:3px 6px;border:1px solid #624681;border-radius:999px;background:#241632;color:#e8c77d;font-size:9px;line-height:1.4}
+@media(max-width:420px){.sloom-national-directory{padding:10px}.sloom-national-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sloom-national-card{gap:7px;padding:8px}.sloom-national-card>img{width:30px;height:30px;flex-basis:30px}.sloom-national-info>b{font-size:11px}.sloom-national-tags span{font-size:8px}}
+</style>
 </head>
 <body><main class="wrap" id="home">
 
@@ -341,6 +354,12 @@ main.wrap{padding-top:6px!important}
   <div class="section-head" id="standingsTables"><h3>🏆 البطولات والترتيب</h3><small>جداول ترتيب الدوريات</small></div>
  </section>
 
+<section class="sloom-national-directory" aria-labelledby="nationalDirectoryTitle">
+ <div class="section-head"><h3 id="nationalDirectoryTitle">🌍 دليل المنتخبات الوطنية</h3><small id="nationalTeamCount">من البطولات الدولية المتاحة</small></div>
+ <p class="sloom-national-note">يعرض هذا الدليل المنتخبات الواردة فعلياً في بيانات البطولات الدولية، ولا يخلطها مع أندية الدوريات.</p>
+ <input class="team-search" id="nationalTeamSearch" type="search" placeholder="ابحث عن منتخب بالعربية أو الإنجليزية أو الاختصار..." aria-label="البحث في دليل المنتخبات الوطنية" autocomplete="off" spellcheck="false">
+ <div class="teams-directory sloom-national-grid" id="nationalTeamsDirectory"><div class="empty">جارٍ تحميل المنتخبات…</div></div>
+</section>
 <div class="section-head"><h3>🏟️ دليل الأندية</h3><small id="teamCount">من البطولات المدعومة</small></div><input class="team-search" id="teamSearch" type="search" placeholder="ابحث باسم النادي أو اسمه المختصر بالعربية أو الإنجليزية..." aria-label="البحث في دليل الأندية" autocomplete="off" spellcheck="false"><div class="teams-directory" id="teamsDirectory"><div class="empty">جارٍ تحميل الأندية…</div></div><section class="club-modal" id="clubModal" role="dialog" aria-modal="true" aria-label="تفاصيل النادي والمباراة"><div class="club-dialog"><div id="clubModalBody" class="club-loading">جارٍ تحميل معلومات النادي…</div></div></section>
 <div class="section-head news-section-head" id="news"><h3>📰 آخر الأخبار</h3><small class="news-source-note">أخبار من مصادر موثوقة</small>
  <div class="install-app-slot" aria-label="إعدادات التطبيق">
@@ -615,7 +634,48 @@ function renderLeaderboard(){
  if(!rows.length){host.innerHTML='<div class="empty">لا توجد بيانات '+(activeLeaderMetric==='goals'?'للأهداف':'للصناعة')+' منشورة لهذه البطولة حالياً.</div>';return;}
  host.innerHTML='<div class="sloom-leaderboard-list">'+rows.slice(0,20).map((player,index)=>'<article class="sloom-leader-row"><span class="sloom-leader-rank">'+esc(player.rank||index+1)+'</span><div class="sloom-leader-identity">'+(player.photo?'<img class="sloom-leader-photo" loading="lazy" src="'+esc(player.photo)+'" alt="" onerror="this.style.display=\'none\'">':'<span class="sloom-leader-photo-placeholder">⚽</span>')+'<div class="sloom-leader-player"><b>'+esc(player.name)+'</b><small>'+(player.team_logo?'<img class="sloom-leader-team-logo" loading="lazy" src="'+esc(player.team_logo)+'" alt="" onerror="this.style.display=\'none\'">':'')+esc(arTeam(player.team||'—'))+'</small></div></div><span class="sloom-leader-matches">'+esc(player.matches??'—')+' <small>مباراة</small></span><strong class="sloom-leader-value">'+esc(player.value??'—')+'</strong></article>').join('')+'</div><p class="sloom-leader-source">المصدر: ESPN · آخر جلب: '+esc(data.updated_at?new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',dateStyle:'medium',timeStyle:'short'}).format(new Date(data.updated_at)):'غير محدد')+'</p>';
 }
+const SLOOM_NATIONAL_COMPETITIONS=['soccer/fifa.world','soccer/caf.nations','soccer/uefa.euro','soccer/uefa.nations','soccer/concacaf.gold','soccer/conmebol.america','soccer/afc.asian.cup','soccer/fifa.olympics','soccer/fifa.world.u20','soccer/fifa.world.u17','soccer/fifa.wwc'];
+function renderNationalTeams(){
+ const directory=document.getElementById('nationalTeamsDirectory');
+ const count=document.getElementById('nationalTeamCount');
+ const search=document.getElementById('nationalTeamSearch');
+ if(!directory||!count||!search)return;
+ const byId=new Map();
+ SLOOM_NATIONAL_COMPETITIONS.forEach(key=>{
+  const league=sportsData?.[key];
+  if(!league||!leagueIsFresh(league))return;
+  (league.teams||[]).forEach(team=>{
+   if(!team?.name||!team.logo)return;
+   const id=String(team.id||team.name);
+   if(!byId.has(id))byId.set(id,{team,competitions:[]});
+   const entry=byId.get(id);
+   if(league.name&&!entry.competitions.includes(league.name))entry.competitions.push(league.name);
+  });
+ });
+ const teams=[...byId.values()].sort((a,b)=>arTeam(a.team.name_ar||a.team.name).localeCompare(arTeam(b.team.name_ar||b.team.name),'ar'));
+ const normalize=value=>String(value||'').toLocaleLowerCase().normalize('NFKD').replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim();
+ const query=normalize(search.value);
+ const filtered=teams.filter(({team,competitions})=>normalize([team.name,team.name_ar,team.short_name,team.short_name_ar,team.abbreviation,competitions.join(' ')].filter(Boolean).join(' ')).includes(query));
+ count.textContent=query?(filtered.length+' نتيجة من '+teams.length+' منتخب'):(teams.length+' منتخب موثق في البيانات');
+ directory.replaceChildren();
+ if(!filtered.length){
+  const empty=document.createElement('div');empty.className='empty';
+  empty.textContent=teams.length?'لم نعثر على منتخب مطابق لبحثك.':'لا تتوفر حالياً بيانات منتخبات حديثة في البطولات الدولية المحددة.';
+  directory.appendChild(empty);return;
+ }
+ filtered.slice(0,180).forEach(({team,competitions})=>{
+  const card=document.createElement('article');card.className='sloom-national-card';
+  const img=document.createElement('img');img.loading='lazy';img.src=team.logo;img.alt='';img.onerror=()=>img.remove();
+  const info=document.createElement('div');info.className='sloom-national-info';
+  const title=document.createElement('b');title.textContent=arTeam(team.name_ar||team.name);
+  const short=document.createElement('small');short.textContent=[team.abbreviation,team.short_name].filter(Boolean).join(' · ')||'منتخب وطني';
+  const tags=document.createElement('div');tags.className='sloom-national-tags';
+  competitions.forEach(name=>{const tag=document.createElement('span');tag.textContent=name;tags.appendChild(tag)});
+  info.append(title,short,tags);card.append(img,info);directory.appendChild(card);
+ });
+}
 function render(){
+ renderNationalTeams();
  const leagueNav=document.getElementById('arabicLeagueNav');
  if(leagueNav){
   const leagueItems=Object.entries(sportsData)
@@ -1014,6 +1074,7 @@ window.openSloomClubDetails = openClubDetails;
 document.getElementById('teamsDirectory').addEventListener('click',e=>{const btn=e.target.closest('[data-club]');if(!btn)return;const name=btn.dataset.club;const team=Object.entries(sportsData).filter(([key])=>isSloomAllowedLeague(key)).flatMap(([,l])=>l.teams||[]).find(t=>t.name===name);if(team)openClubDetails(team)});
 
 document.getElementById('teamSearch').addEventListener('input',render);
+document.getElementById('nationalTeamSearch')?.addEventListener('input',renderNationalTeams);
 document.getElementById('arabicLeagueNav').addEventListener('click',e=>{const b=e.target.closest('[data-region]');if(!b)return;activeRegion=b.dataset.region;document.querySelectorAll('#arabicLeagueNav button').forEach(x=>x.classList.toggle('active',x===b));render();});
 function selectSloomDay(day){if(!['live','yesterday','today','tomorrow'].includes(day))return;activeDay=day;document.querySelectorAll('#dayFilters [data-day]').forEach(x=>{const active=x.dataset.day===day;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});render();document.getElementById('matches')?.scrollIntoView({behavior:'smooth',block:'start'});}
 document.getElementById('dayFilters').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;selectSloomDay(b.dataset.day);});
