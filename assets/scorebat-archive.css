@@ -205,3 +205,39 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 #sloom-video-screen .sloom-archive-match-note{display:none!important}
 #sloom-video-screen .sloom-archive-player{width:100%!important;min-height:0!important;aspect-ratio:16/9!important}
 #sloom-video-screen .sloom-archive-player iframe{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:16/9!important}
+
+
+/* SLOOM 365 SPORT — the ScoreBat archive now lives on its own highlights screen. */
+#sloom-highlights-screen .sloom-archive-ui,
+#sloom-highlights-screen .sloom-archive-player{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+}
+#sloom-highlights-screen .sloom-archive-player{
+  position:relative!important;
+  aspect-ratio:16/9!important;
+  height:auto!important;
+  overflow:hidden!important;
+  border:1px solid #70439a!important;
+  border-radius:13px!important;
+  background:#080611!important;
+}
+#sloom-highlights-screen .sloom-archive-player iframe{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-width:100%!important;
+  aspect-ratio:16/9!important;
+  border:0!important;
+  object-fit:contain!important;
+}
+@media(max-width:420px){
+  #sloom-highlights-screen .sloom-archive-player{min-height:0!important}
+}
