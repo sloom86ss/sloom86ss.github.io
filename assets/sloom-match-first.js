@@ -33,7 +33,7 @@ function orderHome(){
  if(ticker)matchScreen.append(ticker);
 }
 function activate(key){
- const screenKey=key==='competitions'?'matches':key;
+ const screenKey=key;
  document.querySelectorAll('.sloom-screen').forEach(el=>el.classList.toggle('is-active',el.dataset.screen===screenKey));
  const fav=$('#sloomFavoritesScreen');if(fav)fav.classList.toggle('sloom-section-hidden',key!=='favorites');
  const comps=$('#sloomCompetitionsScreen');if(comps)comps.classList.toggle('sloom-section-hidden',key!=='competitions');
