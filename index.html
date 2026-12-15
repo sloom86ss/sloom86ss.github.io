@@ -105,13 +105,14 @@
   <link rel="stylesheet" href="./assets/sloom-mobile-declutter.css?v=1">
   <link rel="stylesheet" href="./assets/sloom-site-screens.css?v=4">
   <link rel="stylesheet" href="./assets/sloom-reference-layout.css?v=2">
-  <script src="./assets/sloom-live-player.js?v=22" defer></script>
+  <script src="./assets/sloom-live-player.js?v=23" defer></script>
+  <script src="./assets/scorebat-archive.js?v=7" defer></script>
   <script src="./assets/sloom-live-broadcast-banner.js?v=1" defer></script>
   <!-- Video embeds are disabled here; only verified live-match sources may play. -->
   <script src="./assets/sloom-hero-redesign.js?v=2" defer></script>
   <script src="./assets/sloom-mobile-navigation.js?v=4" defer></script>
   <script src="./assets/sloom-mobile-declutter.js?v=1" defer></script>
-  <script src="./assets/sloom-site-screens.js?v=5" defer></script>
+  <script src="./assets/sloom-site-screens.js?v=6" defer></script>
   <script src="./assets/sloom-reference-layout.js?v=2" defer></script>
   <script src="./assets/sloom-unified-news-weather.js?v=4" defer></script>
 
@@ -213,8 +214,8 @@ main.wrap{padding-top:6px!important}
 };if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>\n<link rel="stylesheet" href="./assets/sloom-reference-layout.css?v=3">
-<link rel="stylesheet" href="./assets/sloom-match-first.css?v=2">
-<script src="./assets/sloom-match-first.js?v=2" defer></script>
+<link rel="stylesheet" href="./assets/sloom-match-first.css?v=3">
+<script src="./assets/sloom-match-first.js?v=3" defer></script>
 </head>
 <body><main class="wrap" id="home">
 
@@ -229,7 +230,7 @@ main.wrap{padding-top:6px!important}
    <a href="#standingsTables">البطولات والترتيب</a>
    <a href="#teamsDirectory">الأندية</a>
    <a href="#news">الأخبار</a>
-   <a href="#sloom-video-screen">الأرشيف والملخصات</a>
+   <a href="#sloom-highlights-screen">أرشيف الملخصات</a>
   </nav>
 <div id="sloom-header-actions" aria-label="التنبيهات وتثبيت التطبيق">
  <button id="sloom-header-install" type="button">📲 تنزيل التطبيق</button>
@@ -334,6 +335,11 @@ main.wrap{padding-top:6px!important}
 <section id="sloom-video-screen" class="sloom-video-editorial" aria-label="تقارير فيديو ولقاءات صحفية">
  <div class="section-head"><h3>🎙️ تقارير فيديو ولقاءات صحفية</h3><small>مؤتمرات وتصريحات من مصادر موثوقة</small></div>
  <div id="sloomPressFeed" class="sloom-press-feed" aria-live="polite"><div class="empty">جارٍ البحث عن تقارير ومقابلات موثوقة…</div></div>
+</section>
+
+<section id="sloom-highlights-screen" class="sloom-video-editorial" aria-label="أرشيف ملخصات المباريات من ScoreBat">
+ <div class="section-head"><h3>🎬 أرشيف ملخصات المباريات</h3><small>ملخصات موثقة من ScoreBat — اختر المباراة ثم الفيديو</small></div>
+ <div class="sloom-summary-screen" aria-live="polite"><div class="empty">جارٍ تحميل أرشيف الملخصات…</div></div>
 </section>
 
 <button type="button" class="sloom-ai-fab" id="sloomAIButton" aria-label="فتح مساعد سلوم الذكي"><span>✦</span><b>AI</b></button>
@@ -931,7 +937,7 @@ function openMatchModal(info,fromAuto=false){
  const when=g.date||g.time?new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(new Date(g.date||g.time))+' · بتوقيت عُمان':'الوقت غير متاح';
  clubModalBody.innerHTML='<div class="club-modal-head">'+(h.logo?'<img src="'+esc(h.logo)+'" alt="">':'')+'<div><h3 id="clubModalTitle">'+esc(home)+' × '+esc(away)+'</h3><small>'+esc(league)+'</small></div><button class="club-close" data-club-close>إغلاق ✕</button></div><div class="club-facts"><div class="club-fact"><span>النتيجة</span><b>'+esc(score)+'</b></div><div class="club-fact"><span>حالة المباراة</span><b>'+esc(g.status==='in'?(sloomIsHalftime(g)?'استراحة بين الشوطين':'مباشرة'):g.status==='post'?'انتهت':(Date.parse(g.date||g.time||'')>=Date.now()&&Date.parse(g.date||g.time||'')<=Date.now()+30*60*1000?'بعد قليل':'لم تبدأ'))+'</b></div><div class="club-fact"><span>الموعد</span><b>'+esc(when)+'</b></div><div class="club-fact"><span>الملعب</span><b>'+esc(g.venue||'غير متوفر')+'</b></div><div class="club-fact"><span>جميع القنوات الناقلة</span><b>'+esc(verifiedBroadcastName(g)||'لم يذكر المصدر قناة ناقلة')+'</b></div></div><button type="button" id="openSloomMatchWatch" class="sloom-match-watch-button">📺 خيارات المشاهدة والناقلين الرسميين</button><button type="button" id="openSloomMatchHighlights" class="sloom-match-highlights-button">🎬 ملخصات وأهداف المباراة</button><div id="matchModalEvents" class="match-detail-body"><div class="event-muted">جارٍ تحميل التشكيلتين والأحداث…</div></div>';
  document.getElementById('openSloomMatchWatch')?.addEventListener('click',()=>{if(typeof window.openSloomLiveMatchPage==='function')window.openSloomLiveMatchPage(info);});
- document.getElementById('openSloomMatchHighlights')?.addEventListener('click',()=>{closeClubModal();const archive=document.getElementById('sloom-video-screen');archive?.scrollIntoView({behavior:'smooth',block:'start'});window.setTimeout(()=>window.sloomOpenHighlightsForMatch?.(h.name,a.name),350);});
+ document.getElementById('openSloomMatchHighlights')?.addEventListener('click',()=>{closeClubModal();const archive=document.getElementById('sloom-highlights-screen');archive?.scrollIntoView({behavior:'smooth',block:'start'});window.setTimeout(()=>window.sloomOpenHighlightsForMatch?.(h.name,a.name),350);});
  clubModal.classList.add('open');document.body.style.overflow='hidden';
  const details=document.createElement('details');details.className='match-details';details.open=true;
  details.innerHTML='<summary>تفاصيل المباراة</summary><div class="match-detail-body"></div>';
