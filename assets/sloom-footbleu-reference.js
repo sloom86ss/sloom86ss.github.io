@@ -26,12 +26,13 @@ const init=()=>{
  const renderFromData=data=>{
   const entries=Object.entries(data?.leagues||{});
   const registry=entries.map(([id,l])=>({id,name:l.name||id,logo:safeImage(l.logo||l.league_logo),matches:l.matches||[],teams:l.teams||[]}));
-  leagueRail.replaceChildren(...registry.slice(0,30).map(item=>{
+  const allButton=document.createElement('button');allButton.type='button';allButton.className='sloom-league-rail-item sloom-all-leagues';allButton.textContent='كل الدوريات';allButton.addEventListener('click',()=>{[...leaguesRoot.querySelectorAll('.league')].forEach(el=>el.hidden=false);leagueRail.querySelectorAll('button').forEach(x=>x.classList.toggle('is-selected',x===allButton));});
+  leagueRail.replaceChildren(allButton,...registry.slice(0,30).map(item=>{
    const b=document.createElement('button');b.type='button';b.className='sloom-league-rail-item';b.title=item.name;b.setAttribute('aria-label',item.name);
    if(item.logo)b.append(makeImage(item.logo,'شعار '+item.name,'sloom-competition-emblem'));
    else{const fallback=document.createElement('span');fallback.className='sloom-league-emblem-fallback';fallback.textContent='🏆';fallback.setAttribute('aria-label','شعار البطولة غير متوفر من المصدر');b.append(fallback)}
    const label=document.createElement('span');label.textContent=item.name;label.dir='auto';b.append(label);
-   b.addEventListener('click',()=>{const target=[...leaguesRoot.querySelectorAll('.league')].find(el=>{const h=el.querySelector('h2,h3,.league-title,strong');return h?.textContent.trim()===item.name});target?.scrollIntoView({behavior:'smooth',block:'start'})});
+   b.addEventListener('click',()=>{const all=[...leaguesRoot.querySelectorAll('.league')];const target=all.find(el=>{const h=el.querySelector('h2,h3,.league-title,strong');const title=(h?.textContent||'').trim();return title===item.name||title.includes(item.name)||item.name.includes(title)});if(!target)return;all.forEach(el=>el.hidden=el!==target);leagueRail.querySelectorAll('button').forEach(x=>x.classList.toggle('is-selected',x===b));target.scrollIntoView({behavior:'smooth',block:'start'});});
    return b;
   }));
   const clubs=new Map();
