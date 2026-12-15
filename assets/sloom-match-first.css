@@ -67,7 +67,7 @@
 }
 
 /* Dedicated ScoreBat archive screen — separate from editorial news. */
-#sloom-highlights-screen{display:block!important;width:100%!important;max-width:900px!important;margin:12px auto 18px!important;padding:12px!important;border:1px solid #49345f!important;border-radius:15px!important;background:linear-gradient(145deg,#171020,#090610)!important;box-shadow:0 7px 22px #0005!important}
+#sloom-highlights-screen{width:100%!important;max-width:900px!important;margin:12px auto 18px!important;padding:12px!important;border:1px solid #49345f!important;border-radius:15px!important;background:linear-gradient(145deg,#171020,#090610)!important;box-shadow:0 7px 22px #0005!important}
 #sloom-highlights-screen .sloom-summary-screen{position:relative!important;width:100%!important;min-width:0!important}
 #sloom-highlights-screen .sloom-archive-ui{display:grid!important;gap:12px!important;width:100%!important}
 #sloom-highlights-screen .sloom-archive-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
@@ -78,3 +78,6 @@
 #sloom-highlights-screen .sloom-archive-player iframe{display:block!important;width:100%!important;height:100%!important;min-height:180px!important;aspect-ratio:16/9!important;border:0!important}
 .sloom-mobile-bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}
 @media(max-width:520px){#sloom-highlights-screen{margin:8px auto 14px!important;padding:9px!important}#sloom-highlights-screen .sloom-archive-controls{grid-template-columns:minmax(0,1fr)!important}.sloom-mobile-bottom-nav button{font-size:8px!important}}
+
+#sloom-highlights-screen.sloom-screen:not(.is-active){display:none!important}
+#sloom-highlights-screen.sloom-screen.is-active{display:block!important}
