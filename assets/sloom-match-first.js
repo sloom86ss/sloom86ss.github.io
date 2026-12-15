@@ -25,18 +25,20 @@ function derbyDecorate(){
 }
 function orderHome(){
  const hero=$('.sloom-hero-screen'),ticker=$('#newsTicker'),marquee=$('.sloom-match-marquee');
- const upcoming=$('.upcoming-board'),matchScreen=$('.sloom-screen[data-screen="matches"]');
+ const upcoming=$('.upcoming-board'),matchScreen=$('.sloom-screen[data-screen="matches"]'),leagueRail=$('#sloomFootbleuLeagues');
  if(!matchScreen)return;
  if(hero)matchScreen.insertBefore(hero,matchScreen.firstChild);
  if(marquee&&hero)hero.insertAdjacentElement('afterend',marquee);
  if(upcoming)matchScreen.append(upcoming);
  if(ticker)matchScreen.append(ticker);
+ if(ticker&&leagueRail)ticker.insertAdjacentElement('afterend',leagueRail);
 }
 function activate(key){
  const screenKey=key;
  document.querySelectorAll('.sloom-screen').forEach(el=>el.classList.toggle('is-active',el.dataset.screen===screenKey));
  const fav=$('#sloomFavoritesScreen');if(fav)fav.classList.toggle('sloom-section-hidden',key!=='favorites');
  const comps=$('#sloomCompetitionsScreen');if(comps)comps.classList.toggle('sloom-section-hidden',key!=='competitions');
+ const clubs=$('.sloom-screen[data-screen="clubs"]');if(clubs)clubs.classList.toggle('is-active',key==='clubs');
  document.querySelectorAll('[data-sloom-screen]').forEach(b=>b.classList.toggle('is-active',b.dataset.sloomScreen===key));
  document.body.dataset.sloomView=key;
  window.scrollTo({top:0,behavior:'smooth'});
@@ -45,7 +47,7 @@ function makeNav(){
  let nav=$('.sloom-mobile-bottom-nav');
  if(!nav){nav=document.createElement('nav');nav.className='sloom-mobile-bottom-nav';document.body.append(nav)}
  nav.setAttribute('aria-label','اختصارات أقسام سلوم');
- const items=[['الرئيسية','⌂','matches'],['الأخبار','▤','news'],['البطولات','🏆','competitions'],['الترتيب','▤','standings'],['المفضلة','♥','favorites']];
+ const items=[['الرئيسية','⌂','matches'],['الأخبار','▤','news'],['الفرق','🛡','clubs'],['البطولات','🏆','competitions'],['الترتيب','▤','standings']];
  nav.replaceChildren(...items.map(([label,icon,key])=>{
   const b=document.createElement('button');b.type='button';b.dataset.sloomScreen=key;
   const i=document.createElement('span');i.className='nav-icon';i.textContent=icon;
