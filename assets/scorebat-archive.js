@@ -3,7 +3,7 @@
   'use strict';
   const root=document.querySelector('#sloom-highlights-screen .sloom-summary-screen');
   if(!root)return;
-  root.innerHTML='<div class="sloom-archive-ui" dir="rtl"><div class="sloom-archive-controls"><label>ملخصات النادي<select id="sloomArchiveClub"><option value="barcelona">برشلونة</option><option value="all">كل الأندية</option></select></label><label>المباراة الحالية<select id="sloomArchiveMatch"><option>جارٍ تحميل الأرشيف…</option></select></label><label>الملخص<select id="sloomArchiveVideo" disabled><option>جارٍ التحميل</option></select></label></div><p class="sloom-archive-match-note" aria-live="polite"></p><div class="sloom-archive-player" id="sloomArchivePlayer"><span>جارٍ تحميل فيديوهات الملخصات…</span></div></div>';
+  root.innerHTML='<div class="sloom-archive-ui" dir="rtl"><div class="sloom-archive-controls"><label>ملخصات النادي<select id="sloomArchiveClub"><option value="barcelona">برشلونة فقط</option></select></label><label>المباراة الحالية<select id="sloomArchiveMatch"><option>جارٍ تحميل الأرشيف…</option></select></label><label>الملخص<select id="sloomArchiveVideo" disabled><option>جارٍ التحميل</option></select></label></div><p class="sloom-archive-match-note" aria-live="polite"></p><div class="sloom-archive-player" id="sloomArchivePlayer"><span>جارٍ تحميل فيديوهات الملخصات…</span></div></div>';
   const clubSelect=root.querySelector('#sloomArchiveClub');
   const matchSelect=root.querySelector('#sloomArchiveMatch');
   const videoSelect=root.querySelector('#sloomArchiveVideo');
@@ -76,7 +76,7 @@
       player.textContent='لا توجد ملخصات لهذا الاختيار في الأرشيف الحالي.';
     }
     const note=root.querySelector('.sloom-archive-match-note');
-    if(note)note.textContent=clubSelect.value==='barcelona'?'ملخصات برشلونة من أحدث ما يوفره ScoreBat.':'جميع ملخصات الأندية المتاحة من ScoreBat.';
+    if(note)note.textContent='ملخصات مباريات برشلونة فقط من أحدث ما توفره المصادر.';
   });
   function findOfficialHighlight(match){
     const home=[match?.home?.name,match?.home?.short_name].filter(Boolean).map(normalizeTeam);
@@ -127,6 +127,7 @@
       const leagues=data.leagues||data;
       const now=Date.now();
       const completed=Object.values(leagues).flatMap(league=>(league.matches||[]).map(match=>({...match,leagueName:league.name||match.league||''})))
+        .filter(match=>isBarcelonaMatch({title:[match.home?.name,match.away?.name,match.home?.name_ar,match.away?.name_ar].join(' '),home:match.home,away:match.away}))
         .filter(match=>{const endedAt=Date.parse(match.date||match.time||'');const age=now-endedAt;return match.status==='post'&&Number.isFinite(endedAt)&&age>=0&&age<48*60*60*1000;})
         .sort((a,b)=>Date.parse(b.date||b.time)-Date.parse(a.date||a.time));
       for(const match of completed){
@@ -206,7 +207,7 @@
     event.preventDefault();
     const index=Number(link.dataset.matchIndex);
     if(!Number.isInteger(index)||!matches[index])return;
-    clubSelect.value='all';
+    clubSelect.value='barcelona';
     renderMatchOptions(index);
     matchSelect.value=String(index);
     fillVideos();
@@ -477,7 +478,7 @@
       return (title.includes(home)&&title.includes(away));
     });
     if(index>=0){
-      clubSelect.value='all';
+      clubSelect.value='barcelona';
       renderMatchOptions(index);
       matchSelect.value=String(index);
       fillVideos();

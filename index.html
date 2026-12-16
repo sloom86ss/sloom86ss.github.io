@@ -196,7 +196,8 @@ main.wrap{padding-top:6px!important}
   <!-- SLOOM 365 SPORT: supplied Footbleu reference layout, adapted to SLOOM identity -->
 
   <script src="./assets/sloom-footbleu-reference.js?v=5" defer></script>
-  <link rel="stylesheet" href="./assets/sloom-footbleu-reference.css?v=6">\n<script id="sloom-reference-fidelity-v1">
+  <link rel="stylesheet" href="./assets/sloom-footbleu-reference.css?v=6">
+<link rel="stylesheet" href="./assets/sloom-footbleu-final.css?v=1">\n<script id="sloom-reference-fidelity-v1">
 (()=>{'use strict';const init=()=>{
  const header=document.querySelector('.sloom-header-top');if(!header)return;
  if(!document.getElementById('sloom-reference-header-tools')){
@@ -216,7 +217,8 @@ main.wrap{padding-top:6px!important}
 })();
 </script>\n<link rel="stylesheet" href="./assets/sloom-reference-layout.css?v=3">
 <link rel="stylesheet" href="./assets/sloom-match-first.css?v=5">
-<script src="./assets/sloom-match-first.js?v=7" defer></script>
+<script src="./assets/sloom-match-first.js?v=8" defer></script>
+<script src="./assets/sloom-goal-alerts.js?v=1" defer></script>
 <style id="sloom-club-profile-enhancements-v1">
 .club-profile-section{margin:14px 0;padding:13px;border:1px solid #49345f;border-radius:13px;background:linear-gradient(145deg,#211936,#151024)}
 .club-profile-section h4{margin:4px 0 10px;color:#d7a6ff;font-size:13px}
@@ -401,7 +403,7 @@ main.wrap{padding-top:6px!important}
   <button id="installApp" type="button" class="install-app-button" aria-label="تثبيت تطبيق SLOOM 365 SPORT" aria-describedby="installAppHelp">📲 تثبيت التطبيق</button>
   <button id="enableNotifications" type="button" class="install-app-button notification-app-button" aria-label="تفعيل إشعارات الأهداف والأخبار" aria-describedby="notificationHelp">🔔 الإشعارات</button>
   <p id="installAppHelp" class="install-app-help" role="status" aria-live="polite"></p>
-  <p id="notificationHelp" class="install-app-help" role="status" aria-live="polite"></p>
+  <p id="notificationHelp" class="install-app-help" role="status" aria-live="polite">أضف فريقاً إلى المفضلة لتصلك إشعارات أهدافه.</p>
  </div>
 </div>
 <section class="sloom-editorial-layout" aria-label="الأخبار والمقالات والتقارير الصحفية">
@@ -729,9 +731,11 @@ function render(){
  }
  const dayNames={live:'المباريات المباشرة المؤكدة',today:'مباريات اليوم بتوقيت عُمان',yesterday:'مباريات الأمس بتوقيت عُمان',tomorrow:'مباريات الغد بتوقيت عُمان'};document.getElementById('dayLabel').textContent=dayNames[activeDay];
  const root=document.getElementById('leagues');root.innerHTML='';let total=0,live=0,shown=0;const news=[];
- Object.entries(sportsData).sort(([,a],[,b])=>(b.matches||[]).filter(g=>g.status==='in').length-(a.matches||[]).filter(g=>g.status==='in').length).forEach(([key,league])=>{if(!isSloomAllowedLeague(key))return;if(activeRegion!=='all'&&activeRegion!==key)return;(league.news||[]).forEach(n=>news.push(n));if(!leagueIsFresh(league))return;const cat=league.category||getCategory(key);if(cat!=='football')return;const games=league.matches||[];if(!games.length&&activeRegion==='all')return;total+=games.length;live+=league.stale?0:games.filter(g=>g.status==='in').length;if(activeFilter!=='all'&&activeFilter!==cat)return;const dayGames=activeDay==='live'?(league.stale?[]:games.filter(g=>g.status==='in')):games.filter(g=>{const d=new Date(g.date||g.time||'');if(Number.isNaN(d.getTime()))return false;const key=x=>{const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Muscat',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(x);const values=Object.fromEntries(parts.map(p=>[p.type,p.value]));return values.year+'-'+values.month+'-'+values.day};const today=key(new Date());const [yy,mm,dd]=today.split('-').map(Number);const offset=activeDay==='yesterday'?-1:activeDay==='tomorrow'?1:0;const target=new Date(Date.UTC(yy,mm-1,dd+offset)).toISOString().slice(0,10);return key(d)===target});
+ const leaguePriority={'soccer/esp.1':0,'soccer/eng.1':1,'soccer/ita.1':2,'soccer/ger.1':3,'soccer/fra.1':4};
+ Object.entries(sportsData).sort(([ka,a],[kb,b])=>{const pa=leaguePriority[ka]??10,pb=leaguePriority[kb]??10;if(pa!==pb)return pa-pb;return (b.matches||[]).filter(g=>g.status==='in').length-(a.matches||[]).filter(g=>g.status==='in').length;}).forEach(([key,league])=>{if(!isSloomAllowedLeague(key))return;if(activeRegion!=='all'&&activeRegion!==key)return;(league.news||[]).forEach(n=>news.push(n));if(!leagueIsFresh(league))return;const cat=league.category||getCategory(key);if(cat!=='football')return;const games=league.matches||[];if(!games.length&&activeRegion==='all')return;total+=games.length;live+=league.stale?0:games.filter(g=>g.status==='in').length;if(activeFilter!=='all'&&activeFilter!==cat)return;const dayGames=activeDay==='live'?(league.stale?[]:games.filter(g=>g.status==='in')):games.filter(g=>{const d=new Date(g.date||g.time||'');if(Number.isNaN(d.getTime()))return false;const key=x=>{const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Muscat',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(x);const values=Object.fromEntries(parts.map(p=>[p.type,p.value]));return values.year+'-'+values.month+'-'+values.day};const today=key(new Date());const [yy,mm,dd]=today.split('-').map(Number);const offset=activeDay==='yesterday'?-1:activeDay==='tomorrow'?1:0;const target=new Date(Date.UTC(yy,mm-1,dd+offset)).toISOString().slice(0,10);return key(d)===target});
  const upcoming=activeDay==='today'&&!dayGames.length?games.filter(g=>g.date&&Date.parse(g.date)>Date.now()).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)).slice(0,2):[];
- const visibleGames=dayGames.slice().sort((a,b)=>(a.status==='in'?0:1)-(b.status==='in'?0:1));if(!visibleGames.length)return;shown++;
+ const isBarcaMatch=g=>/barcelona|barca|برشلونه|برشلونة/i.test([g.home?.name,g.home?.name_ar,g.away?.name,g.away?.name_ar].join(' '));
+ const visibleGames=dayGames.slice().sort((a,b)=>{const ba=isBarcaMatch(a)?0:1,bb=isBarcaMatch(b)?0:1;if(ba!==bb)return ba-bb;return (a.status==='in'?0:1)-(b.status==='in'?0:1)});if(!visibleGames.length)return;shown++;
  const card=document.createElement('section');card.className='league';card.dataset.leagueKey=key;
  const heading=dayGames.length?dayGames.length+' مباراة':upcoming.length?'أقرب المباريات القادمة':'لا توجد مباراة في هذا اليوم';
  const staleLabel=league.stale?'<span class="sloom-data-stale" title="'+esc(league.live_refresh_error||'تعذر التحقق من آخر تحديث')+'">⚠ بيانات غير مؤكدة التحديث</span>':'';
@@ -1375,18 +1379,23 @@ sloomNotificationButton?.addEventListener('click',async()=>{
 });
 function notifySloomScoreChanges(previous,next){
  if(!sloomNotificationEnabled||!('Notification' in window)||Notification.permission!=='granted')return;
+ let favorites=[];try{favorites=JSON.parse(localStorage.getItem('sloom365-favorites')||'[]')}catch(_){}
+ const normalize=value=>String(value||'').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}]/gu,'');
+ const favoriteSet=new Set(favorites.map(normalize).filter(Boolean));if(!favoriteSet.size)return;
  const oldMatches=new Map();
  Object.entries(previous||{}).filter(([key])=>isSloomAllowedLeague(key)).forEach(([,league])=>(league.matches||[]).forEach(m=>oldMatches.set(String(m.id),m)));
- Object.entries(next||{}).filter(([key])=>isSloomAllowedLeague(key)).forEach(([,league])=>(league.matches||[]).forEach(m=>{
+ Object.entries(next||{}).filter(([key])=>isSloomAllowedLeague(key)).forEach(([key,league])=>(league.matches||[]).forEach(m=>{
   const old=oldMatches.get(String(m.id));if(!old||m.status!=='in')return;
-  const oldTotal=Number(old.home?.score||0)+Number(old.away?.score||0);
-  const newTotal=Number(m.home?.score||0)+Number(m.away?.score||0);
-  if(!Number.isFinite(oldTotal)||!Number.isFinite(newTotal)||newTotal<=oldTotal)return;
-  playSloomGoalSound();
-  const title='⚽ هدف جديد — سلوم 365 سبورت';
-  const body=(m.home?.name||'الفريق الأول')+' '+(m.home?.score??0)+' - '+(m.away?.score??0)+' '+(m.away?.name||'الفريق الثاني');
-  if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(reg=>reg.showNotification(title,{body,icon:'/assets/sloom-icon-192.svg',tag:'sloom-goal-'+m.id+'-'+newTotal,renotify:true})).catch(()=>{});
-  else new Notification(title,{body});
+  const oldHome=Number(old.home?.score||0),oldAway=Number(old.away?.score||0),newHome=Number(m.home?.score||0),newAway=Number(m.away?.score||0);
+  const oldTotal=oldHome+oldAway,newTotal=newHome+newAway;if(!Number.isFinite(oldTotal)||!Number.isFinite(newTotal)||newTotal<=oldTotal)return;
+  const homeNames=[m.home?.name,m.home?.name_ar,arTeam(m.home?.name_ar||m.home?.name||'')].map(normalize),awayNames=[m.away?.name,m.away?.name_ar,arTeam(m.away?.name_ar||m.away?.name||'')].map(normalize);
+  const followedHome=homeNames.some(name=>name&&favoriteSet.has(name)),followedAway=awayNames.some(name=>name&&favoriteSet.has(name));
+  if(!followedHome&&!followedAway)return;
+  const changedSide=newHome>oldHome?'home':newAway>oldAway?'away':'';
+  if(changedSide==='home'&&!followedHome||changedSide==='away'&&!followedAway)return;
+  playSloomGoalSound();window.dispatchEvent(new CustomEvent('sloom:favorite-goal',{detail:{match:m,leagueKey:key,previous:old}}));
+  const title='⚽ هدف فريقك المفضل — سلوم 365 سبورت',body=(m.home?.name||'الفريق الأول')+' '+(m.home?.score??0)+' - '+(m.away?.score??0)+' '+(m.away?.name||'الفريق الثاني');
+  if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(reg=>reg.showNotification(title,{body,icon:'/assets/sloom-icon-192.svg',tag:'sloom-favorite-goal-'+m.id+'-'+newTotal,renotify:true})).catch(()=>{});else new Notification(title,{body});
  }));
 }
 updateSloomNotificationButton();

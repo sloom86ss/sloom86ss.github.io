@@ -36,20 +36,17 @@ function ensureLiveBoard(matchScreen){
 }
 function orderHome(){
  const hero=$('.sloom-hero-screen'),ticker=$('#newsTicker'),marquee=$('.sloom-match-marquee');
- const upcoming=$('.upcoming-board'),matchScreen=$('.sloom-screen[data-screen="matches"]'),leagueRail=$('#sloomFootbleuLeagues');
+ const upcoming=$('.upcoming-board'),matchScreen=$('.sloom-screen[data-screen="matches"]'),leagueRail=$('#sloomFootbleuLeagues'),area=$('.sloom-main-match-area');
  if(!matchScreen)return;
- if(hero)matchScreen.insertBefore(hero,matchScreen.firstChild);
- if(marquee&&hero)hero.insertAdjacentElement('afterend',marquee);
+ if(ticker)matchScreen.insertBefore(ticker,matchScreen.firstChild);
+ if(marquee&&ticker)ticker.insertAdjacentElement('afterend',marquee);
+ else if(marquee)matchScreen.insertBefore(marquee,matchScreen.firstChild);
  const liveBoard=ensureLiveBoard(matchScreen);
- // Normalize both nodes into the same parent before using insertBefore.
- // Existing markup may place either board in a wrapper outside matchScreen.
- if(liveBoard.parentNode!==matchScreen)matchScreen.append(liveBoard);
- if(upcoming&&upcoming!==liveBoard){
-  if(upcoming.parentNode!==matchScreen)matchScreen.append(upcoming);
-  matchScreen.insertBefore(liveBoard,upcoming);
- }
- if(ticker)matchScreen.append(ticker);
- if(ticker&&leagueRail)ticker.insertAdjacentElement('afterend',leagueRail);
+ if(liveBoard.parentNode!==matchScreen)matchScreen.insertBefore(liveBoard,area||null);
+ if(upcoming&&upcoming!==liveBoard)liveBoard.insertAdjacentElement('afterend',upcoming);
+ if(leagueRail&&marquee)marquee.insertAdjacentElement('afterend',leagueRail);
+ else if(leagueRail&&ticker)ticker.insertAdjacentElement('afterend',leagueRail);
+ if(hero)hero.setAttribute('aria-hidden','true');
 }
 function activate(key){
  const screenKey=key;
