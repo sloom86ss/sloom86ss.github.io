@@ -711,24 +711,41 @@ def preserve_secondary_provider_data(previous, current):
         current["leagues"][league_key] = new_league
         preserved_fixtures += len(cached)
 
-    # Keep fresh GNews articles until the next hourly GNews refresh instead of
-    # losing them when the five-minute ESPN collector writes its new dataset.
+    # Merge the two collectors' news instead of letting either overwrite the
+    # other's Arabic headlines and publisher images. Keep only the latest 48h.
     merged_news = {}
+    cutoff = now - timedelta(hours=48)
+    arabic_re = re.compile(r"[\\u0600-\\u06FF]")
     for item in (current.get("news_sources") or []):
         link = str(item.get("link") or "")
-        if link:
-            merged_news[link] = item
+        published = parse_published(item.get("published"))
+        if link and published and cutoff <= published <= now + timedelta(hours=1):
+            merged_news[link] = dict(item)
 
-    cutoff = now - timedelta(days=7)
     preserved_gnews = 0
+    preserved_assets = 0
     for item in (previous.get("news_sources") or []):
-        source = str(item.get("discovery_source") or item.get("source") or "").lower()
-        if "gnews" not in source:
-            continue
         published = parse_published(item.get("published"))
         link = str(item.get("link") or "")
-        if published and cutoff <= published <= now + timedelta(hours=1) and link:
-            merged_news[link] = item
+        if not (published and cutoff <= published <= now + timedelta(hours=1) and link):
+            continue
+        previous_item = dict(item)
+        existing = merged_news.get(link)
+        if existing:
+            if not str(existing.get("image") or "").startswith("https://") and str(previous_item.get("image") or "").startswith("https://"):
+                existing["image"] = previous_item["image"]
+                preserved_assets += 1
+            if arabic_re.search(str(previous_item.get("headline") or "")) and not arabic_re.search(str(existing.get("headline") or "")):
+                existing["original_headline"] = existing.get("headline") or previous_item.get("original_headline") or ""
+                existing["headline"] = previous_item["headline"]
+                preserved_assets += 1
+            if not existing.get("description") and previous_item.get("description"):
+                existing["description"] = previous_item["description"]
+        else:
+            merged_news[link] = previous_item
+            preserved_assets += int(bool(previous_item.get("image")))
+        source = str(previous_item.get("discovery_source") or previous_item.get("source") or "").lower()
+        if "gnews" in source:
             preserved_gnews += 1
 
     current["news_sources"] = sorted(
