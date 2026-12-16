@@ -445,7 +445,10 @@ def fetch_json(url):
 def fetch_text(url):
     # RSS search URLs may contain Arabic query text. Percent-encode non-ASCII
     # characters before urllib builds the HTTP request (otherwise ASCII errors occur).
-    safe_url = urllib.parse.quote(str(url), safe=":/?&=%#[]@!
+    safe_url = urllib.parse.quote(str(url), safe="/:?&=%#[]@!$()*+,;~-._")
+    req = urllib.request.Request(safe_url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=18) as response:
+        return response.read()
 
 def extract_news_image(article_url):
     """Read the publisher's own Open Graph image for a trusted football article."""
