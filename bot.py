@@ -215,7 +215,7 @@ RSS_FEEDS = [
     ("كووورة", "https://feeds.footballco.com/kooora/feed/6p5bsxot7te8yick"),
     ("في الجول", "https://www.filgoal.com/section/0/rss/%D9%85%D8%B5%D8%B1"),
     ("في الجول - الكرة العربية", "https://www.filgoal.com/section/9/rss/%D8%A7%D9%84%D9%88%D8%B7%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"),
-    ("بطولات", "https://mobile.btolat.com/rss/newsfeed"),
+    ("بطولات", "https://mobile.btolat.com/rss"),
     ("اليوم السابع - رياضة", "https://www.youm7.com/rss/SectionRss?SectionID=298"),
     ("هسبورت", "https://www.hesport.com/feed"),
     ("الشرق الأوسط - رياضة", "https://aawsat.com/feed/sport"),
