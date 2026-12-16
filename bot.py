@@ -250,10 +250,10 @@ def fetch_article_og_image(article_url):
         })
         with urllib.request.urlopen(req, timeout=6) as response:
             page = response.read(512 * 1024).decode("utf-8", errors="replace")
-        for tag in re.findall(r"<meta\\b[^>]*>", page, flags=re.IGNORECASE):
-            if not re.search(r"""(?:property|name)\\s*=\\s*["'](?:og:image|twitter:image)["']""", tag, flags=re.IGNORECASE):
+        for tag in re.findall(r"<meta\b[^>]*>", page, flags=re.IGNORECASE):
+            if not re.search(r"""(?:property|name)\s*=\s*["'](?:og:image|twitter:image)["']""", tag, flags=re.IGNORECASE):
                 continue
-            match = re.search(r"""content\\s*=\\s*["']([^"']+)["']""", tag, flags=re.IGNORECASE)
+            match = re.search(r"""content\s*=\s*["']([^"']+)["']""", tag, flags=re.IGNORECASE)
             if match:
                 image_url = urllib.parse.urljoin(article_url, html.unescape(match.group(1).strip()))
                 image = urlparse(image_url)
