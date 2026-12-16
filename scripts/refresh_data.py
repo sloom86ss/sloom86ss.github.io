@@ -339,13 +339,17 @@ def google_news_rss_url(query, country="OM"):
     return "https://news.google.com/rss/search?" + params
 
 TRUSTED_RSS = [
-    # Direct feeds from Arabic-language football publishers only.
+    # Arabic-language publishers with direct publisher-owned RSS feeds.
     ("كووورة", "https://feeds.footballco.com/kooora/feed/6p5bsxot7te8yick"),
+    ("في الجول", "https://www.filgoal.com/section/0/rss/%D9%85%D8%B5%D8%B1"),
+    ("في الجول - الكرة العربية", "https://www.filgoal.com/section/9/rss/%D8%A7%D9%84%D9%88%D8%B7%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"),
     ("اليوم السابع - رياضة", "https://www.youm7.com/rss/SectionRss?SectionID=298"),
     ("هسبورت", "https://www.hesport.com/feed"),
     ("الشرق الأوسط - رياضة", "https://aawsat.com/feed/sport"),
 ]
-TRUSTED_NEWS_HOSTS = {"kooora.com", "youm7.com", "hesport.com", "aawsat.com"}
+TRUSTED_NEWS_HOSTS = {
+    "kooora.com", "youm7.com", "hesport.com", "aawsat.com", "filgoal.com",
+}
 HEADERS = {"User-Agent": "SLOOM360-Football-Data/1.0 (+https://sloom86ss.github.io/)"}
 
 # API-Football is used as a live-score source for competitions with verified IDs.
