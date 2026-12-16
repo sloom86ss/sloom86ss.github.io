@@ -38,13 +38,14 @@ export default async function handler(req, res) {
   const providers = [
     { name: "Gemini", enabled: !!process.env.GEMINI_API_KEY, run: () => callGemini(process.env.GEMINI_API_KEY, process.env.GEMINI_MODEL || "gemini-2.5-flash-lite", system, messages) },
     { name: "Groq", enabled: !!process.env.GROQ_API_KEY, run: () => callOpenAICompatible("https://api.groq.com/openai/v1/chat/completions", process.env.GROQ_API_KEY, process.env.GROQ_MODEL || "llama-3.3-70b-versatile", system, messages) },
-    { name: "OpenRouter Free", enabled: !!process.env.OPENROUTER_API_KEY, run: () => callOpenAICompatible("https://openrouter.ai/api/v1/chat/completions", process.env.OPENROUTER_API_KEY, process.env.OPENROUTER_FREE_MODEL || "meta-llama/llama-3.3-70b-instruct:free", system, messages) }
+    { name: "Cloudflare Workers AI Free", enabled: !!(process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_AI_API_TOKEN), run: () => callCloudflareAI(process.env.CLOUDFLARE_ACCOUNT_ID, process.env.CLOUDFLARE_AI_API_TOKEN, process.env.CLOUDFLARE_AI_MODEL || "@cf/google/gemma-4-26b-a4b-it", system, messages) },
+    { name: "OpenRouter Free", enabled: !!process.env.OPENROUTER_API_KEY, run: () => callOpenAICompatible("https://openrouter.ai/api/v1/chat/completions", process.env.OPENROUTER_API_KEY, process.env.OPENROUTER_FREE_MODEL || "openrouter/free", system, messages, { "HTTP-Referer": "https://sloom86ss.github.io", "X-Title": "SLOOM AI" }) }
   ].filter(p => p.enabled);
 
   if (!providers.length) {
     return res.status(503).json({
       error: "لم يتم إعداد أي مزود ذكاء اصطناعي مجاني بعد. أضف مفتاح مزود مجاني واحد على الأقل في إعدادات الاستضافة، وسيحاول SLOOM AI الانتقال تلقائياً إلى المزود التالي عند انتهاء الحصة.",
-      setup: ["GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY"],
+      setup: ["GEMINI_API_KEY", "GROQ_API_KEY", "CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_AI_API_TOKEN", "OPENROUTER_API_KEY"],
       fallback: true
     });
   }
@@ -104,10 +105,21 @@ async function callGemini(key, model, system, messages) {
   return (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
 }
 
-async function callOpenAICompatible(url, key, model, system, messages) {
+async function callCloudflareAI(accountId, token, model, system, messages) {
+  const modelPath = model.split("/").map(encodeURIComponent).join("/");
+  const data = await fetchJson("https://api.cloudflare.com/client/v4/accounts/" + encodeURIComponent(accountId) + "/ai/run/" + modelPath, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+    body: JSON.stringify({ messages: [{ role: "system", content: system }, ...messages], max_tokens: 1800, temperature: 0.35 })
+  });
+  if (data.success === false || data.errors?.length) throw new Error("Cloudflare AI error");
+  return String(data.result?.response || data.result?.choices?.[0]?.message?.content || "").trim();
+}
+
+async function callOpenAICompatible(url, key, model, system, messages, extraHeaders = {}) {
   const data = await fetchJson(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + key, ...extraHeaders },
     body: JSON.stringify({
       model,
       messages: [{ role: "system", content: system }, ...messages],
