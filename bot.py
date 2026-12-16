@@ -750,10 +750,7 @@ def preserve_secondary_provider_data(previous, current):
     if previous.get("artwork_provider"):
         current["artwork_provider"] = previous["artwork_provider"]
     current["timezone"] = "Asia/Muscat"
-    print(
-        f"Preserved hourly provider cache: {preserved_fixtures} API-Football fixtures, "
-        f"{preserved_gnews} GNews headlines."
-    )
+    print(f"Preserved hourly provider cache: {preserved_fixtures} API-Football fixtures.")
     return preserved_fixtures
 
 
