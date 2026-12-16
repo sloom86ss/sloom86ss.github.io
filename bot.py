@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """SLOOM TV data collector. ESPN public endpoints; failed feeds never erase good data."""
-import json, os, time, re, html, urllib.request, urllib.error, xml.etree.ElementTree as ET
+import json, os, time, re, html, urllib.parse, urllib.request, urllib.error, xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
@@ -234,6 +234,25 @@ def parse_published(value):
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
     return dt.astimezone(timezone.utc)
+
+def translate_news_to_arabic(value):
+    """Use Google's public translation endpoint for Arabic-first headlines."""
+    value = re.sub(r"\\s+", " ", str(value or "")).strip()
+    if not value or re.search(r"[\\u0600-\\u06FF]", value):
+        return value
+    try:
+        query = urllib.parse.urlencode({"client": "gtx", "sl": "auto", "tl": "ar", "dt": "t", "q": value[:1200]})
+        request = urllib.request.Request(
+            "https://translate.googleapis.com/translate_a/single?" + query,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; SLOOM-TV/2.0; news translation)"}
+        )
+        with urllib.request.urlopen(request, timeout=7) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        translated = "".join(part[0] for part in (payload[0] or []) if part and part[0])
+        return translated if re.search(r"[\\u0600-\\u06FF]", translated) else value
+    except Exception:
+        return value
+
 def fetch_one_rss(source, url):
     """Fetch and validate one publisher feed; safe to run concurrently."""
     items = []
@@ -748,11 +767,24 @@ def preserve_secondary_provider_data(previous, current):
         if "gnews" in source:
             preserved_gnews += 1
 
-    current["news_sources"] = sorted(
+    sorted_news = sorted(
         merged_news.values(),
         key=lambda item: parse_published(item.get("published")) or datetime.min.replace(tzinfo=timezone.utc),
         reverse=True,
     )[:100]
+    # Translate the newest headlines once; on later refreshes the Arabic version
+    # is retained from the previous dataset by the merge logic above.
+    translated_count = 0
+    for item in sorted_news[:30]:
+        original = str(item.get("headline") or "").strip()
+        if original and not arabic_re.search(original):
+            translated = translate_news_to_arabic(original)
+            if translated != original and arabic_re.search(translated):
+                item["original_headline"] = original
+                item["headline"] = translated
+                translated_count += 1
+    current["news_sources"] = sorted_news
+    print(f"Arabic news headlines translated: {translated_count}/30 checked.")
     if preserved_gnews and previous.get("news_sources_updated_at"):
         current["news_sources_updated_at"] = previous["news_sources_updated_at"]
 
