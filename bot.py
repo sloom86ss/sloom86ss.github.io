@@ -216,9 +216,11 @@ RSS_FEEDS = [
     ("اليوم السابع - رياضة", "https://www.youm7.com/rss/SectionRss?SectionID=298"),
     ("هسبورت", "https://www.hesport.com/feed"),
     ("الشرق الأوسط - رياضة", "https://aawsat.com/feed/sport"),
+    ("سكاي نيوز عربية - رياضة", "https://www.skynewsarabia.com/web/rss.xml"),
+    ("الجزيرة نت - رياضة", "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9"),
     ("اليوم - رياضة", "https://www.alyaum.com/rssFeed/1009"),
 ]
-TRUSTED_NEWS_HOSTS = {"kooora.com", "youm7.com", "hesport.com", "aawsat.com", "filgoal.com", "btolat.com", "alwatan.com.sa", "alyaum.com"}
+TRUSTED_NEWS_HOSTS = {"kooora.com", "youm7.com", "hesport.com", "aawsat.com", "filgoal.com", "btolat.com", "alwatan.com.sa", "alyaum.com", "skynewsarabia.com", "aljazeera.net"}
 
 def parse_published(value):
     if not value:
@@ -284,8 +286,9 @@ def fetch_one_rss(source, url):
             age = (datetime.now(timezone.utc) - published_dt).total_seconds() if published_dt else None
             host = (urlparse(link).hostname or "").lower()
             valid_link = any(host == domain or host.endswith("." + domain) for domain in TRUSTED_NEWS_HOSTS)
+            sports_section = source not in ("سكاي نيوز عربية - رياضة", "الجزيرة نت - رياضة") or "/sport" in urlparse(link).path.lower()
             is_arabic = bool(re.search(r"[\u0600-\u06FF]", title))
-            if title and is_arabic and link.startswith("https://") and valid_link and published_dt and 0 <= age <= 7 * 86400:
+            if title and is_arabic and sports_section and link.startswith("https://") and valid_link and published_dt and 0 <= age <= 7 * 86400:
                 items.append({
                     "headline": title,
                     "description": description[:500] if re.search(r"[\u0600-\u06FF]", description) else "",
