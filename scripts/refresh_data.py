@@ -902,7 +902,7 @@ def parse_rss(source, url):
         article_host = (urllib.parse.urlparse(link).hostname or "").lower()
         if not any(article_host == domain or article_host.endswith("." + domain) for domain in TRUSTED_NEWS_HOSTS):
             continue
-        if not re.search(r"[\\u0600-\\u06FF]", headline):
+        if not re.search(r"[\u0600-\u06FF]", headline):
             continue
         category_text = (headline + " " + description).lower()
         category = "transfers" if any(k in category_text for k in ("transfer", "signing", "deal agreed", "loan move", "joins", "signs for", "انتقال", "صفقة", "تعاقد")) else "news"
@@ -1176,7 +1176,7 @@ def main():
     # Do not retain cached foreign articles or translate English publishers into Arabic.
     fresh_news = [
         item for item in fresh_news
-        if re.search(r"[\\u0600-\\u06FF]", clean(item.get("headline")))
+        if re.search(r"[\u0600-\u06FF]", clean(item.get("headline")))
         and (lambda host: any(host == domain or host.endswith("." + domain) for domain in TRUSTED_NEWS_HOSTS))(
             (urllib.parse.urlparse(clean(item.get("link"))).hostname or "").lower()
         )
