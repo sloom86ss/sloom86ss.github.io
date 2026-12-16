@@ -11,7 +11,7 @@ header,main{max-width:900px;margin:auto;padding:18px}header{display:flex;justify
 .hero,.level,.final{background:linear-gradient(150deg,#211f25,#15141b);border:1px solid var(--line);border-radius:19px;padding:18px;margin:14px 0}.hero{background:linear-gradient(120deg,#292016,#19171b 60%,#15151d);border-color:#5c4929}.gold{color:var(--gold2)}h1{font-size:clamp(25px,5vw,36px);margin:5px 0}.muted{color:var(--muted);font-size:14px}.progress{height:9px;background:#34313a;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b98532,var(--gold2));transition:width .2s}
 .level{display:none}.level.active{display:block}.level-head{display:flex;align-items:center;gap:12px}.num{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#f6d98d,#a77928);color:#201606;font-weight:900}.level h2{font-size:19px;margin:0}.items{display:grid;gap:8px;margin-top:12px}.lesson{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:var(--text);background:#0e0e13;border:1px solid #39343b;border-radius:12px;padding:11px 13px}.lesson:hover{border-color:var(--gold)}.lesson small{display:block;color:var(--muted);font-size:12px}.arrow{color:var(--gold2);font-size:20px}.final{border-color:#8b6a32;background:linear-gradient(120deg,#292016,#17151a)}.final a,.btn{display:inline-block;text-decoration:none;border:0;border-radius:12px;padding:12px 17px;background:linear-gradient(135deg,#ffe5a0,#c18c35);color:#241907;font:inherit;font-weight:800;margin-top:8px}
 @media(max-width:600px){header,main{padding:14px}.level,.hero,.final{padding:15px}.lesson{align-items:flex-start}}
-.lesson{align-items:center}.lesson-art{width:88px;height:68px;flex:none;object-fit:cover;border-radius:12px;border:1px solid #8d72c7;box-shadow:0 5px 14px #05051066}.lesson span:first-of-type{flex:1}@media(max-width:480px){.lesson-art{width:72px;height:62px}}\n</style>
+.lesson{align-items:center}.lesson-art{width:88px;height:68px;flex:none;object-fit:cover;border-radius:12px;border:1px solid #8d72c7;box-shadow:0 5px 14px #05051066}.lesson span:first-of-type{flex:1}@media(max-width:480px){.lesson-art{width:72px;height:62px}}</style>
 </head>
 <body>
 <header><div class="brand">✦ ثَقِّف طفلك – SMART EDU 360</div><a class="back" href="index.html">الرئيسية</a></header>
@@ -32,7 +32,7 @@ header,main{max-width:900px;margin:auto;padding:18px}header{display:flex;justify
 <script>
 (()=> {
  const key='smartEdu365EnglishStage';
- let current=Math.max(1,Math.min(7,Number(localStorage.getItem(key)||1)));
+ let current=Math.max(1,Math.min(8,Number(localStorage.getItem(key)||1)));
  const levels=[...document.querySelectorAll('main > .level')];
  const final=document.querySelector('.final');
  function render(){
