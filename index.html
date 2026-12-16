@@ -2982,20 +2982,7 @@ html,body,#home,main.wrap{background:#030303!important;background-image:radial-g
 @media(max-width:520px){#dayFilters .filter{font-size:12px!important;min-height:46px!important}#newsTicker .ticker-track{animation-duration:180s!important}}
 @media(prefers-reduced-motion:reduce){#newsTicker .ticker-track{animation-duration:180s!important}}
 </style>
-<script id="sloom-final-home-order-v3">
-(()=>{'use strict';
-function arrange(){
- const home=document.getElementById('home');if(!home)return;
- const header=home.querySelector('.sloom-header-top'),ticker=document.getElementById('newsTicker'),strip=document.getElementById('sloomFeaturedLeagues'),matches=home.querySelector('.sloom-main-match-area'),live=document.getElementById('sloomLivePriority');
- if(header&&ticker&&ticker.previousElementSibling!==header)header.insertAdjacentElement('afterend',ticker);
- if(ticker&&strip&&strip.previousElementSibling!==ticker)ticker.insertAdjacentElement('afterend',strip);
- if(strip&&matches&&matches.previousElementSibling!==strip)strip.insertAdjacentElement('afterend',matches);
- if(live)live.hidden=true;
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});else arrange();
-if('MutationObserver'in window){let pending=false;new MutationObserver(()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;arrange()})}).observe(document.getElementById('home')||document.body,{childList:true,subtree:true});}
-})();
-</script>
+<script id="sloom-final-home-order-v3-disabled">/* Replaced by sloom-home-final-layout-script-v4 to prevent conflicting section reordering. */</script>
 
 <style id="sloom-home-final-layout-v4">
 /* Strict SLOOM palette: lacquer black + muted luminous gold only. */
@@ -3067,8 +3054,10 @@ function setup(){
  if(leagueStrip&&matches&&matches.previousElementSibling!==leagueStrip)leagueStrip.insertAdjacentElement('afterend',matches);
  if(live)live.hidden=true;
  if(standings)standings.style.setProperty('display','none','important');
- if(menu&&!menu.querySelector('[data-sloom-standings-open]')){
-  const link=document.createElement('a');link.href='#standingsTables';link.textContent='🏆 ترتيب الأندية';link.dataset.sloomStandingsOpen='1';menu.appendChild(link);
+ if(menu){
+  const existing=menu.querySelector('a[href="#standingsTables"]');
+  if(existing){existing.textContent='🏆 ترتيب الأندية';existing.dataset.sloomStandingsOpen='1';}
+  else if(!menu.querySelector('[data-sloom-standings-open]')){const link=document.createElement('a');link.href='#standingsTables';link.textContent='🏆 ترتيب الأندية';link.dataset.sloomStandingsOpen='1';menu.appendChild(link);}
  }
  if(menu&&!menu.dataset.sloomStandingsBound){
   menu.dataset.sloomStandingsBound='1';
