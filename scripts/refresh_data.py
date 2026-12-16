@@ -896,6 +896,7 @@ def parse_rss(source, url):
     raw = fetch_text(url)
     root = ET.fromstring(raw)
     items = []
+    image_attempts = 0
     for item in root.findall(".//item")[:25]:
         headline = clean(item.findtext("title"))
         link = clean(item.findtext("link"))
@@ -936,6 +937,9 @@ def parse_rss(source, url):
                 candidate = urllib.parse.urljoin(link, html.unescape(image_match.group(1).strip()))
                 if candidate.startswith("https://"):
                     image_url = candidate
+        if not image_url and image_attempts < 3:
+            image_attempts += 1
+            image_url = extract_news_image(link)
         items.append({"headline": headline, "description": description[:900], "link": link,
                       "image": image_url, "published": published, "fetched_at": NOW_ISO, "source": display_source,
                       "discovery_source": source, "category": category})
