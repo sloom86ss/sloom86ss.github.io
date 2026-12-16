@@ -237,8 +237,8 @@ def parse_published(value):
 
 def translate_news_to_arabic(value):
     """Use Google's public translation endpoint for Arabic-first headlines."""
-    value = re.sub(r"\\s+", " ", str(value or "")).strip()
-    if not value or re.search(r"[\\u0600-\\u06FF]", value):
+    value = re.sub(r"\s+", " ", str(value or "")).strip()
+    if not value or re.search(r"[\u0600-\u06FF]", value):
         return value
     try:
         query = urllib.parse.urlencode({"client": "gtx", "sl": "auto", "tl": "ar", "dt": "t", "q": value[:1200]})
@@ -249,7 +249,7 @@ def translate_news_to_arabic(value):
         with urllib.request.urlopen(request, timeout=7) as response:
             payload = json.loads(response.read().decode("utf-8"))
         translated = "".join(part[0] for part in (payload[0] or []) if part and part[0])
-        return translated if re.search(r"[\\u0600-\\u06FF]", translated) else value
+        return translated if re.search(r"[\u0600-\u06FF]", translated) else value
     except Exception:
         return value
 
@@ -734,7 +734,7 @@ def preserve_secondary_provider_data(previous, current):
     # other's Arabic headlines and publisher images. Keep only the latest 48h.
     merged_news = {}
     cutoff = now - timedelta(hours=48)
-    arabic_re = re.compile(r"[\\u0600-\\u06FF]")
+    arabic_re = re.compile(r"[\u0600-\u06FF]")
     for item in (current.get("news_sources") or []):
         link = str(item.get("link") or "")
         published = parse_published(item.get("published"))
