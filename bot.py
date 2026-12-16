@@ -236,24 +236,6 @@ def parse_published(value):
         dt = dt.replace(tzinfo=timezone.utc)
     return dt.astimezone(timezone.utc)
 
-def translate_news_to_arabic(value):
-    """Use Google's public translation endpoint for Arabic-first headlines."""
-    value = re.sub(r"\s+", " ", str(value or "")).strip()
-    if not value or re.search(r"[\u0600-\u06FF]", value):
-        return value
-    try:
-        query = urllib.parse.urlencode({"client": "gtx", "sl": "auto", "tl": "ar", "dt": "t", "q": value[:1200]})
-        request = urllib.request.Request(
-            "https://translate.googleapis.com/translate_a/single?" + query,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; SLOOM-TV/2.0; news translation)"}
-        )
-        with urllib.request.urlopen(request, timeout=7) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-        translated = "".join(part[0] for part in (payload[0] or []) if part and part[0])
-        return translated if re.search(r"[\u0600-\u06FF]", translated) else value
-    except Exception:
-        return value
-
 def fetch_one_rss(source, url):
     """Fetch and validate one publisher feed; safe to run concurrently."""
     items = []
