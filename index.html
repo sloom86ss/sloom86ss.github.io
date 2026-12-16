@@ -527,11 +527,11 @@ main.wrap{padding-bottom:18px!important}
  <nav class="sloom-header-nav" id="sloomMainMenu" aria-label="القائمة الرئيسية">
    <a href="#home">الرئيسية</a>
    <a href="#matches">مباريات اليوم</a>
-   <a href="#liveBoard">المباريات القادمة</a>
+   <a href="#matches" data-sloom-view-target="matches">مباريات الغد</a>
    <a href="#standingsTables">🏆 ترتيب الأندية</a>
    <button type="button" id="sloomOpenTeamPicker" class="sloom-menu-team-picker">🏟️ الأندية والمنتخبات</button>
    <a href="#news">الأخبار</a>
-   <a href="#sloom-video-screen">الأرشيف والملخصات</a>
+   <a href="#sloom-video-screen" data-sloom-view-target="archive">ملخصات برشلونة · ScoreBat</a>
   </nav>
 <div id="sloom-header-actions" aria-label="التنبيهات وتثبيت التطبيق">
  <button id="sloom-header-install" type="button">📲 تنزيل التطبيق</button>
@@ -2804,6 +2804,7 @@ if(fab&&fab.parentElement!==document.body)document.body.appendChild(fab);
 fab?.addEventListener('click',()=>document.getElementById('sloomAIModal')?.removeAttribute('hidden'));
 document.getElementById('sloomAIClose')?.addEventListener('click',()=>document.getElementById('sloomAIModal')?.setAttribute('hidden',''));
 const oldMenuAI=document.querySelector('#sloomMainMenu a[data-sloomMenuAI]');
+if(oldMenuAI)oldMenuAI.addEventListener('click',e=>{e.preventDefault();document.getElementById('sloomAIModal')?.removeAttribute('hidden');document.getElementById('sloomMainMenu')?.classList.remove('is-open');});
 if(!oldMenuAI){const menu=document.getElementById('sloomMainMenu');if(menu){const a=document.createElement('a');a.href='#sloomAIModal';a.textContent='✦ شات سلوم AI';a.addEventListener('click',e=>{e.preventDefault();document.getElementById('sloomAIModal')?.removeAttribute('hidden');menu.classList.remove('is-open');});menu.appendChild(a);}}
 const newsHead=document.getElementById('news');if(newsHead)newsHead.querySelector('.news-source-note')?.replaceChildren(document.createTextNode('أخبار عاجلة وتقارير صحفية مصوّرة من مصادر موثوقة'));
 const matchArea=document.querySelector('.sloom-main-match-area');
