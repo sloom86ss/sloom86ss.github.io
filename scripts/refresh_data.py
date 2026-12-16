@@ -329,12 +329,14 @@ LEAGUE_NAMES = {
 }
 
 TRUSTED_RSS = [
-    ("Google News", "https://news.google.com/rss/search?q=كرة+القدم&hl=ar&gl=OM&ceid=OM:ar"),
+    # Public publisher RSS feeds: no paid news API or subscription key required.
+    ("Google News", "https://news.google.com/rss/search?q=كرة+القدم+عاجل&hl=ar&gl=OM&ceid=OM:ar"),
     ("Google News", "https://news.google.com/rss/search?q=الدوري+السعودي+كرة+القدم&hl=ar&gl=SA&ceid=SA:ar"),
     ("Google News", "https://news.google.com/rss/search?q=برشلونة+كرة+القدم&hl=ar&gl=OM&ceid=OM:ar"),
+    ("Google News", "https://news.google.com/rss/search?q=مؤتمر+صحفي+كرة+القدم&hl=ar&gl=OM&ceid=OM:ar"),
     ("BBC Sport", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("The Guardian", "https://www.theguardian.com/football/rss"),
-    ("Sky Sports", "https://www.skysports.com/rss/12040"),
+    ("Sky Sports", "https://www.skysports.com/rss/11095"),
 ]
 HEADERS = {"User-Agent": "SLOOM360-Football-Data/1.0 (+https://sloom86ss.github.io/)"}
 
@@ -900,11 +902,13 @@ def parse_rss(source, url):
             tag_name = child.tag.lower()
             if tag_name.endswith(("thumbnail", "content", "enclosure")):
                 candidate = clean(child.attrib.get("url") or child.attrib.get("href"))
-                if candidate.startswith("https://") and re.search(r"\.(?:jpe?g|png|webp)(?:[?#]|$)", candidate, re.I):
+                media_type = clean(child.attrib.get("type")).lower()
+                is_image = media_type.startswith("image/") or tag_name.endswith("thumbnail") or bool(re.search(r"\\.(?:jpe?g|png|webp|avif)(?:[?#]|$)", candidate, re.I))
+                if candidate.startswith("https://") and is_image:
                     image_url = candidate
                     break
         if not image_url:
-            image_match = re.search(r"""<img\b[^>]*?src\s*=\s*["']([^"']+)["']""", raw_description, re.I)
+            image_match = re.search(r"""<img\\b[^>]*?(?:src|data-src)\\s*=\\s*["']([^"']+)["']""", raw_description, re.I)
             if image_match:
                 candidate = urllib.parse.urljoin(link, html.unescape(image_match.group(1).strip()))
                 if candidate.startswith("https://"):
