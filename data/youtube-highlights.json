@@ -1,67 +1,428 @@
 {
-  "updated_at": "2026-12-16T06:29:26.646753+00:00",
+  "updated_at": "2026-12-16T17:29:45.142879+00:00",
   "provider": "Official YouTube channel Atom feeds",
   "source_count": 14,
-  "successful_new_or_seen": 0,
-  "failures": [
-    {
-      "channel": "Premier League",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "LALIGA",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "UEFA",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Bundesliga",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Serie A",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Ligue 1",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Saudi Pro League",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Iraq Stars League",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Thai League Official",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "OmanFA",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Liga Profesional de Fútbol de la AFA",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Qatar Stars League",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "J.LEAGUE International",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Confederação Brasileira de Futebol",
-      "error": "HTTP Error 503: Service Unavailable"
-    }
-  ],
+  "successful_new_or_seen": 60,
+  "failures": [],
   "response": [
+    {
+      "video_id": "b2J-oV911Xo",
+      "title": "تقرير إحصائي: الأرقام الأبرز في دوري نجوم العراق مع ختام الجولة 17 #دوري_نجوم_العراق",
+      "competition": "دوري نجوم العراق",
+      "date": "2026-12-16T17:16:45+00:00",
+      "source": "Iraq Stars League",
+      "source_url": "https://www.youtube.com/watch?v=b2J-oV911Xo",
+      "embed_url": "https://www.youtube-nocookie.com/embed/b2J-oV911Xo",
+      "summary_text": "ملخص نصي: تقرير إحصائي: الأرقام الأبرز في دوري نجوم العراق مع ختام الجولة 17 #دوري_نجوم_العراق",
+      "country": "Iraq"
+    },
+    {
+      "video_id": "CaOPYMWCL4s",
+      "title": "The 3 midfielders with the most goals in LALIGA EA SPORTS so far are...",
+      "competition": "الدوري الإسباني",
+      "date": "2026-12-16T17:05:41+00:00",
+      "source": "LALIGA",
+      "source_url": "https://www.youtube.com/watch?v=CaOPYMWCL4s",
+      "embed_url": "https://www.youtube-nocookie.com/embed/CaOPYMWCL4s",
+      "summary_text": "ملخص نصي: Suscríbete al canal de LALIGA EA SPORTS: http://goo.gl/Cp0tC",
+      "country": "Spain"
+    },
+    {
+      "video_id": "Ov0KE9pH-3A",
+      "title": "LIVE 🔴 RB Leipzig vs. Borussia Dortmund | Matchday 14 - Bundesliga 2026/27",
+      "competition": "الدوري الألماني",
+      "date": "2026-12-16T15:46:23+00:00",
+      "source": "Bundesliga",
+      "source_url": "https://www.youtube.com/watch?v=Ov0KE9pH-3A",
+      "embed_url": "https://www.youtube-nocookie.com/embed/Ov0KE9pH-3A",
+      "summary_text": "ملخص نصي: Enjoy the FULL MATCH between RB Leipzig and Borussia Dortmund from matchday 14 of the Bundesliga 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesliga drama. Don’t m",
+      "country": "Germany"
+    },
+    {
+      "video_id": "0e7FWbbF81A",
+      "title": "LIVE 🔴 FC Bayern München vs. SV Werder Bremen | Matchday 14 - Bundesliga 2026/27",
+      "competition": "الدوري الألماني",
+      "date": "2026-12-16T15:44:05+00:00",
+      "source": "Bundesliga",
+      "source_url": "https://www.youtube.com/watch?v=0e7FWbbF81A",
+      "embed_url": "https://www.youtube-nocookie.com/embed/0e7FWbbF81A",
+      "summary_text": "ملخص نصي: Enjoy the FULL MATCH between FC Bayern München and SV Werder Bremen from matchday 14 of the Bundesliga 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesliga drama. D",
+      "country": "Germany"
+    },
+    {
+      "video_id": "FyiGBwPbaSo",
+      "title": "Mbappé’s goal against Arsenal 😮‍💨",
+      "competition": "بطولات الاتحاد الأوروبي",
+      "date": "2026-12-16T14:01:32+00:00",
+      "source": "UEFA",
+      "source_url": "https://www.youtube.com/watch?v=FyiGBwPbaSo",
+      "embed_url": "https://www.youtube-nocookie.com/embed/FyiGBwPbaSo",
+      "summary_text": "ملخص نصي: #ChampionsLeague #UEFA #Soccer 🔔 Subscribe to the official UEFA YouTube channel now for the best content from across Europe's elite competitions! Follow us on Social Media: UEFA Champions League: https://twitter.com/ChampionsLeague https://www.instagram.com/championsleague https://www.tiktok.com/@championsleague https://www.facebook.com/ChampionsLeague/ UEFA Europa League: https://twitter.com/EuropaLeague https://www",
+      "country": "Europe"
+    },
+    {
+      "video_id": "FihSRn7Vw3w",
+      "title": "LIVE 🔴 SV Darmstadt 98 vs. SpVgg Greuther Fürth | Matchday 16 - Bundesliga 2 2026/27",
+      "competition": "الدوري الألماني",
+      "date": "2026-12-16T13:28:29+00:00",
+      "source": "Bundesliga",
+      "source_url": "https://www.youtube.com/watch?v=FihSRn7Vw3w",
+      "embed_url": "https://www.youtube-nocookie.com/embed/FihSRn7Vw3w",
+      "summary_text": "ملخص نصي: Enjoy the FULL MATCH between SV Darmstadt 98 and SpVgg Greuther Fürth from matchday 16 of the Bundesliga 2 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesliga dram",
+      "country": "Germany"
+    },
+    {
+      "video_id": "cOJnFcp9JZA",
+      "title": "LIVE 🔴 Hannover 96 vs. 1. FC Kaiserslautern | Matchday 16 - Bundesliga 2 2026/27",
+      "competition": "الدوري الألماني",
+      "date": "2026-12-16T13:28:27+00:00",
+      "source": "Bundesliga",
+      "source_url": "https://www.youtube.com/watch?v=cOJnFcp9JZA",
+      "embed_url": "https://www.youtube-nocookie.com/embed/cOJnFcp9JZA",
+      "summary_text": "ملخص نصي: Enjoy the FULL MATCH between Hannover 96 and 1. FC Kaiserslautern from matchday 16 of the Bundesliga 2 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesliga drama. D",
+      "country": "Germany"
+    },
+    {
+      "video_id": "lwkonC8-0Ec",
+      "title": "LIVE 🔴 1. FC Heidenheim 1846 vs. Eintracht Braunschweig | Matchday 16 - Bundesliga 2 2026/27",
+      "competition": "الدوري الألماني",
+      "date": "2026-12-16T13:28:24+00:00",
+      "source": "Bundesliga",
+      "source_url": "https://www.youtube.com/watch?v=lwkonC8-0Ec",
+      "embed_url": "https://www.youtube-nocookie.com/embed/lwkonC8-0Ec",
+      "summary_text": "ملخص نصي: Enjoy the FULL MATCH between 1. FC Heidenheim 1846 and Eintracht Braunschweig from matchday 16 of the Bundesliga 2 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesl",
+      "country": "Germany"
+    },
+    {
+      "video_id": "6Y7x8VibxlY",
+      "title": "LIVE 🔴 VfL Bochum 1848 vs. 1. FC Magdeburg | Matchday 16 - Bundesliga 2 2026/27",
+      "competition": "الدوري الألماني",
+      "date": "2026-12-16T13:28:21+00:00",
+      "source": "Bundesliga",
+      "source_url": "https://www.youtube.com/watch?v=6Y7x8VibxlY",
+      "embed_url": "https://www.youtube-nocookie.com/embed/6Y7x8VibxlY",
+      "summary_text": "ملخص نصي: Enjoy the FULL MATCH between VfL Bochum 1848 and 1. FC Magdeburg from matchday 16 of the Bundesliga 2 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesliga drama. Do",
+      "country": "Germany"
+    },
+    {
+      "video_id": "HB0yuAbBXCk",
+      "title": "LIVE 🔴 Karlsruher SC vs. SG Dynamo Dresden | Matchday 16 - Bundesliga 2 2026/27",
+      "competition": "الدوري الألماني",
+      "date": "2026-12-16T13:28:19+00:00",
+      "source": "Bundesliga",
+      "source_url": "https://www.youtube.com/watch?v=HB0yuAbBXCk",
+      "embed_url": "https://www.youtube-nocookie.com/embed/HB0yuAbBXCk",
+      "summary_text": "ملخص نصي: Enjoy the FULL MATCH between Karlsruher SC and SG Dynamo Dresden from matchday 16 of the Bundesliga 2 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesliga drama. Do",
+      "country": "Germany"
+    },
+    {
+      "video_id": "UHNCqZe2Gj8",
+      "title": "LIVE 🔴 FC St. Pauli vs. Hertha BSC | Matchday 16 - Bundesliga 2 2026/27",
+      "competition": "الدوري الألماني",
+      "date": "2026-12-16T13:28:16+00:00",
+      "source": "Bundesliga",
+      "source_url": "https://www.youtube.com/watch?v=UHNCqZe2Gj8",
+      "embed_url": "https://www.youtube-nocookie.com/embed/UHNCqZe2Gj8",
+      "summary_text": "ملخص نصي: Enjoy the FULL MATCH between FC St. Pauli and Hertha BSC from matchday 16 of the Bundesliga 2 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesliga drama. Don’t miss",
+      "country": "Germany"
+    },
+    {
+      "video_id": "3v8NJEP_74A",
+      "title": "LIVE 🔴 VfL Wolfsburg vs. DSC Arminia Bielefeld | Matchday 16 - Bundesliga 2 2026/27",
+      "competition": "الدوري الألماني",
+      "date": "2026-12-16T13:28:14+00:00",
+      "source": "Bundesliga",
+      "source_url": "https://www.youtube.com/watch?v=3v8NJEP_74A",
+      "embed_url": "https://www.youtube-nocookie.com/embed/3v8NJEP_74A",
+      "summary_text": "ملخص نصي: Enjoy the FULL MATCH between VfL Wolfsburg and DSC Arminia Bielefeld from matchday 16 of the Bundesliga 2 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesliga drama",
+      "country": "Germany"
+    },
+    {
+      "video_id": "AstNzII7lP0",
+      "title": "LIVE 🔴 FC Energie Cottbus vs. Holstein Kiel | Matchday 16 - Bundesliga 2 2026/27",
+      "competition": "الدوري الألماني",
+      "date": "2026-12-16T13:28:11+00:00",
+      "source": "Bundesliga",
+      "source_url": "https://www.youtube.com/watch?v=AstNzII7lP0",
+      "embed_url": "https://www.youtube-nocookie.com/embed/AstNzII7lP0",
+      "summary_text": "ملخص نصي: Enjoy the FULL MATCH between FC Energie Cottbus and Holstein Kiel from matchday 16 of the Bundesliga 2 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesliga drama. D",
+      "country": "Germany"
+    },
+    {
+      "video_id": "eeejeUY5EuY",
+      "title": "LIVE 🔴 1. FC Nürnberg vs. VFL Osnabrück | Matchday 16 - Bundesliga 2 2026/27",
+      "competition": "الدوري الألماني",
+      "date": "2026-12-16T13:28:09+00:00",
+      "source": "Bundesliga",
+      "source_url": "https://www.youtube.com/watch?v=eeejeUY5EuY",
+      "embed_url": "https://www.youtube-nocookie.com/embed/eeejeUY5EuY",
+      "summary_text": "ملخص نصي: Enjoy the FULL MATCH between 1. FC Nürnberg and VFL Osnabrück from matchday 16 of the Bundesliga 2 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesliga drama. Don’t",
+      "country": "Germany"
+    },
+    {
+      "video_id": "WKQKLdDsO6I",
+      "title": "LIVE 🔴 FC Schalke 04 vs. Borussia M'gladbach | Matchday 14 - Bundesliga 2026/27",
+      "competition": "الدوري الألماني",
+      "date": "2026-12-16T13:28:07+00:00",
+      "source": "Bundesliga",
+      "source_url": "https://www.youtube.com/watch?v=WKQKLdDsO6I",
+      "embed_url": "https://www.youtube-nocookie.com/embed/WKQKLdDsO6I",
+      "summary_text": "ملخص نصي: Enjoy the FULL MATCH between FC Schalke 04 and Borussia M'gladbach from matchday 14 of the Bundesliga 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesliga drama. Do",
+      "country": "Germany"
+    },
+    {
+      "video_id": "PhOC79oPCPc",
+      "title": "LIVE 🔴 1. FC Union Berlin vs. TSG Hoffenheim | Matchday 14 - Bundesliga 2026/27",
+      "competition": "الدوري الألماني",
+      "date": "2026-12-16T13:28:03+00:00",
+      "source": "Bundesliga",
+      "source_url": "https://www.youtube.com/watch?v=PhOC79oPCPc",
+      "embed_url": "https://www.youtube-nocookie.com/embed/PhOC79oPCPc",
+      "summary_text": "ملخص نصي: Enjoy the FULL MATCH between 1. FC Union Berlin and TSG Hoffenheim from matchday 14 of the Bundesliga 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesliga drama. Do",
+      "country": "Germany"
+    },
+    {
+      "video_id": "VIjf48S1cWM",
+      "title": "LIVE 🔴 Sport-Club Freiburg vs. VfB Stuttgart | Matchday 14 - Bundesliga 2026/27",
+      "competition": "الدوري الألماني",
+      "date": "2026-12-16T13:28:00+00:00",
+      "source": "Bundesliga",
+      "source_url": "https://www.youtube.com/watch?v=VIjf48S1cWM",
+      "embed_url": "https://www.youtube-nocookie.com/embed/VIjf48S1cWM",
+      "summary_text": "ملخص نصي: Enjoy the FULL MATCH between Sport-Club Freiburg and VfB Stuttgart from matchday 14 of the Bundesliga 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesliga drama. Do",
+      "country": "Germany"
+    },
+    {
+      "video_id": "fQWvbQSvajg",
+      "title": "LIVE 🔴 RB Leipzig vs. Borussia Dortmund | Matchday 14 - Bundesliga 2026/27",
+      "competition": "الدوري الألماني",
+      "date": "2026-12-16T13:27:58+00:00",
+      "source": "Bundesliga",
+      "source_url": "https://www.youtube.com/watch?v=fQWvbQSvajg",
+      "embed_url": "https://www.youtube-nocookie.com/embed/fQWvbQSvajg",
+      "summary_text": "ملخص نصي: Enjoy the FULL MATCH between RB Leipzig and Borussia Dortmund from matchday 14 of the Bundesliga 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesliga drama. Don’t m",
+      "country": "Germany"
+    },
+    {
+      "video_id": "DPMvo-RHpZE",
+      "title": "Gamba Osaka vs Kashiwa Reysol HIGHLIGHTS | J.League",
+      "competition": "الدوري الياباني",
+      "date": "2026-12-16T12:15:06+00:00",
+      "source": "J.LEAGUE International",
+      "source_url": "https://www.youtube.com/watch?v=DPMvo-RHpZE",
+      "embed_url": "https://www.youtube-nocookie.com/embed/DPMvo-RHpZE",
+      "summary_text": "ملخص نصي: Highlights from Matchweek 16 in the 2026-27 J.League between Gamba Osaka and Kashiwa Reysol. 🔗 Find out more about J.LEAGUE at: https://www.jleague.jp/en/ 🎫 Tickets are available here: https://www.jleague.jp/en/special/clubtickets-lp/?utm_source=owned&utm_medium=yt&utm_campaign=2026-27clubticket&utm_content=dm01 X: https://x.com/J_League_En Instagram: https://instagram.com/jleagueintl TikTok: https://www.tiktok.com/@",
+      "country": "Japan"
+    },
+    {
+      "video_id": "6KW-HFWW-sQ",
+      "title": "THE INEVITABLE MATCH WINNER! 😍 | Kashima Antlers vs FC Machida Zelvia HIGHLIGHTS | J.League",
+      "competition": "الدوري الياباني",
+      "date": "2026-12-16T12:13:25+00:00",
+      "source": "J.LEAGUE International",
+      "source_url": "https://www.youtube.com/watch?v=6KW-HFWW-sQ",
+      "embed_url": "https://www.youtube-nocookie.com/embed/6KW-HFWW-sQ",
+      "summary_text": "ملخص نصي: Highlights from Matchweek 16 in the 2026-27 J.League between Kashima Antlers and FC Machida Zelvia. 🔗 Find out more about J.LEAGUE at: https://www.jleague.jp/en/ 🎫 Tickets are available here: https://www.jleague.jp/en/special/clubtickets-lp/?utm_source=owned&utm_medium=yt&utm_campaign=2026-27clubticket&utm_content=dm01 X: https://x.com/J_League_En Instagram: https://instagram.com/jleagueintl TikTok: https://www.tikto",
+      "country": "Japan"
+    },
+    {
+      "video_id": "6P4shIg0wsM",
+      "title": "Kashima Antlers v FC Machida Zelvia - Full Match | J.League",
+      "competition": "الدوري الياباني",
+      "date": "2026-12-16T12:01:37+00:00",
+      "source": "J.LEAGUE International",
+      "source_url": "https://www.youtube.com/watch?v=6P4shIg0wsM",
+      "embed_url": "https://www.youtube-nocookie.com/embed/6P4shIg0wsM",
+      "summary_text": "ملخص نصي: Watch live as Kashima Antlers host FC Machida Zelvia at the Mercari Stadium. 🔗 Find out more about J.LEAGUE at: https://www.jleague.jp/en/ 🎫 Tickets are available here: https://www.jleague.jp/en/special/clubtickets-lp/?utm_source=owned&utm_medium=yt&utm_campaign=2026-27clubticket&utm_content=dm01 X: https://x.com/J_League_En Instagram: https://instagram.com/jleagueintl TikTok: https://www.tiktok.com/@jleague_intl Fac",
+      "country": "Japan"
+    },
+    {
+      "video_id": "jiHi9H3rRZ0",
+      "title": "TOP GOALS ⚽️ From Serie A Round 15 | 2026/27",
+      "competition": "الدوري الإيطالي",
+      "date": "2026-12-16T11:00:25+00:00",
+      "source": "Serie A",
+      "source_url": "https://www.youtube.com/watch?v=jiHi9H3rRZ0",
+      "embed_url": "https://www.youtube-nocookie.com/embed/jiHi9H3rRZ0",
+      "summary_text": "ملخص نصي: Watch the best goals from Round 15 of the 2026/27 Serie A season! If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com/@seriea X: twitter.com/SerieA Facebook: facebook.com/SerieA Find out more about the Serie A at: http://www.legaseriea.it/en/ Se ti è piaciuto questo video lascia un like e iscriviti al canale! https://bit.ly/SE",
+      "country": "Italy"
+    },
+    {
+      "video_id": "K__w-Wzb8nc",
+      "title": "LAZIO WIN THE DERBY DELLA CAPITALE 🤩 | LAZIO-ROMA CINEMATIC HIGHLIGHTS | Serie A 2026/27",
+      "competition": "الدوري الإيطالي",
+      "date": "2026-12-16T07:00:19+00:00",
+      "source": "Serie A",
+      "source_url": "https://www.youtube.com/watch?v=K__w-Wzb8nc",
+      "embed_url": "https://www.youtube-nocookie.com/embed/K__w-Wzb8nc",
+      "summary_text": "ملخص نصي: Experience Lazio's 2-1 win against Roma through our exclusive camera angles! If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com/@seriea X: twitter.com/SerieA Facebook: facebook.com/SerieA Find out more about the Serie A at: http://www.legaseriea.it/en/ Se ti è piaciuto questo video lascia un like e iscriviti al canale! https:",
+      "country": "Italy"
+    },
+    {
+      "video_id": "LUGCLoLBySc",
+      "title": "Lopes’ class 🎩 #football #ligue1 #foot #footballshorts #sports #soccer #skills #goals #shorts",
+      "competition": "الدوري الفرنسي",
+      "date": "2026-12-16T06:00:08+00:00",
+      "source": "Ligue 1",
+      "source_url": "https://www.youtube.com/watch?v=LUGCLoLBySc",
+      "embed_url": "https://www.youtube-nocookie.com/embed/LUGCLoLBySc",
+      "summary_text": "ملخص نصي: Bienvenue sur la chaîne YouTube officielle de la Ligue 1 McDonald's. Ne manquez rien des derniers contenus de la Ligue 1 McDonald's avec tous les résumés, tous les buts après chaque journée et des contenus exclusifs ! #Ligue1 #football #sports #foot Abonnez-vous à Ligue 1+ :https://plus.ligue1.com/home?utm_medium=OWNED&utm_source=YOUTUBE&utm_campaign=DESCRIPTION&esrefid=8f80d081-cfd4-4a37-a972-27dcb2c1417a&esclkid=es",
+      "country": "France"
+    },
+    {
+      "video_id": "d9rk42d2jBA",
+      "title": "The Highlight Hattrick of MD16 by Goalitos LALIGA!",
+      "competition": "الدوري الإسباني",
+      "date": "2026-12-16T03:00:31+00:00",
+      "source": "LALIGA",
+      "source_url": "https://www.youtube.com/watch?v=d9rk42d2jBA",
+      "embed_url": "https://www.youtube-nocookie.com/embed/d9rk42d2jBA",
+      "summary_text": "ملخص نصي: #GOALITOS #LALIGA Suscríbete al canal de LALIGA EA SPORTS: http://goo.gl/Cp0tC",
+      "country": "Spain"
+    },
+    {
+      "video_id": "UpEhDpSThio",
+      "title": "Passano I Felsinei Ai Rigori | BOLOGNA-PALERMO | HIGHLIGHTS | COPPA ITALIA FRECCIAROSSA 2026/27",
+      "competition": "الدوري الإيطالي",
+      "date": "2026-12-16T01:59:06+00:00",
+      "source": "Serie A",
+      "source_url": "https://www.youtube.com/watch?v=UpEhDpSThio",
+      "embed_url": "https://www.youtube-nocookie.com/embed/UpEhDpSThio",
+      "summary_text": "ملخص نصي: Mbangula 35’ Gabrielloni 61’ Dopo l’1-1 nei tempi regolamentari è Skorupski a decidere la sfida con una prestazione incredibile nei tiri dagli 11 metri | Coppa Italia Frecciarossa 2026/27 #Highlights #BolognaPalermo #CoppaItaliaFrecciarossa If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com/@seriea X: twitter.com/SerieA Faceb",
+      "country": "Italy"
+    },
+    {
+      "video_id": "Rybb4RlxDT0",
+      "title": "Bologna Through On Penalties! | BOLOGNA-PALERMO | HIGHLIGHTS | Coppa Italia Frecciarossa 2026/27",
+      "competition": "الدوري الإيطالي",
+      "date": "2026-12-15T22:48:54+00:00",
+      "source": "Serie A",
+      "source_url": "https://www.youtube.com/watch?v=Rybb4RlxDT0",
+      "embed_url": "https://www.youtube-nocookie.com/embed/Rybb4RlxDT0",
+      "summary_text": "ملخص نصي: Skoruspki shines for Bologna in the penalty shootout after a stalemate in the 90 minutes and send Bologna through to the quarter-finals | Coppa Italia Frecciarossa 2026/27 #Highlights #HighlightsSerieA #BolognaPalermo #CoppaItaliaFrecciarossa If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com/@seriea X: twitter.com/SerieA Fac",
+      "country": "Italy"
+    },
+    {
+      "video_id": "SHjES1LI3Vs",
+      "title": "الجولة 17 من دوري نجوم العراق تحت المجهر.. الأبرز فنيًا وتكتيكيًا#دوري_نجوم_العراق",
+      "competition": "دوري نجوم العراق",
+      "date": "2026-12-15T20:20:30+00:00",
+      "source": "Iraq Stars League",
+      "source_url": "https://www.youtube.com/watch?v=SHjES1LI3Vs",
+      "embed_url": "https://www.youtube-nocookie.com/embed/SHjES1LI3Vs",
+      "summary_text": "ملخص نصي: الجولة 17 من دوري نجوم العراق تحت المجهر.. الأبرز فنيًا وتكتيكيًا#دوري_نجوم_العراق",
+      "country": "Iraq"
+    },
+    {
+      "video_id": "6cjb2u9Hm5E",
+      "title": "دقيقة واحدة بين المشاركة والتسجيل.. شاهد هدف عبدالله آل سالم ⚡️🇸🇦",
+      "competition": "دوري روشن السعودي",
+      "date": "2026-12-15T17:18:47+00:00",
+      "source": "Saudi Pro League",
+      "source_url": "https://www.youtube.com/watch?v=6cjb2u9Hm5E",
+      "embed_url": "https://www.youtube-nocookie.com/embed/6cjb2u9Hm5E",
+      "summary_text": "ملخص نصي: للاشتراك في قناة الدوري السعودي للمحترفين: https://bit.ly/SPLYTube تابعنا على منصات أخرى: 👇 الموقع: https://bit.ly/SPL_Web_AR انستقرام: https://bit.ly/IG_SPL_AR إكس (تويتر): https://bit.ly/SPL_X_AR تيكتوك: https://bit.ly/SPL_TikTok فيسبوك: https://bit.ly/SPL_FB",
+      "country": "Saudi Arabia"
+    },
+    {
+      "video_id": "fJR1ThiEWpY",
+      "title": "Can Kevin De Bruyne Recognise These ICONIC Champions League Goals?",
+      "competition": "بطولات الاتحاد الأوروبي",
+      "date": "2026-12-15T17:00:29+00:00",
+      "source": "UEFA",
+      "source_url": "https://www.youtube.com/watch?v=fJR1ThiEWpY",
+      "embed_url": "https://www.youtube-nocookie.com/embed/fJR1ThiEWpY",
+      "summary_text": "ملخص نصي: We put Kevin De Bruyne to the ultimate test by getting the Napoli midfilder to guess iconic Champions League goals... using only commentary! #ChampionsLeague #UEFA #Soccer 🔔 Subscribe to the official UEFA YouTube channel now for the best content from across Europe's elite competitions! Follow us on Social Media: UEFA Champions League: https://twitter.com/ChampionsLeague https://www.instagram.com/championsleague https",
+      "country": "Europe"
+    },
+    {
+      "video_id": "MrSnLE1V7SE",
+      "title": "INTER-TORINO 3-3 | EXTENDED HIGHLIGHTS | SERIE A 2026/27",
+      "competition": "الدوري الإيطالي",
+      "date": "2026-12-15T17:00:28+00:00",
+      "source": "Serie A",
+      "source_url": "https://www.youtube.com/watch?v=MrSnLE1V7SE",
+      "embed_url": "https://www.youtube-nocookie.com/embed/MrSnLE1V7SE",
+      "summary_text": "ملخص نصي: Relive the best actions of the match between Inter and Torino, which ended 3-3 thanks to goals from Adams, Barella, Mandragora, Simeone and Martinez | Serie A 2026/27 If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com/@seriea X: twitter.com/SerieA Facebook: facebook.com/SerieA Find out more about the Serie A at: http://www.le",
+      "country": "Italy"
+    },
+    {
+      "video_id": "Cy1XPnvjRVE",
+      "title": "MAXI SINTESI INTER-TORINO 3-3 | EXTENDED HIGHLIGHTS | SERIE A ENILIVE 2026/27",
+      "competition": "الدوري الإيطالي",
+      "date": "2026-12-15T17:00:02+00:00",
+      "source": "Serie A",
+      "source_url": "https://www.youtube.com/watch?v=Cy1XPnvjRVE",
+      "embed_url": "https://www.youtube-nocookie.com/embed/Cy1XPnvjRVE",
+      "summary_text": "ملخص نصي: Rivedi le migliori azioni del match tra Inter e Torino, finito 3-3 grazie alle reti di Adams, Barella, Mandragora, Simeone e Martinez | Serie A Enilive 2026/27 If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com/@seriea X: twitter.com/SerieA Facebook: facebook.com/SerieA Find out more about the Serie A at: http://www.legaserie",
+      "country": "Italy"
+    },
+    {
+      "video_id": "j_Tt07whiKo",
+      "title": "You’ve NEVER Seen A Goal Like This! ↩️",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "date": "2026-12-15T16:01:04+00:00",
+      "source": "Premier League",
+      "source_url": "https://www.youtube.com/watch?v=j_Tt07whiKo",
+      "embed_url": "https://www.youtube-nocookie.com/embed/j_Tt07whiKo",
+      "summary_text": "ملخص نصي: Matias Fernandez-Pardo scored a superb trivela goal @NUFC against Ipswich Town, netting his second of the match as Newcastle United went on to secure a 3-0 victory at Portman Road. Have you seen a goal scored with the outside of the boot this good before? If you enjoyed this goal, you can watch some of the best trivela goals ever scored in the Premier League here! https://youtu.be/7O9W_ovcKiw ▶️ Watch next: Premier L",
+      "country": "England"
+    },
+    {
+      "video_id": "4zK-bwkZaF0",
+      "title": "NAPOLI-MILAN 1-1 | EXTENDED HIGHLIGHTS | SERIE A 2026/27",
+      "competition": "الدوري الإيطالي",
+      "date": "2026-12-15T15:00:17+00:00",
+      "source": "Serie A",
+      "source_url": "https://www.youtube.com/watch?v=4zK-bwkZaF0",
+      "embed_url": "https://www.youtube-nocookie.com/embed/4zK-bwkZaF0",
+      "summary_text": "ملخص نصي: Relive the best actions of the match between Napoli and Milan, which ended 1-1 thanks to goals from Pulisic and McTominay | Serie A 2026/27 If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com/@seriea X: twitter.com/SerieA Facebook: facebook.com/SerieA Find out more about the Serie A at: http://www.legaseriea.it/en/ Se ti è pia",
+      "country": "Italy"
+    },
+    {
+      "video_id": "DKixbQwjjvg",
+      "title": "Thought it was going out for a goal kick!",
+      "competition": "بطولات الاتحاد الأوروبي",
+      "date": "2026-12-15T15:00:12+00:00",
+      "source": "UEFA",
+      "source_url": "https://www.youtube.com/watch?v=DKixbQwjjvg",
+      "embed_url": "https://www.youtube-nocookie.com/embed/DKixbQwjjvg",
+      "summary_text": "ملخص نصي: #EuropaLeague #UEFA #Soccer 🔔 Subscribe to the official UEFA YouTube channel now for the best content from across Europe's elite competitions! Follow us on Social Media: UEFA Champions League: https://twitter.com/ChampionsLeague https://www.instagram.com/championsleague https://www.tiktok.com/@championsleague https://www.facebook.com/ChampionsLeague/ UEFA Europa League: https://twitter.com/EuropaLeague https://www.in",
+      "country": "Europe"
+    },
+    {
+      "video_id": "6Y-Uq0em38U",
+      "title": "MAXI SINTESI NAPOLI-MILAN 1-1 | EXTENDED HIGHLIGHTS | SERIE A ENILIVE 2026/27",
+      "competition": "الدوري الإيطالي",
+      "date": "2026-12-15T15:00:11+00:00",
+      "source": "Serie A",
+      "source_url": "https://www.youtube.com/watch?v=6Y-Uq0em38U",
+      "embed_url": "https://www.youtube-nocookie.com/embed/6Y-Uq0em38U",
+      "summary_text": "ملخص نصي: Rivedi le migliori azioni del match tra Napoli e Milan, finito 1-1 grazie alle reti di Pulisic e McTominay | Serie A Enilive 2026/27 If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com/@seriea X: twitter.com/SerieA Facebook: facebook.com/SerieA Find out more about the Serie A at: http://www.legaseriea.it/en/ Se ti è piaciuto q",
+      "country": "Italy"
+    },
+    {
+      "video_id": "B73taaNy6Kk",
+      "title": "What a save from Kevin Trapp 😮‍💨 #football #ligue1 #foot #psg #sports #soccer #shorts #goals #pfc",
+      "competition": "الدوري الفرنسي",
+      "date": "2026-12-15T14:00:29+00:00",
+      "source": "Ligue 1",
+      "source_url": "https://www.youtube.com/watch?v=B73taaNy6Kk",
+      "embed_url": "https://www.youtube-nocookie.com/embed/B73taaNy6Kk",
+      "summary_text": "ملخص نصي: Bienvenue sur la chaîne YouTube officielle de la Ligue 1 McDonald's. Ne manquez rien des derniers contenus de la Ligue 1 McDonald's avec tous les résumés, tous les buts après chaque journée et des contenus exclusifs ! #Ligue1 #football #sports #foot Abonnez-vous à Ligue 1+ :https://plus.ligue1.com/home?utm_medium=OWNED&utm_source=YOUTUBE&utm_campaign=DESCRIPTION&esrefid=8f80d081-cfd4-4a37-a972-27dcb2c1417a&esclkid=es",
+      "country": "France"
+    },
+    {
+      "video_id": "7O9W_ovcKiw",
+      "title": "BEST Outside of the Boot Goals in the Premier League!",
+      "competition": "الدوري الإنجليزي الممتاز",
+      "date": "2026-12-15T14:00:18+00:00",
+      "source": "Premier League",
+      "source_url": "https://www.youtube.com/watch?v=7O9W_ovcKiw",
+      "embed_url": "https://www.youtube-nocookie.com/embed/7O9W_ovcKiw",
+      "summary_text": "ملخص نصي: Check out this compilation of outrageous goals scored with the outside of the boot (trivela) in the Premier League! ⏱️ Video Chapters: 00:00 Matias Fernandez-Pardo (Newcastle United vs Ipswich Town) 00:27 Harry Wilson (Fulham vs Crystal Palace) 00:53 Papiss Cisse (Newcastle United vs Chelsea) 01:18 Luis Suarez (Liverpool vs Norwich City) 01:43 Cuco Martina (Southampton vs Arsenal) 02:13 Oscar (Chelsea vs QPR) 02:43 N",
+      "country": "England"
+    },
     {
       "video_id": "NtoJtTf7N_M",
       "title": "FIVE-GOAL THRILLER! 👌 | Gamba Osaka vs Kashiwa Reysol | 2025 Throwback",
@@ -94,17 +455,6 @@
       "embed_url": "https://www.youtube-nocookie.com/embed/ygW1ZQFh_50",
       "summary_text": "ملخص نصي: Enjoy every goal from Round 15 of #SerieAEnilive 2026/27! If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com/@seriea X: twitter.com/SerieA Facebook: facebook.com/SerieA Find out more about the Serie A at: http://www.legaseriea.it/en/ Se ti è piaciuto questo video lascia un like e iscriviti al canale! https://bit.ly/SERIEA_YT ",
       "country": "Italy"
-    },
-    {
-      "video_id": "6P4shIg0wsM",
-      "title": "Kashima Antlers v FC Machida Zelvia - Live Match | J.League",
-      "competition": "الدوري الياباني",
-      "date": "2026-12-15T02:15:16+00:00",
-      "source": "J.LEAGUE International",
-      "source_url": "https://www.youtube.com/watch?v=6P4shIg0wsM",
-      "embed_url": "https://www.youtube-nocookie.com/embed/6P4shIg0wsM",
-      "summary_text": "ملخص نصي: Watch live as Kashima Antlers host FC Machida Zelvia at the Mercari Stadium. 🔗 Find out more about J.LEAGUE at: https://www.jleague.jp/en/ 🎫 Tickets are available here: https://www.jleague.jp/en/special/clubtickets-lp/?utm_source=owned&utm_medium=yt&utm_campaign=2026-27clubticket&utm_content=dm01 X: https://x.com/J_League_En Instagram: https://instagram.com/jleagueintl TikTok: https://www.tiktok.com/@jleague_intl Fac",
-      "country": "Japan"
     },
     {
       "video_id": "yVV4tFtR0qM",
@@ -3504,413 +3854,6 @@
       "embed_url": "https://www.youtube-nocookie.com/embed/-PD5geqXFzI",
       "summary_text": "ملخص نصي: Pavard’s first-half header gives the Nerazzurri the lead. In a thrilling stoppage time Provedel saves Messias’ penalty allowing Inter to advance to the quarterfinals | Coppa Italia Frecciarossa 2026/27 #Highlights #HighlightsSerieA #InterGenoa #Pavard #CoppaItaliaFrecciarossa If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com",
       "country": "Italy"
-    },
-    {
-      "video_id": "AaiHPLkIGfg",
-      "title": "🎥 أهداف مباراة #الخور_معيذر في الأسبوع 8 من #دوري_جيتور",
-      "competition": "دوري نجوم قطر",
-      "date": "2026-12-01T18:56:36+00:00",
-      "source": "Qatar Stars League",
-      "source_url": "https://www.youtube.com/watch?v=AaiHPLkIGfg",
-      "embed_url": "https://www.youtube-nocookie.com/embed/AaiHPLkIGfg",
-      "summary_text": "ملخص نصي: 🎥 أهداف مباراة #الخور_معيذر في الأسبوع 8 من #دوري_جيتور #نرتقي_بالطموح 🎥 WATCH | Al Khor 🆚 Muaither goals Week 8 | #JetourLeague | #AimHigher استمتعوا بأبرز اللقطات، الأهداف، اللقاءات الحصرية، والمحتوى المميز من #دوري_نجوم_بنك_الدوحة وجميع بطولات #QSL Enjoy match highlights, goals, interviews, and exclusive content from the #DohaBankStarsLeague and all #QSL competitions. اشتركوا الآن ولا تفوتوا أي لحظة. Subscribe now",
-      "country": "Qatar"
-    },
-    {
-      "video_id": "FFUgXnAgx94",
-      "title": "ROMA MEAN BUSINESS 💪 | ROMA-MONZA CINEMATIC HIGHLIGHTS | Serie A 2026/27",
-      "competition": "الدوري الإيطالي",
-      "date": "2026-12-01T17:00:29+00:00",
-      "source": "Serie A",
-      "source_url": "https://www.youtube.com/watch?v=FFUgXnAgx94",
-      "embed_url": "https://www.youtube-nocookie.com/embed/FFUgXnAgx94",
-      "summary_text": "ملخص نصي: Experience Roma's 4-0 win against Monza through our exclusive camera angles! If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com/@seriea X: twitter.com/SerieA Facebook: facebook.com/SerieA Find out more about the Serie A at: http://www.legaseriea.it/en/ Se ti è piaciuto questo video lascia un like e iscriviti al canale! https:",
-      "country": "Italy"
-    },
-    {
-      "video_id": "nKy_vIkgdd0",
-      "title": "🎥 أهداف مباراة #مستقبل_الشمال_أم_صلال في الأسبوع 8 من #دوري_جيتور",
-      "competition": "دوري نجوم قطر",
-      "date": "2026-12-01T16:32:08+00:00",
-      "source": "Qatar Stars League",
-      "source_url": "https://www.youtube.com/watch?v=nKy_vIkgdd0",
-      "embed_url": "https://www.youtube-nocookie.com/embed/nKy_vIkgdd0",
-      "summary_text": "ملخص نصي: 🎥 أهداف مباراة #مستقبل_الشمال_أم_صلال في الأسبوع 8 من #دوري_جيتور #نرتقي_بالطموح 🎥 WATCH | Al Shamal Future 🆚 Umm Salal goals Week 8 | #JetourLeague | #AimHigher استمتعوا بأبرز اللقطات، الأهداف، اللقاءات الحصرية، والمحتوى المميز من #دوري_نجوم_بنك_الدوحة وجميع بطولات #QSL Enjoy match highlights, goals, interviews, and exclusive content from the #DohaBankStarsLeague and all #QSL competitions. اشتركوا الآن ولا تفوتوا أي",
-      "country": "Qatar"
-    },
-    {
-      "video_id": "mrVR72ayzPc",
-      "title": "الجولة مستمرة.. ونحن الآن في ضيافة  سيتي يونيفرستي 🎓🏆#كأس_قطر2026",
-      "competition": "دوري نجوم قطر",
-      "date": "2026-12-01T13:17:28+00:00",
-      "source": "Qatar Stars League",
-      "source_url": "https://www.youtube.com/watch?v=mrVR72ayzPc",
-      "embed_url": "https://www.youtube-nocookie.com/embed/mrVR72ayzPc",
-      "summary_text": "ملخص نصي: استمتعوا بأبرز اللقطات، الأهداف، اللقاءات الحصرية، والمحتوى المميز من #دوري_نجوم_بنك_الدوحة وجميع بطولات #QSL Enjoy match highlights, goals, interviews, and exclusive content from the #DohaBankStarsLeague and all #QSL competitions. اشتركوا الآن ولا تفوتوا أي لحظة. Subscribe now and never miss a moment. تابعونا عبر منصاتنا الرسمية Follow us across our social platforms x: https://x.com/QSL | https://x.com/QSL_En ig: ht",
-      "country": "Qatar"
-    },
-    {
-      "video_id": "ZxBs_Eq3FdY",
-      "title": "Taking in European matches at Brighton and Crystal Palace on the same day! 🚗🛣️",
-      "competition": "بطولات الاتحاد الأوروبي",
-      "date": "2026-12-01T11:03:26+00:00",
-      "source": "UEFA",
-      "source_url": "https://www.youtube.com/watch?v=ZxBs_Eq3FdY",
-      "embed_url": "https://www.youtube-nocookie.com/embed/ZxBs_Eq3FdY",
-      "summary_text": "ملخص نصي: #UELadventures #UECL @enterpriseuk 🔔 Subscribe to the official UEFA YouTube channel now for the best content from across Europe's elite competitions! Follow us on Social Media: UEFA Champions League: https://twitter.com/ChampionsLeague https://www.instagram.com/championsleague https://www.tiktok.com/@championsleague https://www.facebook.com/ChampionsLeague/ UEFA Europa League: https://twitter.com/EuropaLeague https:/",
-      "country": "Europe"
-    },
-    {
-      "video_id": "-t-aMXFsd0I",
-      "title": "BCare Save of the Week nominees - RSL Matchweek 13",
-      "competition": "دوري روشن السعودي",
-      "date": "2026-12-01T10:54:40+00:00",
-      "source": "Saudi Pro League",
-      "source_url": "https://www.youtube.com/watch?v=-t-aMXFsd0I",
-      "embed_url": "https://www.youtube-nocookie.com/embed/-t-aMXFsd0I",
-      "summary_text": "ملخص نصي: للاشتراك في قناة الدوري السعودي للمحترفين: https://bit.ly/SPLYTube تابعنا على منصات أخرى: 👇 الموقع: https://bit.ly/SPL_Web_AR انستقرام: https://bit.ly/IG_SPL_AR إكس (تويتر): https://bit.ly/SPL_X_AR تيكتوك: https://bit.ly/SPL_TikTok فيسبوك: https://bit.ly/SPL_FB",
-      "country": "Saudi Arabia"
-    },
-    {
-      "video_id": "giqC_oz96xA",
-      "title": "EVERY Direct Corner Goal in Premier League History!",
-      "competition": "الدوري الإنجليزي الممتاز",
-      "date": "2026-12-01T10:10:13+00:00",
-      "source": "Premier League",
-      "source_url": "https://www.youtube.com/watch?v=giqC_oz96xA",
-      "embed_url": "https://www.youtube-nocookie.com/embed/giqC_oz96xA",
-      "summary_text": "ملخص نصي: Love this video? We’ve got even more for you to enjoy on the Premier League App iOS: https://preml.ge/PLAppYT Android: https://preml.ge/PLAppAYT Have you ever heard of an Olympico? That is exactly what these players have achieved, scoring directly from a corner! Did they shoot, or were they completely unintentional, we'll never know... 0:00 James Maddison Spurs v Sunderland 0:13 Noni Madueke Arsenal v Leeds 0:24 Brun",
-      "country": "England"
-    },
-    {
-      "video_id": "UdELkzWCTxY",
-      "title": "MAXI SINTESI COMO-JUVENTUS 3-0 | EXTENDED HIGHLIGHTS | SERIE A ENILIVE 2026/27",
-      "competition": "الدوري الإيطالي",
-      "date": "2026-12-01T10:00:29+00:00",
-      "source": "Serie A",
-      "source_url": "https://www.youtube.com/watch?v=UdELkzWCTxY",
-      "embed_url": "https://www.youtube-nocookie.com/embed/UdELkzWCTxY",
-      "summary_text": "ملخص نصي: Rivedi le migliori azioni del match tra Como e Juventus, finito 3-0 grazie alle reti di Paz e Douvikas | Serie A Enilive 2026/27 If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com/@seriea X: twitter.com/SerieA Facebook: facebook.com/SerieA Find out more about the Serie A at: http://www.legaseriea.it/en/ Se ti è piaciuto quest",
-      "country": "Italy"
-    },
-    {
-      "video_id": "LX_HpCpca-8",
-      "title": "COMO-JUVENTUS 3-0 | EXTENDED HIGHLIGHTS | SERIE A 2026/27",
-      "competition": "الدوري الإيطالي",
-      "date": "2026-12-01T10:00:15+00:00",
-      "source": "Serie A",
-      "source_url": "https://www.youtube.com/watch?v=LX_HpCpca-8",
-      "embed_url": "https://www.youtube-nocookie.com/embed/LX_HpCpca-8",
-      "summary_text": "ملخص نصي: Relive the best actions of the match between Como and Juventus, which ended 3-0 thanks to goals from Paz and Douvikas | Serie A 2026/27 If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com/@seriea X: twitter.com/SerieA Facebook: facebook.com/SerieA Find out more about the Serie A at: http://www.legaseriea.it/en/ Se ti è piaciut",
-      "country": "Italy"
-    },
-    {
-      "video_id": "O46xb7AlF_o",
-      "title": "👌 GOAL SERIE A | SOULE Delivers a Work of ART! | Goal Collection | Round 13 | Serie A 2026/27",
-      "competition": "الدوري الإيطالي",
-      "date": "2026-12-01T07:00:23+00:00",
-      "source": "Serie A",
-      "source_url": "https://www.youtube.com/watch?v=O46xb7AlF_o",
-      "embed_url": "https://www.youtube-nocookie.com/embed/O46xb7AlF_o",
-      "summary_text": "ملخص نصي: Enjoy every goal from Round 13 of #SerieAEnilive 2026/27! If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com/@seriea X: twitter.com/SerieA Facebook: facebook.com/SerieA Find out more about the Serie A at: http://www.legaseriea.it/en/ Se ti è piaciuto questo video lascia un like e iscriviti al canale! https://bit.ly/SERIEA_YT ",
-      "country": "Italy"
-    },
-    {
-      "video_id": "BsqpTQi_WNk",
-      "title": "Another goal ⚽️🇩🇿 #ligue1mcdonalds  #football #ligue1 #foot #footballshorts #sports #shorts #soccer",
-      "competition": "الدوري الفرنسي",
-      "date": "2026-12-01T06:00:32+00:00",
-      "source": "Ligue 1",
-      "source_url": "https://www.youtube.com/watch?v=BsqpTQi_WNk",
-      "embed_url": "https://www.youtube-nocookie.com/embed/BsqpTQi_WNk",
-      "summary_text": "ملخص نصي: Bienvenue sur la chaîne YouTube officielle de la Ligue 1 McDonald's. Ne manquez rien des derniers contenus de la Ligue 1 McDonald's avec tous les résumés, tous les buts après chaque journée et des contenus exclusifs ! #Ligue1 #football #sports #foot Abonnez-vous à Ligue 1+ :https://plus.ligue1.com/home?utm_medium=OWNED&utm_source=YOUTUBE&utm_campaign=DESCRIPTION&esrefid=8f80d081-cfd4-4a37-a972-27dcb2c1417a&esclkid=es",
-      "country": "France"
-    },
-    {
-      "video_id": "vBPSp5b1cdU",
-      "title": "Rabiot La Chiude Subito! | CAGLIARI-MILAN | HIGHLIGHTS | SERIE A ENILIVE 2026/27",
-      "competition": "الدوري الإيطالي",
-      "date": "2026-12-01T01:44:07+00:00",
-      "source": "Serie A",
-      "source_url": "https://www.youtube.com/watch?v=vBPSp5b1cdU",
-      "embed_url": "https://www.youtube-nocookie.com/embed/vBPSp5b1cdU",
-      "summary_text": "ملخص نصي: A. Rabiot 8' La rete di Rabiot dopo otto minuti dal fischio d’inizio regala la vittoria ai rossoneri, che rimangono quarti in classifica | Serie A ENILIVE 2026/27 Alla fine degli highlights seguiranno 60 secondi senza commento con le migliori azioni della partita. #Highlights #CagliariMilan #Rabiot #SerieAEnilive If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: i",
-      "country": "Italy"
-    },
-    {
-      "video_id": "Fo5SOIdAiQ0",
-      "title": "Inizio Folle al Via del Mare | LECCE-ATALANTA | HIGHLIGHTS | SERIE A ENILIVE 2026/27",
-      "competition": "الدوري الإيطالي",
-      "date": "2026-11-30T23:29:07+00:00",
-      "source": "Serie A",
-      "source_url": "https://www.youtube.com/watch?v=Fo5SOIdAiQ0",
-      "embed_url": "https://www.youtube-nocookie.com/embed/Fo5SOIdAiQ0",
-      "summary_text": "ملخص نصي: E. Elmas 5' N. Krstovic 6' M. Berisha 9' Tre gol in cinque minuti decidono la sfida in Salento. Elmas e Krstovic segnano uno dopo l’altro, e Berisha accorcia le distanze tutto nei primi dieci minuti di gioco | Serie A ENILIVE 2026/27 Alla fine degli highlights seguiranno 60 secondi senza commento con le migliori azioni della partita. #Highlights #LecceAtalanta #Elmas #Krstovic #Berisha #SerieAEnilive If you enjoyed t",
-      "country": "Italy"
-    },
-    {
-      "video_id": "qu1Am4dtc5k",
-      "title": "Early Winner in Sardinia | CAGLIARI-MILAN | HIGHLIGHTS | Serie A 2026/27",
-      "competition": "الدوري الإيطالي",
-      "date": "2026-11-30T22:38:44+00:00",
-      "source": "Serie A",
-      "source_url": "https://www.youtube.com/watch?v=qu1Am4dtc5k",
-      "embed_url": "https://www.youtube-nocookie.com/embed/qu1Am4dtc5k",
-      "summary_text": "ملخص نصي: Rabiot’s goal eight minutes in is all the Rossoneri need to take all three points away and stay in fourth place | Serie A 2026/27 #Highlights #HighlightsSerieA #CagliariMilan #Rabiot #SerieA If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com/@seriea X: twitter.com/SerieA Facebook: facebook.com/SerieA Find out more about the S",
-      "country": "Italy"
-    },
-    {
-      "video_id": "sK6hDsrDAyY",
-      "title": "Crazy Start at the Via del Mare | LECCE-ATALANTA | HIGHLIGHTS | Serie A 2026/27",
-      "competition": "الدوري الإيطالي",
-      "date": "2026-11-30T20:14:36+00:00",
-      "source": "Serie A",
-      "source_url": "https://www.youtube.com/watch?v=sK6hDsrDAyY",
-      "embed_url": "https://www.youtube-nocookie.com/embed/sK6hDsrDAyY",
-      "summary_text": "ملخص نصي: Three goals in five minutes decide the result in Lecce. Elmas and Krstovic score back to back, and Berisha gets one back all within the first ten minutes of play | Serie A 2026/27 #Highlights #HighlightsSerieA #LecceAtalanta #Elmas #Krstovic #Berisha #SerieA If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com/@seriea X: twitte",
-      "country": "Italy"
-    },
-    {
-      "video_id": "033m1IQ-tFc",
-      "title": "🔴 PRE-MATCH LIVE | CAGLIARI-MILAN | Serie A Enilive 2026/27",
-      "competition": "الدوري الإيطالي",
-      "date": "2026-11-30T19:43:17+00:00",
-      "source": "Serie A",
-      "source_url": "https://www.youtube.com/watch?v=033m1IQ-tFc",
-      "embed_url": "https://www.youtube-nocookie.com/embed/033m1IQ-tFc",
-      "summary_text": "ملخص نصي: If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com/@seriea X: twitter.com/SerieA Facebook: facebook.com/SerieA Find out more about the Serie A at: http://www.legaseriea.it/en/ Se ti è piaciuto questo video lascia un like e iscriviti al canale! https://bit.ly/SERIEA_YT Instagram: https://www.instagram.com/seriea TikTok: https:",
-      "country": "Italy"
-    },
-    {
-      "video_id": "EefykPbbRk4",
-      "title": "🎥 أهداف مباراة #اتحاد_الغرافة_الوعب في الأسبوع 8 من #دوري_جيتور",
-      "competition": "دوري نجوم قطر",
-      "date": "2026-11-30T18:45:53+00:00",
-      "source": "Qatar Stars League",
-      "source_url": "https://www.youtube.com/watch?v=EefykPbbRk4",
-      "embed_url": "https://www.youtube-nocookie.com/embed/EefykPbbRk4",
-      "summary_text": "ملخص نصي: 🎥 أهداف مباراة #اتحاد_الغرافة_الوعب في الأسبوع 8 من #دوري_جيتور #نرتقي_بالطموح 🎥 WATCH | Etihad Al Gharafa 🆚 Al Waab goals Week 8 | #JetourLeague | #AimHigher | @Jetourqatar استمتعوا بأبرز اللقطات، الأهداف، اللقاءات الحصرية، والمحتوى المميز من #دوري_نجوم_بنك_الدوحة وجميع بطولات #QSL Enjoy match highlights, goals, interviews, and exclusive content from the #DohaBankStarsLeague and all #QSL competitions. اشتركوا الآن و",
-      "country": "Qatar"
-    },
-    {
-      "video_id": "OcbtTtASE74",
-      "title": "EVERY Neymar Champions League Goal 🇧🇷",
-      "competition": "بطولات الاتحاد الأوروبي",
-      "date": "2026-11-30T18:00:09+00:00",
-      "source": "UEFA",
-      "source_url": "https://www.youtube.com/watch?v=OcbtTtASE74",
-      "embed_url": "https://www.youtube-nocookie.com/embed/OcbtTtASE74",
-      "summary_text": "ملخص نصي: Watch every goal scored by Neymar in the UEFA Champions League! Which goal is your favourite from the Brazilian? Let us know in the comments down below! #ChampionsLeague #UEFA #Neymar 🔔 Subscribe to the official UEFA YouTube channel now for the best content from across Europe's elite competitions! Follow us on Social Media: UEFA Champions League: https://twitter.com/ChampionsLeague https://www.instagram.com/champions",
-      "country": "Europe"
-    },
-    {
-      "video_id": "7McZ8tIoWHo",
-      "title": "MAXI SINTESI INTER-GENOA 4-0 | EXTENDED HIGHLIGHTS | SERIE A ENILIVE 2026/27",
-      "competition": "الدوري الإيطالي",
-      "date": "2026-11-30T17:00:29+00:00",
-      "source": "Serie A",
-      "source_url": "https://www.youtube.com/watch?v=7McZ8tIoWHo",
-      "embed_url": "https://www.youtube-nocookie.com/embed/7McZ8tIoWHo",
-      "summary_text": "ملخص نصي: Rivedi le migliori azioni del match tra Inter e Genoa, finito 4-0 grazie alle reti di Lautaro, Thuram e Sucic | Serie A Enilive 2026/27 If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com/@seriea X: twitter.com/SerieA Facebook: facebook.com/SerieA Find out more about the Serie A at: http://www.legaseriea.it/en/ Se ti è piaciut",
-      "country": "Italy"
-    },
-    {
-      "video_id": "T2OXsnOYq2I",
-      "title": "INTER-GENOA 4-0 | EXTENDED HIGHLIGHTS | SERIE A 2026/27",
-      "competition": "الدوري الإيطالي",
-      "date": "2026-11-30T17:00:10+00:00",
-      "source": "Serie A",
-      "source_url": "https://www.youtube.com/watch?v=T2OXsnOYq2I",
-      "embed_url": "https://www.youtube-nocookie.com/embed/T2OXsnOYq2I",
-      "summary_text": "ملخص نصي: Relive the best actions of the match between Inter and Genoa, which ended 4-0 thanks to goals from Lautaro, Thuram and Sucic | Serie A 2026/27 If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagram.com/seriea TikTok: tiktok.com/@seriea X: twitter.com/SerieA Facebook: facebook.com/SerieA Find out more about the Serie A at: http://www.legaseriea.it/en/ Se ti è ",
-      "country": "Italy"
-    },
-    {
-      "video_id": "m-IR6y4TI7I",
-      "title": "🎥 أهداف مباراة #الريان_الجيل_القادم_البدع في الأسبوع 8 من #دوري_جيتور",
-      "competition": "دوري نجوم قطر",
-      "date": "2026-11-30T16:57:44+00:00",
-      "source": "Qatar Stars League",
-      "source_url": "https://www.youtube.com/watch?v=m-IR6y4TI7I",
-      "embed_url": "https://www.youtube-nocookie.com/embed/m-IR6y4TI7I",
-      "summary_text": "ملخص نصي: 🎥 أهداف مباراة #الريان_الجيل_القادم_البدع في الأسبوع 8 من #دوري_جيتور #نرتقي_بالطموح 🎥 WATCH | Al Rayyan NextGen 🆚 Al Bidda goals Week 8 | #JetourLeague | #AimHigher | @Jetourqatar استمتعوا بأبرز اللقطات، الأهداف، اللقاءات الحصرية، والمحتوى المميز من #دوري_نجوم_بنك_الدوحة وجميع بطولات #QSL Enjoy match highlights, goals, interviews, and exclusive content from the #DohaBankStarsLeague and all #QSL competitions. اشتركوا",
-      "country": "Qatar"
-    },
-    {
-      "video_id": "3NxUrWrr4vU",
-      "title": "Goalkeeper was like 🤷‍♂️",
-      "competition": "بطولات الاتحاد الأوروبي",
-      "date": "2026-11-30T16:30:42+00:00",
-      "source": "UEFA",
-      "source_url": "https://www.youtube.com/watch?v=3NxUrWrr4vU",
-      "embed_url": "https://www.youtube-nocookie.com/embed/3NxUrWrr4vU",
-      "summary_text": "ملخص نصي: #ChampionsLeague #UEFA #Soccer 🔔 Subscribe to the official UEFA YouTube channel now for the best content from across Europe's elite competitions! Follow us on Social Media: UEFA Champions League: https://twitter.com/ChampionsLeague https://www.instagram.com/championsleague https://www.tiktok.com/@championsleague https://www.facebook.com/ChampionsLeague/ UEFA Europa League: https://twitter.com/EuropaLeague https://www",
-      "country": "Europe"
-    },
-    {
-      "video_id": "O7_kQTzE2-k",
-      "title": "Dembélé’s goal is a football masterclass 🇫🇷✨ #football #ligue1 #foot #psg #soccer #footballshorts",
-      "competition": "الدوري الفرنسي",
-      "date": "2026-11-30T14:00:11+00:00",
-      "source": "Ligue 1",
-      "source_url": "https://www.youtube.com/watch?v=O7_kQTzE2-k",
-      "embed_url": "https://www.youtube-nocookie.com/embed/O7_kQTzE2-k",
-      "summary_text": "ملخص نصي: Bienvenue sur la chaîne YouTube officielle de la Ligue 1 McDonald's. Ne manquez rien des derniers contenus de la Ligue 1 McDonald's avec tous les résumés, tous les buts après chaque journée et des contenus exclusifs ! #Ligue1 #football #sports #foot Abonnez-vous à Ligue 1+ :https://plus.ligue1.com/home?utm_medium=OWNED&utm_source=YOUTUBE&utm_campaign=DESCRIPTION&esrefid=8f80d081-cfd4-4a37-a972-27dcb2c1417a&esclkid=es",
-      "country": "France"
-    },
-    {
-      "video_id": "aU3yxVoQJnI",
-      "title": "جولة كأس قطر مستمرة.. والوجهة شركة الكالايف 📍🏆",
-      "competition": "دوري نجوم قطر",
-      "date": "2026-11-30T13:13:12+00:00",
-      "source": "Qatar Stars League",
-      "source_url": "https://www.youtube.com/watch?v=aU3yxVoQJnI",
-      "embed_url": "https://www.youtube-nocookie.com/embed/aU3yxVoQJnI",
-      "summary_text": "ملخص نصي: استمتعوا بأبرز اللقطات، الأهداف، اللقاءات الحصرية، والمحتوى المميز من #دوري_نجوم_بنك_الدوحة وجميع بطولات #QSL Enjoy match highlights, goals, interviews, and exclusive content from the #DohaBankStarsLeague and all #QSL competitions. اشتركوا الآن ولا تفوتوا أي لحظة. Subscribe now and never miss a moment. تابعونا عبر منصاتنا الرسمية Follow us across our social platforms x: https://x.com/QSL | https://x.com/QSL_En ig: ht",
-      "country": "Qatar"
-    },
-    {
-      "video_id": "WWJJB41Dk3U",
-      "title": "تنطلق جولة كأس قطر من مقر شركة آل عبدالغني موتورز  “تويوتا” 🚗🏆",
-      "competition": "دوري نجوم قطر",
-      "date": "2026-11-30T11:06:00+00:00",
-      "source": "Qatar Stars League",
-      "source_url": "https://www.youtube.com/watch?v=WWJJB41Dk3U",
-      "embed_url": "https://www.youtube-nocookie.com/embed/WWJJB41Dk3U",
-      "summary_text": "ملخص نصي: تنطلق جولة كأس قطر من مقر شركة آل عبدالغني موتورز “تويوتا” 🚗🏆 #كأس_قطر2026 The Qatar Cup tour kicks off from Al Abdulghani Motors “Toyota” 🚗🏆 #QatarCup2026 استمتعوا بأبرز اللقطات، الأهداف، اللقاءات الحصرية، والمحتوى المميز من #دوري_نجوم_بنك_الدوحة وجميع بطولات #QSL Enjoy match highlights, goals, interviews, and exclusive content from the #DohaBankStarsLeague and all #QSL competitions. اشتركوا الآن ولا تفوتوا أي لحظة.",
-      "country": "Qatar"
-    },
-    {
-      "video_id": "hUM0VpJooFI",
-      "title": "Matthis Abline 🇫🇷✨ #football #ligue1 #foot #footballshorts #sports #soccer #goals #skills #shorts",
-      "competition": "الدوري الفرنسي",
-      "date": "2026-11-30T10:00:03+00:00",
-      "source": "Ligue 1",
-      "source_url": "https://www.youtube.com/watch?v=hUM0VpJooFI",
-      "embed_url": "https://www.youtube-nocookie.com/embed/hUM0VpJooFI",
-      "summary_text": "ملخص نصي: Bienvenue sur la chaîne YouTube officielle de la Ligue 1 McDonald's. Ne manquez rien des derniers contenus de la Ligue 1 McDonald's avec tous les résumés, tous les buts après chaque journée et des contenus exclusifs ! #Ligue1 #football #sports #foot Abonnez-vous à Ligue 1+ :https://plus.ligue1.com/home?utm_medium=OWNED&utm_source=YOUTUBE&utm_campaign=DESCRIPTION&esrefid=8f80d081-cfd4-4a37-a972-27dcb2c1417a&esclkid=es",
-      "country": "France"
-    },
-    {
-      "video_id": "IYvcmaJO2lU",
-      "title": "HAT-TRICKS & THRILLING MATCHES! 😮‍💨 | Weekly Highlights Show - Matchweek 17 | J.League 2026/27",
-      "competition": "الدوري الياباني",
-      "date": "2026-11-30T09:14:57+00:00",
-      "source": "J.LEAGUE International",
-      "source_url": "https://www.youtube.com/watch?v=IYvcmaJO2lU",
-      "embed_url": "https://www.youtube-nocookie.com/embed/IYvcmaJO2lU",
-      "summary_text": "ملخص نصي: Watch all the best bits from Matchweek 17 of J1 in this week's highlights show! 🔗 Find out more about J.LEAGUE at: https://www.jleague.jp/en/ 🎫 Tickets are available here: https://www.jleague.jp/en/special/clubtickets-lp/?utm_source=owned&utm_medium=yt&utm_campaign=2026-27clubticket&utm_content=dm01 X: https://x.com/J_League_En Instagram: https://instagram.com/jleagueintl TikTok: https://www.tiktok.com/@jleague_intl ",
-      "country": "Japan"
-    },
-    {
-      "video_id": "LN2e8sKeXSU",
-      "title": "Bournemouth Goalmouth Scramble CHAOS! 🤪",
-      "competition": "الدوري الإنجليزي الممتاز",
-      "date": "2026-11-30T08:00:17+00:00",
-      "source": "Premier League",
-      "source_url": "https://www.youtube.com/watch?v=LN2e8sKeXSU",
-      "embed_url": "https://www.youtube-nocookie.com/embed/LN2e8sKeXSU",
-      "summary_text": "ملخص نصي: Love this video? We’ve got even more for you to enjoy on the Premier League App iOS: https://preml.ge/PLAppYT Android: https://preml.ge/PLAppAYT Who doesn't love a classic goalmouth scramble? Watch Bournemouth defend their slim 2-1 lead with their LIVES against Fulham in the 95th minute! https://www.instagram.com/premierleague/ https://x.com/premierleague https://www.facebook.com/premierleague https://www.tiktok.com/",
-      "country": "England"
-    },
-    {
-      "video_id": "BIe2zncITuk",
-      "title": "شاهد || أهداف مباريات الجولة الخامسة عشرة من دوري نجوم العراق.#دوري_نجوم_العراق",
-      "competition": "دوري نجوم العراق",
-      "date": "2026-11-30T07:08:25+00:00",
-      "source": "Iraq Stars League",
-      "source_url": "https://www.youtube.com/watch?v=BIe2zncITuk",
-      "embed_url": "https://www.youtube-nocookie.com/embed/BIe2zncITuk",
-      "summary_text": "ملخص نصي: شاهد || أهداف مباريات الجولة الخامسة عشرة من دوري نجوم العراق.#دوري_نجوم_العراق",
-      "country": "Iraq"
-    },
-    {
-      "video_id": "e-FSq6Ck4A8",
-      "title": "شاهد || ملخص الجولة الخامسة عشرة من دوري نجوم العراق.#دوري_نجوم_العراق",
-      "competition": "دوري نجوم العراق",
-      "date": "2026-11-30T06:53:53+00:00",
-      "source": "Iraq Stars League",
-      "source_url": "https://www.youtube.com/watch?v=e-FSq6Ck4A8",
-      "embed_url": "https://www.youtube-nocookie.com/embed/e-FSq6Ck4A8",
-      "summary_text": "ملخص نصي: شاهد || ملخص الجولة الخامسة عشرة من دوري نجوم العراق.#دوري_نجوم_العراق",
-      "country": "Iraq"
-    },
-    {
-      "video_id": "okR9pObAilI",
-      "title": "ياسر يحيى علوان – مدرب الكرخ :سنعمل على تقديم الأفضل في المباراة المقبلة أمام ديالى.",
-      "competition": "دوري نجوم العراق",
-      "date": "2026-11-30T02:10:07+00:00",
-      "source": "Iraq Stars League",
-      "source_url": "https://www.youtube.com/watch?v=okR9pObAilI",
-      "embed_url": "https://www.youtube-nocookie.com/embed/okR9pObAilI",
-      "summary_text": "ملخص نصي: ياسر يحيى علوان – مدرب الكرخ :سنعمل على تقديم الأفضل في المباراة المقبلة أمام ديالى.",
-      "country": "Iraq"
-    },
-    {
-      "video_id": "mawlQf9H0f8",
-      "title": "همام خضر – لاعب الكرخ :أشكر المدرب على منحي الثقة الكاملة في مباراة اليوم.#دوري_نجوم_العراق",
-      "competition": "دوري نجوم العراق",
-      "date": "2026-11-30T02:08:33+00:00",
-      "source": "Iraq Stars League",
-      "source_url": "https://www.youtube.com/watch?v=mawlQf9H0f8",
-      "embed_url": "https://www.youtube-nocookie.com/embed/mawlQf9H0f8",
-      "summary_text": "ملخص نصي: همام خضر – لاعب الكرخ :أشكر المدرب على منحي الثقة الكاملة في مباراة اليوم.#دوري_نجوم_العراق",
-      "country": "Iraq"
-    },
-    {
-      "video_id": "gOwCDEkdALo",
-      "title": "Comeback In Stoppage Time! | MAINZ 05 - UNION BERLIN | Highlights | Matchday 11 – Bundesliga 2026/27",
-      "competition": "الدوري الألماني",
-      "date": "2026-11-29T23:00:24+00:00",
-      "source": "Bundesliga",
-      "source_url": "https://www.youtube.com/watch?v=gOwCDEkdALo",
-      "embed_url": "https://www.youtube-nocookie.com/embed/gOwCDEkdALo",
-      "summary_text": "ملخص نصي: 1. FSV Mainz 05 vs. 1. FC Union Berlin – Highlights from Matchday 11! ► Sub now: https://redirect.bundesliga.com/_bwCS Watch the Bundesliga highlights of 1. FSV Mainz 05 vs. 1. FC Union Berlin from Matchday 11 of the 2026/27 season! Goals: 0-1 Haberer (37'), 1-1 Tietz (85'), 2-1 Caci (90+2') ► Watch Bundesliga in your country: https://redirect.bundesliga.com/Bundesliga_O_O ► Join the conversation in the Bundesliga Co",
-      "country": "Germany"
-    },
-    {
-      "video_id": "LFoI6dq-n0Y",
-      "title": "Twice Pegged Back! | VFB STUTTGART - EINTRACHT FRANKFURT | Highlights | Matchday 11 – Bundesliga",
-      "competition": "الدوري الألماني",
-      "date": "2026-11-29T23:00:20+00:00",
-      "source": "Bundesliga",
-      "source_url": "https://www.youtube.com/watch?v=LFoI6dq-n0Y",
-      "embed_url": "https://www.youtube-nocookie.com/embed/LFoI6dq-n0Y",
-      "summary_text": "ملخص نصي: VfB Stuttgart vs. Eintracht Frankfurt – Highlights from Matchday 11! ► Sub now: https://redirect.bundesliga.com/_bwCS Watch the Bundesliga highlights of VfB Stuttgart vs. Eintracht Frankfurt from Matchday 11 of the 2026/27 season! Goals: 1-0 Prömel (42'), 1-1 Knauff (45'+2), 2-1 Jaquez (53'), 2-2 Ebnoutalib (62') ► Watch Bundesliga in your country: https://redirect.bundesliga.com/Bundesliga_O_O ► Join the conversatio",
-      "country": "Germany"
-    },
-    {
-      "video_id": "tVlC7DCIzsM",
-      "title": "All Highlights | Bundesliga | Matchday 11",
-      "competition": "الدوري الألماني",
-      "date": "2026-11-29T23:00:14+00:00",
-      "source": "Bundesliga",
-      "source_url": "https://www.youtube.com/watch?v=tVlC7DCIzsM",
-      "embed_url": "https://www.youtube-nocookie.com/embed/tVlC7DCIzsM",
-      "summary_text": "ملخص نصي: On matchday 11 of the 2026/27 Bundesliga season, Padernorn achieved a historic triumph, beating Schalke 04 8–1. The biggest ever win by a newly promoted side and a club record. Furthermore, Borussia Dortmund retained top spot in the table despite suffering their first defeat of the season against Bayer Leverkusen, whilst FC Bayern Munich could only manage a goalless draw at Hamburger SV. A total of 36 goals were scor",
-      "country": "Germany"
-    },
-    {
-      "video_id": "RHQBhxlG2I0",
-      "title": "Floodlight Thriller! | WERDER BREMEN - BORUSSIA M'GLADBACH | Highlights | MD 11 – Bundesliga",
-      "competition": "الدوري الألماني",
-      "date": "2026-11-29T23:00:11+00:00",
-      "source": "Bundesliga",
-      "source_url": "https://www.youtube.com/watch?v=RHQBhxlG2I0",
-      "embed_url": "https://www.youtube-nocookie.com/embed/RHQBhxlG2I0",
-      "summary_text": "ملخص نصي: SV Werder Bremen vs. Borussia Mönchengladbach – Highlights from Matchday 11! ► Sub now: https://redirect.bundesliga.com/_bwCS Watch the Bundesliga highlights of SV Werder Bremen vs. Borussia Mönchengladbach from Matchday 11 of the 2026/27 season! Goals: 0-1 Diks (27'), 1-1 Dinkçi (38'), 1-2 Honorat (46'), 1-3 Honorat (78'), 2-3 Dinkçi (85'), 3-3 Füllkrug (90+2') ► Watch Bundesliga in your country: https://redirect.bu",
-      "country": "Germany"
-    },
-    {
-      "video_id": "0VgtEwZ2yzU",
-      "title": "Historic Win For Paderborn! | SC PADERBORN - SCHALKE 04 | Highlights | Matchday 11 – Bundesliga",
-      "competition": "الدوري الألماني",
-      "date": "2026-11-29T23:00:08+00:00",
-      "source": "Bundesliga",
-      "source_url": "https://www.youtube.com/watch?v=0VgtEwZ2yzU",
-      "embed_url": "https://www.youtube-nocookie.com/embed/0VgtEwZ2yzU",
-      "summary_text": "ملخص نصي: SC Paderborn 07 vs. FC Schalke 04 – Highlights from Matchday 11! ► Sub now: https://redirect.bundesliga.com/_bwCS Watch the Bundesliga highlights of SC Paderborn 07 vs. FC Schalke 04 from Matchday 11 of the 2026/27 season! Goals: 1-0 ter Horst (21'), 2-0 Marino (39'), 3-0 Marino (45+4'), 4-0 Tigges (55'), 5-0 Marino (57'), 5-1 Aouchiche (59'), 6-1 Zeitler (73'), 7-1 Vidović (84', Penalty), 8-1 Götze (90+6') ► Watch B",
-      "country": "Germany"
     }
   ]
 }
