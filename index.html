@@ -106,6 +106,7 @@
   <link rel="stylesheet" href="./assets/sloom-site-screens.css?v=4">
   <link rel="stylesheet" href="./assets/sloom-reference-layout.css?v=2">
   <link rel="stylesheet" href="./assets/sloom-featured-leagues.css?v=2">
+  <link rel="stylesheet" href="./assets/sloom-gold-premium.css?v=1">
   <script src="./assets/sloom-live-player.js?v=22" defer></script>
   <!-- Video embeds are disabled here; only verified live-match sources may play. -->
   <script src="./assets/sloom-hero-redesign.js?v=2" defer></script>
@@ -1047,7 +1048,7 @@ function render(){
    .filter(([key,league])=>isSloomAllowedLeague(key)&&leagueIsFresh(league))
    .map(([key,league])=>({key,name:sloomLeagueLabel(key,league),logo:league.logo||''}))
    .sort((a,b)=>a.key==='soccer/uefa.champions'?-1:b.key==='soccer/uefa.champions'?1:a.name.localeCompare(b.name,'ar'));
-  const featured=[{key:'all',name:'كل الدوريات',logo:''},...leagueItems.filter(item=>/^https:\/\//.test(item.logo))];
+  const topFiveKeys=['soccer/eng.1','soccer/esp.1','soccer/ita.1','soccer/ger.1','soccer/fra.1'];const featured=[{key:'all',name:'كل الدوريات',logo:''},...topFiveKeys.map(key=>leagueItems.find(item=>item.key===key)).filter(Boolean)];
   let strip=document.getElementById('sloomFeaturedLeagues');
   if(!strip){strip=document.createElement('section');strip.id='sloomFeaturedLeagues';strip.className='sloom-featured-leagues';}
   strip.replaceChildren();
