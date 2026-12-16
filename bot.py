@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """SLOOM TV data collector. ESPN public endpoints; failed feeds never erase good data."""
-import json, os, time, re, urllib.request, urllib.error, xml.etree.ElementTree as ET
+import json, os, time, re, html, urllib.request, urllib.error, xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
@@ -211,6 +211,11 @@ DETAILED_FEEDS = {
 NOW = lambda: datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 RSS_FEEDS = [
+    ("Google News", "https://news.google.com/rss/search?q=كرة+القدم+اليوم&hl=ar&gl=OM&ceid=OM:ar"),
+    ("Google News", "https://news.google.com/rss/search?q=ريال+مدريد+OR+برشلونة&hl=ar&gl=OM&ceid=OM:ar"),
+    ("Google News", "https://news.google.com/rss/search?q=الدوري+السعودي+OR+دوري+روشن&hl=ar&gl=SA&ceid=SA:ar"),
+    ("Google News", "https://news.google.com/rss/search?q=دوري+أبطال+أوروبا+OR+الدوري+الإنجليزي&hl=ar&gl=OM&ceid=OM:ar"),
+    ("Google News", "https://news.google.com/rss/search?q=كأس+ملك+إسبانيا+OR+كأس+الاتحاد+الإنجليزي&hl=ar&gl=OM&ceid=OM:ar"),
     ("BBC Sport", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("Sky Sports", "https://www.skysports.com/rss/11095"),
     ("The Guardian", "https://www.theguardian.com/football/rss"),
@@ -254,9 +259,26 @@ def fetch_one_rss(source, url):
                 link_node = node.find("{*}link")
                 if link_node is not None:
                     link = link_node.attrib.get("href", "")
-            description = val("description") or val("summary")
-            description = re.sub(r"<[^>]+>", " ", description)
-            description = re.sub(r"\\s+", " ", description).strip()
+            raw_description = val("description") or val("summary")
+            description = html.unescape(re.sub(r"<[^>]+>", " ", raw_description))
+            description = re.sub(r"\s+", " ", description).strip()
+            image_url = ""
+            for child in node.iter():
+                local_name = str(child.tag).rsplit("}", 1)[-1].lower()
+                candidate = (child.attrib.get("url") or child.attrib.get("href") or "").strip()
+                media_type = str(child.attrib.get("type") or "").lower()
+                medium = str(child.attrib.get("medium") or "").lower()
+                is_image = (local_name == "thumbnail" or media_type.startswith("image/") or medium == "image"
+                            or bool(re.search(r"\.(?:jpe?g|png|webp|avif)(?:[?#]|$)", candidate, re.I)))
+                if candidate.startswith("https://") and is_image:
+                    image_url = candidate
+                    break
+            if not image_url and raw_description:
+                image_match = re.search(r"""<img\b[^>]*?(?:src|data-src)\s*=\s*["']([^"']+)["']""", raw_description, re.I)
+                if image_match:
+                    candidate = html.unescape(image_match.group(1).strip())
+                    if candidate.startswith("https://"):
+                        image_url = candidate
             published = val("pubDate") or val("published") or val("updated")
             published_dt = parse_published(published)
             age = (datetime.now(timezone.utc) - published_dt).total_seconds() if published_dt else None
@@ -275,6 +297,7 @@ def fetch_one_rss(source, url):
                     "headline": title,
                     "description": description[:500],
                     "link": link,
+                    "image": image_url,
                     "published": published_dt.isoformat(timespec="seconds").replace("+00:00", "Z"),
                     "fetched_at": NOW(),
                     "source": display_source,
