@@ -9,8 +9,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#08050e",
-  "theme_color": "#100719",
+  "background_color": "#050505",
+  "theme_color": "#050505",
   "categories": ["sports", "news"],
   "icons": [
     {"src": "/assets/sloom-icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any"},
