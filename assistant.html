@@ -20,7 +20,7 @@ a{color:var(--bright);text-decoration:none;font-size:12px;border:1px solid #6e56
 </style>
 </head>
 <body><main class="shell">
-<header><div class="brand"><span class="robot" aria-hidden="true">🤖</span><span>SLOOM AI</span></div><a href="ai.html">العودة إلى المنصة</a></header>
+<header><div class="brand"><span class="robot" aria-hidden="true">🤖</span><span>SLOOM AI</span></div><nav style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><a href="ai-files.html">الملفات</a><a href="ai-studio.html">التصميم</a><a href="ai.html">المنصة</a></nav></header>
 <section class="intro"><h1>محادثتك الذكية تبدأ هنا</h1><p>اسأل، تعلّم، اكتب، ترجم، حلّل، أو اطلب المساعدة في البرمجة.</p></section>
 <div class="status"><span class="pill">مجاني أولاً</span><span class="pill">تبديل تلقائي عند تعطل المزود</span><span class="pill">محادثة محفوظة على جهازك</span></div>
 <section class="chat" id="chat" aria-live="polite"><div class="msg assistant"><span class="meta">SLOOM AI</span>مرحباً بك! أنا مساعدك الذكي العام. اكتب سؤالك وسأحاول الإجابة باستخدام المزود المجاني المتاح. إذا انتهت حصة مزود، أنتقل تلقائياً إلى البديل المهيأ.</div></section>
@@ -33,9 +33,24 @@ let messages=[];try{const saved=JSON.parse(localStorage.getItem(KEY)||"[]");if(A
 function bubble(role,content,provider){const el=document.createElement("div");el.className="msg "+(role==="user"?"user":"assistant");const label=document.createElement("span");label.className="meta";label.textContent=role==="user"?"أنت":("SLOOM AI"+(provider?" · "+provider:""));el.append(label,document.createTextNode(content));chat.append(el);chat.scrollTop=chat.scrollHeight;}
 function render(){chat.innerHTML="";if(!messages.length){bubble("assistant","مرحباً بك! اكتب سؤالك وسأساعدك.");return;}messages.forEach(m=>bubble(m.role,m.content,m.provider));}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(messages.slice(-40)));}catch{}}
+function offlineAnswer(prompt){
+ const q=String(prompt||"").trim();
+ const expr=q.replace(/^(احسب|ما ناتج|كم يساوي|calculate|what is)\s*/i,"").replace(/[؟?=]\s*$/,"").trim();
+ if(expr.length<=90&&/^[\d\s()+\-*/%.]+$/.test(expr)&&/\d/.test(expr)){
+  try{const tokens=expr.match(/\d+(?:\.\d+)?|[()+\-*/%]/g)||[];if(tokens.join("")!==expr.replace(/\s/g,""))throw 0;let i=0;
+   function primary(){if(tokens[i]==="+"){i++;return primary();}if(tokens[i]==="-"){i++;return-primary();}if(tokens[i]==="("){i++;const v=add();if(tokens[i++]!==")")throw 0;return v;}const v=Number(tokens[i++]);if(!Number.isFinite(v))throw 0;return v;}
+   function mul(){let v=primary();while(["*","/","%"].includes(tokens[i])){const op=tokens[i++],b=primary();if((op==="/"||op==="%")&&b===0)throw 0;v=op==="*"?v*b:op==="/"?v/b:v%b;}return v;}
+   function add(){let v=mul();while(tokens[i]==="+"||tokens[i]==="-"){const op=tokens[i++],b=mul();v=op==="+"?v+b:v-b;}return v;}
+   const result=add();if(i!==tokens.length||!Number.isFinite(result))throw 0;return "النتيجة المحسوبة محلياً دون استهلاك أي حصة: "+result;
+  }catch{return null;}
+ }
+ if(/(عدد الكلمات|احسب الكلمات|word count|عدد الحروف|احسب الحروف)/i.test(q)){const n=q.replace(/^(.*?)(عدد الكلمات|احسب الكلمات|word count|عدد الحروف|احسب الحروف)\s*[:：-]?\s*/i,"");const words=(n.match(/[\p{L}\p{N}]+/gu)||[]).length;return "أداة محلية مجانية:\nعدد الكلمات: "+words+"\nعدد الحروف مع المسافات: "+n.length+"\nعدد الحروف دون المسافات: "+n.replace(/\s/g,"").length;}
+ if(/(لخص|تلخيص|ملخص|summari[sz]e)/i.test(q)&&q.length>300){const body=q.replace(/^(لخص|تلخيص|ملخص|summari[sz]e)\s*/i,"");const sentences=body.split(/(?<=[.!؟?])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>25);if(sentences.length){const stop=new Set(["التي","الذي","على","إلى","من","في","عن","هذا","هذه","ذلك","هناك","كما","كان","كانت","مع","بين","بعد","قبل","the","and","for","with","that","this","from"]);const freq={};for(const w of body.toLowerCase().match(/[\p{L}]{3,}/gu)||[])if(!stop.has(w))freq[w]=(freq[w]||0)+1;const top=sentences.map((s,i)=>({s,i,score:(s.toLowerCase().match(/[\p{L}]{3,}/gu)||[]).reduce((n,w)=>n+(freq[w]||0),0)/Math.max(10,s.length)})).sort((a,b)=>b.score-a.score).slice(0,4).sort((a,b)=>a.i-b.i);return "ملخص محلي تقريبي باستخراج الجمل الأبرز (ليس فهماً دلالياً كاملاً):\n\n"+top.map(x=>"• "+x.s).join("\n\n");}}
+ return "وصلنا إلى حد المزود المجاني أو تعذر الاتصال. لم أفقد رسالتك.\n\nيمكنك استخدام البدائل المجانية المتاحة الآن:\n• الحسابات البسيطة: اكتب العملية الرياضية مباشرة.\n• عدد الكلمات والحروف: اكتب «عدد الكلمات» ثم النص.\n• تلخيص أولي: اكتب «لخص» ثم ألصق نصاً طويلاً.\n• تحليل المستندات: افتح أداة الملفات من أعلى الصفحة.\n• إنشاء بطاقات ومنشورات PNG: افتح استوديو التصميم.\n\nهذه أدوات محلية محدودة وليست بديلاً عن نموذج ذكاء اصطناعي عام. جرّب المحادثة لاحقاً عندما تتوفر حصة مجانية.";
+}
 async function submit(){const text=input.value.trim();if(!text||send.disabled)return;messages.push({role:"user",content:text});persist();bubble("user",text);input.value="";send.disabled=true;state.textContent="يفكر SLOOM AI ويحاول الاتصال بالمزود المجاني...";const pending=document.createElement("div");pending.className="msg assistant";pending.textContent="لحظة من فضلك…";chat.append(pending);chat.scrollTop=chat.scrollHeight;
 try{const response=await fetch("/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:messages.slice(-14).map(({role,content})=>({role,content}))})});const data=await response.json().catch(()=>({}));pending.remove();if(!response.ok)throw new Error(data.error||"الخدمة غير متاحة حالياً.");const answer=String(data.answer||"لم يصل رد واضح.");messages.push({role:"assistant",content:answer,provider:data.provider||"المزود المجاني"});persist();bubble("assistant",answer,data.provider+(data.fallbackUsed?" · تم التحويل تلقائياً":""));state.textContent=data.fallbackUsed?"تم التحويل إلى مزود احتياطي مجاني.":"تم الرد بنجاح.";}
-catch(error){pending.remove();const warning=document.createElement("div");warning.className="error";warning.textContent=(error.message||"تعذر الاتصال.")+" لم نحذف رسالتك؛ يمكنك إعادة المحاولة بعد قليل.";chat.append(warning);state.textContent="تعذر الاتصال حالياً — المحادثة محفوظة."; }
+catch(error){pending.remove();const fallback=offlineAnswer(text);messages.push({role:"assistant",content:fallback,provider:"أدوات محلية مجانية"});persist();bubble("assistant",fallback,"بديل محلي دون حصة AI");state.textContent="تم استخدام البديل المحلي المجاني؛ قدراته محدودة دون مزود AI."; }
 finally{send.disabled=false;input.focus();chat.scrollTop=chat.scrollHeight;}}
 send.addEventListener("click",submit);input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();submit();}});
 document.getElementById("clear").addEventListener("click",()=>{messages=[];persist();render();state.textContent="بدأت محادثة جديدة.";});
