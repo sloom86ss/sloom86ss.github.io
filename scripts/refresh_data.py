@@ -328,14 +328,24 @@ LEAGUE_NAMES = {
     "generic.ussf": "مباريات الاتحاد الأمريكي",
 }
 
+def google_news_rss_url(query, country="OM"):
+    """Build Google News RSS URLs with UTF-8 percent-encoded query parameters."""
+    params = urllib.parse.urlencode({
+        "q": query,
+        "hl": "ar",
+        "gl": country,
+        "ceid": country + ":ar",
+    })
+    return "https://news.google.com/rss/search?" + params
+
 TRUSTED_RSS = [
     # Public publisher RSS feeds: no paid news API or subscription key required.
-    ("Google News", "https://news.google.com/rss/search?q=كرة+القدم+عاجل&hl=ar&gl=OM&ceid=OM:ar"),
-    ("Google News", "https://news.google.com/rss/search?q=الدوري+السعودي+كرة+القدم&hl=ar&gl=SA&ceid=SA:ar"),
-    ("Google News", "https://news.google.com/rss/search?q=برشلونة+كرة+القدم&hl=ar&gl=OM&ceid=OM:ar"),
-    ("Google News", "https://news.google.com/rss/search?q=مؤتمر+صحفي+كرة+القدم&hl=ar&gl=OM&ceid=OM:ar"),
-    ("Google News", "https://news.google.com/rss/search?q=أخبار+كرة+القدم+اليوم&hl=ar&gl=OM&ceid=OM:ar"),
-    ("Google News", "https://news.google.com/rss/search?q=ريال+مدريد+وبرشلونة+أخبار&hl=ar&gl=OM&ceid=OM:ar"),
+    ("Google News", google_news_rss_url("كرة القدم عاجل", "OM")),
+    ("Google News", google_news_rss_url("الدوري السعودي كرة القدم", "SA")),
+    ("Google News", google_news_rss_url("برشلونة كرة القدم", "OM")),
+    ("Google News", google_news_rss_url("مؤتمر صحفي كرة القدم", "OM")),
+    ("Google News", google_news_rss_url("أخبار كرة القدم اليوم", "OM")),
+    ("Google News", google_news_rss_url("ريال مدريد وبرشلونة أخبار", "OM")),
     ("BBC Sport", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("The Guardian", "https://www.theguardian.com/football/rss"),
     ("Sky Sports", "https://www.skysports.com/rss/11095"),
