@@ -109,7 +109,7 @@ jobs:
                   generated[key] = latest[key]
           import re
           from urllib.parse import urlparse
-          allowed_hosts = {"kooora.com", "youm7.com", "hesport.com", "aawsat.com", "filgoal.com", "btolat.com"}
+          allowed_hosts = {"kooora.com", "youm7.com", "hesport.com", "aawsat.com", "filgoal.com", "btolat.com", "alyaum.com", "skynewsarabia.com", "aljazeera.net"}
           arabic = re.compile(r"[\u0600-\u06FF]")
           trusted_news = []
           for item in generated.get("news_sources") or []:
