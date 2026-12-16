@@ -85,6 +85,9 @@ jobs:
               "highlights",
               "highlights_updated_at",
               "highlights_provider",
+              "news_sources",
+              "news_sources_updated_at",
+              "news_errors",
           )
           for key in keys:
               if key in refreshed:
