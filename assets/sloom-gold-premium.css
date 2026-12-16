@@ -53,3 +53,5 @@ a,button{accent-color:var(--sloom-gold)!important}
 .sloom-header-nav a.active,.sloom-category-strip a.active,#dayFilters .filter.active,.sloom-filter-pills .filter.active{background:linear-gradient(135deg,#f5df9b,#a77b2b)!important;color:#171208!important;border-color:#ffe9a6!important}
 @media(max-width:520px){.sloom-featured-league-card{flex-basis:94px!important;min-height:116px!important;padding:10px 7px!important}.sloom-featured-league-emblem{width:46px!important;height:46px!important}.sloom-press-card{grid-template-columns:104px minmax(0,1fr)!important;gap:9px!important;padding:8px!important}.sloom-press-image{min-height:105px!important}.sloom-press-copy strong{font-size:13px!important}}
 @media(prefers-reduced-motion:reduce){.sloom-featured-league-card,#leagues .match,.sloom-main-match-area .match{transition:none!important}}
+
+/* Deployment refresh: SLOOM 365 SPORT premium gold theme, 2026-12-17. */
