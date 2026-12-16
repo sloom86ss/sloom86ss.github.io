@@ -905,12 +905,12 @@ def parse_rss(source, url):
             if tag_name.endswith(("thumbnail", "content", "enclosure")):
                 candidate = clean(child.attrib.get("url") or child.attrib.get("href"))
                 media_type = clean(child.attrib.get("type")).lower()
-                is_image = media_type.startswith("image/") or tag_name.endswith("thumbnail") or bool(re.search(r"\\.(?:jpe?g|png|webp|avif)(?:[?#]|$)", candidate, re.I))
+                is_image = media_type.startswith("image/") or tag_name.endswith("thumbnail") or bool(re.search(r"\.(?:jpe?g|png|webp|avif)(?:[?#]|$)", candidate, re.I))
                 if candidate.startswith("https://") and is_image:
                     image_url = candidate
                     break
         if not image_url:
-            image_match = re.search(r"""<img\\b[^>]*?(?:src|data-src)\\s*=\\s*["']([^"']+)["']""", raw_description, re.I)
+            image_match = re.search(r"""<img\b[^>]*?(?:src|data-src)\s*=\s*["']([^"']+)["']""", raw_description, re.I)
             if image_match:
                 candidate = urllib.parse.urljoin(link, html.unescape(image_match.group(1).strip()))
                 if candidate.startswith("https://"):
