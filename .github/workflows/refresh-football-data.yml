@@ -104,7 +104,7 @@ jobs:
               link = str(item.get("link") or "")
               host = (urllib.parse.urlparse(link).hostname or "").lower()
               trusted = any(host == domain or host.endswith("." + domain) for domain in allowed_hosts)
-              if link.startswith("https://") and trusted and re.search(r"[\\u0600-\\u06FF]", headline):
+              if link.startswith("https://") and trusted and re.search(r"[\u0600-\u06FF]", headline):
                   news.append(item)
           if news:
               latest["news_sources"] = news
