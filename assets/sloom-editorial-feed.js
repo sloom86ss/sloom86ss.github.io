@@ -25,7 +25,7 @@ async function init(){
   const data=await response.json(),all=[...(data.news_sources||[]),...Object.values(data.leagues||{}).flatMap(l=>l.news||[])];
   const unique=new Map();all.forEach(item=>{const url=safeUrl(item.link),published=Date.parse(item.published||'');if(url&&item.headline&&trusted.test(String(item.source||''))&&Number.isFinite(published)&&Date.now()-published>=0&&Date.now()-published<7*86400000)unique.set(url,item)});
   const items=[...unique.values()].sort((a,b)=>Date.parse(b.published)-Date.parse(a.published));
-  const videos=items.filter(item=>/\\/videos?\\//i.test(new URL(item.link).pathname)||/^(watch:|video:)/i.test(item.headline||'')).slice(0,6);
+  const videos=items.filter(item=>new URL(item.link).pathname.includes('/video')||/^(watch:|video:)/i.test(item.headline||'')).slice(0,6);
   const press=items.filter(item=>/(press conference|press-conference|interview|speaks|tells|conference|مؤتمر صحفي|مقابلة|تصريحات|لقاء مع)/i.test((item.headline||'')+' '+(item.description||''))).slice(0,6);
   host.replaceChildren();
   if(!videos.length&&!press.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='لا تتوفر حالياً تقارير فيديو أو مؤتمرات صحفية موثقة؛ ستظهر هنا تلقائياً عند ورودها من المصادر.';host.appendChild(empty);return;}
