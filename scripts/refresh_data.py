@@ -334,6 +334,8 @@ TRUSTED_RSS = [
     ("Google News", "https://news.google.com/rss/search?q=الدوري+السعودي+كرة+القدم&hl=ar&gl=SA&ceid=SA:ar"),
     ("Google News", "https://news.google.com/rss/search?q=برشلونة+كرة+القدم&hl=ar&gl=OM&ceid=OM:ar"),
     ("Google News", "https://news.google.com/rss/search?q=مؤتمر+صحفي+كرة+القدم&hl=ar&gl=OM&ceid=OM:ar"),
+    ("Google News", "https://news.google.com/rss/search?q=أخبار+كرة+القدم+اليوم&hl=ar&gl=OM&ceid=OM:ar"),
+    ("Google News", "https://news.google.com/rss/search?q=ريال+مدريد+وبرشلونة+أخبار&hl=ar&gl=OM&ceid=OM:ar"),
     ("BBC Sport", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("The Guardian", "https://www.theguardian.com/football/rss"),
     ("Sky Sports", "https://www.skysports.com/rss/11095"),
@@ -1196,7 +1198,7 @@ def main():
         fresh_news = sorted(fresh_news, key=lambda x: x.get("published", ""), reverse=True)[:100]
 
     # Translate the stories shown on the first news screen; keep original text and publisher attribution.
-    for item in fresh_news[:12]:
+    for item in fresh_news[:40]:
         original_headline = clean(item.get("headline"))
         original_description = clean(item.get("description"))
         arabic_headline = translate_news_to_arabic(original_headline)
@@ -1207,6 +1209,11 @@ def main():
         if arabic_description and arabic_description != original_description:
             item["original_description"] = original_description
             item["description"] = arabic_description
+
+    # Do not publish untranslated English headlines to the Arabic-first news page.
+    # Keep the original publisher headline in original_headline for traceability.
+    fresh_news = [item for item in fresh_news
+                  if re.search(r"[\u0600-\u06FF]", clean(item.get("headline")))]
 
     # Enrich the first 24 visible stories with the publisher's own Open Graph image.
     # Keep lookups bounded and sequential; no paid image API or third-party hotlink catalog is used.
