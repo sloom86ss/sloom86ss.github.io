@@ -82,7 +82,7 @@
     const away=[match?.away?.name,match?.away?.short_name].filter(Boolean).map(normalizeTeam);
     if(!home.length||!away.length)return null;
     return matches.find(item=>{
-      if(!item.official||!Array.isArray(item.videos)||!item.videos.length)return false;
+      if(!isBarcelonaMatch(item)||!Array.isArray(item.videos)||!item.videos.length)return false;
       const title=normalizeTeam([item.title,item.summary_text,item.homeTeam,item.awayTeam].filter(Boolean).join(' '));
       return home.some(name=>name.length>2&&title.includes(name))&&away.some(name=>name.length>2&&title.includes(name));
     })||null;
