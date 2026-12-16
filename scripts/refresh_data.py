@@ -344,10 +344,12 @@ TRUSTED_RSS = [
     ("اليوم السابع - رياضة", "https://www.youm7.com/rss/SectionRss?SectionID=298"),
     ("هسبورت", "https://www.hesport.com/feed"),
     ("الشرق الأوسط - رياضة", "https://aawsat.com/feed/sport"),
+    ("سكاي نيوز عربية - رياضة", "https://www.skynewsarabia.com/web/rss.xml"),
+    ("الجزيرة نت - رياضة", "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9"),
     ("اليوم - رياضة", "https://www.alyaum.com/rssFeed/1009"),
 ]
 TRUSTED_NEWS_HOSTS = {
-    "kooora.com", "youm7.com", "hesport.com", "aawsat.com", "filgoal.com", "btolat.com", "alwatan.com.sa", "alyaum.com",
+    "kooora.com", "youm7.com", "hesport.com", "aawsat.com", "filgoal.com", "btolat.com", "alwatan.com.sa", "alyaum.com", "skynewsarabia.com", "aljazeera.net",
 }
 HEADERS = {"User-Agent": "SLOOM360-Football-Data/1.0 (+https://sloom86ss.github.io/)"}
 
@@ -906,6 +908,9 @@ def parse_rss(source, url):
         if not any(article_host == domain or article_host.endswith("." + domain) for domain in TRUSTED_NEWS_HOSTS):
             continue
         if not re.search(r"[\u0600-\u06FF]", headline):
+            continue
+        article_path = urllib.parse.urlparse(link).path.lower()
+        if source in ("سكاي نيوز عربية - رياضة", "الجزيرة نت - رياضة") and "/sport" not in article_path:
             continue
         category_text = (headline + " " + description).lower()
         category = "transfers" if any(k in category_text for k in ("transfer", "signing", "deal agreed", "loan move", "joins", "signs for", "انتقال", "صفقة", "تعاقد")) else "news"
