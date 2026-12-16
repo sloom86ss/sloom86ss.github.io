@@ -347,9 +347,11 @@ TRUSTED_RSS = [
     ("اليوم السابع - رياضة", "https://www.youm7.com/rss/SectionRss?SectionID=298"),
     ("هسبورت", "https://www.hesport.com/feed"),
     ("الشرق الأوسط - رياضة", "https://aawsat.com/feed/sport"),
+    ("الوطن السعودية - رياضة", "https://www.alwatan.com.sa/rssFeed/3"),
+    ("اليوم - رياضة", "https://www.alyaum.com/rssFeed/1009"),
 ]
 TRUSTED_NEWS_HOSTS = {
-    "kooora.com", "youm7.com", "hesport.com", "aawsat.com", "filgoal.com", "btolat.com",
+    "kooora.com", "youm7.com", "hesport.com", "aawsat.com", "filgoal.com", "btolat.com", "alwatan.com.sa", "alyaum.com",
 }
 HEADERS = {"User-Agent": "SLOOM360-Football-Data/1.0 (+https://sloom86ss.github.io/)"}
 
