@@ -609,7 +609,7 @@ main.wrap{padding-bottom:18px!important}
  
 
 </section>
-<section class="stats"><div class="stat"><b id="matchCount">—</b><span>مباراة معروضة</span></div><div class="stat"><b id="liveCount">—</b><span>مباشر الآن</span></div><div class="stat"><b id="updated">—</b><span>آخر تحديث</span></div></section>
+<section class="stats"><div class="stat"><b id="matchCount">—</b><span>مباراة معروضة</span></div><div class="stat"><b id="liveCount">—</b><span>مباشر الآن</span></div><div class="stat"><b id="updated">—</b><span>آخر تحقق</span></div></section>
 
  <section class="sloom-leaderboard-section" id="leagueLeaders" aria-label="الهدافون وصناع الأهداف">
   <div class="section-head"><h3>🥇 الهدافون وصنّاع الأهداف</h3><small>إحصائيات الموسم من ESPN</small></div>
@@ -1673,6 +1673,14 @@ async function refreshLiveScores(){
    console.warn('[SLOOM 365 SPORT live refresh]',key,reason);
   }
  });
+ // Keep the visible freshness clock accurate even when a verified poll returns
+ // the same score and therefore does not require a full card re-render.
+ const successfulCheckTimes=targets.map(([key])=>Date.parse(sportsData[key]?.live_checked_at||'')).filter(Number.isFinite);
+ if(successfulCheckTimes.length){
+  const latestSuccessfulCheck=new Date(Math.max(...successfulCheckTimes));
+  const updatedNode=document.getElementById('updated');
+  if(updatedNode)updatedNode.textContent=new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(latestSuccessfulCheck);
+ }
  notifySloomScoreChanges(previous,sportsData);
  window.updateSloomLiveMatchData?.(sportsData);
  if(liveDataChanged||freshnessChanged){render();tickSloomClocks();}
