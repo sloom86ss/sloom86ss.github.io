@@ -2695,6 +2695,121 @@ function init(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+
+<!-- SLOOM 365 SPORT: deterministic page views and strict black/gold identity -->
+<style id="sloom-screen-routing-black-gold-v6">
+#home[data-sloom-view="matches"]> :not(.sloom-header-top):not(.sloom-main-match-area),
+#home[data-sloom-view="news"]> :not(.sloom-header-top):not(#news):not(.sloom-editorial-layout),
+#home[data-sloom-view="archive"]> :not(.sloom-header-top):not(#sloom-video-screen),
+#home[data-sloom-view="standings"]> :not(.sloom-header-top):not(.sloom-standings-section),
+#home[data-sloom-view="clubs"]> :not(.sloom-header-top):not(.section-head):not(#teamSearch):not(#teamsDirectory):not(#clubModal),
+#home[data-sloom-view="ai"]> :not(.sloom-header-top):not(#sloomAIModal){display:none!important}
+#home[data-sloom-view="matches"]>.sloom-main-match-area{display:block!important}
+#home[data-sloom-view="news"]>#news,
+#home[data-sloom-view="news"]>.sloom-editorial-layout,
+#home[data-sloom-view="archive"]>#sloom-video-screen,
+#home[data-sloom-view="standings"]>.sloom-standings-section{display:block!important}
+#home[data-sloom-view="matches"] #newsTicker,
+#home[data-sloom-view="matches"] .sloom-match-marquee,
+#home[data-sloom-view="matches"] .sloom-hero-screen,
+#home[data-sloom-view="matches"] .sloom-featured-match-bar{display:none!important}
+#home[data-sloom-view="news"] #newsTicker{display:none!important}
+#home[data-sloom-view="matches"] .sloom-main-match-area{margin-top:10px!important}
+#home[data-sloom-view="matches"] #dayFilters{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+#home[data-sloom-view="matches"] #dayFilters .filter{min-width:0!important;flex:1 1 0!important;white-space:nowrap!important}
+#home[data-sloom-view="news"] .sloom-news-grid{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
+#home[data-sloom-view="news"] .news-card{display:grid!important;grid-template-columns:minmax(108px,36%) minmax(0,1fr)!important;min-height:126px!important;background:#101010!important;border:1px solid #80652b!important;color:#f5ebd1!important}
+#home[data-sloom-view="news"] .news-card>img{display:block!important;width:100%!important;height:100%!important;min-height:126px!important;max-height:180px!important;object-fit:cover!important;background:#090909!important}
+#home[data-sloom-view="news"] .sloom-news-headline{color:#f0d58b!important}
+#home[data-sloom-view="news"] .sloom-news-description,
+#home[data-sloom-view="news"] .sloom-news-meta{color:#cbbd9b!important}
+#home[data-sloom-view="news"] .sloom-news-tools,
+#home[data-sloom-view="news"] .sloom-news-filters button,
+#home[data-sloom-view="news"] .sloom-news-search{background:#0a0a0a!important;border-color:#80652b!important;color:#e8d49c!important}
+#home[data-sloom-view="archive"] #sloom-video-screen{margin-top:10px!important}
+#home[data-sloom-view="archive"] #sloom-video-screen,
+#home[data-sloom-view="archive"] #sloom-video-screen *{border-color:#80652b!important}
+#home[data-sloom-view] .sloom-header-top{display:grid!important;grid-template-columns:minmax(0,1fr) 44px!important;grid-template-rows:auto auto!important;align-items:center!important;gap:8px!important;background:#050505!important;border:1px solid #80652b!important;border-radius:14px!important;padding:9px!important}
+#home[data-sloom-view] .sloom-brand-stack{display:flex!important;visibility:visible!important;opacity:1!important;grid-column:1!important;grid-row:1!important}
+#home[data-sloom-view] .sloom-brand-stack .brand h1{color:#f5df9d!important}
+#home[data-sloom-view] .sloom-brand-stack .brand small{color:#d7b45c!important}
+#home[data-sloom-view] .sloom-logo-animated{display:block!important;filter:drop-shadow(0 0 8px #d7b45c66)!important}
+#home[data-sloom-view] #sloomMenuToggle{display:flex!important;grid-column:2!important;grid-row:1!important;justify-self:end!important;background:#101010!important;border:1px solid #d7b45c!important}
+#home[data-sloom-view] #sloomMenuToggle span{background:#e6c66b!important}
+#home[data-sloom-view] #sloom-header-actions{display:flex!important;grid-column:1/-1!important;grid-row:2!important;width:100%!important;gap:8px!important}
+#home[data-sloom-view] #sloom-header-actions button{display:flex!important;flex:1 1 50%!important;justify-content:center!important;min-height:40px!important;background:linear-gradient(135deg,#e2c77d,#a27b2d)!important;border:1px solid #f0d994!important;color:#171208!important}
+#home[data-sloom-view] #sloomMainMenu{background:#050505!important;border:1px solid #80652b!important}
+#home[data-sloom-view] #sloomMainMenu a,#home[data-sloom-view] #sloomMainMenu button{background:#101010!important;border:1px solid #705725!important;color:#ead8a5!important}
+#home[data-sloom-view] :is(button,select,input,textarea){accent-color:#d7b45c!important}
+#home[data-sloom-view] :is(.sloom-main-match-area,.league,.match,.match-card,.upcoming-board,.sloom-standings-section,.sloom-news-tools,.news-card,.sloom-archive-ui,.sloom-archive-player){background:#0b0b0b!important;border-color:#705725!important;color:#f2e6c5!important}
+#home[data-sloom-view] :is(h1,h2,h3,h4,.section-head h3,.sloom-news-headline){color:#e7ce8d!important}
+#home[data-sloom-view] :is(p,small,.empty,.sloom-news-description,.sloom-news-meta){color:#cbbd9b!important}
+#home[data-sloom-view] :is(button,select,input,.sloom-news-filters button){background:#111!important;border:1px solid #80632a!important;color:#e9d8aa!important}
+#home[data-sloom-view] :is(button.active,#dayFilters .filter.active,.sloom-news-filters button.active){background:linear-gradient(135deg,#e2c77d,#a27b2d)!important;color:#171208!important;border-color:#f0d994!important}
+#home[data-sloom-view="matches"] .sloom-main-match-area .league,
+#home[data-sloom-view="matches"] .sloom-main-match-area .match,
+#home[data-sloom-view="matches"] .sloom-main-match-area .match-card{background:linear-gradient(145deg,#15130d,#060606)!important;border:1px solid #705725!important;color:#f2e6c5!important}
+.sloom-gold-bottom-nav{background:#050505!important;border-top:1px solid #80652b!important}
+.sloom-gold-bottom-nav a{color:#d7c9a7!important}
+.sloom-gold-bottom-nav a.is-active{background:linear-gradient(135deg,#e2c77d,#a27b2d)!important;color:#171208!important}
+.sloom-gold-bottom-nav a[data-sloom-tab="favorite"]{display:none!important}
+.sloom-ai-fab{background:linear-gradient(135deg,#e2c77d,#a27b2d)!important;border:1px solid #f0d994!important;color:#171208!important}
+@media(max-width:520px){
+ #home[data-sloom-view] .sloom-header-top{padding:8px!important}
+ #home[data-sloom-view] .sloom-brand-stack .brand h1{font-size:15px!important}
+ #home[data-sloom-view] #sloom-header-actions button{font-size:11px!important;padding:7px 4px!important}
+ #home[data-sloom-view="news"] .news-card{grid-template-columns:112px minmax(0,1fr)!important}
+}
+</style>
+<script id="sloom-screen-routing-v6">
+(()=>{'use strict';
+const home=document.getElementById('home');if(!home)return;
+const valid=new Set(['matches','news','archive','standings','clubs','ai']);
+const links=[...document.querySelectorAll('#sloomMainMenu a,.sloom-gold-bottom-nav a')];
+const setView=(view,scroll=true)=>{
+ if(!valid.has(view))view='matches';
+ home.dataset.sloomView=view;
+ links.forEach(a=>{const target=a.dataset.sloomViewTarget||(
+  a.getAttribute('href')==='#matches'?'matches':
+  a.getAttribute('href')==='#news'?'news':
+  a.getAttribute('href')==='#sloom-video-screen'?'archive':
+  a.getAttribute('href')==='#standingsTables'?'standings':
+  a.getAttribute('href')==='#teamsDirectory'?'clubs':'');
+  a.classList.toggle('is-active',target===view);
+ });
+ const nav=document.querySelector('.sloom-gold-bottom-nav');
+ nav?.querySelectorAll('a').forEach(a=>a.classList.toggle('is-active',(a.dataset.sloomTab||'')===({matches:'matches',news:'news'}[view]||'')));
+ if(scroll)window.scrollTo({top:0,behavior:'smooth'});
+};
+home.dataset.sloomView='matches';
+document.querySelectorAll('#sloomMainMenu a').forEach(a=>{
+ const href=a.getAttribute('href');
+ if(href==='#news')a.dataset.sloomViewTarget='news';
+ if(href==='#sloom-video-screen')a.dataset.sloomViewTarget='archive';
+ if(href==='#standingsTables')a.dataset.sloomViewTarget='standings';
+ if(href==='#teamsDirectory')a.dataset.sloomViewTarget='clubs';
+ a.addEventListener('click',e=>{
+  const target=a.dataset.sloomViewTarget;
+  if(target){e.preventDefault();setView(target);document.getElementById('sloomMainMenu')?.classList.remove('is-open');document.getElementById('sloomMenuToggle')?.setAttribute('aria-expanded','false');}
+ });
+});
+document.querySelectorAll('.sloom-gold-bottom-nav a').forEach(a=>a.addEventListener('click',e=>{
+ const tab=a.dataset.sloomTab;
+ if(tab==='matches'||tab==='news'){e.preventDefault();setView(tab);}
+ if(tab==='ai'){e.preventDefault();document.getElementById('sloomAIModal')?.removeAttribute('hidden');}
+}));
+const fab=document.getElementById('sloomAIButton');
+if(fab&&fab.parentElement!==document.body)document.body.appendChild(fab);
+fab?.addEventListener('click',()=>document.getElementById('sloomAIModal')?.removeAttribute('hidden'));
+document.getElementById('sloomAIClose')?.addEventListener('click',()=>document.getElementById('sloomAIModal')?.setAttribute('hidden',''));
+const oldMenuAI=document.querySelector('#sloomMainMenu a[data-sloomMenuAI]');
+if(!oldMenuAI){const menu=document.getElementById('sloomMainMenu');if(menu){const a=document.createElement('a');a.href='#sloomAIModal';a.textContent='✦ شات سلوم AI';a.addEventListener('click',e=>{e.preventDefault();document.getElementById('sloomAIModal')?.removeAttribute('hidden');menu.classList.remove('is-open');});menu.appendChild(a);}}
+const newsHead=document.getElementById('news');if(newsHead)newsHead.querySelector('.news-source-note')?.replaceChildren(document.createTextNode('أخبار عاجلة وتقارير صحفية مصوّرة من مصادر موثوقة'));
+const matchArea=document.querySelector('.sloom-main-match-area');
+if(matchArea){const h=matchArea.querySelector('.section-head h3');if(h)h.textContent='⚽ المباريات';}
+})();
+</script>
+
 </body>
 </html>
 
