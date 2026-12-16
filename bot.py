@@ -236,6 +236,34 @@ def parse_published(value):
         dt = dt.replace(tzinfo=timezone.utc)
     return dt.astimezone(timezone.utc)
 
+def fetch_article_og_image(article_url):
+    """Use the trusted publisher article's original Open Graph image when RSS omits artwork."""
+    try:
+        parsed = urlparse(str(article_url or ""))
+        host = (parsed.hostname or "").lower()
+        trusted = any(host == domain or host.endswith("." + domain) for domain in TRUSTED_NEWS_HOSTS)
+        if parsed.scheme != "https" or not trusted:
+            return ""
+        req = urllib.request.Request(article_url, headers={
+            "User-Agent": "Mozilla/5.0 (compatible; SLOOM-TV/2.0; image metadata)",
+            "Accept": "text/html"
+        })
+        with urllib.request.urlopen(req, timeout=6) as response:
+            page = response.read(512 * 1024).decode("utf-8", errors="replace")
+        for tag in re.findall(r"<meta\\b[^>]*>", page, flags=re.IGNORECASE):
+            if not re.search(r"""(?:property|name)\\s*=\\s*["'](?:og:image|twitter:image)["']""", tag, flags=re.IGNORECASE):
+                continue
+            match = re.search(r"""content\\s*=\\s*["']([^"']+)["']""", tag, flags=re.IGNORECASE)
+            if match:
+                image_url = urllib.parse.urljoin(article_url, html.unescape(match.group(1).strip()))
+                image = urlparse(image_url)
+                if image.scheme == "https" and image.hostname:
+                    return image_url
+    except Exception:
+        return ""
+    return ""
+
+
 def fetch_one_rss(source, url):
     """Fetch and validate one publisher feed; safe to run concurrently."""
     items = []
@@ -249,6 +277,7 @@ def fetch_one_rss(source, url):
         nodes = root.findall(".//item")
         if not nodes:
             nodes = root.findall(".//{*}entry")
+        image_attempts = 0
         for node in nodes[:18]:
             def val(name):
                 found = node.find(name)
@@ -281,6 +310,9 @@ def fetch_one_rss(source, url):
                     candidate = html.unescape(image_match.group(1).strip())
                     if candidate.startswith("https://"):
                         image_url = candidate
+            if not image_url and image_attempts < 3:
+                image_attempts += 1
+                image_url = fetch_article_og_image(link)
             published = val("pubDate") or val("published") or val("updated")
             published_dt = parse_published(published)
             age = (datetime.now(timezone.utc) - published_dt).total_seconds() if published_dt else None
