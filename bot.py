@@ -211,15 +211,16 @@ DETAILED_FEEDS = {
 NOW = lambda: datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 RSS_FEEDS = [
-    ("Google News", "https://news.google.com/rss/search?q=كرة+القدم+اليوم&hl=ar&gl=OM&ceid=OM:ar"),
-    ("Google News", "https://news.google.com/rss/search?q=ريال+مدريد+OR+برشلونة&hl=ar&gl=OM&ceid=OM:ar"),
-    ("Google News", "https://news.google.com/rss/search?q=الدوري+السعودي+OR+دوري+روشن&hl=ar&gl=SA&ceid=SA:ar"),
-    ("Google News", "https://news.google.com/rss/search?q=دوري+أبطال+أوروبا+OR+الدوري+الإنجليزي&hl=ar&gl=OM&ceid=OM:ar"),
-    ("Google News", "https://news.google.com/rss/search?q=كأس+ملك+إسبانيا+OR+كأس+الاتحاد+الإنجليزي&hl=ar&gl=OM&ceid=OM:ar"),
-    ("BBC Sport", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
-    ("Sky Sports", "https://www.skysports.com/rss/11095"),
-    ("The Guardian", "https://www.theguardian.com/football/rss"),
+    # Direct Arabic-language publishers only; never use translated foreign headlines.
+    ("كووورة", "https://feeds.footballco.com/kooora/feed/6p5bsxot7te8yick"),
+    ("في الجول", "https://www.filgoal.com/section/0/rss/%D9%85%D8%B5%D8%B1"),
+    ("في الجول - الكرة العربية", "https://www.filgoal.com/section/9/rss/%D8%A7%D9%84%D9%88%D8%B7%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A"),
+    ("بطولات", "https://mobile.btolat.com/rss/newsfeed"),
+    ("اليوم السابع - رياضة", "https://www.youm7.com/rss/SectionRss?SectionID=298"),
+    ("هسبورت", "https://www.hesport.com/feed"),
+    ("الشرق الأوسط - رياضة", "https://aawsat.com/feed/sport"),
 ]
+TRUSTED_NEWS_HOSTS = {"kooora.com", "youm7.com", "hesport.com", "aawsat.com", "filgoal.com", "btolat.com"}
 
 def parse_published(value):
     if not value:
@@ -301,27 +302,20 @@ def fetch_one_rss(source, url):
             published = val("pubDate") or val("published") or val("updated")
             published_dt = parse_published(published)
             age = (datetime.now(timezone.utc) - published_dt).total_seconds() if published_dt else None
-            allowed_hosts = {
-                "BBC Sport": ("bbc.co.uk", "bbc.com"),
-                "Sky Sports": ("skysports.com",),
-                "The Guardian": ("theguardian.com",),
-                "Google News": ("news.google.com",)
-            }
             host = (urlparse(link).hostname or "").lower()
-            valid_link = any(host == domain or host.endswith("." + domain) for domain in allowed_hosts[source])
-            if title and link.startswith("https://") and valid_link and published_dt and 0 <= age <= 7 * 86400:
-                publisher = val("source") if source == "Google News" else ""
-                display_source = (publisher + " عبر Google News") if publisher else source
+            valid_link = any(host == domain or host.endswith("." + domain) for domain in TRUSTED_NEWS_HOSTS)
+            is_arabic = bool(re.search(r"[\u0600-\u06FF]", title))
+            if title and is_arabic and link.startswith("https://") and valid_link and published_dt and 0 <= age <= 7 * 86400:
                 items.append({
                     "headline": title,
-                    "description": description[:500],
+                    "description": description[:500] if re.search(r"[\u0600-\u06FF]", description) else "",
                     "link": link,
                     "image": image_url,
                     "published": published_dt.isoformat(timespec="seconds").replace("+00:00", "Z"),
                     "fetched_at": NOW(),
-                    "source": display_source,
+                    "source": source,
                     "discovery_source": source,
-                    "category": "transfers" if re.search(r"transfer|signs|signing|deal|loan|gossip|انتقال|صفقة|ضم|تعاقد", title, re.I) else "news"
+                    "category": "transfers" if re.search(r"انتقال|صفقة|ضم|تعاقد|إعارة|يرحل|ينتقل", title) else "news"
                 })
         return items, None
     except Exception as exc:
