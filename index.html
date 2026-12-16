@@ -2800,7 +2800,9 @@ document.querySelectorAll('.sloom-gold-bottom-nav a').forEach(a=>a.addEventListe
  if(tab==='ai'){e.preventDefault();document.getElementById('sloomAIModal')?.removeAttribute('hidden');}
 }));
 const fab=document.getElementById('sloomAIButton');
+const aiModal=document.getElementById('sloomAIModal');
 if(fab&&fab.parentElement!==document.body)document.body.appendChild(fab);
+if(aiModal&&aiModal.parentElement!==document.body)document.body.appendChild(aiModal);
 fab?.addEventListener('click',()=>document.getElementById('sloomAIModal')?.removeAttribute('hidden'));
 document.getElementById('sloomAIClose')?.addEventListener('click',()=>document.getElementById('sloomAIModal')?.setAttribute('hidden',''));
 const oldMenuAI=document.querySelector('#sloomMainMenu a[data-sloomMenuAI]');
