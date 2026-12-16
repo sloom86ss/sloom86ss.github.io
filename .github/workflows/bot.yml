@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: refresh-sloom360-data
+  group: refresh-sloom360-primary-data
   cancel-in-progress: false
 
 jobs:
