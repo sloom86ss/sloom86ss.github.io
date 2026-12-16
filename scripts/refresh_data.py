@@ -339,16 +339,15 @@ def google_news_rss_url(query, country="OM"):
     return "https://news.google.com/rss/search?" + params
 
 TRUSTED_RSS = [
-    # Public publisher RSS feeds: no paid news API or subscription key required.
-    ("Google News", google_news_rss_url("كرة القدم عاجل", "OM")),
-    ("Google News", google_news_rss_url("الدوري السعودي كرة القدم", "SA")),
-    ("Google News", google_news_rss_url("برشلونة كرة القدم", "OM")),
-    ("Google News", google_news_rss_url("مؤتمر صحفي كرة القدم", "OM")),
-    ("Google News", google_news_rss_url("أخبار كرة القدم اليوم", "OM")),
-    ("Google News", google_news_rss_url("ريال مدريد وبرشلونة أخبار", "OM")),
-    ("BBC Sport", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
-    ("The Guardian", "https://www.theguardian.com/football/rss"),
-    ("Sky Sports", "https://www.skysports.com/rss/11095"),
+    # Arabic-language football publishers and sports desks only.
+    ("كووورة", "https://feeds.footballco.com/kooora/feed/6p5bsxot7te8yick"),
+    ("اليوم السابع - رياضة", "https://www.youm7.com/rss/SectionRss?SectionID=298"),
+    ("هسبورت", "https://www.hesport.com/feed"),
+    ("الشرق الأوسط - رياضة", "https://aawsat.com/feed/sport"),
+    ("رياضة - أنباء عدن", "https://riyadahh.net/rss.php?type=sport"),
+    # Arabic Google News queries are supplementary discovery, not the primary feed.
+    ("Google News عربي", google_news_rss_url("كرة القدم أخبار اليوم", "OM")),
+    ("Google News عربي", google_news_rss_url("أخبار الدوري السعودي كرة القدم", "SA")),
 ]
 HEADERS = {"User-Agent": "SLOOM360-Football-Data/1.0 (+https://sloom86ss.github.io/)"}
 
