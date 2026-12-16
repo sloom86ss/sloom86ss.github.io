@@ -1263,10 +1263,6 @@ def main():
 
 if __name__ == "__main__":
     main()
-()*+,;~-._")
-    req = urllib.request.Request(safe_url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=18) as response:
-        return response.read()
 
 def extract_news_image(article_url):
     """Read the publisher's own Open Graph image for a trusted football article."""
