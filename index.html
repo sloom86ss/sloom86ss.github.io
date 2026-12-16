@@ -528,7 +528,7 @@ main.wrap{padding-bottom:18px!important}
    <a href="#home">الرئيسية</a>
    <a href="#matches">مباريات اليوم</a>
    <a href="#liveBoard">المباريات القادمة</a>
-   <a href="#standingsTables">البطولات والترتيب</a>
+   <a href="#standingsTables">🏆 ترتيب الأندية</a>
    <button type="button" id="sloomOpenTeamPicker" class="sloom-menu-team-picker">🏟️ الأندية والمنتخبات</button>
    <a href="#news">الأخبار</a>
    <a href="#sloom-video-screen">الأرشيف والملخصات</a>
@@ -548,7 +548,7 @@ main.wrap{padding-bottom:18px!important}
 <div id="sloomSiteError" class="site-error-alert" role="alert" aria-live="assertive"></div>
 <section class="sloom-main-match-area" aria-label="مباريات كرة القدم ونتائجها">
  <div class="section-head" id="matches"><h3>⚽ المباريات والنتائج</h3><small id="dayLabel">كرة القدم العالمية</small></div>
- <div class="filters day-switcher sloom-filter-pills" id="dayFilters"><button class="filter active" data-day="live">مباشر</button><button class="filter" data-day="soon">بعد قليل</button><button class="filter" data-day="today">اليوم</button><button class="filter" data-day="tomorrow">غداً</button><button class="filter" data-day="yesterday">الأمس</button></div>
+ <div class="filters day-switcher sloom-filter-pills" id="dayFilters" role="group" aria-label="اختيار يوم المباريات"><button class="filter active" data-day="live" aria-pressed="true">مباشر</button><button class="filter" data-day="yesterday" aria-pressed="false">مباريات الأمس</button><button class="filter" data-day="tomorrow" aria-pressed="false">مباريات الغد</button></div>
  <div class="leagues" id="leagues"><div class="empty">جارٍ تحميل النتائج الرياضية…</div></div>
 </section>
 
@@ -751,7 +751,7 @@ function renderStandings(targetRoot){
  entries.sort(([a],[b])=>a==='soccer/uefa.champions'?-1:b==='soccer/uefa.champions'?1:sloomLeagueLabel(a,sportsData[a]).localeCompare(sloomLeagueLabel(b,sportsData[b]),'ar'));
  const selected=activeStandingsLeague==='all'?entries:entries.filter(([key])=>key===activeStandingsLeague);
  root.classList.add('sloom-standings-root');
- root.innerHTML='<div class="sloom-standings-heading"><h3>🏆 ترتيب الأندية</h3><small>اختر البطولة لعرض جدول الترتيب</small></div>';
+ root.innerHTML='<div class="sloom-standings-heading"><img src="/assets/sloom365-crown.svg" alt="" width="34" height="34" loading="lazy"><div><h3>ترتيب الأندية</h3><small>اختر البطولة لعرض جدول الترتيب</small></div></div>';
  const shortcuts=document.createElement('div');shortcuts.className='sloom-standings-league-shortcuts';shortcuts.setAttribute('aria-label','اختيار الدوري');
  const addShortcut=(key,label)=>{const b=document.createElement('button');b.type='button';b.dataset.standingsLeague=key;b.className=activeStandingsLeague===key?'active':'';b.textContent=label;b.setAttribute('aria-pressed',String(activeStandingsLeague===key));shortcuts.appendChild(b)};
  addShortcut('all','كل البطولات');
@@ -1062,7 +1062,7 @@ function render(){
     card.addEventListener('click',()=>{activeRegion=item.key;render();document.getElementById('matches')?.scrollIntoView({behavior:'smooth',block:'start'});});
     track.appendChild(card);
    });
-   strip.appendChild(track);document.getElementById('sloom-video-screen')?.insertAdjacentElement('afterend',strip);
+   strip.appendChild(track);document.getElementById('newsTicker')?.insertAdjacentElement('afterend',strip);document.querySelector('.sloom-main-match-area')?.insertAdjacentElement('afterend',strip);
   }
  }
  {
@@ -1094,8 +1094,7 @@ function render(){
  const leagueStrip=document.getElementById('sloomFeaturedLeagues');
  const derbySpot=document.getElementById('sloomDerbyMatchSpotlight');
  const livePriority=document.getElementById('sloomLivePriority');
- const orderAnchor=derbySpot||leagueStrip;
- if(orderAnchor&&livePriority)orderAnchor.insertAdjacentElement('afterend',livePriority);
+ if(livePriority)livePriority.hidden=true;
  const dayNames={live:'المباريات المباشرة المؤكدة',soon:'المباريات التي تبدأ خلال 30 دقيقة',today:'مباريات اليوم بتوقيت عُمان',yesterday:'مباريات الأمس بتوقيت عُمان',tomorrow:'مباريات الغد بتوقيت عُمان'};document.getElementById('dayLabel').textContent=dayNames[activeDay];
  const root=document.getElementById('leagues');root.innerHTML='';let total=0,live=0,shown=0;const news=[];
  const leaguePriority={'soccer/esp.1':0,'soccer/eng.1':1,'soccer/ita.1':2,'soccer/ger.1':3,'soccer/fra.1':4};
@@ -2846,10 +2845,12 @@ const ready=()=>{
  const video=document.getElementById('sloom-video-screen');
  const alerts=document.getElementById('sloomMatchAlerts');
  const hero=home.querySelector('.sloom-hero-screen');
- if(header&&live)header.insertAdjacentElement('afterend',live);
- if(live&&matches)live.insertAdjacentElement('afterend',matches);
- if(matches&&ticker)matches.insertAdjacentElement('afterend',ticker);
- if(ticker&&video)ticker.insertAdjacentElement('afterend',video);
+ if(header&&ticker)header.insertAdjacentElement('afterend',ticker);
+ const leagues=document.getElementById('sloomFeaturedLeagues');
+ if(ticker&&leagues)ticker.insertAdjacentElement('afterend',leagues);
+ if(leagues&&matches)leagues.insertAdjacentElement('afterend',matches);
+ else if(ticker&&matches)ticker.insertAdjacentElement('afterend',matches);
+ if(matches&&video)matches.insertAdjacentElement('afterend',video);
  if(hero)hero.hidden=true;
  const menu=document.getElementById('sloomMainMenu');
  if(menu&&alerts&&!menu.querySelector('[data-sloom-alert-link]')){
@@ -2935,4 +2936,60 @@ html,body{background:#050505!important;background-image:none!important;color:#f7
 </style>
 <script id="sloom-gold-premium-loader-v2">
 (()=>{const id='sloomGoldPremiumStyles';if(document.getElementById(id))return;const link=document.createElement('link');link.id=id;link.rel='stylesheet';link.href='./assets/sloom-gold-premium.css?v=3';document.head.appendChild(link);})();
+</script>
+
+
+<!-- Final precedence layer: this is deliberately after every legacy inline theme. -->
+<style id="sloom-black-lacquer-gold-authoritative-v3">
+:root{color-scheme:dark!important;--sloom-bg:#030303!important;--sloom-panel:#090909!important;--sloom-panel2:#11100c!important;--sloom-line:#806326!important;--sloom-accent:#f4d77d!important;--sloom-fg:#fff7df!important;--sloom-muted:#cbbb96!important}
+html,body,#home,main.wrap{background:#030303!important;background-image:radial-gradient(ellipse at 50% -12%,#211a0b 0%,#080808 42%,#020202 100%)!important;color:#fff7df!important}
+#home .sloom-header-top,#home .sloom-main-match-area,#home .sloom-featured-leagues,#home .sloom-screen,#home .league,#home .match,#home .sloom-standings-section,#home .sloom-leaderboard-section,#home .sloom-news-grid .news-card,#home .upcoming-board,#home .sloom-live-priority,#home #sloom-video-screen{
+ background:linear-gradient(145deg,#17130a 0%,#090909 55%,#030303 100%)!important;border:1px solid #806326!important;color:#fff7df!important;box-shadow:inset 0 1px #ffffff12,0 8px 24px #000b!important
+}
+#home .sloom-header-top{border-color:#c49b3c!important}
+#home h1,#home h2,#home h3,#home h4,#home .section-head h3,#home .sloom-featured-leagues-head h2,#home .sloom-featured-league-card strong,#home .sloom-standings-heading h3{color:#ffe7a0!important;text-shadow:0 0 12px #d4af3730!important}
+#home p,#home small,#home .empty,#home .sloom-news-description,#home .sloom-news-meta{color:#d7c9a7!important}
+#home button,#home select,#home input,#home .sloom-header-nav a,#home .sloom-filter-pills .filter,#home .sloom-featured-league-card{
+ background:linear-gradient(145deg,#19150b,#070707)!important;border:1px solid #806326!important;color:#f8e8bd!important
+}
+#home button.active,#home .filter.active,#home .sloom-header-nav a.active,#home .sloom-featured-league-card.is-featured{
+ background:linear-gradient(135deg,#fff0b7 0%,#d4af37 52%,#8b6422 100%)!important;border-color:#ffe9a6!important;color:#171208!important
+}
+#home .sloom-menu-toggle,#home #sloomMenuToggle{background:linear-gradient(145deg,#1a160d,#050505)!important;border:1px solid #e0bd63!important}
+#home .sloom-menu-toggle span,#home #sloomMenuToggle span{background:#ffe7a0!important}
+#home #sloomMainMenu,#home .sloom-header-nav.is-open{background:#070707!important;border:1px solid #d4af37!important}
+#home #sloomMainMenu a{background:#14120c!important;border:1px solid #725722!important;color:#ffe9b0!important}
+#home #sloomMainMenu a:active{background:#d4af37!important;color:#171208!important}
+#newsTicker{background:linear-gradient(100deg,#17130a,#050505 58%,#211907)!important;border:1px solid #c49a38!important;color:#fff0bd!important;box-shadow:inset 0 1px #fff2,0 5px 16px #000b!important}
+#newsTicker .ticker-label{background:linear-gradient(135deg,#ffe9a6,#bd8f2c)!important;color:#171208!important;border-inline-end:1px solid #ffe9a6!important}
+#newsTicker .ticker-track{animation-duration:180s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important}
+#newsTicker .ticker-track span,#newsTicker .ticker-story-link{color:#fff0bd!important}
+#sloomFeaturedLeagues{display:block!important;margin:10px auto 14px!important;border:1px solid #9b772e!important;background:linear-gradient(145deg,#17130a,#050505)!important}
+#sloomFeaturedLeagues .sloom-featured-leagues-head h2{color:#ffe7a0!important}
+#sloomFeaturedLeagues .sloom-featured-league-card{background:linear-gradient(150deg,#211a0b,#080808)!important;border:1px solid #806326!important;color:#fff0bd!important}
+#sloomFeaturedLeagues .sloom-featured-league-card.is-featured{background:linear-gradient(135deg,#fff0b7,#d4af37 55%,#8b6422)!important;color:#171208!important;border-color:#ffe9a6!important}
+#dayFilters{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;margin:12px 0 14px!important}
+#dayFilters .filter{min-width:0!important;min-height:48px!important;padding:8px 4px!important;border-radius:13px!important;background:linear-gradient(145deg,#17130a,#070707)!important;border:1px solid #806326!important;color:#f8e8bd!important;font-weight:900!important;font-size:13px!important}
+#dayFilters .filter.active{background:linear-gradient(135deg,#fff0b7,#d4af37 55%,#8b6422)!important;color:#171208!important;border-color:#ffe9a6!important;box-shadow:0 0 16px #d4af3740!important}
+.sloom-standings-heading{display:flex!important;align-items:center!important;gap:10px!important}
+.sloom-standings-heading img{width:38px!important;height:38px!important;object-fit:contain!important;filter:drop-shadow(0 0 8px #d4af3755)!important}
+#home .sloom-standings-section table th{background:#29200e!important;color:#ffe7a0!important}
+#home .sloom-standings-section table td{background:#0a0a09!important;color:#fff7df!important;border-color:#55421e!important}
+#sloomGoalPopup{background:linear-gradient(135deg,#fff0b7,#d4af37 55%,#8b6422)!important;color:#171208!important;border:2px solid #ffe9a6!important}
+@media(max-width:520px){#dayFilters .filter{font-size:12px!important;min-height:46px!important}#newsTicker .ticker-track{animation-duration:180s!important}}
+@media(prefers-reduced-motion:reduce){#newsTicker .ticker-track{animation-duration:180s!important}}
+</style>
+<script id="sloom-final-home-order-v3">
+(()=>{'use strict';
+function arrange(){
+ const home=document.getElementById('home');if(!home)return;
+ const header=home.querySelector('.sloom-header-top'),ticker=document.getElementById('newsTicker'),strip=document.getElementById('sloomFeaturedLeagues'),matches=home.querySelector('.sloom-main-match-area'),live=document.getElementById('sloomLivePriority');
+ if(header&&ticker&&ticker.previousElementSibling!==header)header.insertAdjacentElement('afterend',ticker);
+ if(ticker&&strip&&strip.previousElementSibling!==ticker)ticker.insertAdjacentElement('afterend',strip);
+ if(strip&&matches&&matches.previousElementSibling!==strip)strip.insertAdjacentElement('afterend',matches);
+ if(live)live.hidden=true;
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});else arrange();
+if('MutationObserver'in window){let pending=false;new MutationObserver(()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;arrange()})}).observe(document.getElementById('home')||document.body,{childList:true,subtree:true});}
+})();
 </script>
