@@ -648,7 +648,7 @@ def notify_match_changes(previous, current):
         print(f"Sent {min(len(notices), 12)} match notifications (if NTFY_TOPIC is configured).")
 
 def preserve_secondary_provider_data(previous, current):
-    """Keep hourly API-Football fixtures and GNews headlines across 5-minute ESPN refreshes."""
+    """Keep hourly API-Football fixtures and trusted Arabic news across ESPN refreshes."""
     now = datetime.now(timezone.utc)
     muscat_today = (now + timedelta(hours=4)).date()
     api_leagues = {
@@ -706,66 +706,44 @@ def preserve_secondary_provider_data(previous, current):
         current["leagues"][league_key] = new_league
         preserved_fixtures += len(cached)
 
-    # Merge the two collectors' news instead of letting either overwrite the
-    # other's Arabic headlines and publisher images. Keep only the latest 48h.
+    # Merge only direct Arabic-publisher stories from current and previous data.
+    # Never retain Google News, English publishers, or machine-translated headlines.
+    allowed_hosts = TRUSTED_NEWS_HOSTS
     merged_news = {}
     cutoff = now - timedelta(hours=48)
     arabic_re = re.compile(r"[\u0600-\u06FF]")
-    for item in (current.get("news_sources") or []):
-        link = str(item.get("link") or "")
-        published = parse_published(item.get("published"))
-        if link and published and cutoff <= published <= now + timedelta(hours=1):
-            merged_news[link] = dict(item)
-
-    preserved_gnews = 0
-    preserved_assets = 0
-    for item in (previous.get("news_sources") or []):
-        published = parse_published(item.get("published"))
-        link = str(item.get("link") or "")
-        if not (published and cutoff <= published <= now + timedelta(hours=1) and link):
-            continue
-        previous_item = dict(item)
-        existing = merged_news.get(link)
-        if existing:
-            if not str(existing.get("image") or "").startswith("https://") and str(previous_item.get("image") or "").startswith("https://"):
-                existing["image"] = previous_item["image"]
-                preserved_assets += 1
-            if arabic_re.search(str(previous_item.get("headline") or "")) and not arabic_re.search(str(existing.get("headline") or "")):
-                existing["original_headline"] = existing.get("headline") or previous_item.get("original_headline") or ""
-                existing["headline"] = previous_item["headline"]
-                preserved_assets += 1
-            if not existing.get("description") and previous_item.get("description"):
-                existing["description"] = previous_item["description"]
-        else:
-            merged_news[link] = previous_item
-            preserved_assets += int(bool(previous_item.get("image")))
-        source = str(previous_item.get("discovery_source") or previous_item.get("source") or "").lower()
-        if "gnews" in source:
-            preserved_gnews += 1
+    for collection in (current.get("news_sources") or [], previous.get("news_sources") or []):
+        for item in collection:
+            link = str(item.get("link") or "")
+            published = parse_published(item.get("published"))
+            headline = str(item.get("headline") or "")
+            host = (urlparse(link).hostname or "").lower()
+            trusted = any(host == domain or host.endswith("." + domain) for domain in allowed_hosts)
+            if not (link.startswith("https://") and trusted and arabic_re.search(headline)
+                    and published and cutoff <= published <= now + timedelta(hours=1)):
+                continue
+            existing = merged_news.get(link)
+            candidate = dict(item)
+            if existing:
+                if not str(existing.get("image") or "").startswith("https://") and str(candidate.get("image") or "").startswith("https://"):
+                    existing["image"] = candidate["image"]
+                if not existing.get("description") and candidate.get("description"):
+                    existing["description"] = candidate["description"]
+            else:
+                merged_news[link] = candidate
 
     sorted_news = sorted(
         merged_news.values(),
         key=lambda item: parse_published(item.get("published")) or datetime.min.replace(tzinfo=timezone.utc),
         reverse=True,
     )[:100]
-    # Translate the newest headlines once; on later refreshes the Arabic version
-    # is retained from the previous dataset by the merge logic above.
-    translated_count = 0
-    for item in sorted_news[:30]:
-        original = str(item.get("headline") or "").strip()
-        if original and not arabic_re.search(original):
-            translated = translate_news_to_arabic(original)
-            if translated != original and arabic_re.search(translated):
-                item["original_headline"] = original
-                item["headline"] = translated
-                translated_count += 1
     current["news_sources"] = sorted_news
-    print(f"Arabic news headlines translated: {translated_count}/30 checked.")
-    if preserved_gnews and previous.get("news_sources_updated_at"):
-        current["news_sources_updated_at"] = previous["news_sources_updated_at"]
+    if sorted_news:
+        current["news_sources_updated_at"] = NOW()
+    print(f"Preserved {len(sorted_news)} recent Arabic stories from trusted publishers only.")
 
     previous_provider = str(previous.get("provider") or "")
-    if "API-Football" in previous_provider or "GNews" in previous_provider:
+    if "API-Football" in previous_provider:
         current["provider"] = previous_provider
     elif not current.get("provider"):
         current["provider"] = "ESPN public API"
@@ -776,7 +754,7 @@ def preserve_secondary_provider_data(previous, current):
         f"Preserved hourly provider cache: {preserved_fixtures} API-Football fixtures, "
         f"{preserved_gnews} GNews headlines."
     )
-    return preserved_fixtures + preserved_gnews
+    return preserved_fixtures
 
 
 def main():
