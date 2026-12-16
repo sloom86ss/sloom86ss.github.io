@@ -6,8 +6,8 @@
 <!-- Google ad injection paused to keep the top of SLOOM 365 SPORT clean. -->
 <!-- Arabic SEO landing pages are generated from verified football data. -->
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" type="image/svg+xml" href="assets/sloom360-logo.svg"><meta name="theme-color" content="#100719">
-<link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="سلوم 365 سبورت"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="/assets/sloom-icon-192.svg"><title>سلوم 365 سبورت | مباريات اليوم والنتائج المباشرة وأخبار كرة القدم</title>
+<link rel="icon" type="image/svg+xml" href="assets/sloom365-crown.svg"><meta name="theme-color" content="#100719">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="سلوم 365 سبورت"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="/assets/sloom365-crown.svg"><title>سلوم 365 سبورت | مباريات اليوم والنتائج المباشرة وأخبار كرة القدم</title>
 <meta name="description" content="سلوم 365 سبورت منصة كرة قدم عربية لمتابعة المباريات المباشرة والنتائج وأخبار الكرة وجدول البطولات. تابع مباريات اليوم وأهم الأحداث الكروية بتوقيت عُمان.">
 <meta name="keywords" content="سلوم 365 سبورت, سلوم 365 سبورت, سلوم365, SLOOM 365 SPORT, SLOOM 365 SPORT, مباريات اليوم, نتائج المباريات, أخبار كرة القدم, جدول المباريات, الدوري الإنجليزي, دوري أبطال أوروبا, كرة القدم العمانية">
 <meta name="author" content="سلوم 365 سبورت">
@@ -483,11 +483,45 @@ body[data-sloom-utility-panel="match-details"] .sloom-live-priority{display:bloc
  .sloom-news-grid .news-card>img{height:100%!important;min-height:145px!important}
 }
 </style>
+
+<style id="sloom365-gold-home-navigation-v1">
+/* One focused home: match centre first, with persistent gold bottom navigation. */
+:root{--sloom-gold:#e7c45f;--sloom-gold-bright:#ffe9a6;--sloom-black:#050505}
+html{scroll-padding-bottom:86px}
+body{background:#050505!important;color:#fff5dc!important;padding-bottom:82px!important}
+main.wrap{padding-bottom:18px!important}
+.sloom-header-top{min-height:58px!important;display:flex!important;justify-content:center!important;background:linear-gradient(145deg,#17130a,#050505)!important;border:1px solid #8f6c20!important;border-radius:17px!important;box-shadow:0 0 18px #d4af3720!important}
+.sloom-header-top>.sloom-brand-stack{display:flex!important;align-items:center!important}
+.sloom-header-top .brand{display:flex!important;align-items:center!important;gap:10px!important}
+.sloom-header-top .brand h1{color:#ffe7a0!important;text-shadow:0 0 12px #d4af3755!important}
+.sloom-header-top .brand small{color:#c6ad6d!important}
+.sloom-logo-animated{width:48px!important;height:48px!important;max-width:none!important;filter:drop-shadow(0 0 9px #e6bd4b88)!important}
+#sloom-video-screen{display:none!important}
+#newsTicker{margin:8px auto 12px!important;background:linear-gradient(100deg,#17130a,#070707,#241b09)!important;border:1px solid #a47d2a!important;color:#fff0bd!important}
+#newsTicker .ticker-label{background:linear-gradient(135deg,#ffe9a6,#b58a27)!important;color:#17130a!important}
+#matches{margin-top:8px!important}
+.sloom-main-match-area{margin-top:8px!important}
+.sloom-live-priority,.sloom-match-alerts{background:linear-gradient(145deg,#171717,#080808)!important;border:1px solid #765a22!important;color:#fff5db!important}
+.sloom-live-priority-head h2,.sloom-match-alerts-head h2{color:#ffe08a!important}
+.sloom-gold-bottom-nav{position:fixed!important;z-index:99999!important;left:0!important;right:0!important;bottom:0!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-right))!important;background:linear-gradient(180deg,#17130bF5,#050505F8)!important;border-top:1px solid #d4af37!important;box-shadow:0 -8px 25px #000b,0 0 18px #d4af3720!important;backdrop-filter:blur(16px)!important}
+.sloom-gold-bottom-nav a{display:flex!important;min-width:0!important;min-height:52px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border:1px solid transparent!important;border-radius:12px!important;color:#cbbb91!important;text-decoration:none!important;font-family:Cairo,Arial,sans-serif!important}
+.sloom-gold-bottom-nav a span{font-size:19px!important;line-height:1.1!important}
+.sloom-gold-bottom-nav a b{font-size:10px!important;font-weight:900!important;white-space:nowrap!important}
+.sloom-gold-bottom-nav a.is-active{background:linear-gradient(145deg,#ffe9a6,#bd8f24)!important;border-color:#fff0b8!important;color:#17130a!important;box-shadow:0 0 16px #d4af3755!important}
+.sloom-gold-bottom-nav a:focus-visible{outline:2px solid #ffe9a6!important;outline-offset:2px!important}
+.sloom-push-preferences{scroll-margin-bottom:100px!important}
+#news,#standingsTables,#sloom-video-screen{scroll-margin-bottom:100px!important}
+@media(max-width:420px){.sloom-gold-bottom-nav a b{font-size:9px!important}.sloom-gold-bottom-nav a{min-height:48px!important}}
+</style>
+<script id="sloom365-gold-bottom-navigation-v1">
+(()=>{const nav=document.querySelector('.sloom-gold-bottom-nav');if(!nav)return;nav.addEventListener('click',e=>{const a=e.target.closest('a[data-sloom-tab]');if(!a)return;nav.querySelectorAll('a').forEach(x=>x.classList.toggle('is-active',x===a));});})();
+</script>
+
 </head>
 <body><main class="wrap" id="home">
 
 <header class="sloom-header-top">
- <div class="sloom-brand-stack"><div class="brand"><img class="sloom-logo-animated" src="assets/sloom360-logo.svg" alt="سلوم 365 سبورت | SLOOM 365 SPORT" style="width:40px;height:40px;max-width:12vw;object-fit:contain;flex:none"><div><h1>سلوم 365 سبورت</h1><small>SLOOM 365 SPORT</small></div></div>
+ <div class="sloom-brand-stack"><div class="brand"><img class="sloom-logo-animated" src="assets/sloom365-crown.svg" alt="شعار سلوم 365 سبورت الذهبي" style="width:40px;height:40px;max-width:12vw;object-fit:contain;flex:none"><div><h1>سلوم 365 سبورت</h1><small>SLOOM 365 SPORT</small></div></div>
  </div>
  <button class="sloom-menu-toggle" id="sloomMenuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sloomMainMenu"><span></span><span></span><span></span></button>
  <nav class="sloom-header-nav" id="sloomMainMenu" aria-label="القائمة الرئيسية">
@@ -509,14 +543,15 @@ body[data-sloom-utility-panel="match-details"] .sloom-live-priority{display:bloc
 </script>
 </header>
 
-<section id="sloom-video-screen" class="sloom-video-editorial" aria-label="ملخصات وأهداف المباريات">
- <div class="section-head"><h3>🎬 ملخصات وأهداف المباريات</h3><small>ScoreBat — مشاهدة الملخصات داخل سلوم سبورت</small></div>
- <div class="sloom-summary-screen" aria-label="شاشة عرض ملخصات ScoreBat">
-  <div class="sloom-archive-player" aria-live="polite">جارٍ تحميل ملخصات ScoreBat…</div>
- </div>
-</section>
+
 
 <div id="sloomSiteError" class="site-error-alert" role="alert" aria-live="assertive"></div>
+<section class="sloom-main-match-area" aria-label="مباريات كرة القدم ونتائجها">
+ <div class="section-head" id="matches"><h3>⚽ المباريات والنتائج</h3><small id="dayLabel">كرة القدم العالمية</small></div>
+ <div class="filters day-switcher sloom-filter-pills" id="dayFilters"><button class="filter active" data-day="live">مباشر</button><button class="filter" data-day="soon">بعد قليل</button><button class="filter" data-day="today">اليوم</button><button class="filter" data-day="tomorrow">غداً</button><button class="filter" data-day="yesterday">الأمس</button></div>
+ <div class="leagues" id="leagues"><div class="empty">جارٍ تحميل النتائج الرياضية…</div></div>
+</section>
+
 <section id="newsTicker" class="ticker" aria-label="شريط أخبار كرة القدم">
  <span class="ticker-label">🚨 عاجل | ⚽ أخبار رياضية</span>
  <div class="ticker-window"><div class="ticker-track" id="tickerTrack"><span>جارٍ تحميل آخر الأخبار الرياضية…</span></div></div>
@@ -548,11 +583,6 @@ body[data-sloom-utility-panel="match-details"] .sloom-live-priority{display:bloc
 
 <aside class="sloom-mini-ad" aria-label="مساحة إعلانية" data-ad-slot="top-match"><span class="sloom-mini-ad-label">إعلان</span><span class="sloom-mini-ad-content">مساحة إعلانية صغيرة — عروض وخدمات رياضية</span></aside>
 <div class="sloom-featured-match-bar" id="sloomFeaturedMatch" aria-live="polite">⚽ جارٍ تجهيز أبرز مباريات اليوم…</div>
-<section class="sloom-main-match-area" aria-label="مباريات كرة القدم ونتائجها">
- <div class="section-head" id="matches"><h3>⚽ المباريات والنتائج</h3><small id="dayLabel">كرة القدم العالمية</small></div>
- <div class="filters day-switcher sloom-filter-pills" id="dayFilters"><button class="filter active" data-day="live">مباشر</button><button class="filter" data-day="soon">بعد قليل</button><button class="filter" data-day="today">اليوم</button><button class="filter" data-day="tomorrow">غداً</button><button class="filter" data-day="yesterday">الأمس</button></div>
- <div class="leagues" id="leagues"><div class="empty">جارٍ تحميل النتائج الرياضية…</div></div>
-</section>
 <!-- أرشيف الملخصات moved below match data and news; never display as the current match. -->
 
 
@@ -600,6 +630,12 @@ body[data-sloom-utility-panel="match-details"] .sloom-live-priority{display:bloc
  </section>
 
 <div class="section-head"><h3>🏟️ دليل الأندية</h3><small id="teamCount">من البطولات المدعومة</small></div><input class="team-search" id="teamSearch" placeholder="ابحث عن نادٍ أو منتخب..." autocomplete="off"><div class="teams-directory" id="teamsDirectory"><div class="empty">جارٍ تحميل الأندية…</div></div><section class="club-modal" id="clubModal" role="dialog" aria-modal="true" aria-label="تفاصيل النادي أو المنتخب"><div class="club-dialog"><div id="clubModalBody" class="club-loading">جارٍ تحميل معلومات النادي…</div></div></section>
+<section id="sloom-video-screen" class="sloom-video-editorial" aria-label="ملخصات وأهداف المباريات">
+ <div class="section-head"><h3>🎬 ملخصات وأهداف المباريات</h3><small>ScoreBat — مشاهدة الملخصات داخل سلوم سبورت</small></div>
+ <div class="sloom-summary-screen" aria-label="شاشة عرض ملخصات ScoreBat">
+  <div class="sloom-archive-player" aria-live="polite">جارٍ تحميل ملخصات ScoreBat…</div>
+ </div>
+</section>
 <div class="section-head news-section-head" id="news"><h3>📰 آخر الأخبار</h3><small class="news-source-note">أخبار من مصادر موثوقة</small>
  <div class="install-app-slot" aria-label="إعدادات التطبيق">
   <button id="installApp" type="button" class="install-app-button" aria-label="تثبيت تطبيق SLOOM 365 SPORT" aria-describedby="installAppHelp">📲 تثبيت التطبيق</button>
@@ -626,6 +662,12 @@ body[data-sloom-utility-panel="match-details"] .sloom-live-priority{display:bloc
 <section class="sloom-ai-modal" id="sloomAIModal" role="dialog" aria-modal="false" aria-labelledby="sloomAITitle" hidden><div class="sloom-ai-modal-head"><strong id="sloomAITitle">سلوم AI 👑</strong><button type="button" id="sloomAIClose" aria-label="إغلاق">×</button></div><p>واجهة المساعد الذكي قيد التجهيز والربط بمصدر مجاني موثوق. لن نعرض إجابات وهمية أو نطلب منك اشتراكاً مدفوعاً.</p></section>
 <footer>© <span id="year"></span> SLOOM 365 SPORT — منصة رياضية عربية<br>يتم تحديث النتائج تلقائياً عند توفر بيانات المصدر.<br><a href="/seo/leagues/" aria-label="جداول الدوريات ومواعيد المباريات">جداول الدوريات ومواعيد المباريات</a><br><div class="broadcast-disclaimer">سياسة حقوق البث: لا يستضيف SLOOM 365 SPORT أي بث مباشر ولا يعيد رفع أو تضمين أو إعادة توزيع مباريات أو مقاطع محمية. قد نعرض أسماء القنوات الناقلة بوصفها معلومات رياضية تعريفية وفق البيانات المتاحة من مصادر المباريات، ولا يعني ذكر اسم القناة أننا نملك حقوق بثها أو نمثلها. لا يستضيف SLOOM 365 SPORT بثاً مباشراً ولا يعيد رفع أو تضمين أو إعادة توزيع المباريات أو المقاطع المحمية. روابط المشاهدة — إن توفرت — تقتصر على المواقع الرسمية للناقلين أو أصحاب الحقوق بعد التحقق منها؛ ولا ننشر روابط بث غير رسمية. قد تختلف القنوات حسب الدولة وحقوق النقل، لذا يُرجى الرجوع إلى الناقل للتأكد من جدول البث.</div></footer>
 </main>
+<nav class="sloom-gold-bottom-nav" aria-label="التنقل الرئيسي">
+ <a href="#matches" class="is-active" data-sloom-tab="matches"><span>⚽</span><b>المباريات</b></a>
+ <a href="#sloomPushPreferences" data-sloom-tab="favorite"><span>👑</span><b>فريقي المفضل</b></a>
+ <a href="#news" data-sloom-tab="news"><span>📰</span><b>الأخبار</b></a>
+ <a href="#standingsTables" data-sloom-tab="more"><span>☰</span><b>المزيد</b></a>
+</nav>
 
 <script id="sloom365-section-order">
 (()=> {
