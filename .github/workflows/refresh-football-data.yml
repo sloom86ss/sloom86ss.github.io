@@ -94,7 +94,7 @@ jobs:
                   continue
               if key not in ("news_sources", "news_sources_updated_at"):
                   latest[key] = refreshed[key]
-          allowed_hosts = {"kooora.com", "youm7.com", "hesport.com", "aawsat.com", "filgoal.com", "btolat.com"}
+          allowed_hosts = {"kooora.com", "youm7.com", "hesport.com", "aawsat.com", "filgoal.com", "btolat.com", "alyaum.com", "skynewsarabia.com", "aljazeera.net"}
           import re
           import urllib.parse
           incoming_news = refreshed.get("news_sources") or []
