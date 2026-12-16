@@ -460,7 +460,7 @@ def extract_news_image(article_url):
     try:
         parsed = urllib.parse.urlparse(str(article_url or ""))
         host = (parsed.hostname or "").lower()
-        trusted_hosts = ("bbc.co.uk", "bbci.co.uk", "theguardian.com", "skysports.com", "espn.com", "espn.co.uk")
+        trusted_hosts = TRUSTED_NEWS_HOSTS
         if parsed.scheme != "https" or not any(host == domain or host.endswith("." + domain) for domain in trusted_hosts):
             return ""
         request = urllib.request.Request(article_url, headers=HEADERS)
@@ -1154,17 +1154,7 @@ def main():
         print("HIGHLIGHTLY_API_KEY=MISSING; Highlightly matches and highlights skipped.")
 
     news = []
-    gnews_key = os.environ.get("GNEWS_API_KEY", "").strip()
-    if gnews_key:
-        try:
-            gnews_items = fetch_gnews_news(gnews_key)
-            news.extend(gnews_items)
-            print(f"GNews connected: {len(gnews_items)} Arabic sports headlines received.")
-        except Exception as exc:
-            errors.append("GNews: " + str(exc))
-            print("GNews request failed; existing news sources retained.")
-    else:
-        print("GNEWS_API_KEY=MISSING; GNews news source skipped.")
+    # Only direct RSS feeds from the Arabic publishers listed above are used.
     for source, url in TRUSTED_RSS:
         try:
             news.extend(parse_rss(source, url))
