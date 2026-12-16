@@ -92,11 +92,27 @@ jobs:
           for key in keys:
               if key not in refreshed:
                   continue
-              if key in ("news_sources", "news_sources_updated_at") and not refreshed.get("news_sources"):
-                  print("No verified Arabic publisher stories in this run; preserving the previously published news feed.")
-                  continue
-              latest[key] = refreshed[key]
-          news = refreshed.get("news_sources") or []
+              if key not in ("news_sources", "news_sources_updated_at"):
+                  latest[key] = refreshed[key]
+          allowed_hosts = {"kooora.com", "youm7.com", "hesport.com", "aawsat.com", "filgoal.com", "btolat.com"}
+          import re
+          import urllib.parse
+          incoming_news = refreshed.get("news_sources") or []
+          news = []
+          for item in incoming_news:
+              headline = str(item.get("headline") or "")
+              link = str(item.get("link") or "")
+              host = (urllib.parse.urlparse(link).hostname or "").lower()
+              trusted = any(host == domain or host.endswith("." + domain) for domain in allowed_hosts)
+              if link.startswith("https://") and trusted and re.search(r"[\\u0600-\\u06FF]", headline):
+                  news.append(item)
+          if news:
+              latest["news_sources"] = news
+              latest["news_sources_updated_at"] = refreshed.get("news_sources_updated_at")
+              print(f"Published {len(news)} Arabic stories from trusted publishers only.")
+          else:
+              print("No verified Arabic publisher stories in this run; preserving the previously published Arabic news feed.")
+          latest["news_errors"] = [e for e in (refreshed.get("news_errors") or []) if not str(e).startswith("Google News:")]
           publishers = sorted({str(item.get("source") or "") for item in news if item.get("source")})
           images = sum(1 for item in news if str(item.get("image") or "").startswith("https://"))
           print(f"Verified Arabic publisher stories: {len(news)}; publishers: {publishers}; HTTPS images: {images}")
