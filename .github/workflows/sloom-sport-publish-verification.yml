@@ -117,7 +117,7 @@ jobs:
           assert.strictEqual(context.normalizeIdentity('مُحَمَّد صلاح'), 'محمد صلاح');
           assert.strictEqual(context.normalizeClub('Manchester City FC'), 'manchester city');
           assert.strictEqual(context.normalizeClub('Real Madrid CF'), 'real madrid');
-          assert.match(page, /p\.name\.replace\(\/\\s\+\/g, '_'\)/);
+          assert.ok(page.includes("p.name.replace(/\\s+/g,'_')"));
           assert.match(page, /setTimeout\(resolve,2000\)/);
           assert.match(page, /Date\.now\(\)\+5\*60\*1000/);
           console.log('PASS: accented/Arabic names, club suffixes, query whitespace, 2s pacing, transient retry cache');
