@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100719">
+<title>صانع التشكيلات العالمي | سلوم 365 سبورت</title>
+<meta name="description" content="أنشئ تشكيلتك الكروية بنفسك، اختر اللاعبين من أنديتهم وشاهد صورهم ورتبهم على أرضية الملعب.">
+<link rel="preconnect" href="https://site.api.espn.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08060d;--panel:#15101e;--panel2:#1c1428;--gold:#d8b56d;--gold2:#f3d99e;--purple:#6d4389;--line:#49335d;--muted:#b8aabd;--white:#fbf8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#382047 0,transparent 42%),var(--bg);color:var(--white);font-family:Cairo,Arial,sans-serif}
+header{max-width:1180px;margin:auto;padding:16px 14px 10px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{color:var(--gold2);font-weight:900;font-size:clamp(18px,4vw,25px)}.back{color:var(--gold2);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:12px;font-weight:800}
+main{max-width:1180px;margin:auto;padding:8px 12px 36px}.intro{text-align:center;margin:5px 0 16px}.intro h1{margin:0 0 5px;font-size:clamp(21px,4vw,30px)}.intro p{margin:0;color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.4fr);gap:14px;align-items:start}
+.panel{background:linear-gradient(145deg,#1b1424,#100c16);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 12px 30px #0005}
+.panel h2{font-size:15px;color:var(--gold2);margin:0 0 12px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{display:flex;flex-direction:column;gap:5px}.field.wide{grid-column:1/-1}label{font-size:11px;color:var(--muted);font-weight:700}
+select,input{width:100%;min-width:0;background:#0d0913;border:1px solid #4b385c;border-radius:9px;padding:10px;color:#fff;font:700 12px Cairo;outline:none}select:focus,input:focus{border-color:var(--gold)}
+.status{font-size:11px;color:var(--muted);min-height:22px;margin:10px 0}.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:540px;overflow:auto;padding:2px}
+.player{display:flex;align-items:center;gap:8px;text-align:right;border:1px solid #392a49;background:#100c17;border-radius:10px;padding:7px;min-width:0;color:#fff;cursor:pointer;font:700 11px Cairo}.player:hover{border-color:var(--gold);background:#21182b}
+.avatar{width:43px;height:43px;flex:0 0 43px;border-radius:50%;object-fit:cover;background:#2b2035;border:1px solid #665078}.player b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.player small{display:block;color:var(--muted);font-size:9px;font-weight:500}
+.pitch-wrap{padding:10px;background:#0d0913;border:1px solid #49335d;border-radius:14px}.pitch-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.pitch-head strong{color:var(--gold2);font-size:13px}.pitch{position:relative;min-height:580px;border:2px solid #b6d6b1;border-radius:9px;overflow:hidden;background:repeating-linear-gradient(0deg,#12643b 0,#12643b 70px,#0e5934 70px,#0e5934 140px);display:flex;flex-direction:column;justify-content:space-around;padding:15px 6px}
+.pitch:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #ffffff88}.pitch:after{content:"";position:absolute;width:112px;height:112px;border:1px solid #ffffff88;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.boxmark{position:absolute;left:50%;width:48%;height:70px;border:1px solid #ffffff88;transform:translateX(-50%);z-index:0}.boxmark.top{top:0;border-top:0}.boxmark.bottom{bottom:0;border-bottom:0}
+.line{display:flex;justify-content:space-evenly;align-items:center;gap:3px;position:relative;z-index:1;min-height:68px}
+.slot{width:65px;max-width:19%;min-height:63px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#071b12b8;border:1px dashed #d3e8cf;border-radius:9px;padding:3px;color:#fff;cursor:pointer;text-align:center}
+.slot.filled{border-style:solid;border-color:var(--gold);background:#081d14ed}.slot img{width:35px;height:35px;object-fit:cover;border-radius:50%;background:#283a30}.slot b{font-size:8px;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slot small{font-size:8px;color:#e9d5a2}
+.pitch-hint{font-size:10px;color:var(--muted);margin:8px 2px 0}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.btn{border:1px solid var(--gold);border-radius:9px;padding:9px 13px;background:#251b2d;color:var(--gold2);font:800 11px Cairo;cursor:pointer}.btn.primary{background:linear-gradient(120deg,#8b6532,#d8b56d);color:#1a1220;border-color:#f1d99e}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:20px 5px;font-size:11px}
+.note{color:#9f91aa;font-size:10px;line-height:1.8;margin:12px 2px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.players{max-height:360px}.pitch{min-height:520px}}
+@media(max-width:440px){header{padding:12px 9px}.brand{font-size:16px}.back{font-size:10px;padding:6px 8px}main{padding:6px 8px 28px}.panel{padding:10px}.controls{gap:7px}.pitch{min-height:475px;padding:10px 3px}.slot{width:58px;min-height:57px}.slot img{width:30px;height:30px}.line{min-height:60px}}
+</style>
+</head>
+<body>
+<header><div class="brand">♛ SLOOM 365 SPORT</div><a class="back" href="../index.html">↩ العودة للموقع</a></header>
+<main>
+<section class="intro"><h1>صانع التشكيلات العالمي ⚽</h1><p>اختر البطولة والنادي واللاعبين، ثم كوّن تشكيلتك على أرضية الملعب.</p></section>
+<div class="layout">
+<section class="panel">
+<h2>🔎 اختر اللاعبين</h2>
+<div class="controls">
+<div class="field wide"><label for="league">الدوري أو البطولة</label><select id="league">
+<option value="eng.1">الدوري الإنجليزي</option><option value="esp.1">الدوري الإسباني</option><option value="ita.1">الدوري الإيطالي</option><option value="ger.1">الدوري الألماني</option><option value="fra.1">الدوري الفرنسي</option><option value="ksa.1">الدوري السعودي</option><option value="uefa.champions">دوري أبطال أوروبا</option><option value="por.1">الدوري البرتغالي</option><option value="ned.1">الدوري الهولندي</option><option value="usa.1">الدوري الأمريكي</option><option value="bra.1">الدوري البرازيلي</option><option value="arg.1">الدوري الأرجنتيني</option><option value="jpn.1">الدوري الياباني</option><option value="tha.1">الدوري التايلاندي</option><option value="afc.champions">دوري أبطال آسيا</option><option value="caf.champions">دوري أبطال أفريقيا</option><option value="ksa.kings.cup">كأس خادم الحرمين</option><option value="afc.cup">دوري أبطال آسيا 2</option><option value="caf.confed">كأس الكونفدرالية الأفريقية</option><option value="caf.nations">كأس أمم أفريقيا</option><option value="uefa.europa">الدوري الأوروبي</option><option value="tur.1">الدوري التركي</option><option value="sco.1">الدوري الاسكتلندي</option><option value="bel.1">الدوري البلجيكي</option><option value="aut.1">الدوري النمساوي</option><option value="gre.1">الدوري اليوناني</option><option value="den.1">الدوري الدنماركي</option><option value="nor.1">الدوري النرويجي</option><option value="swe.1">الدوري السويدي</option><option value="irl.1">الدوري الأيرلندي</option><option value="rsa.1">الدوري الجنوب أفريقي</option><option value="nga.1">الدوري النيجيري</option><option value="gha.1">الدوري الغاني</option><option value="chi.1">الدوري التشيلي</option><option value="col.1">الدوري الكولومبي</option><option value="par.1">الدوري الباراغواياني</option><option value="per.1">الدوري البيروفي</option><option value="uru.1">الدوري الأوروغواياني</option><option value="ecu.1">الدوري الإكوادوري</option><option value="chn.1">الدوري الصيني</option><option value="ind.1">الدوري الهندي</option><option value="mys.1">الدوري الماليزي</option><option value="idn.1">الدوري الإندونيسي</option><option value="sgp.1">الدوري السنغافوري</option><option value="aus.1">الدوري الأسترالي</option><option value="mex.2">دوري الدرجة الثانية المكسيكي</option><option value="eng.2">دوري الدرجة الأولى الإنجليزي</option><option value="eng.3">دوري الدرجة الثانية الإنجليزي</option><option value="esp.2">دوري الدرجة الثانية الإسباني</option><option value="ger.2">دوري الدرجة الثانية الألماني</option><option value="ita.2">دوري الدرجة الثانية الإيطالي</option><option value="fra.2">دوري الدرجة الثانية الفرنسي</option><option value="bra.2">دوري الدرجة الثانية البرازيلي</option><option value="conmebol.libertadores">كوبا ليبرتادوريس</option><option value="conmebol.sudamericana">كوبا سود أمريكانا</option><option value="concacaf.champions">دوري أبطال الكونكاكاف</option><option value="afc.asian.cup">كأس آسيا</option>
+</select></div>
+<div class="field wide"><label for="team">النادي</label><select id="team" disabled><option>اختر البطولة أولاً</option></select></div>
+<div class="field wide"><label for="search">ابحث عن لاعب في قائمة النادي</label><input id="search" type="search" placeholder="اكتب اسم اللاعب..." autocomplete="off"></div>
+</div>
+<div class="status" id="status" aria-live="polite">اختر بطولة لتحميل الأندية.</div>
+<div class="players" id="players"><div class="empty">سيظهر اللاعبون هنا مع صورهم عند اختيار النادي.</div></div>
+<p class="note">تُحمّل الصور أولاً من ESPN، وعند غيابها نبحث تلقائياً في TheSportsDB المجاني. لا تُقبل صورة البديل إلا عند تطابق اسم اللاعب واسم ناديه بدقة؛ وإلا تبقى الخانة بلا صورة لتجنب الصور الخاطئة.</p>
+</section>
+<section class="panel">
+<div class="pitch-head"><strong>🏟️ تشكيلتك الخاصة</strong><div class="field" style="max-width:150px"><label for="formation">خطة اللعب</label><select id="formation"><option>4-3-3</option><option>4-2-3-1</option><option>4-4-2</option><option>3-5-2</option><option>3-4-3</option><option>5-3-2</option><option>4-1-4-1</option></select></div></div>
+<div class="pitch-wrap"><div class="pitch" id="pitch"><span class="boxmark top"></span><span class="boxmark bottom"></span></div></div>
+<div class="pitch-hint">اضغط على لاعب من القائمة لإضافته تلقائياً إلى مركز مناسب. اضغط على لاعب داخل الملعب لإزالته.</div>
+<div class="actions"><button class="btn" id="clear">مسح التشكيلة</button><button class="btn" id="save">حفظ التشكيلة</button><button class="btn primary" id="share">مشاركة التشكيلة</button></div>
+<div class="status" id="saveStatus" aria-live="polite"></div>
+</section>
+</div>
+</main>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const league=$('league'),team=$('team'),players=$('players'),status=$('status'),search=$('search'),formation=$('formation'),pitch=$('pitch');
+const leagueNames={'eng.1':'الدوري الإنجليزي','esp.1':'الدوري الإسباني','ita.1':'الدوري الإيطالي','ger.1':'الدوري الألماني','fra.1':'الدوري الفرنسي','ksa.1':'الدوري السعودي','uefa.champions':'دوري أبطال أوروبا','por.1':'الدوري البرتغالي','ned.1':'الدوري الهولندي','usa.1':'الدوري الأمريكي','bra.1':'الدوري البرازيلي','arg.1':'الدوري الأرجنتيني','jpn.1':'الدوري الياباني','tha.1':'الدوري التايلاندي','afc.champions':'دوري أبطال آسيا','caf.champions':'دوري أبطال أفريقيا'};
+const formations={'4-3-3':[1,4,3,3],'4-2-3-1':[1,4,2,3,1],'4-4-2':[1,4,4,2],'3-5-2':[1,3,5,2],'3-4-3':[1,3,4,3],'5-3-2':[1,5,3,2],'4-1-4-1':[1,4,1,4,1]};
+let roster=[],selected=[],slots=[],activeSlot=null;
+const api=path=>'https://site.api.espn.com/apis/site/v2/sports/soccer/'+path;
+async function getJson(url){const r=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function playerData(a){const p=a.athlete||a;const rawHead=p.headshot?.href||p.headshot?.url||p.headshot||p.image?.href||p.images?.[0]?.href||'';const pos=p.position;const position=typeof pos==='string'?pos:(pos?.displayName||pos?.name||pos?.abbreviation||p.positionName||p.position_name||'لاعب');const name=p.displayName||p.fullName||p.name||[p.firstName||p.first_name,p.lastName||p.last_name].filter(Boolean).join(' ')||'لاعب';return {id:String(p.id||p.athlete_id||p.guid||name),name,position,image:typeof rawHead==='string'&&/^https:\/\//.test(rawHead)?rawHead:'',team:team.selectedOptions[0]?.textContent||''}}
+async function loadTeams(){
+ team.disabled=true;team.innerHTML='<option>جارٍ تحميل الأندية…</option>';players.innerHTML='<div class="empty">اختر النادي لعرض اللاعبين.</div>';roster=[];
+ status.textContent='جارٍ تحميل أندية '+leagueNames[league.value]+'…';
+ try{const data=await getJson(api(league.value+'/teams?limit=500'));const list=data.sports?.[0]?.leagues?.[0]?.teams||data.teams||[];const rows=list.map(x=>x.team||x).filter(x=>x.id&&x.displayName).sort((a,b)=>a.displayName.localeCompare(b.displayName));team.innerHTML='<option value="">اختر النادي</option>'+rows.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.displayName)+'</option>').join('');team.disabled=false;status.textContent=rows.length?'تم تحميل '+rows.length+' نادياً. اختر نادياً لعرض قائمته.':'لم يعرض المصدر أندية لهذه البطولة حالياً.'}catch(e){team.innerHTML='<option value="">تعذر تحميل الأندية</option>';status.textContent='تعذر جلب الأندية من المصدر الآن. حاول مرة أخرى لاحقاً.';console.error(e)}
+}
+async function loadRoster(){
+ const id=team.value;if(!id)return;
+ players.innerHTML='<div class="empty">جارٍ تحميل قائمة اللاعبين…</div>';status.textContent='جارٍ تحميل اللاعبين وصورهم…';search.value='';
+ try{const data=await getJson(api(league.value+'/teams/'+encodeURIComponent(id)+'/roster'));const groups=data.athletes||data.roster||[];roster=groups.flatMap(g=>Array.isArray(g.items)?g.items:Array.isArray(g.athletes)?g.athletes:[g]).map(playerData).filter(p=>p.name&&p.name!=='لاعب');renderPlayers();status.textContent=roster.length?'تم تحميل '+roster.length+' لاعباً من '+team.selectedOptions[0].textContent+'.':'لا تتوفر قائمة لاعبين منشورة لهذا النادي.'}catch(e){roster=[];players.innerHTML='<div class="empty">قائمة اللاعبين غير متاحة من المصدر حالياً.</div>';status.textContent='تعذر تحميل قائمة النادي. جرّب نادياً آخر.';console.error(e)}
+}
+const photoCache=new Map();const photoQueue=[];const photoQueued=new Set();let photoWorkerRunning=false;
+function normalizeIdentity(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').trim().replace(/\s+/g,' ')}
+function normalizeClub(value){return normalizeIdentity(value).replace(/\b(football club|club|fc|cf|afc|sc|c f|s c)\b/g,'').replace(/\s+/g,' ').trim()}
+function readPhotoCache(){try{const saved=JSON.parse(localStorage.getItem('sloom365-player-photo-cache-v1')||'{}');const now=Date.now();Object.entries(saved).forEach(([k,v])=>{if(v&&v.expires>now)photoCache.set(k,v)})}catch(e){}}
+function writePhotoCache(){try{const obj={};for(const [k,v] of photoCache)obj[k]=v;localStorage.setItem('sloom365-player-photo-cache-v1',JSON.stringify(obj))}catch(e){}}
+function photoForPlayer(p){if(p.image)return;const cached=photoCache.get(p.id);if(cached){if(cached.url){p.image=cached.url;p.imageSource='TheSportsDB';const card=Array.from(players.querySelectorAll('[data-photo-id]')).find(el=>el.dataset.photoId===p.id);if(card){const img=document.createElement('img');img.className='avatar';img.loading='lazy';img.alt='';img.src=cached.url;img.dataset.playerPhoto=p.id;card.replaceWith(img)}if(selected.some(x=>x&&x.id===p.id))drawPitch()}return}if(photoQueued.has(p.id))return;photoQueued.add(p.id);photoQueue.push(p);runPhotoQueue()}
+function runPhotoQueue(){if(photoWorkerRunning)return;photoWorkerRunning=true;(async()=>{while(photoQueue.length){const p=photoQueue.shift();try{const url='https://www.thesportsdb.com/api/v1/json/123/searchplayers.php?p='+encodeURIComponent(p.name.replace(/\s+/g,'_'));const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)throw Error('TheSportsDB HTTP '+response.status);const data=await response.json();const wanted=normalizeIdentity(p.name),club=normalizeClub(p.team);const matches=(data.player||[]).filter(x=>normalizeIdentity(x.strPlayer)===wanted&&x.strTeam&&normalizeClub(x.strTeam)===club);const candidate=matches.length===1?matches[0]:null;const image=candidate&&(candidate.strCutout||candidate.strThumb||candidate.strRender||'');const safeImage=typeof image==='string'&&image.startsWith('https://')?image:'';const cacheValue={url:safeImage,expires:Date.now()+(safeImage?30:0.5)*24*60*60*1000};photoCache.set(p.id,cacheValue);if(safeImage){p.image=safeImage;p.imageSource='TheSportsDB';const card=Array.from(players.querySelectorAll('[data-photo-id]')).find(el=>el.dataset.photoId===p.id);if(card){const img=document.createElement('img');img.className='avatar';img.loading='lazy';img.alt='';img.src=safeImage;img.dataset.playerPhoto=p.id;card.replaceWith(img)}if(selected.some(x=>x&&x.id===p.id))drawPitch()}writePhotoCache()}catch(error){photoCache.set(p.id,{url:'',expires:Date.now()+5*60*1000});writePhotoCache();console.info('Player photo fallback temporarily unavailable for '+p.name)}await new Promise(resolve=>setTimeout(resolve,2000))}photoWorkerRunning=false})()}
+function renderPlayers(){const q=search.value.trim().toLowerCase();const list=roster.filter(p=>(p.name+' '+p.position).toLowerCase().includes(q));players.innerHTML=list.length?list.map(p=>'<button class="player" type="button" data-id="'+esc(p.id)+'">'+(p.image?'<img class="avatar" loading="lazy" data-player-photo="'+esc(p.id)+'" src="'+esc(p.image)+'" alt="">':'<span class="avatar" data-photo-id="'+esc(p.id)+'"></span>')+'<span style="min-width:0"><b>'+esc(p.name)+'</b><small>'+esc(p.position)+(p.imageSource?' · صورة '+esc(p.imageSource):'')+'</small></span></button>').join(''):'<div class="empty">لا توجد نتائج مطابقة.</div>';list.filter(p=>!p.image).forEach(photoForPlayer)}
+players.addEventListener('error',e=>{const img=e.target;if(!img.matches('img[data-player-photo]'))return;const p=roster.find(x=>x.id===img.dataset.playerPhoto);if(!p)return;p.image='';p.imageSource='';const placeholder=document.createElement('span');placeholder.className='avatar';placeholder.dataset.photoId=p.id;img.replaceWith(placeholder);photoForPlayer(p)},true);
+readPhotoCache();
+function slotRole(index,rows){let offset=0;for(let row=0;row<rows.length;row++){if(index<offset+rows[row])return row===0?'gk':row===1?'def':row===rows.length-1?'att':'mid';offset+=rows[row]}return 'mid'}
+function playerRole(p){const v=String(p.position||'').trim().toLowerCase();if(/goal|keeper|\bgk\b|حارس/.test(v)||/^(g|gk)$/.test(v))return 'gk';if(/defen|back|\b(cb|lb|rb|df|lwb|rwb)\b|دفاع|ظهير/.test(v)||/^(d|df)$/.test(v))return 'def';if(/forward|strik|wing|\b(st|cf|lw|rw|fw)\b|مهاجم|هجوم/.test(v)||/^(f|fw)$/.test(v))return 'att';if(/mid|وسط/.test(v)||/^m$/.test(v))return 'mid';return 'mid'}
+function drawPitch(){
+ const rows=formations[formation.value]||formations['4-3-3'];pitch.querySelectorAll('.line').forEach(x=>x.remove());let idx=0;
+ rows.forEach((count,row)=>{const line=document.createElement('div');line.className='line';for(let j=0;j<count;j++){const slot=document.createElement('button');slot.type='button';slot.className='slot';const player=selected[idx];slot.dataset.slot=String(idx);if(player){slot.classList.add('filled');slot.innerHTML=(player.image?'<img src="'+esc(player.image)+'" alt="">':'<span class="avatar"></span>')+'<b>'+esc(player.name)+'</b><small>'+esc(player.position)+'</small>'}else{slot.innerHTML='<b>'+(row===0?'حارس':row===1?'دفاع':row===rows.length-1?'هجوم':'وسط')+'</b><small>'+(activeSlot===idx?'تم اختيار المركز':'اضغط لاختيار المركز')+'</small>';if(activeSlot===idx)slot.style.outline='2px solid var(--gold2)'}line.appendChild(slot);idx++}pitch.appendChild(line)});slots=Array.from(pitch.querySelectorAll('.slot'));
+}
+function addPlayer(p){if(selected.some(x=>x&&x.id===p.id)){status.textContent='هذا اللاعب موجود بالفعل في التشكيلة.';return}const rows=formations[formation.value]||formations['4-3-3'],total=rows.reduce((a,b)=>a+b,0);let target=activeSlot!==null&&activeSlot<total&&!selected[activeSlot]?activeSlot:null;if(target===null){const candidates=Array.from({length:total},(_,i)=>i).filter(i=>!selected[i]&&slotRole(i,rows)===playerRole(p));target=candidates[0]??Array.from({length:total},(_,i)=>i).find(i=>!selected[i]);}if(target===undefined){status.textContent='اكتملت التشكيلة. أزل لاعباً أولاً لإضافة لاعب آخر.';return}selected[target]=p;activeSlot=null;drawPitch();status.textContent='تم وضع '+p.name+' في مركزه المناسب. يمكنك اختيار خانة فارغة لتحديد مركز آخر.'}
+players.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const p=roster.find(x=>x.id===b.dataset.id);if(p)addPlayer(p)});
+pitch.addEventListener('click',e=>{const b=e.target.closest('[data-slot]');if(!b)return;const n=Number(b.dataset.slot);if(selected[n]){const removed=selected[n];selected[n]=null;activeSlot=n;drawPitch();status.textContent='تمت إزالة '+removed.name+'. اختر لاعباً لملء هذا المركز.'}else{activeSlot=n;drawPitch();status.textContent='تم اختيار المركز. اختر لاعباً من القائمة لإضافته هنا.'}});
+league.addEventListener('change',loadTeams);team.addEventListener('change',loadRoster);search.addEventListener('input',renderPlayers);formation.addEventListener('change',()=>{const total=formations[formation.value].reduce((a,b)=>a+b,0);selected=selected.slice(0,total);activeSlot=null;drawPitch()});
+$('clear').addEventListener('click',()=>{selected=[];drawPitch();$('saveStatus').textContent='تم مسح التشكيلة.'});
+$('save').addEventListener('click',()=>{try{localStorage.setItem('sloom365-lineup-v1',JSON.stringify({formation:formation.value,players:selected,updatedAt:new Date().toISOString()}));$('saveStatus').textContent='تم حفظ التشكيلة على هذا الجهاز.'}catch(e){$('saveStatus').textContent='تعذر الحفظ على هذا الجهاز.'}});
+$('share').addEventListener('click',async()=>{const text='تشكيلة SLOOM 365 SPORT\nالخطة: '+formation.value+'\n'+selected.map((p,i)=>(i+1)+'. '+p.name+' — '+p.position).join('\n');try{if(navigator.share)await navigator.share({title:'تشكيلتي | سلوم 365 سبورت',text});else if(navigator.clipboard){await navigator.clipboard.writeText(text);$('saveStatus').textContent='تم نسخ التشكيلة لمشاركتها.'}}catch(e){}});
+function restore(){try{const d=JSON.parse(localStorage.getItem('sloom365-lineup-v1')||'null');if(d&&Array.isArray(d.players)){formation.value=formations[d.formation]?d.formation:'4-3-3';selected=d.players;drawPitch()}}catch(e){}}
+restore();drawPitch();loadTeams();
+})();
+</script>
+</body></html>

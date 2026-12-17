@@ -59,6 +59,69 @@ jobs:
           node --check assets/scorebat-archive.js
           node --check assets/sloom-hero-redesign.js
           node --check assets/sloom-mobile-navigation.js
+      - name: Validate lineup builder page and inline JavaScript
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          page_path = Path("lineup-builder/index.html")
+          page = page_path.read_text(encoding="utf-8")
+          class Check(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.scripts=[]; self.refs=[]; self.current=None
+              def handle_starttag(self, tag, attrs):
+                  attrs=dict(attrs)
+                  if tag == "script" and not attrs.get("src"):
+                      self.current=[]
+                  for key in ("src","href"):
+                      value=attrs.get(key)
+                      if value: self.refs.append(value)
+              def handle_data(self, data):
+                  if self.current is not None: self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.current is not None:
+                      self.scripts.append("".join(self.current)); self.current=None
+          check=Check(); check.feed(page)
+          missing=[]
+          for ref in check.refs:
+              parts=urlsplit(ref)
+              if parts.scheme or parts.netloc or not parts.path or parts.path.startswith("#"):
+                  continue
+              target=(page_path.parent / parts.path).resolve()
+              if not target.is_file(): missing.append(ref)
+          required=['id="league"','id="team"','id="players"','id="pitch"','id="formation"','dir="rtl"','name="viewport"']
+          absent=[item for item in required if item not in page]
+          if missing or absent or not check.scripts:
+              raise SystemExit(f"Lineup page validation failed; missing refs={missing}, missing elements={absent}, inline scripts={len(check.scripts)}")
+          Path("/tmp/sloom-lineup-inline").mkdir(exist_ok=True)
+          for i, script in enumerate(check.scripts):
+              Path(f"/tmp/sloom-lineup-inline/{i}.js").write_text(script,encoding="utf-8")
+          print(f"PASS: lineup page, {len(check.scripts)} inline script(s), local links")
+          PY
+          for script in /tmp/sloom-lineup-inline/*.js; do node --check "$script"; done
+      - name: Test player photo identity matching and API pacing
+        run: |
+          node <<'JS'
+          const fs = require('fs');
+          const vm = require('vm');
+          const assert = require('assert');
+          const page = fs.readFileSync('lineup-builder/index.html', 'utf8');
+          const start = page.indexOf('function normalizeIdentity');
+          const end = page.indexOf('function readPhotoCache', start);
+          if (start < 0 || end < 0) throw new Error('Photo identity functions not found');
+          const source = page.slice(start, end);
+          const context = {};
+          vm.runInNewContext(source + '\nthis.normalizeIdentity = normalizeIdentity; this.normalizeClub = normalizeClub;', context);
+          assert.strictEqual(context.normalizeIdentity('Kylian Mbappé'), 'kylian mbappe');
+          assert.strictEqual(context.normalizeIdentity('مُحَمَّد صلاح'), 'محمد صلاح');
+          assert.strictEqual(context.normalizeClub('Manchester City FC'), 'manchester city');
+          assert.strictEqual(context.normalizeClub('Real Madrid CF'), 'real madrid');
+          assert.ok(page.includes("p.name.replace(/\\s+/g,'_')"));
+          assert.match(page, /setTimeout\(resolve,2000\)/);
+          assert.match(page, /Date\.now\(\)\+5\*60\*1000/);
+          console.log('PASS: accented/Arabic names, club suffixes, query whitespace, 2s pacing, transient retry cache');
+          JS
       - name: Test Android-sized browser for 12 seconds
         run: |
           npm init -y
@@ -90,8 +153,26 @@ jobs:
             if(state.ready!=='complete'||state.visibility!=='visible'||state.display==='none'||Number(state.opacity)<0.1||state.text<80||state.width!==393||state.height!==873||state.scrollWidth>395||errors.length){
               throw new Error('Mobile browser smoke test failed: '+errors.join(' | '));
             }
+            const lineup=await context.newPage();
+            const lineupErrors=[];
+            lineup.on('pageerror',e=>lineupErrors.push(e.stack||e.message));
+            const lineupResponse=await lineup.goto('http://127.0.0.1:4173/lineup-builder/',{waitUntil:'domcontentloaded',timeout:45000});
+            if(!lineupResponse||!lineupResponse.ok()) throw new Error('Lineup builder HTTP request failed');
+            await lineup.waitForTimeout(1500);
+            const lineupState=await lineup.evaluate(()=>({
+              title:document.title,ready:document.readyState,visibility:document.visibilityState,
+              text:(document.body.innerText||'').trim().length,
+              pitchRows:document.querySelectorAll('#pitch .line').length,
+              playerPanel:!!document.querySelector('#players'),
+              leagueOptions:document.querySelectorAll('#league option').length,
+              width:innerWidth,scrollWidth:document.documentElement.scrollWidth
+            }));
+            console.log('Lineup builder mobile state:',JSON.stringify(lineupState));
+            if(!lineupState.title.includes('صانع التشكيلات')||lineupState.ready!=='complete'||lineupState.visibility!=='visible'||lineupState.text<100||lineupState.pitchRows<1||!lineupState.playerPanel||lineupState.leagueOptions<35||lineupState.width!==393||lineupState.scrollWidth>395||lineupErrors.length){
+              throw new Error('Lineup builder mobile smoke test failed: '+lineupErrors.join(' | '));
+            }
             await browser.close();
-            console.log('PASS: homepage visible and populated after 12 seconds at 393x873');
+            console.log('PASS: homepage and lineup builder visible at 393x873');
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
           kill "$(cat /tmp/sloom-http.pid)" || true
