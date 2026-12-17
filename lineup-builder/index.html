@@ -73,7 +73,7 @@ let roster=[],selected=[],slots=[],activeSlot=null;
 const api=path=>'https://site.api.espn.com/apis/site/v2/sports/soccer/'+path;
 async function getJson(url){const r=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function playerData(a){const p=a.athlete||a;const head=p.headshot?.href||p.headshot?.url||p.image?.href||'';return {id:String(p.id||p.guid||p.displayName||p.fullName),name:p.displayName||p.fullName||p.name||'لاعب',position:p.position?.displayName||p.position?.name||p.position?.abbreviation||'لاعب',image:/^https:\/\//.test(head)?head:'',team:team.selectedOptions[0]?.textContent||''}}
+function playerData(a){const p=a.athlete||a;const rawHead=p.headshot?.href||p.headshot?.url||p.headshot||p.image?.href||p.images?.[0]?.href||'';const pos=p.position;const position=typeof pos==='string'?pos:(pos?.displayName||pos?.name||pos?.abbreviation||p.positionName||p.position_name||'لاعب');const name=p.displayName||p.fullName||p.name||[p.firstName||p.first_name,p.lastName||p.last_name].filter(Boolean).join(' ')||'لاعب';return {id:String(p.id||p.athlete_id||p.guid||name),name,position,image:typeof rawHead==='string'&&/^https:\/\//.test(rawHead)?rawHead:'',team:team.selectedOptions[0]?.textContent||''}}
 async function loadTeams(){
  team.disabled=true;team.innerHTML='<option>جارٍ تحميل الأندية…</option>';players.innerHTML='<div class="empty">اختر النادي لعرض اللاعبين.</div>';roster=[];
  status.textContent='جارٍ تحميل أندية '+leagueNames[league.value]+'…';
