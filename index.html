@@ -517,7 +517,17 @@ main.wrap{padding-bottom:18px!important}
 (()=>{const nav=document.querySelector('.sloom-gold-bottom-nav');if(!nav)return;nav.addEventListener('click',e=>{const a=e.target.closest('a[data-sloom-tab]');if(!a)return;nav.querySelectorAll('a').forEach(x=>x.classList.toggle('is-active',x===a));});})();
 </script>
 
-<style id="sloom-player-profile-ui">.sloom-player-button{cursor:pointer;border:1px solid #9b7932!important;background:linear-gradient(145deg,#17130b,#0b0b0b)!important;color:#f6e9c4!important;font:inherit}.sloom-player-button:focus-visible{outline:2px solid #f0d98a;outline-offset:2px}.sloom-substitute-buttons{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.sloom-substitute-buttons .sloom-player-button{display:inline-flex;min-width:100px;min-height:46px;flex-direction:column;align-items:center;justify-content:center;padding:6px;border-radius:9px}.sloom-player-profile[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.sloom-player-button{transition:none!important}}</style></head>
+<style id="sloom-player-profile-ui">.sloom-player-button{cursor:pointer;border:1px solid #9b7932!important;background:linear-gradient(145deg,#17130b,#0b0b0b)!important;color:#f6e9c4!important;font:inherit}.sloom-player-button:focus-visible{outline:2px solid #f0d98a;outline-offset:2px}.sloom-substitute-buttons{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.sloom-substitute-buttons .sloom-player-button{display:inline-flex;min-width:100px;min-height:46px;flex-direction:column;align-items:center;justify-content:center;padding:6px;border-radius:9px}.sloom-player-profile[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.sloom-player-button{transition:none!important}}</style><style id="sloom-footystats-panel-style">
+.sloom-footystats-panel{margin:14px 0;padding:0;color:#f6e9c4}
+.sloom-footystats-card{display:grid;gap:12px;padding:15px;border:1px solid #765a22;border-radius:15px;background:linear-gradient(145deg,#17130b,#090909);box-shadow:0 8px 24px #0005}
+.sloom-footystats-copy b{display:block;color:#ffe08a;font-size:15px;font-weight:900}
+.sloom-footystats-copy p{margin:7px 0;color:#e6dcc5;line-height:1.8;font-size:13px}
+.sloom-footystats-copy small{color:#b8aa8a;font-size:11px}
+.sloom-footystats-actions{display:flex;flex-wrap:wrap;gap:8px}
+.sloom-footystats-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 13px;border:1px solid #9b7932;border-radius:10px;background:#15110a;color:#ffe08a;text-decoration:none;font-weight:800;font-size:12px}
+.sloom-footystats-actions a:focus-visible{outline:2px solid #f0d98a;outline-offset:3px}
+</style>
+</head>
 <body><main class="wrap" id="home">
 
 <header class="sloom-header-top">
@@ -626,6 +636,21 @@ main.wrap{padding-bottom:18px!important}
 
  <section class="sloom-standings-section" aria-label="البطولات والترتيب">
   <div class="section-head" id="standingsTables"><h3>🏆 البطولات والترتيب</h3><small>جداول ترتيب الدوريات</small></div>
+ </section>
+
+ <section class="sloom-footystats-panel" aria-label="إحصائيات وتحليلات FootyStats">
+  <div class="section-head"><h3>📊 إحصائيات وتحليلات متقدمة</h3><small>FootyStats</small></div>
+  <div class="sloom-footystats-card">
+   <div class="sloom-footystats-copy">
+    <b>مركز الإحصائيات الكروية</b>
+    <p>استكشف إحصائيات الأهداف، الركنيات، البطاقات، xG، أداء الفرق واللاعبين والمواجهات المباشرة عبر FootyStats.</p>
+    <small>مصدر إحصائي مستقل — لا يؤثر على النتائج المباشرة في سلوم 365 سبورت.</small>
+   </div>
+   <div class="sloom-footystats-actions">
+    <a href="https://footystats.org/ara/" target="_blank" rel="noopener noreferrer">فتح إحصائيات FootyStats</a>
+    <a href="https://footystats.org/ara/embeds" target="_blank" rel="noopener noreferrer">أدوات التضمين المجانية</a>
+   </div>
+  </div>
  </section>
 
 <div class="section-head"><h3>🏟️ دليل الأندية</h3><small id="teamCount">من البطولات المدعومة</small></div><input class="team-search" id="teamSearch" placeholder="ابحث عن نادٍ أو منتخب..." autocomplete="off"><div class="teams-directory" id="teamsDirectory"><div class="empty">جارٍ تحميل الأندية…</div></div><section class="club-modal" id="clubModal" role="dialog" aria-modal="true" aria-label="تفاصيل النادي أو المنتخب"><div class="club-dialog"><div id="clubModalBody" class="club-loading">جارٍ تحميل معلومات النادي…</div></div></section>
