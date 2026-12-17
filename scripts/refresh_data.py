@@ -974,8 +974,16 @@ def main():
                         api_football_league_logos[badge_slug] = badge_url
                 except Exception as badge_error:
                     errors.append(f"{badge_slug} league badge: {badge_error}")
+            successful_api_days = []
+            failed_api_days = []
             for api_day in api_days:
-                for fixture_item in fetch_api_football_fixtures(api_day, api_football_key):
+                try:
+                    day_fixtures = fetch_api_football_fixtures(api_day, api_football_key)
+                except Exception as day_error:
+                    failed_api_days.append(f"{api_day}: {type(day_error).__name__}: {day_error}")
+                    continue
+                successful_api_days.append(api_day)
+                for fixture_item in day_fixtures:
                     league_info = fixture_item.get("league") or {}
                     league_id = league_info.get("id")
                     slug = next((k for k, value in API_FOOTBALL_LEAGUES.items()
@@ -990,11 +998,22 @@ def main():
                     match = api_football_match(fixture_item, arabic_league_name)
                     if match:
                         api_football_by_league.setdefault(slug, []).append(match)
+            if not successful_api_days:
+                raise RuntimeError("all fixture-date requests failed: " + " | ".join(failed_api_days))
             api_football_ok = True
-            print(f"API-Football connected: {len(api_football_by_league)} mapped competitions received fixture data.")
+            print(
+                "API-Football connected: "
+                f"{len(successful_api_days)}/{len(api_days)} date requests succeeded; "
+                f"{sum(len(items) for items in api_football_by_league.values())} fixtures across "
+                f"{len(api_football_by_league)} mapped competitions."
+            )
+            if failed_api_days:
+                print("API-Football partial-date warnings: " + " | ".join(failed_api_days))
         except Exception as api_error:
-            errors.append("API-Football unavailable; ESPN fallback retained: " + str(api_error))
-            print("API-Football unavailable; retaining ESPN data for mapped competitions.")
+            diagnostic = f"{type(api_error).__name__}: {api_error}"
+            errors.append("API-Football unavailable; ESPN fallback retained: " + diagnostic)
+            # The key itself is never printed; diagnostics contain only response/error metadata.
+            print("API-Football unavailable; ESPN fallback retained. Diagnostic: " + diagnostic)
     else:
         errors.append("API_FOOTBALL_KEY is not configured; ESPN fallback retained.")
         print("API_FOOTBALL_KEY=MISSING; ESPN fallback retained.")
