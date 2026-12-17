@@ -993,8 +993,10 @@ def main():
             api_football_ok = True
             print(f"API-Football connected: {len(api_football_by_league)} mapped competitions received fixture data.")
         except Exception as api_error:
-            errors.append("API-Football unavailable; ESPN fallback retained: " + str(api_error))
-            print("API-Football unavailable; retaining ESPN data for mapped competitions.")
+            # Log a bounded diagnostic without ever exposing the API key or request headers.
+            diagnostic = clean(str(api_error)).replace(api_football_key, "[REDACTED]")[:240]
+            errors.append("API-Football unavailable; ESPN fallback retained: " + diagnostic)
+            print(f"API-Football unavailable ({type(api_error).__name__}): {diagnostic or 'no diagnostic message'}")
     else:
         errors.append("API_FOOTBALL_KEY is not configured; ESPN fallback retained.")
         print("API_FOOTBALL_KEY=MISSING; ESPN fallback retained.")
