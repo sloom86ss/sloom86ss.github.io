@@ -59,6 +59,15 @@ async function callGemini(key, model, system, messages) {
     .map(p => p.text || "").join("").trim();
 }
 
+async function callCloudflareBinding(binding, model, system, messages) {
+  const result = await binding.run(model, {
+    messages: [{ role: "system", content: system }, ...messages],
+    max_tokens: 1800,
+    temperature: 0.35
+  });
+  return String(result?.response || result?.choices?.[0]?.message?.content || "").trim();
+}
+
 async function callCloudflareAI(accountId, token, model, system, messages) {
   const modelPath = model.split("/").map(encodeURIComponent).join("/");
   const data = await fetchJson(
@@ -143,14 +152,16 @@ export async function onRequestPost({ request, env }) {
     },
     {
       name: "Cloudflare Workers AI Free",
-      enabled: !!(env.CLOUDFLARE_ACCOUNT_ID && env.CLOUDFLARE_AI_API_TOKEN),
-      run: () => callCloudflareAI(
-        env.CLOUDFLARE_ACCOUNT_ID,
-        env.CLOUDFLARE_AI_API_TOKEN,
-        env.CLOUDFLARE_AI_MODEL || "@cf/google/gemma-4-26b-a4b-it",
-        system,
-        messages
-      )
+      enabled: !!env.AI || !!(env.CLOUDFLARE_ACCOUNT_ID && env.CLOUDFLARE_AI_API_TOKEN),
+      run: () => env.AI
+        ? callCloudflareBinding(env.AI, env.CLOUDFLARE_AI_MODEL || "@cf/google/gemma-4-26b-a4b-it", system, messages)
+        : callCloudflareAI(
+            env.CLOUDFLARE_ACCOUNT_ID,
+            env.CLOUDFLARE_AI_API_TOKEN,
+            env.CLOUDFLARE_AI_MODEL || "@cf/google/gemma-4-26b-a4b-it",
+            system,
+            messages
+          )
     },
     {
       name: "OpenRouter Free",
