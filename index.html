@@ -696,6 +696,7 @@ main.wrap{padding-bottom:18px!important}
  <a href="#sloomPushPreferences" data-sloom-tab="favorite"><span>👑</span><b>فريقي المفضل</b></a>
  <a href="#news" data-sloom-tab="news"><span>📰</span><b>الأخبار</b></a>
  <a href="#sloomAIModal" data-sloom-tab="ai" id="sloomBottomAI"><span>✦</span><b>شات سلوم AI</b></a>
+ <a href="/tools/lineup-builder/" data-sloom-tab="lineup"><span>🏟️</span><b>ملعب سلوم سبورت</b></a>
 </nav>
 
 <script id="sloom365-section-order">
@@ -2812,6 +2813,16 @@ document.querySelectorAll('#sloomMainMenu a[href="#matches"]').forEach((a,i)=>{i
 const news=document.getElementById('news');news?.querySelector('.news-source-note')?.replaceChildren(document.createTextNode('أخبار وتقارير رياضية باللغة العربية'));
 })();
 </script>
+
+
+<style id="sloom-lineup-floating-nav-v1">
+.sloom-gold-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important;padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}
+.sloom-gold-bottom-nav a[data-sloom-tab="lineup"]{color:#f2d98c!important}
+.sloom-gold-bottom-nav a[data-sloom-tab="lineup"] span{font-size:20px!important}
+.sloom-gold-bottom-nav a[data-sloom-tab="lineup"].is-active{background:linear-gradient(145deg,#ffe9a6,#bd8f24)!important;color:#17130a!important}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+@media(max-width:420px){.sloom-gold-bottom-nav{gap:2px!important;padding-left:4px!important;padding-right:4px!important}.sloom-gold-bottom-nav a b{font-size:8px!important}.sloom-gold-bottom-nav a span{font-size:17px!important}}
+</style>
 
 </body>
 </html>
