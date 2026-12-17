@@ -1,4 +1,4 @@
-/* SLOOM KORA 365 — mobile identity inspired by the approved reference */
+/* SLOOM 365 SPORT — mobile identity inspired by the approved reference */
 :root{
  --sloom-ink:#080611;--sloom-night:#100b20;--sloom-panel:#191532;
  --sloom-panel-2:#24213f;--sloom-violet:#9b4de5;--sloom-violet-soft:#c78bff;
@@ -98,3 +98,25 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
  .sloom-hero-match-preview .score{min-width:62px!important;padding:7px 6px!important}
  .sloom-hero-match-preview .team{font-size:.65rem!important}
 }
+
+
+/* SLOOM 365 SPORT — final brand cleanup: no weather card, gold accent */
+:root{--lime:#d6ad55!important;--sloom-gold:#d6ad55}
+.sloom-header-weather,#sloomWeatherGPS,#sloomWeatherData,#sloomWeatherStatus,#sloomWeatherTicker,.ticker-weather{display:none!important}
+
+
+/* Brand refinement: retain the deep-violet surfaces and use gold for key accents. */
+.sloom-header-top{border-bottom-color:#8b6b35!important}
+.sloom-header-top .brand small{color:#dfbd72!important}
+.sloom-menu-toggle{border-color:#b38a43!important}
+.sloom-hero-screen,.sloom-hero-match-preview{border-color:#b38a43!important}
+.sloom-hero-screen{box-shadow:0 0 0 1px #d6ad5533,0 0 22px #d6ad5522,inset 0 0 30px #7a39b322!important}
+.sloom-hero-live{border-color:#b38a43!important}
+.sloom-hero-play{background:linear-gradient(135deg,#d6ad55,#8c682b)!important;border-color:#f0d28b!important;color:#171020!important;box-shadow:0 0 18px #d6ad5533!important}
+.sloom-featured-match-bar{border-color:#8b6b35!important}
+.sloom-filter-pills .filter.active{border-color:#d6ad55!important;background:#3a2b19!important;color:#fff!important;box-shadow:0 0 12px #d6ad5533!important}
+.sloom-mobile-bottom-nav{border-top-color:#8b6b35!important}
+.sloom-mobile-bottom-nav .is-active{background:linear-gradient(145deg,#8b682b,#49351a)!important;border-color:#e1bd69!important;box-shadow:0 0 14px #d6ad5544!important}
+.sloom-hero-match-preview{border-color:#b38a43!important}
+.sloom-hero-match-preview .score{border-color:#8b6b35!important}
+.sloom-hero-match-preview .match-status{border-color:#8b6b35!important}

@@ -4,6 +4,7 @@
 The updater never fabricates a result. A failed league request preserves its previous
 payload and marks that league stale so the website can hide it.
 """
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import datetime as dt
 import email.utils
 import json
@@ -33,6 +34,7 @@ LEAGUES = {
     "soccer/por.1": "por.1", "soccer/ned.1": "ned.1", "soccer/uefa.champions": "uefa.champions",
     "soccer/uefa.europa": "uefa.europa", "soccer/arg.1": "arg.1", "soccer/bra.1": "bra.1",
     "soccer/fifa.world": "fifa.world", "soccer/usa.1": "usa.1",
+    "soccer/global.gulf_cup": "global.gulf_cup",
     "soccer/tur.1": "tur.1",
     "soccer/sco.1": "sco.1", "soccer/jpn.1": "jpn.1", "soccer/mex.1": "mex.1",
     "soccer/fifa.wwc": "fifa.wwc",
@@ -181,6 +183,7 @@ LEAGUES = {
     "soccer/generic.ussf": "generic.ussf",
 }
 LEAGUE_NAMES = {
+    "global.gulf_cup": "كأس الخليج العربي",
     "fifa.wwc": "كأس العالم للسيدات",
     "fifa.world.u20": "كأس العالم تحت 20 سنة",
     "fifa.world.u17": "كأس العالم تحت 17 سنة",
@@ -505,37 +508,88 @@ LEADER_COMPETITIONS = {
 }
 
 def parse_leaders(payload, slug):
-    """Normalize ESPN leader rows across flat and nested athlete response shapes."""
-    categories = payload.get("categories") or []
+    """Normalize ESPN soccer goal/assist leaders from nested site API payloads."""
+    if not isinstance(payload, dict):
+        return None
+
+    # ESPN has returned the same statistics under different nesting levels.
+    # Collect only objects that look like named leader categories.
+    categories = []
+    seen = set()
+    def collect(node, depth=0):
+        if depth > 8:
+            return
+        if isinstance(node, dict):
+            nested = node.get("categories")
+            if isinstance(nested, list):
+                for category in nested:
+                    if isinstance(category, dict) and id(category) not in seen:
+                        seen.add(id(category))
+                        categories.append(category)
+            for key in ("statistics", "stats", "leaders", "results", "data"):
+                child = node.get(key)
+                if isinstance(child, (dict, list)):
+                    collect(child, depth + 1)
+            # Some ESPN payloads put the category name beside its rows.
+            rows = node.get("leaders") or node.get("items") or node.get("entries")
+            if isinstance(rows, list) and any(k in node for k in ("name", "displayName", "display_name", "abbreviation", "shortName")):
+                if id(node) not in seen:
+                    seen.add(id(node))
+                    categories.append(node)
+        elif isinstance(node, list):
+            for child in node:
+                collect(child, depth + 1)
+    collect(payload)
+
     result = {"competition": slug, "season": payload.get("season") or {}, "updated_at": NOW_ISO}
+    ref_cache = {}
+    def resolve(value):
+        if not isinstance(value, dict):
+            return value if isinstance(value, dict) else {}
+        ref = value.get("$ref")
+        if isinstance(ref, str) and ref.startswith("https://"):
+            if ref not in ref_cache:
+                try:
+                    ref_cache[ref] = fetch_json(ref)
+                except Exception:
+                    ref_cache[ref] = {}
+            return ref_cache[ref]
+        return value
+
     for category in categories:
-        if not isinstance(category, dict):
-            continue
-        category_name = clean(category.get("name") or category.get("display_name")).lower()
-        display_name = clean(category.get("display_name") or category.get("name")).lower()
-        if "goal" in category_name or "goal" in display_name:
+        label = clean(category.get("name") or category.get("display_name") or category.get("displayName") or category.get("abbreviation") or category.get("shortName") or category.get("type")).lower()
+        if "goal" in label or "scor" in label:
             key = "goals"
-        elif "assist" in category_name or "assist" in display_name:
+        elif "assist" in label:
             key = "assists"
         else:
             continue
+        raw_rows = category.get("leaders") or category.get("items") or category.get("entries") or []
+        if isinstance(raw_rows, dict):
+            raw_rows = raw_rows.get("items") or raw_rows.get("entries") or []
         rows = []
-        for item in category.get("leaders") or []:
-            if not isinstance(item, dict):
+        for raw_item in raw_rows:
+            if not isinstance(raw_item, dict):
                 continue
-            athlete = item.get("athlete") or item.get("player") or item
-            if not isinstance(athlete, dict):
-                continue
+            item = resolve(raw_item)
+            athlete = resolve(item.get("athlete") or item.get("player") or item.get("participant") or item)
             name = clean(athlete.get("fullName") or athlete.get("displayName") or athlete.get("name") or item.get("name"))
             if not name:
                 continue
-            team = item.get("team") or athlete.get("team") or {}
-            if not isinstance(team, dict):
-                team = {}
-            stats = item.get("statistics") or {}
-            raw_value = item.get("value", item.get("displayValue"))
+            team = resolve(item.get("team") or athlete.get("team") or {})
+            stats = item.get("statistics") or item.get("stats") or {}
+            if isinstance(stats, list):
+                stats = {clean(x.get("name") or x.get("abbreviation") or x.get("displayName")).lower(): x.get("value", x.get("displayValue")) for x in stats if isinstance(x, dict)}
+            raw_value = item.get("value")
+            if raw_value is None:
+                raw_value = item.get("displayValue") or item.get("display_value")
             if raw_value is None and isinstance(stats, dict):
-                raw_value = stats.get(key) or stats.get("total")
+                for stat_key, stat_value in stats.items():
+                    if key[:-1] in clean(stat_key).lower() or stat_key in ("total", "value"):
+                        raw_value = stat_value
+                        break
+            if isinstance(raw_value, dict):
+                raw_value = raw_value.get("value") or raw_value.get("displayValue")
             try:
                 value = float(str(raw_value).replace(",", "").strip())
             except (TypeError, ValueError):
@@ -547,125 +601,163 @@ def parse_leaders(payload, slug):
                 photo_url = photos[0].get("href") or photos[0].get("url")
             team_logos = team.get("logos") or []
             team_logo = team_logos[0].get("href") if team_logos and isinstance(team_logos[0], dict) else ""
-            appearances = item.get("matches") or item.get("appearances")
+            appearances = item.get("matches") or item.get("appearances") or item.get("gamesPlayed")
             if appearances is None and isinstance(stats, dict):
                 appearances = stats.get("appearances") or stats.get("gamesPlayed")
             rows.append({
                 "rank": item.get("rank") or item.get("ranking"),
-                "athlete_id": str(athlete.get("id") or item.get("athlete_id") or ""),
+                "athlete_id": str(athlete.get("id") or item.get("athlete_id") or item.get("athleteId") or ""),
                 "name": name,
                 "photo": photo_url if isinstance(photo_url, str) and photo_url.startswith("https://") else "",
                 "team": clean(team.get("displayName") or team.get("name")),
-                "team_id": str(team.get("id") or team.get("team_id") or ""),
+                "team_id": str(team.get("id") or team.get("team_id") or team.get("teamId") or ""),
                 "team_logo": team_logo if isinstance(team_logo, str) and team_logo.startswith("https://") else "",
                 "matches": appearances,
                 "value": value,
                 "display_value": clean(item.get("displayValue") or raw_value),
             })
-        result[key] = rows
+        if rows:
+            existing = result.get(key, [])
+            merged = {row["athlete_id"] or row["name"]: row for row in existing}
+            for row in rows:
+                merged[row["athlete_id"] or row["name"]] = row
+            result[key] = sorted(merged.values(), key=lambda row: (-row["value"], row["name"]))[:50]
     return result if result.get("goals") or result.get("assists") else None
 
+def refresh_league(item):
+    key, slug = item
+    previous = dict(OLD_LEAGUES.get(key) or {})
+    league_name = previous.get("name") or LEAGUE_NAMES.get(slug, key)
+    base_url = f"{BASE}/{urllib.parse.quote(slug, safe='.')}"
+    errors = []
+    try:
+        # Keep one-day requests for competitions that reject multi-day ranges.
+        day_events = {}
+        successful_days = []
+        failed_days = []
+        date_fallback_used = False
+        for day in DATE_KEYS:
+            try:
+                scoreboard = fetch_json(base_url + "/scoreboard?" + urllib.parse.urlencode({"dates": day, "limit": 100}))
+            except urllib.error.HTTPError as day_error:
+                if day_error.code == 400 and not date_fallback_used:
+                    date_fallback_used = True
+                    try:
+                        scoreboard = fetch_json(base_url + "/scoreboard?" + urllib.parse.urlencode({"limit": 100}))
+                        successful_days.append(day + " (provider default fallback)")
+                    except Exception as fallback_error:
+                        failed_days.append((day, "HTTP 400; default scoreboard fallback failed: " + str(fallback_error)))
+                        continue
+                else:
+                    failed_days.append((day, str(day_error)))
+                    continue
+            except Exception as day_error:
+                failed_days.append((day, str(day_error)))
+                continue
+            else:
+                successful_days.append(day)
+            for event in scoreboard.get("events") or []:
+                if isinstance(event, dict) and event.get("id"):
+                    day_events[str(event["id"])] = event
+        if not successful_days:
+            details = "; ".join(f"scoreboard[{day}]: {message}" for day, message in failed_days)
+            raise RuntimeError(f"all {len(DATE_KEYS)} date requests failed: {details}")
+        events = list(day_events.values())
+        matches = [m for m in (event_match(e, league_name) for e in events) if m]
+        if failed_days:
+            errors.append(f"{key} scoreboard partial: {len(successful_days)}/{len(DATE_KEYS)} date requests succeeded")
+        previous["matches"] = sorted(matches, key=lambda x: x.get("date") or "")
+        previous["name"] = league_name
+        previous["category"] = "football"
+        previous["updated_at"] = NOW_ISO
+        previous["stale"] = False
+        try:
+            teams = parse_teams(fetch_json(base_url + "/teams?limit=100")) if previous.get("teams") else []
+            if teams:
+                previous["teams"] = teams
+        except Exception as exc:
+            errors.append(f"{key} teams: {exc}")
+        try:
+            standings_url = f"https://site.api.espn.com/apis/v2/sports/soccer/{urllib.parse.quote(slug, safe='.')}/standings"
+            table = parse_standings(fetch_json(standings_url)) if previous.get("standings") else []
+            if table:
+                previous["standings"] = table
+        except Exception as exc:
+            errors.append(f"{key} standings: {exc}")
+        return key, previous, True, errors
+    except Exception as exc:
+        previous["stale"] = True
+        errors.append(f"{key} scoreboard: {exc}")
+        return key, previous, False, errors
+
+def refresh_leader(slug):
+    errors = []
+    encoded = urllib.parse.quote(slug, safe='.')
+    # ESPN exposes the same league statistics through both public site hosts.
+    # Try the web host first, then the standard site API if its payload is empty.
+    for host in ("site.web.api.espn.com", "site.api.espn.com"):
+        try:
+            url = f"https://{host}/apis/site/v2/sports/soccer/{encoded}/statistics?limit=20"
+            parsed = parse_leaders(fetch_json(url), slug)
+            if parsed:
+                return slug, parsed, None
+            errors.append(f"{host}: no ranked goals/assists categories")
+        except Exception as exc:
+            errors.append(f"{host}: {exc}")
+    return slug, None, f"{slug} leaders: " + "; ".join(errors)
+
+def refresh_news_feed(item):
+    source, url = item
+    try:
+        return source, parse_rss(source, url), None
+    except Exception as exc:
+        return source, [], f"{source} RSS: {exc}"
+
 def main():
+    global OLD_LEAGUES
     if not DATA_FILE.exists():
         raise SystemExit("data.json is missing; refusing to create an incomplete dataset.")
     old = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-    leagues = old.get("leagues") or {}
+    OLD_LEAGUES = old.get("leagues") or {}
+    leagues = dict(OLD_LEAGUES)
     updated = dict(old)
     successful = 0
     errors = []
-    for key, slug in LEAGUES.items():
-        previous = dict(leagues.get(key) or {})
-        league_name = previous.get("name") or LEAGUE_NAMES.get(slug, key)
-        base_url = f"{BASE}/{urllib.parse.quote(slug, safe='.')}"
-        try:
-            # Query one calendar day at a time. ESPN rejects some multi-day
-            # date ranges for selected competitions (notably UEFA Conference League).
-            day_events = {}
-            successful_days = []
-            failed_days = []
-            date_fallback_used = False
-            for day in DATE_KEYS:
-                try:
-                    scoreboard = fetch_json(base_url + "/scoreboard?" + urllib.parse.urlencode({"dates": day, "limit": 100}))
-                except urllib.error.HTTPError as day_error:
-                    if day_error.code == 400 and not date_fallback_used:
-                        date_fallback_used = True
-                        try:
-                            # Retry once without the optional date filter for feeds that reject it.
-                            scoreboard = fetch_json(base_url + "/scoreboard?" + urllib.parse.urlencode({"limit": 100}))
-                            successful_days.append(day + " (provider default fallback)")
-                        except Exception as fallback_error:
-                            failed_days.append((day, "HTTP 400; default scoreboard fallback failed: " + str(fallback_error)))
-                            continue
-                    else:
-                        failed_days.append((day, str(day_error)))
-                        continue
-                except Exception as day_error:
-                    failed_days.append((day, str(day_error)))
-                    continue
-                else:
-                    successful_days.append(day)
-                for event in scoreboard.get("events") or []:
-                    if isinstance(event, dict) and event.get("id"):
-                        day_events[str(event["id"])] = event
-            if not successful_days:
-                details = "; ".join(f"scoreboard[{day}]: {message}" for day, message in failed_days)
-                raise RuntimeError(f"all {len(DATE_KEYS)} date requests failed: {details}")
-            events = list(day_events.values())
-            matches = [m for m in (event_match(e, league_name) for e in events) if m]
-            if failed_days:
-                errors.append(f"{key} scoreboard partial: {len(successful_days)}/{len(DATE_KEYS)} date requests succeeded")
-            previous["matches"] = sorted(matches, key=lambda x: x.get("date") or "")
-            # Keep the site's Arabic competition label; ESPN's provider label is often English.
-            previous["name"] = league_name
-            previous["category"] = "football"
-            previous["updated_at"] = NOW_ISO
-            previous["stale"] = False
-            successful += 1
-            try:
-                teams = parse_teams(fetch_json(base_url + "/teams?limit=100")) if previous.get("teams") else []
-                if teams:
-                    previous["teams"] = teams
-            except Exception as exc:
-                errors.append(f"{key} teams: {exc}")
-            try:
-                # ESPN soccer standings are served from /apis/v2/, not /apis/site/v2/ used by scoreboard/teams.
-                standings_url = f"https://site.api.espn.com/apis/v2/sports/soccer/{urllib.parse.quote(slug, safe='.')}/standings"
-                table = parse_standings(fetch_json(standings_url)) if previous.get("standings") else []
-                if table:
-                    previous["standings"] = table
-            except Exception as exc:
-                errors.append(f"{key} standings: {exc}")
-            leagues[key] = previous
-        except Exception as exc:
-            previous["stale"] = True
-            leagues[key] = previous
-            errors.append(f"{key} scoreboard: {exc}")
-        time.sleep(0.15)
 
-    # Season leaders are a separate ESPN feed. Preserve the last good table
-    # for a competition if the provider temporarily omits or rejects it.
+    # Bound concurrency to keep ESPN/RSS providers responsive while avoiding
+    # the previous serial 168-league run that could exceed the 10-minute job limit.
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        league_futures = [pool.submit(refresh_league, item) for item in LEAGUES.items()]
+        for future in as_completed(league_futures):
+            key, previous, ok, task_errors = future.result()
+            leagues[key] = previous
+            successful += int(ok)
+            errors.extend(task_errors)
+
     previous_leaders = old.get("leaders") or {}
     leaders = dict(previous_leaders)
-    for slug in sorted(LEADER_COMPETITIONS):
-        try:
-            url = f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{urllib.parse.quote(slug, safe='.')}/statistics?limit=20"
-            payload = fetch_json(url)
-            parsed = parse_leaders(payload, slug)
+    leader_successful = 0
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        leader_futures = [pool.submit(refresh_leader, slug) for slug in sorted(LEADER_COMPETITIONS)]
+        for future in as_completed(leader_futures):
+            slug, parsed, error = future.result()
             if parsed:
                 leaders[slug] = parsed
-            else:
-                errors.append(f"{slug} leaders: ESPN returned no ranked goals/assists categories")
-        except Exception as exc:
-            errors.append(f"{slug} leaders: {exc}")
-        time.sleep(0.1)
+                leader_successful += 1
+            if error:
+                errors.append(error)
+
+    if leader_successful == 0:
+        errors.append("All configured player leaderboards failed; retaining previously verified leader data.")
 
     news = []
-    for source, url in TRUSTED_RSS:
-        try:
-            news.extend(parse_rss(source, url))
-        except Exception as exc:
-            errors.append(f"{source} RSS: {exc}")
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        news_futures = [pool.submit(refresh_news_feed, item) for item in TRUSTED_RSS]
+        for future in as_completed(news_futures):
+            source, articles, error = future.result()
+            news.extend(articles)
+            if error:
+                errors.append(error)
     try:
         espn = fetch_json(BASE + "/eng.1/news?limit=25")
         for item in espn.get("articles") or []:
@@ -699,7 +791,6 @@ def main():
 
     if successful == 0:
         raise SystemExit("All scoreboard sources failed; keeping the previous data.json unchanged.")
-    # Prune legacy league-level ESPN headlines so old articles are never retained as current news.
     for league in leagues.values():
         recent = []
         for article in league.get("news") or []:
@@ -717,13 +808,17 @@ def main():
     updated["provider"] = "ESPN public API + BBC Sport + Sky Sports + The Guardian + Google News RSS"
     updated["timezone"] = "Asia/Muscat"
     updated["generated_at"] = NOW_ISO
+    updated["scoreboard_success_count"] = successful
+    updated["scoreboard_total_count"] = len(LEAGUES)
+    updated["leader_success_count"] = leader_successful
+    updated["leader_total_count"] = len(LEADER_COMPETITIONS)
     updated["leagues"] = leagues
     updated["leaders"] = leaders
     updated["news_sources"] = fresh_news
     updated["news_sources_updated_at"] = NOW_ISO if fresh_news else old.get("news_sources_updated_at")
     updated["news_errors"] = errors[:30]
     DATA_FILE.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Updated {successful}/{len(LEAGUES)} leagues; {len(fresh_news)} recent news items; {len(errors)} warnings.")
+    print(f"Updated {successful}/{len(LEAGUES)} leagues; leaders {leader_successful}/{len(LEADER_COMPETITIONS)}; {len(fresh_news)} recent news items; {len(errors)} warnings.")
 
 if __name__ == "__main__":
     main()

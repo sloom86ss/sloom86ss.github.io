@@ -1,32 +1,19 @@
 {
   "id": "/",
-  "name": "سلوم كورة 365 | SLOOM FOOTBALL365",
-  "short_name": "سلوم كورة 365",
-  "description": "سلوم كورة 365 | SLOOM FOOTBALL365 — مباريات وأخبار ونتائج كرة القدم بالعربية من مصادر موثوقة",
+  "name": "سلوم 365 سبورت | SLOOM 365 SPORT",
+  "short_name": "سلوم 365 سبورت",
+  "description": "SLOOM 365 SPORT — منصة رياضية عربية لمتابعة المباريات والنتائج والأخبار والبطولات.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#07040d",
+  "background_color": "#08050e",
   "theme_color": "#100719",
-  "categories": [
-    "sports",
-    "news"
-  ],
+  "categories": ["sports", "news"],
   "icons": [
-    {
-      "src": "/assets/sloom-icon-192.svg",
-      "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "/assets/sloom-icon-512.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    {"src": "/assets/sloom-icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "/assets/sloom-icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any"}
   ]
 }
