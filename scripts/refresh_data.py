@@ -1175,7 +1175,7 @@ def main():
     # News intake is limited to direct Arabic publisher RSS feeds above.
 
     dedup = {}
-    cutoff = NOW - dt.timedelta(days=7)
+    cutoff = NOW - dt.timedelta(hours=12)
     for item in news:
         published = iso(item.get("published"))
         if not published:
