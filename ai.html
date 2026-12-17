@@ -1,305 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<!-- Google ad injection paused to keep the top of SLOOM365 clean. -->
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="/manifest.webmanifest"> <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SLOOM 365"><meta name="theme-color" content="#080c0a">
-<title>محلل سلوم AI | سلوم كورة 365</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090b">
+<meta name="description" content="SLOOM AI — مساعد ذكي عام للتعلّم والإبداع والتحليل وصناعة المحتوى.">
+<link rel="canonical" href="https://sloom86ss.github.io/ai.html"><title>SLOOM AI | مساعد سلوم الذكي</title>
 <style>
-:root{--bg:#08050d;--panel:#130d1d;--line:#3c2754;--purple:#bd83ff;--muted:#b6a8c5;--white:#fbf7ff}body{background:radial-gradient(ellipse at 50% -10%,#32164d 0,transparent 55%),var(--bg);color:var(--white)}header{background:#130d1d;border-color:#3c2754}header b{color:#d4aaff}.connect{background:#bd83ff;color:#170d22}.notice strong{color:#d4aaff}.b{background:#191025;border-color:#3c2754}.input{background:#130d1d;border-color:#3c2754}.input input{background:#21162d;border-color:#52366c}.input button{background:#bd83ff;color:#170d22}
-*{box-sizing:border-box}body{margin:0;background:#080c0a;color:#f4f8f4;font-family:Cairo,Arial,sans-serif;height:100dvh;display:flex;flex-direction:column}
-header{padding:12px 16px;background:#111915;border-bottom:1px solid #26352b;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}header b{color:#b7f34a}header a{color:#aab8ad;text-decoration:none;font-size:12px}
-.top-actions{display:flex;gap:8px;align-items:center}.connect{border:0;border-radius:20px;background:#b7f34a;color:#10170b;padding:8px 12px;font:700 11px Cairo;cursor:pointer}.connect.connected{background:#243b27;color:#b7f34a;border:1px solid #45633c}
-.notice{max-width:780px;width:100%;margin:10px auto 0;padding:0 14px;color:#aebcaf;font-size:11px;line-height:1.7}.notice strong{color:#b7f34a}
-.chat{flex:1;overflow:auto;padding:18px;max-width:780px;margin:auto;width:100%}.m{padding:12px 16px;border-radius:17px;margin:0 0 12px;max-width:92%;line-height:1.9;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.u{background:#b7f34a;color:#10170b;margin-right:auto}.b{background:#151f18;border:1px solid #293b2d;margin-left:auto}.input{display:flex;gap:9px;padding:12px;background:#111915;border-top:1px solid #26352b;max-width:780px;margin:auto;width:100%}.input input{min-width:0;flex:1;background:#202b23;border:1px solid #344638;border-radius:25px;padding:12px 17px;color:white;font:14px Cairo;outline:none}.input button{background:#b7f34a;border:0;border-radius:50%;width:47px;height:47px;font-size:18px;font-weight:900;cursor:pointer}.input button:disabled,.connect:disabled{opacity:.5}.hint{text-align:center;color:#829187;font-size:10px;padding:0 12px 9px;background:#111915}
-
-/* SLOOM AI continuous visual analysis screen */
-body{height:auto;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% -10%,#32164d 0,transparent 55%),#08050d;color:#fbf7ff}
-header{background:#130d1d;border-color:#3c2754}
-header b{color:#d4aaff}
-.notice{color:#b6a8c5}
-.chat{flex:0 0 auto;height:clamp(180px,30vh,300px);overflow:auto;border-bottom:1px solid #3c2754;padding:16px 18px 8px}
-.m.u{background:#6d35a3;color:#fff}.m.b{background:#191025;border-color:#3c2754}
-.input{flex:0 0 auto;background:#100b17;border-color:#3c2754}
-.input input{background:#21162d;border-color:#52366c}
-.input button{background:#bd83ff;color:#170d22}
-.hint{background:#100b17;color:#a99bb8;padding:0 12px 12px}
-.ai-screen{width:min(980px,100%);margin:18px auto 30px;padding:0 14px 20px}
-.screen-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.screen-head h2{font-size:19px;margin:0;color:#f7edff}
-.live-pill{font-size:11px;color:#e8d6ff;border:1px solid #71469a;background:#251536;border-radius:20px;padding:5px 10px}
-.ai-feature{background:linear-gradient(135deg,#28143d,#130d1d 65%);border:1px solid #563775;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 12px 32px #0005}
-.ai-feature small,.ai-muted{color:#b6a8c5}
-.ai-feature h3{margin:5px 0 7px;font-size:17px;color:#fff}
-.ai-feature p{margin:0;color:#e1d5ed;font-size:13px;line-height:1.9}
-.ai-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.ai-card{min-width:0;background:#130d1d;border:1px solid #3c2754;border-radius:15px;padding:13px}
-.ai-card h3{margin:0 0 9px;font-size:13px;color:#d9baff}
-.ai-card p{font-size:12px;line-height:1.8;margin:5px 0;color:#e7deef}
-.ai-stat{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #342342;padding:7px 0;font-size:12px}
-.ai-stat:last-child{border:0}
-.ai-empty{color:#b6a8c5;text-align:center;padding:20px 10px;font-size:13px;line-height:1.9}
-.ai-updated{font-size:10px;color:#9e8caf;margin-top:12px;text-align:center}
-@media(max-width:520px){.ai-grid{grid-template-columns:1fr}.screen-head h2{font-size:16px}.ai-screen{padding-inline:10px}.chat{height:230px}}
-
-/* Real working version of the approved SLOOM AI visual concept */
-body{position:relative;isolation:isolate;overflow-x:hidden;background:radial-gradient(ellipse at 50% 18%,#35105c 0,transparent 42%),linear-gradient(180deg,#090510 0%,#10091a 48%,#08050d 100%)}
-body:before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;opacity:.28;background:linear-gradient(180deg,transparent 45%,#08050d 100%),repeating-linear-gradient(90deg,transparent 0 12%,#a855f7 12.1% 12.2%,transparent 12.3% 24%),radial-gradient(ellipse at 50% 100%,#54217a 0,transparent 48%)}
-header{position:relative;justify-content:center;min-height:86px;padding:10px 16px;background:linear-gradient(100deg,#10091a,#241039 50%,#10091a);border-bottom:1px solid #7541a1;box-shadow:0 5px 28px #8b35d455}
-header>div:first-child{gap:12px!important}
-header img{filter:drop-shadow(0 0 12px #a855f7);width:58px!important;height:58px!important}
-header b{font-size:20px;letter-spacing:.2px;text-shadow:0 0 14px #a855f7}
-header .top-actions{position:absolute;left:14px}
-header a{border:1px solid #704298;border-radius:20px;padding:7px 12px;background:#1b1029;color:#ead8ff}
-.notice{max-width:980px;margin:10px auto 0;text-align:center;color:#c7b3d9}
-.ai-welcome{width:min(980px,100%);margin:16px auto 4px;padding:0 14px;display:grid;grid-template-columns:minmax(110px,190px) 1fr;gap:14px;align-items:center}
-.ai-robot{height:170px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 10px 22px #9c43ff66)}
-.ai-robot svg{width:100%;height:100%;max-width:180px}
-.ai-welcome-card{position:relative;border:1px solid #9c55d4;border-radius:24px;background:linear-gradient(125deg,#351451,#170d22 70%);padding:17px 20px;box-shadow:0 0 24px #8b35d444,inset 0 0 24px #9b4bd51c}
-.ai-welcome-card:before{content:"";position:absolute;right:-10px;bottom:28px;width:18px;height:18px;background:#28113e;border-right:1px solid #9c55d4;border-bottom:1px solid #9c55d4;transform:rotate(-45deg)}
-.ai-welcome-card strong{display:block;color:#f1d9ff;font-size:17px;margin-bottom:7px}
-.ai-welcome-card p{margin:0;color:#fff;font-size:14px;line-height:1.9}
-.chat{width:min(980px,100%);height:clamp(170px,25vh,260px);border:1px solid #563775;border-radius:18px;background:linear-gradient(180deg,#100a18eF,#0b0712f5);box-shadow:0 10px 30px #0008;margin:12px auto 0}
-.m.u{background:linear-gradient(110deg,#8b42c8,#57218b);border:1px solid #bd83ff;box-shadow:0 4px 15px #8b35d433}
-.m.b{background:linear-gradient(110deg,#21142f,#171020);border:1px solid #52366c}
-.input{width:min(980px,100%);border:1px solid #563775;border-radius:0 0 18px 18px;background:#100b17;box-shadow:0 10px 24px #0006}
-.input input{background:#21162d;border:1px solid #69418a}
-.input button{box-shadow:0 0 15px #a855f7}
-.hint{width:min(980px,100%);margin:auto;border-radius:0 0 14px 14px}
-.ai-screen{margin-top:22px}
-.screen-head{padding:12px 16px;border:1px solid #7541a1;border-radius:17px;background:linear-gradient(100deg,#42166b,#180d26 55%,#42166b);box-shadow:0 5px 22px #8b35d433}
-.screen-head h2{font-size:20px;text-shadow:0 0 12px #b46cff}
-.live-pill{background:#251536;border-color:#9b5cc8}
-.ai-feature{border-radius:20px;background:linear-gradient(135deg,#2c1243,#100a18 70%);border-color:#7541a1;box-shadow:0 10px 30px #0007,inset 0 0 28px #8b35d41c}
-.ai-grid{gap:12px}
-.ai-card{border-radius:17px;background:linear-gradient(145deg,#1a1025,#0d0913);border-color:#583779;box-shadow:0 8px 22px #0006}
-.ai-card h3{color:#e2c4ff}
-.ai-stat{border-color:#39264b}
-.ai-updated{color:#b6a8c5}
-@media(max-width:600px){header{justify-content:flex-start;padding:9px 12px;min-height:72px}header b{font-size:17px}header img{width:48px!important;height:48px!important}header .top-actions{position:static;margin-right:auto}.ai-welcome{grid-template-columns:92px 1fr;gap:8px;padding-inline:10px}.ai-robot{height:125px}.ai-welcome-card{padding:12px;border-radius:18px}.ai-welcome-card strong{font-size:14px}.ai-welcome-card p{font-size:12px}.chat{width:calc(100% - 20px);height:220px}.input,.hint{width:calc(100% - 20px)}.screen-head h2{font-size:16px}}
-
-
-/* Large interactive all-sports display */
-.ai-screen{width:min(1500px,100%);margin:24px auto 36px;padding:0 16px 24px}
-.screen-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;margin-bottom:12px;border:1px solid #7541a1;border-radius:18px;background:linear-gradient(100deg,#42166b,#180d26 55%,#42166b);box-shadow:0 5px 22px #8b35d433}
-.screen-head h2{margin:0;color:#f7edff;font-size:clamp(18px,2.4vw,25px)}
-.screen-head small{display:block;color:#c7addd;font-size:11px;margin-top:3px}
-.screen-full{border:1px solid #9c65c5;background:#28143c;color:#f4e7ff;border-radius:12px;padding:9px 13px;font:700 12px Cairo;cursor:pointer}
-.sport-tabs{display:flex;gap:9px;overflow-x:auto;padding:3px 1px 13px;scrollbar-width:thin}
-.sport-tab{flex:0 0 auto;border:1px solid #573875;background:#160e20;color:#e5d5f1;border-radius:30px;padding:10px 17px;font:700 12px Cairo;cursor:pointer}
-.sport-tab.active{background:linear-gradient(120deg,#b879f4,#7c35b5);border-color:#d9b4ff;color:#160b20;box-shadow:0 0 18px #a855f766}
-.sports-stage{min-height:clamp(520px,72vh,900px);border:1px solid #7541a1;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#48216b 0,transparent 48%),linear-gradient(145deg,#120a1c,#08050d 72%);box-shadow:0 18px 55px #0009,inset 0 0 45px #a855f711;display:flex;flex-direction:column}
-.stage-top,.stage-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;background:#10091a99;color:#eadbfa;font-size:12px}
-.stage-top{border-bottom:1px solid #583777}.stage-bottom{margin-top:auto;border-top:1px solid #583777;color:#a995ba;font-size:10px}
-.stage-status{color:#d9b5ff}.stage-content{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,3vw,36px)}
-.stage-hero{text-align:center;margin:0 auto 26px;max-width:850px}
-.stage-hero .stage-icon{font-size:clamp(45px,8vw,82px);filter:drop-shadow(0 0 20px #ad68e8)}
-.stage-hero h3{font-size:clamp(23px,4vw,38px);margin:8px 0;color:#fff}
-.stage-hero p{color:#c8b6d8;line-height:1.9;font-size:14px;margin:0}
-.stage-match-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;width:100%;max-width:1150px;margin:0 auto}
-.stage-match{border:1px solid #71469a;border-radius:18px;background:linear-gradient(145deg,#28143b,#130c1d);padding:20px;text-align:center;box-shadow:0 8px 25px #0006}
-.stage-match .league-name{font-size:11px;color:#c6a6df}
-.stage-match .teams-line{display:flex;align-items:center;justify-content:center;gap:12px;margin:17px 0;font-weight:900;font-size:15px}
-.stage-match .score-line{font-size:clamp(23px,4vw,34px);color:#e2c1ff;font-weight:900;direction:ltr}
-.stage-match .match-state{font-size:11px;color:#bda5d0;margin-top:9px}
-.stage-empty{max-width:700px;margin:20px auto;padding:clamp(25px,5vw,55px);border:1px dashed #704493;border-radius:22px;background:#160d22;text-align:center}
-.stage-empty strong{display:block;font-size:clamp(19px,3vw,27px);color:#f2e5ff;margin:10px 0}
-.stage-empty p{color:#bdaecc;line-height:2;font-size:13px;margin:0}
-.stage-empty .empty-icon{font-size:52px}
-.stage-loader{margin:auto;color:#d8c0ec}
-.sports-stage:fullscreen{min-height:100vh;border:0;border-radius:0;padding:10px;background:radial-gradient(ellipse at 50% 0%,#48216b 0,transparent 48%),#08050d}
-.sports-stage:fullscreen .stage-content{padding:4vh 5vw}
-@media(max-width:600px){.ai-screen{padding-inline:10px}.sports-stage{min-height:68vh;border-radius:17px}.stage-top,.stage-bottom{padding:11px 13px}.stage-content{padding:15px 10px}.stage-match-grid{grid-template-columns:1fr}.screen-head{padding:12px}.screen-full{font-size:10px;padding:8px}.sport-tab{padding:9px 13px}}
-
-</style><meta name="description" content="محلل سلوم AI من سلوم كورة 365 لتحليل بيانات المباريات والنتائج والترتيب والأندية والأخبار باللغة العربية.">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://sloom86ss.github.io/ai.html">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ar_OM">
-<meta property="og:site_name" content="SLOOM 365">
-<meta property="og:title" content="مساعد SLOOM 365 الذكي | أسئلة كرة القدم بالعربية">
-<meta property="og:description" content="مساعد SLOOM 365 الذكي لكرة القدم: اسأل بالعربية عن المباريات والنتائج والفرق والبطولات والأخبار اعتماداً على بيانات الموقع المتاحة.">
-<meta property="og:url" content="https://sloom86ss.github.io/ai.html">
-<meta property="og:image" content="https://sloom86ss.github.io/assets/sloom360-logo.svg">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="مساعد SLOOM 365 الذكي | أسئلة كرة القدم بالعربية">
-<meta name="twitter:description" content="مساعد SLOOM 365 الذكي لكرة القدم: اسأل بالعربية عن المباريات والنتائج والفرق والبطولات والأخبار اعتماداً على بيانات الموقع المتاحة.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"مساعد SLOOM 365 الذكي | أسئلة كرة القدم بالعربية","url":"https://sloom86ss.github.io/ai.html","description":"مساعد SLOOM 365 الذكي لكرة القدم: اسأل بالعربية عن المباريات والنتائج والفرق والبطولات والأخبار اعتماداً على بيانات الموقع المتاحة.","inLanguage":"ar-OM","isPartOf":{"@type":"WebSite","name":"SLOOM 365","url":"https://sloom86ss.github.io/"}}</script>
-</head>
-<body>
-<header><div style="display:flex;align-items:center;gap:9px"><img src="assets/sloom360-logo.svg" alt="شعار SLOOM 365" style="width:48px;height:48px;object-fit:contain"><b>🤖 محلل سلوم AI</b></div><div class="top-actions"><a href="index.html">العودة إلى SLOOM 365 ←</a></div></header>
-<div class="notice">مساعد كرة قدم عربي يجيب من بيانات SLOOM 365 المنشورة فقط. لا يخمّن النتائج أو التشكيلات، ويخبرك عندما تكون البيانات قديمة أو غير متاحة.</div>
-<section class="ai-welcome" aria-label="ترحيب محلل سلوم AI">
- <div class="ai-robot" aria-hidden="true">
-  <svg viewBox="0 0 180 190" role="img">
-   <defs><linearGradient id="botmetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#aeb4c7"/><stop offset="1" stop-color="#55536c"/></linearGradient><linearGradient id="botpurple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c78aff"/><stop offset="1" stop-color="#542080"/></linearGradient></defs>
-   <path d="M42 69Q22 45 36 29Q50 17 59 42M138 69Q158 45 144 29Q130 17 121 42" fill="none" stroke="#aeb4c7" stroke-width="12" stroke-linecap="round"/>
-   <rect x="30" y="25" width="120" height="103" rx="42" fill="url(#botmetal)" stroke="#f5eaff" stroke-width="3"/>
-   <rect x="43" y="43" width="94" height="66" rx="28" fill="#100b20" stroke="#7541a1" stroke-width="3"/>
-   <ellipse cx="68" cy="74" rx="8" ry="13" fill="#18d9ff"/><ellipse cx="112" cy="74" rx="8" ry="13" fill="#18d9ff"/>
-   <path d="M73 91Q90 104 107 91" fill="none" stroke="#8dceff" stroke-width="3" stroke-linecap="round"/>
-   <path d="M90 24V12" stroke="#c78aff" stroke-width="5" stroke-linecap="round"/><circle cx="90" cy="9" r="7" fill="#d7a8ff"/>
-   <path d="M45 124Q90 108 135 124L151 181H29Z" fill="url(#botmetal)" stroke="#f5eaff" stroke-width="3"/>
-   <rect x="57" y="137" width="66" height="30" rx="9" fill="#21132f" stroke="#a66bd5" stroke-width="2"/>
-   <text x="90" y="157" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">SLOOM AI</text>
-   <circle cx="24" cy="93" r="10" fill="url(#botpurple)" stroke="#e6caff" stroke-width="2"/><circle cx="156" cy="93" r="10" fill="url(#botpurple)" stroke="#e6caff" stroke-width="2"/>
-  </svg>
- </div>
- <div class="ai-welcome-card"><strong>👑 مرحباً بك في محلل سلوم AI</strong><p>اسألني عن أي مباراة أو فريق أو بطولة، وسأعرض لك المعلومات والتحليل المتاحين من بيانات الموقع، مع توضيح ما هو مؤكد وما يحتاج إلى بيانات إضافية.</p></div>
-</section>
-<div class="chat" id="chat"><div class="m b">أهلاً بك! أنا محلل سلوم AI 🤖 أستطيع فهم أسئلتك بالعربية وشرح بيانات المباريات والنتائج والترتيب والأخبار المتاحة. سأوضح لك عندما لا تتوفر المعلومة بدلاً من تخمينها.</div></div>
-<div class="input"><input id="question" maxlength="1000" placeholder="اسأل عن مباراة أو فريق أو بطولة…" autocomplete="off"><button id="send" aria-label="إرسال">➤</button></div>
-<div class="hint">المساعد يحاول استخدام Gemini عبر خادم آمن عند توفره؛ وإذا لم تتوفر الخدمة يعمل بالبيانات المحلية. البيانات الرياضية: ESPN عند توفرها. الحصة المجانية محدودة وقد تتغير.</div>
-
-<section class="ai-screen" aria-label="الشاشة الرياضية الشاملة لسلوم AI">
- <div class="screen-head"><div><h2>🌐 الشاشة الرياضية الشاملة</h2><small>مركز العرض والتحليل الرياضي</small></div><button class="screen-full" id="screenFull" type="button">⛶ تكبير الشاشة</button></div>
- <nav class="sport-tabs" id="sportTabs" aria-label="اختيار الرياضة">
-  <button class="sport-tab active" data-sport="football">⚽ كرة القدم</button>
-  <button class="sport-tab" data-sport="basketball">🏀 كرة السلة</button>
-  <button class="sport-tab" data-sport="tennis">🎾 التنس</button>
-  <button class="sport-tab" data-sport="motorsport">🏎️ سباقات السيارات</button>
-  <button class="sport-tab" data-sport="volleyball">🏐 الكرة الطائرة</button>
-  <button class="sport-tab" data-sport="cricket">🏏 الكريكيت</button>
- </nav>
- <div class="sports-stage" id="sportsStage">
-  <div class="stage-top"><span id="stageSport">⚽ مركز كرة القدم</span><span class="stage-status" id="stageStatus">● يجري تحميل البيانات</span></div>
-  <div class="stage-content" id="stageContent"><div class="stage-loader">جارٍ تجهيز الشاشة الرياضية…</div></div>
-  <div class="stage-bottom"><span>سلوم AI 365</span><span id="stageUpdated">بانتظار البيانات</span></div>
- </div>
-</section>
-
-<script>
-const chat=document.getElementById('chat'),field=document.getElementById('question'),send=document.getElementById('send');
-let sportsData=null;
-const clean=v=>String(v??'').replace(/<[^>]*>/g,'').trim();
-
-const clubAr={
-"Real Madrid":"ريال مدريد","Barcelona":"برشلونة","Atlético Madrid":"أتلتيكو مدريد","Atletico Madrid":"أتلتيكو مدريد","Sevilla":"إشبيلية","Getafe":"خيتافي","Arsenal":"أرسنال","Liverpool":"ليفربول","Manchester City":"مانشستر سيتي","Manchester United":"مانشستر يونايتد","Chelsea":"تشيلسي","Tottenham Hotspur":"توتنهام","Newcastle United":"نيوكاسل","Bayern Munich":"بايرن ميونخ","Borussia Dortmund":"بوروسيا دورتموند","Inter":"إنتر ميلان","Internazionale":"إنتر ميلان","Juventus":"يوفنتوس","AC Milan":"ميلان","Napoli":"نابولي","Paris Saint-Germain":"باريس سان جيرمان","PSG":"باريس سان جيرمان","Al Hilal":"الهلال","Al Nassr":"النصر","Al Ittihad":"الاتحاد","Al-Ittihad":"الاتحاد","Al Ahli":"الأهلي","Al Ettifaq":"الاتفاق","Al Shabab":"الشباب","Porto":"بورتو","Benfica":"بنفيكا","Ajax":"أياكس","PSV Eindhoven":"آيندهوفن"
-};
-const teamName=name=>clubAr[name]||name||'الفريق';
-const teamQueryMatch=(name,terms)=>terms.some(t=>norm(name).includes(t)||norm(teamName(name)).includes(t));
-
-function bubble(text,kind){const el=document.createElement('div');el.className='m '+kind;el.textContent=text;chat.appendChild(el);chat.scrollTop=chat.scrollHeight;return el}
-function norm(s){return clean(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')}
-function fresh(value, hours=1.5){const t=Date.parse(value||'');return Number.isFinite(t)&&Date.now()-t>=0&&Date.now()-t<=hours*3600000}
-function dataIsFresh(){return fresh(sportsData?.generated_at)}
-function leagueEntries(){return Object.entries(sportsData?.leagues||{}).filter(([id,l])=>!l.stale&&fresh(l.updated_at)).map(([id,l])=>({id,l,name:l.name||id}))}
-function chooseLeagues(q){const n=norm(q);const matches=leagueEntries().filter(x=>n.includes(norm(x.name))||((n.includes('انجليزي')||n.includes('انجلترا'))&&x.id==='soccer/eng.1')||((n.includes('اسباني')||n.includes('اسبانيا'))&&x.id==='soccer/esp.1')||((n.includes('ايطالي')||n.includes('ايطاليا'))&&x.id==='soccer/ita.1')||((n.includes('الماني')||n.includes('المانيا'))&&x.id==='soccer/ger.1')||((n.includes('فرنسي')||n.includes('فرنسا'))&&x.id==='soccer/fra.1')||(n.includes('سعودي')&&x.id==='soccer/ksa.1')||(n.includes('ابطال اوروبا')&&x.id==='soccer/uefa.champions')||(n.includes('الدوري الاوروبي')&&x.id==='soccer/uefa.europa')||(n.includes('كاس العالم')&&x.id==='soccer/fifa.world'));return matches.length?matches:leagueEntries()}
-function fmtDate(v){if(!v)return 'موعد غير متوفر';const d=new Date(v);if(Number.isNaN(d.getTime()))return clean(v);return new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',dateStyle:'medium',timeStyle:'short'}).format(d)+' بتوقيت عُمان'}
-function allMatches(ls){return ls.flatMap(x=>(x.l.matches||[]).map(m=>({...m,league:x.name,stale:x.l.stale})).filter(m=>!m.stale&&m.date&&fresh(sportsData.generated_at,1.5)))}
-function reply(q){
- if(!dataIsFresh())return 'لا أستطيع تأكيد المعلومات الآن؛ آخر تحديث للبيانات تجاوز 90 دقيقة. لن أعرض نتائج أو أخباراً قديمة على أنها حديثة. حاول لاحقاً بعد تحديث المصدر.';
- const n=norm(q),ls=chooseLeagues(q),matches=allMatches(ls);
- const isTable=/ترتيب|الترتيب|جدول|متصدر|المركز|النقاط/.test(n);
- const isNews=/اخبار|خبر|اخر الاخبار|الجديد/.test(n);
- const isTeam=/نادي|فريق|شعار|الاندية|الفرق/.test(n);
- const isMatch=/مباراه|مباريات|نتيجه|نتائج|موعد|متى|يلعب|لعب|مواجه/.test(n);
- const terms=n.split(/\s+/).filter(w=>w.length>2&&!['الدوري','الممتاز','مباراة','مباريات','نتيجة','نتائج','موعد','اليوم','غدا','اخبار','ترتيب','جدول','فريق','نادي','عن','في','من','على','هل','متى','انجليزي','انجلترا','اسباني','اسبانيا','ايطالي','ايطاليا','الماني','المانيا','فرنسي','فرنسا','سعودي','البرتغالي','الهولندي','البرازيلي','الارجنتيني','روشن','ابطال','اوروبا','العالمي','كاس','العالم','الاوربي','الاوروبي'].includes(w));
- if(isTable){
-  const rows=ls.flatMap(x=>(x.l.standings||[]).map((r,i)=>({league:x.name,...r,rank:r.rank||i+1})));
-  if(!rows.length)return 'لا تتوفر بيانات ترتيب مؤكدة لهذه البطولة حالياً في ملف SLOOM 365.';
-  return 'ترتيب '+ls.map(x=>x.name).join('، ')+' حسب آخر بيانات متاحة:\n'+rows.slice(0,20).map(r=>r.rank+'. '+r.name+' — '+(r.points||'—')+' نقطة | لعب '+(r.played||'—')+' | فوز '+(r.wins||'—')+' | تعادل '+(r.draws||'—')+' | خسارة '+(r.losses||'—')).join('\n')+'\n\nالمصدر: ESPN. راجع وقت التحديث في صفحة البطولة؛ قد لا تكون البيانات مباشرة.';
- }
- if(isNews){
-  const soccerNewsPattern=/(كرة القدم|الدوري|دوري|كأس|كاس|نادي|الهلال|النصر|الاتحاد|الأهلي|الاهلي|ريال مدريد|برشلونة|ليفربول|مانشستر|رونالدو|ميسي|صلاح|انتقال|صفقة|مدرب|لاعب|football|soccer|champions league|premier league|transfer)/i;const all=[...(sportsData.news_sources||[]),...ls.flatMap(x=>(x.l.news||[]).map(a=>({...a,league:x.name})))];const seen=new Map();all.filter(a=>a.link&&a.link.startsWith('https://')&&a.source&&(/^(BBC Sport|Sky Sports|The Guardian|ESPN)$/i.test(a.source)||soccerNewsPattern.test((a.headline||'')+' '+(a.description||'')))&&fresh(a.published,168)).forEach(a=>seen.set(a.link,a));const news=[...seen.values()].filter(a=>!terms.length||terms.some(t=>norm(a.headline+' '+a.description).includes(t))).sort((a,b)=>Date.parse(b.published)-Date.parse(a.published)).slice(0,8);
-  if(!news.length)return 'لا توجد أخبار مطابقة متاحة حالياً في بيانات SLOOM 365.';
-  return 'آخر الأخبار المتاحة من المصادر المجمعة:\n'+news.map(a=>'• '+clean(a.headline)+' ('+a.league+')'+(a.published?' — '+fmtDate(a.published):'')+(a.link?'\n'+a.link:'')).join('\n\n');
- }
- if(isTeam){
-  const teams=ls.flatMap(x=>(x.l.teams||[]).map(t=>({...t,league:x.name}))).filter(t=>!terms.length||teamQueryMatch(t.name,terms));
-  if(!teams.length)return 'لم أجد هذا النادي في دليل الأندية المتاح حالياً. جرّب كتابة اسمه كما يظهر في الدوري.';
-  return 'الأندية المطابقة في دليل SLOOM 365:\n'+teams.slice(0,25).map(t=>'• '+teamName(t.name)+' — '+t.league).join('\n');
- }
- if(isMatch||terms.length){
-  const found=matches.filter(m=>!terms.length||teamQueryMatch(m.home?.name||'',terms)||teamQueryMatch(m.away?.name||'',terms)).slice(0,15);
-  if(!found.length)return 'لم أجد مباريات مطابقة في البيانات الحالية. قد لا تكون هناك مباريات ضمن نافذة ESPN الحالية، أو أن اسم الفريق/البطولة غير موجود. جرّب اسم النادي أو البطولة.';
-  return 'المباريات المتاحة في بيانات SLOOM 365:\n'+found.map(m=>{const state=norm(m.status)==='in'?'مباشرة':norm(m.status)==='post'?'انتهت':'قادمة';return '• '+m.league+': '+teamName(m.home?.name||'غير معروف')+' '+(m.home?.score??'—')+' - '+(m.away?.score??'—')+' '+teamName(m.away?.name||'غير معروف')+'\n  '+state+' | '+clean(m.detail||'')+' | '+fmtDate(m.date)+(m.stale?' | بيانات قديمة':'')}).join('\n');
- }
- return 'أنا محلل سلوم AI في سلوم كورة 365. أستطيع البحث داخل بيانات المباريات والنتائج والترتيب والأندية والأخبار التي يجمعها الموقع.\n\nجرّب مثلاً:\n• ترتيب الدوري الإنجليزي\n• مباريات ريال مدريد\n• نتائج دوري روشن السعودي\n• أخبار دوري أبطال أوروبا\n• الأندية في الدوري الإيطالي\n\nهذا الإصدار لا يعتمد على خدمة ذكاء اصطناعي مدفوعة؛ لذلك يعرض المعلومات الموجودة في مصدر البيانات فقط ولا يقدّم محادثة توليدية عامة.';
-}
-function makeContext(data){
- const leagues=Object.entries(data?.leagues||{}).map(([id,l])=>({id,name:l.name,stale:!!l.stale,updated_at:l.updated_at||null,matches:(l.matches||[]).slice(0,18).map(m=>({date:m.date,status:m.status,detail:m.detail,home:{name:m.home?.name,score:m.home?.score},away:{name:m.away?.name,score:m.away?.score}})),standings:(l.standings||[]).slice(0,18),teams:(l.teams||[]).map(t=>t.name),news:(l.news||[]).slice(0,6).map(n=>({headline:n.headline,description:n.description,published:n.published,link:n.link}))}));
- const soccerNewsPattern=/(كرة القدم|الدوري|دوري|كأس|كاس|نادي|الهلال|النصر|الاتحاد|الأهلي|الاهلي|ريال مدريد|برشلونة|ليفربول|مانشستر|رونالدو|ميسي|صلاح|انتقال|صفقة|مدرب|لاعب|football|soccer|champions league|premier league|transfer)/i;
- const news_sources=(data?.news_sources||[]).filter(n=>n&&typeof n.headline==="string"&&typeof n.link==="string"&&n.link.startsWith("https://")&&n.source&&(/^(BBC Sport|Sky Sports|The Guardian|ESPN)$/i.test(n.source)||soccerNewsPattern.test(n.headline+" "+(n.description||"")))&&fresh(n.published,168)).slice(0,60).map(n=>({headline:n.headline,description:n.description||"",published:n.published,source:n.source,link:n.link}));
- return {provider:data?.provider||"ESPN public API",generated_at:data?.generated_at||null,timezone:data?.timezone||"Asia/Muscat",news_sources,leagues};
-}
-async function go(){
- const q=field.value.trim();if(!q||send.disabled)return;field.value='';bubble(q,'u');
- const answer=bubble('أراجع بيانات الرياضة وأجهز الإجابة…','b');send.disabled=true;
- try{
-  if(!sportsData){const r=await fetch('data.json?ai='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('تعذر تحميل بيانات الرياضة');sportsData=await r.json();}
-  // Try the protected server-side Gemini endpoint when this deployment provides it.
-  // GitHub Pages has no serverless /api route, so the local data assistant remains the fallback.
-  let remoteAnswer='';
-  try{
-   const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,context:makeContext(sportsData)})});
-   const payload=await response.json().catch(()=>({}));
-   if(response.ok&&typeof payload.answer==='string'&&payload.answer.trim()){
-    remoteAnswer=payload.answer.trim();
-    if(payload.mode==='local'&&payload.notice)remoteAnswer+='\\n\\n'+payload.notice;
-   }
-  }catch(_){/* Local fallback below. */}
-  answer.textContent=remoteAnswer||reply(q);
- }catch(e){answer.textContent=e.message||'تعذر الاتصال حالياً.';}
- finally{send.disabled=false;field.focus();chat.scrollTop=chat.scrollHeight;}
-}
-
-let selectedSport='football';
-const sportInfo={
- football:{name:'مركز كرة القدم',icon:'⚽'},
- basketball:{name:'مركز كرة السلة',icon:'🏀'},
- tennis:{name:'مركز التنس',icon:'🎾'},
- motorsport:{name:'سباقات السيارات',icon:'🏎️'},
- volleyball:{name:'الكرة الطائرة',icon:'🏐'},
- cricket:{name:'الكريكيت',icon:'🏏'}
-};
-function selectSport(sport){
- if(!sportInfo[sport])return;
- selectedSport=sport;
- document.querySelectorAll('.sport-tab').forEach(btn=>btn.classList.toggle('active',btn.dataset.sport===sport));
- renderAIScreen();
-}
-document.getElementById('sportTabs').addEventListener('click',e=>{
- const btn=e.target.closest('[data-sport]');if(btn)selectSport(btn.dataset.sport);
-});
-document.getElementById('screenFull').addEventListener('click',async()=>{
- const stage=document.getElementById('sportsStage');
- try{if(!document.fullscreenElement)await stage.requestFullscreen();else await document.exitFullscreen();}
- catch(_){document.getElementById('screenFull').textContent='تعذر التكبير على هذا الجهاز';}
-});
-function renderAIScreen(){
- const info=sportInfo[selectedSport],content=document.getElementById('stageContent');
- document.getElementById('stageSport').textContent=info.icon+' '+info.name;
- document.getElementById('stageUpdated').textContent='آخر تحديث للبيانات: '+(sportsData?.generated_at?fmtDate(sportsData.generated_at):'غير متوفر');
- if(selectedSport!=='football'){
-  document.getElementById('stageStatus').textContent='● بانتظار مصدر موثوق';
-  content.innerHTML='<div class="stage-empty"><div class="empty-icon">'+info.icon+'</div><strong>'+info.name+'</strong><p>الشاشة جاهزة لهذه الرياضة، لكن لم يتم ربط مصدر نتائج مباشر موثوق لها بعد.<br>لن نعرض نتائج أو أحداثاً غير مؤكدة.</p></div>';
-  return;
- }
- const entries=Object.entries(sportsData?.leagues||{});
- const all=entries.flatMap(([id,l])=>(l.matches||[]).map(m=>({...m,league:l.name||id,stale:!!l.stale})));
- const live=all.filter(m=>!m.stale&&/^(in|live|halftime|1h|2h|ht|مباشر)$/i.test(String(m.status||'')));
- const freshData=dataIsFresh();
- document.getElementById('stageStatus').textContent=freshData?'● بيانات كرة القدم متاحة':'● تحقق من حداثة البيانات';
- if(!freshData){
-  content.innerHTML='<div class="stage-empty"><div class="empty-icon">⚠️</div><strong>البيانات تحتاج إلى تحديث</strong><p>لا يمكن تأكيد حالة المباريات الآن. ستظهر الشاشة عند وصول ملف بيانات حديث.</p></div>';
-  return;
- }
- if(live.length){
-  content.innerHTML='<div class="stage-hero"><div class="stage-icon">⚽</div><h3>المباريات الجارية</h3><p>عرض المباريات المصنفة مباشرة في مصدر البيانات الحالي</p></div><div class="stage-match-grid">'+live.slice(0,12).map(m=>'<article class="stage-match"><div class="league-name">'+clean(m.league)+'</div><div class="teams-line"><span>'+clean(teamName(m.home?.name))+'</span><span>×</span><span>'+clean(teamName(m.away?.name))+'</span></div><div class="score-line">'+clean(m.home?.score??'—')+' : '+clean(m.away?.score??'—')+'</div><div class="match-state">'+clean(m.detail||'مباشرة')+' · '+clean(m.clock||'')+'</div></article>').join('')+'</div>';
- }else{
-  const upcoming=all.filter(m=>!m.stale&&m.date&&Date.parse(m.date)>=Date.now()).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)).slice(0,6);
-  const news=entries.flatMap(([id,l])=>(l.news||[]).map(n=>({...n,league:l.name||id}))).filter(n=>n.headline).sort((a,b)=>Date.parse(b.published||0)-Date.parse(a.published||0)).slice(0,3);
-  content.innerHTML='<div class="stage-hero"><div class="stage-icon">⚽</div><h3>مركز العرض الرياضي</h3><p>لا توجد مباراة مؤكدة مباشرة الآن. تعرض الشاشة أقرب المواجهات القادمة وآخر الأخبار المتاحة.</p></div>'+(upcoming.length?'<div class="stage-match-grid">'+upcoming.map(m=>'<article class="stage-match"><div class="league-name">'+clean(m.league)+'</div><div class="teams-line"><span>'+clean(teamName(m.home?.name))+'</span><span>×</span><span>'+clean(teamName(m.away?.name))+'</span></div><div class="match-state">'+fmtDate(m.date)+'</div></article>').join('')+'</div>':'<div class="stage-empty"><strong>لا توجد مواجهات قادمة في البيانات الحالية</strong><p>ستتجدد الشاشة تلقائياً عند وصول بيانات جديدة.</p></div>')+(news.length?'<div class="stage-empty" style="margin-top:18px"><strong>📰 آخر الأخبار</strong><p>'+news.map(n=>clean(n.headline)).join('<br>')+'</p></div>':'');
- }
-}
-async function refreshAIScreen(){
- try{const r=await fetch('data.json?screen='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();sportsData=await r.json();renderAIScreen();}
- catch(_){document.getElementById('aiScreenState').textContent='● تعذر تحديث البيانات';}
-}
-refreshAIScreen();setInterval(refreshAIScreen,60000);
-
-send.addEventListener('click',go);field.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
-</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(err=>console.warn("SLOOM 365 offline support unavailable",err)));}</script>
-</body></html>
+:root{color-scheme:dark;--bg:#08090b;--panel:#111317;--line:#34302a;--gold:#d9ad52;--gold2:#ffe4a0;--muted:#aaa69d;--white:#f8f5ed}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#493719 0,transparent 34%),linear-gradient(180deg,#08090b,#0d0e11 58%,#08090b);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.75}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 30px));margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;flex:none;filter:drop-shadow(0 0 14px #d9ad5244)}.brand-name{font-size:22px;line-height:1.2;letter-spacing:1.5px;font-weight:950;color:var(--gold2)}.brand-sub{display:block;font-size:11px;color:var(--muted);letter-spacing:.6px}.home{border:1px solid #705a32;border-radius:999px;padding:8px 14px;color:var(--gold2);font-size:12px;background:#17130d}
+.hero{display:grid;grid-template-columns:190px 1fr;align-items:center;gap:24px;padding:42px 10px 32px}.hero-robot{width:180px;height:180px;display:grid;place-items:center;position:relative}.hero-robot:before{content:"";position:absolute;inset:12px;border-radius:50%;background:radial-gradient(circle,#d9ad5222,transparent 68%);filter:blur(5px)}.hero-robot svg{width:100%;height:100%;position:relative;filter:drop-shadow(0 12px 20px #d9ad5233)}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px}h1{font-size:clamp(32px,5vw,54px);line-height:1.15;margin:7px 0 10px;letter-spacing:1px}h1 span{color:var(--gold2)}.hero p{max-width:700px;color:#c4c0b7;font-size:15px;margin:0}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:11px 17px;font-size:13px;font-weight:800}.primary{background:linear-gradient(135deg,#ffe9ad,#c28d35);color:#211707;box-shadow:0 7px 22px #c28d3525}.secondary{border:1px solid #65502f;background:#17140f;color:var(--gold2)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:18px 0 14px}.section-head h2{font-size:21px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{position:relative;min-height:168px;padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#191a1e,#101114 72%);box-shadow:0 12px 30px #0004;overflow:hidden}.card.link{transition:transform .18s,border-color .18s}.card.link:hover{transform:translateY(-3px);border-color:#a78343}.card:after{content:"";position:absolute;width:110px;height:110px;left:-48px;bottom:-56px;border-radius:50%;background:#d9ad520c}.card-icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#3a2b13,#1b1710);border:1px solid #70572d;color:var(--gold2);font-size:22px;margin-bottom:12px}.card h3{margin:0 0 5px;font-size:16px}.card p{margin:0;color:#aaa69d;font-size:12px;line-height:1.8}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:12px;font-size:11px;color:var(--gold2)}.status{font-size:10px;border:1px solid #6b552e;color:#e4c783;background:#211a0e;border-radius:30px;padding:3px 8px;white-space:nowrap}.status.ready{border-color:#385744;color:#a8d6b4;background:#102017}
+.callout{margin:20px 0 28px;border:1px solid #594627;border-radius:18px;background:linear-gradient(110deg,#211a10,#111216 70%);padding:18px;display:flex;gap:14px;align-items:flex-start}.callout-icon{font-size:24px;color:var(--gold2)}.callout strong{display:block;color:var(--gold2);font-size:14px;margin-bottom:3px}.callout p{margin:0;color:#c2bdb2;font-size:12px}footer{border-top:1px solid #ffffff12;text-align:center;color:#827e75;font-size:11px;padding:18px 10px 26px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:120px 1fr;gap:12px;padding:30px 0 22px}.hero-robot{width:120px;height:130px}.brand-name{font-size:19px}}
+@media(max-width:520px){.wrap{width:calc(100% - 22px)}header{padding:11px 0}.logo{width:46px;height:46px}.brand-name{font-size:17px}.brand-sub{font-size:9px}.home{padding:7px 10px;font-size:11px}.hero{grid-template-columns:1fr;text-align:center;padding-top:22px;gap:3px}.hero-robot{width:116px;height:116px;margin:auto}.hero p{font-size:13px}.hero-actions{justify-content:center}.section-head{align-items:flex-start;flex-direction:column}.section-head h2{font-size:19px}.grid{gap:9px}.card{min-height:158px;padding:13px;border-radius:15px}.card h3{font-size:14px}.card p{font-size:11px}.card-icon{width:38px;height:38px;font-size:20px}.card-foot{font-size:10px}.callout{padding:14px}}@media(max-width:360px){.grid{grid-template-columns:1fr}.card{min-height:0}}
+</style>
+</head><body><div class="wrap">
+<header><a class="brand" href="ai.html" aria-label="SLOOM AI home">
+<svg class="logo" viewBox="0 0 100 100" role="img" aria-label="SLOOM AI robot logo"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".48" stop-color="#d9ad52"/><stop offset="1" stop-color="#80551d"/></linearGradient></defs><path d="M50 8V17" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="7" r="5" fill="#ffe4a0"/><rect x="17" y="20" width="66" height="54" rx="19" fill="#17191e" stroke="url(#g)" stroke-width="4"/><rect x="25" y="29" width="50" height="34" rx="12" fill="#08090b" stroke="#87652e" stroke-width="2"/><ellipse cx="39" cy="44" rx="4.5" ry="6.5" fill="#ffe4a0"/><ellipse cx="61" cy="44" rx="4.5" ry="6.5" fill="#ffe4a0"/><path d="M40 54Q50 61 60 54" fill="none" stroke="#d9ad52" stroke-width="2.5" stroke-linecap="round"/><path d="M17 40H10M83 40H90" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/><path d="M29 76L24 91H76L71 76" fill="#17191e" stroke="url(#g)" stroke-width="3" stroke-linejoin="round"/><path d="M39 82H61" stroke="#d9ad52" stroke-width="3" stroke-linecap="round"/></svg>
+<span><span class="brand-name">SLOOM AI</span><span class="brand-sub">SMART • CREATE • LEARN</span></span></a><a class="home" href="index.html">العودة إلى سلوم 365 ←</a></header>
+<main>
+<section class="hero"><div class="hero-robot" aria-hidden="true"><svg viewBox="0 0 180 180"><defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4cf"/><stop offset=".4" stop-color="#d9ad52"/><stop offset="1" stop-color="#76501e"/></linearGradient></defs><path d="M90 15V29" stroke="url(#metal)" stroke-width="6" stroke-linecap="round"/><circle cx="90" cy="12" r="8" fill="#ffe4a0"/><rect x="28" y="29" width="124" height="94" rx="34" fill="#202126" stroke="url(#metal)" stroke-width="5"/><rect x="41" y="43" width="98" height="63" rx="23" fill="#090a0c" stroke="#80602e" stroke-width="2"/><ellipse cx="68" cy="69" rx="8" ry="11" fill="#ffe4a0"/><ellipse cx="112" cy="69" rx="8" ry="11" fill="#ffe4a0"/><path d="M69 88Q90 103 111 88" fill="none" stroke="#d9ad52" stroke-width="4" stroke-linecap="round"/><path d="M28 62H17M152 62H163" stroke="url(#metal)" stroke-width="8" stroke-linecap="round"/><path d="M48 120L35 164H145L132 120" fill="#1a1b20" stroke="url(#metal)" stroke-width="5" stroke-linejoin="round"/><rect x="61" y="132" width="58" height="22" rx="8" fill="#090a0c" stroke="#a77d37" stroke-width="2"/><text x="90" y="147" text-anchor="middle" font-size="10" font-weight="900" fill="#ffe4a0">SLOOM AI</text></svg></div>
+<div><div class="eyebrow">YOUR INTELLIGENT DIGITAL COMPANION</div><h1><span>SLOOM AI</span><br>ذكاء يفتح لك آفاقاً جديدة</h1><p>منصة ذكية تجمع التعلّم والإبداع وصناعة الصور والتصميم وتحليل الملفات والبيانات والبرمجة في مكان واحد، مع تجربة عربية واضحة وهوية سوداء وذهبية.</p><div class="hero-actions"><a class="primary" href="#tools">اكتشف الأدوات</a><a class="secondary" href="smart-edu-365/english-course.html">ابدأ تعلّم الإنجليزية</a></div></div></section>
+<section id="tools"><div class="section-head"><div><h2>مساحة أدوات SLOOM AI</h2><p>أدوات متعددة ضمن منصة واحدة — نربط كل أداة بعد التحقق من عملها وتكلفتها.</p></div></div><div class="grid"><a class="card link" href="assistant.html"><div class="card-icon">🤖</div><h3>المحادثة الذكية العامة</h3><p>اسأل في مختلف المجالات، مع تبديل تلقائي بين مزودات مجانية عند تعطل أحدها أو انتهاء حصته.</p><div class="card-foot"><span>فتح SLOOM AI Chat</span><span class="status ready">واجهة جاهزة</span></div></a>
+<a class="card link" href="smart-edu-365/english-course.html"><div class="card-icon">📚</div><h3>مدرّس الإنجليزية</h3><p>الحروف والقواعد والمفردات والقراءة والكتابة والاستماع والمحادثة والتقييم.</p><div class="card-foot"><span>فتح المسار التعليمي</span><span class="status ready">متاح</span></div></a>
+<a class="card link" href="smart-edu-365/smart-teacher.html"><div class="card-icon">🎓</div><h3>المعلّم الذكي</h3><p>شرح مبسّط وتدريبات ومساعدة تعليمية مرتبطة بمحتوى المسار الموجود.</p><div class="card-foot"><span>فتح المعلّم</span><span class="status ready">متاح</span></div></a>
+<a class="card link" href="ai-sports.html"><div class="card-icon">⚽</div><h3>الذكاء الرياضي</h3><p>المباريات والنتائج والبطولات والأخبار الرياضية من بيانات الموقع.</p><div class="card-foot"><span>فتح المحلل الرياضي</span><span class="status ready">متاح</span></div></a>
+<a class="card link" href="ai-studio.html"><div class="card-icon">🎨</div><h3>استوديو الصور والتصميم</h3><p>محرر محلي مجاني لتصميم المنشورات والقصص والبطاقات وتصديرها PNG دون حصة يومية.</p><div class="card-foot"><span>فتح استوديو التصميم</span><span class="status ready">متاح محلياً</span></div></a>
+<a class="card link" href="ai-files.html"><div class="card-icon">📄</div><h3>الملفات والمستندات</h3><p>استخراج النص محلياً من PDF وWord وExcel وCSV، ثم إرسال النص للمساعد لتحليله.</p><div class="card-foot"><span>فتح قارئ الملفات</span><span class="status ready">متاح محلياً</span></div></a>
+<article class="card"><div class="card-icon">📊</div><h3>تحليل البيانات</h3><p>تحليل الجداول وملفات Excel وCSV، واستخراج النتائج وإنشاء الرسوم والتقارير.</p><div class="card-foot"><span>الربط والاختبار</span><span class="status">قيد التجهيز</span></div></article>
+<article class="card"><div class="card-icon">💻</div><h3>البرمجة وكتابة الأكواد</h3><p>كتابة الأكواد وشرحها، اكتشاف الأخطاء، والمساعدة في بناء المشاريع الرقمية.</p><div class="card-foot"><span>الربط والاختبار</span><span class="status">قيد التجهيز</span></div></article>
+<article class="card"><div class="card-icon">🎙️</div><h3>الصوت والمحادثة</h3><p>تحويل النص إلى صوت، التدريب على النطق، والاستماع والتحدث حسب دعم الجهاز.</p><div class="card-foot"><span>اختبار دعم المتصفح</span><span class="status">قيد التجهيز</span></div></article>
+<article class="card"><div class="card-icon">🧠</div><h3>المحادثة والبحث الذكي</h3><p>مساعد عام للأسئلة والشرح والكتابة والتلخيص والترجمة والبحث مع توثيق المصادر.</p><div class="card-foot"><span>بناء المحرك الآمن</span><span class="status">قيد التجهيز</span></div></article>
+<article class="card"><div class="card-icon">📝</div><h3>الاختبارات والتدريب</h3><p>إنشاء اختبارات تفاعلية وتصحيح الإجابات وقياس التقدم ومراجعة الدروس.</p><div class="card-foot"><span>تطوير المسار</span><span class="status">قيد التجهيز</span></div></article>
+</div></section>
+<aside class="callout"><div class="callout-icon">👑</div><div><strong>المجانية أولاً — دون تفعيل خدمات مدفوعة</strong><p>نعتمد الأدوات المجانية والمفتوحة المصدر متى أمكن، ونوضح حدود الاستخدام والحصص قبل الربط. لا نعد باستخدام غير محدود إذا كانت الخدمة تفرض سقفاً، ولا نفعّل اشتراكاً أو خدمة مدفوعة دون موافقتك.</p></div></aside>
+</main><footer>SLOOM AI · جزء من منظومة SLOOM 365 · صُمّم ليكون ذكياً، واضحاً، ومتاحاً للجميع</footer></div></body></html>
