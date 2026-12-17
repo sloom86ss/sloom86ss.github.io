@@ -267,3 +267,5 @@ jobs:
           if failed:
               raise SystemExit("Live-score wiring checks failed: " + ", ".join(failed))
           PY
+
+# Retry trigger: re-run the safety smoke test after the previous approval-gated run.
