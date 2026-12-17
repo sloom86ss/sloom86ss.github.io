@@ -138,6 +138,7 @@ main.wrap,.wrap{width:calc(100% - 24px)!important;max-width:1180px!important;min
 </style>
 
   <link rel="stylesheet" href="./assets/sloom-screen-polish.css?v=3">
+  <link rel="stylesheet" href="./assets/sloom-black-gold-global.css?v=1">
 
 <style id="sloom-top-display-news-order-v1">
 /* User-requested clean entry: remove the entire top masthead and lead with the display. */
@@ -526,6 +527,27 @@ main.wrap{padding-bottom:18px!important}
 .sloom-footystats-actions{display:flex;flex-wrap:wrap;gap:8px}
 .sloom-footystats-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 13px;border:1px solid #9b7932;border-radius:10px;background:#15110a;color:#ffe08a;text-decoration:none;font-weight:800;font-size:12px}
 .sloom-footystats-actions a:focus-visible{outline:2px solid #f0d98a;outline-offset:3px}
+</style>
+<link rel="stylesheet" href="./assets/sloom-premium-match-cards.css?v=1">
+
+<style id="sloom-stadium-screen-style">
+#sloomStadiumFab{position:fixed;right:max(13px,env(safe-area-inset-right));bottom:calc(102px + env(safe-area-inset-bottom));z-index:100140;display:flex;align-items:center;gap:7px;min-height:48px;padding:0 15px;border:1px solid #e6c66e;border-radius:999px;background:linear-gradient(145deg,#201a0c,#080808 72%);color:#f5dc98;font:inherit;font-size:13px;font-weight:900;box-shadow:0 8px 24px #000b,0 0 15px #d4af3730;cursor:pointer}
+#sloomStadiumFab .sloom-stadium-icon{font-size:19px;line-height:1}
+#sloomStadiumScreen{position:fixed;inset:0;z-index:100300;display:none;align-items:flex-end;justify-content:center;padding:12px;background:#000d;backdrop-filter:blur(8px)}
+#sloomStadiumScreen.is-open{display:flex}
+#sloomStadiumPanel{width:min(680px,100%);max-height:min(82dvh,760px);overflow:hidden;display:grid;grid-template-rows:auto auto 1fr;border:1px solid #b99543;border-radius:22px;background:linear-gradient(160deg,#17130a,#080808 45%);color:#f5edda;box-shadow:0 18px 60px #000e}
+.sloom-stadium-head{display:flex;align-items:center;gap:10px;padding:15px 16px;border-bottom:1px solid #8c6e2d}
+.sloom-stadium-head h2{margin:0;color:#f3d88e;font-size:19px;font-weight:1000}
+.sloom-stadium-head p{margin:3px 0 0;color:#b9aa85;font-size:11px}
+#sloomStadiumClose{margin-inline-start:auto;border:1px solid #6d5525;border-radius:10px;background:#17130a;color:#f4d88e;padding:8px 11px;font-weight:900}
+#sloomStadiumSearch{width:calc(100% - 28px);margin:13px 14px 10px;padding:12px;border:1px solid #725b2a;border-radius:11px;background:#0b0b0b;color:#fff2ce;font:inherit;outline:none}
+#sloomStadiumList{overflow:auto;padding:0 14px 16px;overscroll-behavior:contain}
+.sloom-stadium-card{display:grid;gap:5px;margin-bottom:9px;padding:12px;border:1px solid #4d3d1d;border-radius:13px;background:linear-gradient(120deg,#17140d,#0b0b0b)}
+.sloom-stadium-card b{color:#f1d68e;font-size:14px}
+.sloom-stadium-card span{color:#d2c6a9;font-size:11px;line-height:1.6}
+.sloom-stadium-empty{padding:20px 12px;text-align:center;color:#c5b58e;font-size:13px;line-height:1.8}
+@media(max-width:520px){#sloomStadiumFab{right:12px;bottom:calc(101px + env(safe-area-inset-bottom));min-height:46px;padding:0 13px}#sloomStadiumPanel{max-height:84dvh}}
+@media(prefers-reduced-motion:no-preference){#sloomStadiumFab{transition:transform .2s ease,box-shadow .2s ease}#sloomStadiumFab:active{transform:scale(.96)}}
 </style>
 </head>
 <body><main class="wrap" id="home">
@@ -2681,6 +2703,15 @@ body{padding-bottom:82px!important}
  <a href="#matches" aria-label="المباريات">⚽ <span>المباريات</span></a>
  <a href="#news" aria-label="الأخبار">📰 <span>الأخبار</span></a>
 </nav>
+<button id="sloomStadiumFab" type="button" aria-label="فتح صفحة الملاعب"><span class="sloom-stadium-icon" aria-hidden="true">🏟</span><span>ملعب</span></button>
+<section id="sloomStadiumScreen" aria-hidden="true" aria-label="صفحة الملاعب">
+ <div id="sloomStadiumPanel" role="dialog" aria-modal="true" aria-labelledby="sloomStadiumTitle">
+  <header class="sloom-stadium-head"><span style="font-size:27px" aria-hidden="true">🏟</span><div><h2 id="sloomStadiumTitle">ملاعب المباريات</h2><p>الملاعب التي وردت أسماؤها من بيانات المباريات</p></div><button id="sloomStadiumClose" type="button">إغلاق ✕</button></header>
+  <input id="sloomStadiumSearch" type="search" placeholder="ابحث عن ملعب أو فريق أو دوري…" aria-label="البحث في الملاعب">
+  <div id="sloomStadiumList" aria-live="polite"><div class="sloom-stadium-empty">جارٍ تجهيز قائمة الملاعب…</div></div>
+ </div>
+</section>
+
 <script id="sloom-bottom-team-picker-script">
 (()=>{const shade=document.getElementById('sloomTeamPickerShade'),grid=document.getElementById('sloomTeamPickerGrid'),open=document.getElementById('sloomOpenTeamPicker'),close=document.getElementById('sloomTeamPickerClose'),prefs=document.getElementById('sloomPushPreferences'),host=document.getElementById('sloomTeamPickerPreference'),select=document.getElementById('sloomFavoriteTeam');
 if(!shade||!grid||!open||!prefs||!select)return;
@@ -2820,6 +2851,17 @@ const news=document.getElementById('news');news?.querySelector('.news-source-not
 })();
 </script>
 
+
+<script id="sloom-stadium-screen-script">
+(()=>{const fab=document.getElementById('sloomStadiumFab'),screen=document.getElementById('sloomStadiumScreen'),close=document.getElementById('sloomStadiumClose'),search=document.getElementById('sloomStadiumSearch'),list=document.getElementById('sloomStadiumList');if(!fab||!screen||!close||!search||!list)return;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function stadiums(){const map=new Map(),data=window.sportsData||(typeof sportsData!=='undefined'?sportsData:{});Object.entries(data||{}).forEach(([key,league])=>(league?.matches||[]).forEach(game=>{const venue=String(game.venue||'').trim();if(!venue)return;const id=venue.toLocaleLowerCase();if(!map.has(id))map.set(id,{venue,league:league.name||league.shortName||key,home:game.home?.name||'',away:game.away?.name||'',date:game.date||game.time||''});}));return [...map.values()].sort((a,b)=>a.venue.localeCompare(b.venue,'ar'));}
+let rows=[];function draw(){const q=search.value.trim().toLocaleLowerCase();const filtered=rows.filter(x=>[x.venue,x.league,x.home,x.away].join(' ').toLocaleLowerCase().includes(q));if(!filtered.length){list.innerHTML='<div class="sloom-stadium-empty">'+(rows.length?'لا توجد نتائج مطابقة لبحثك.':'لا تتوفر حاليًا أسماء ملاعب مؤكدة في بيانات المباريات المحمّلة. ستظهر تلقائيًا عند توفرها من المصدر.')+'</div>';return;}list.innerHTML=filtered.map(x=>'<article class="sloom-stadium-card"><b>🏟 '+esc(x.venue)+'</b><span>'+esc(x.league)+' · '+esc([x.home,x.away].filter(Boolean).join(' × ')||'مباراة')+'</span></article>').join('');}
+function open(){rows=stadiums();search.value='';draw();screen.classList.add('is-open');screen.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';search.focus();}
+function shut(){screen.classList.remove('is-open');screen.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+fab.addEventListener('click',open);close.addEventListener('click',shut);screen.addEventListener('click',e=>{if(e.target===screen)shut();});search.addEventListener('input',draw);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&screen.classList.contains('is-open'))shut();});
+})();
+</script>
 </body>
 </html>
 
