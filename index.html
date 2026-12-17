@@ -528,7 +528,7 @@ main.wrap{padding-bottom:18px!important}
 .sloom-footystats-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 13px;border:1px solid #9b7932;border-radius:10px;background:#15110a;color:#ffe08a;text-decoration:none;font-weight:800;font-size:12px}
 .sloom-footystats-actions a:focus-visible{outline:2px solid #f0d98a;outline-offset:3px}
 </style>
-<link rel="stylesheet" href="./assets/sloom-premium-match-cards.css?v=1">
+<link rel="stylesheet" href="./assets/sloom-premium-match-cards.css?v=2">
 
 <style id="sloom-stadium-screen-style">
 #sloomStadiumFab{position:fixed;right:max(13px,env(safe-area-inset-right));bottom:calc(102px + env(safe-area-inset-bottom));z-index:100140;display:flex;align-items:center;gap:7px;min-height:48px;padding:0 15px;border:1px solid #e6c66e;border-radius:999px;background:linear-gradient(145deg,#201a0c,#080808 72%);color:#f5dc98;font:inherit;font-size:13px;font-weight:900;box-shadow:0 8px 24px #000b,0 0 15px #d4af3730;cursor:pointer}
@@ -1566,7 +1566,14 @@ window.addEventListener('error',e=>{const message=String(e.message||'');if(messa
 window.addEventListener('unhandledrejection',e=>showSiteError('تعذر إكمال إحدى العمليات: '+String(e.reason?.message||e.reason||'خطأ غير معروف')));
 async function load(){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();checkDataErrors(d);const nextSportsData=d.leagues||d;
 const highlightlyAll=Array.isArray(d.highlightly_matches)?d.highlightly_matches:[];
-const highlightlyLive=highlightlyAll.filter(m=>m&&m.status==='in'&&m.home?.name&&m.away?.name);
+// Highlightly is an auxiliary live feed, not the authoritative score feed. Never
+// add its live fixtures to the match center unless the feed itself is recent.
+// A fresh site data.json can still contain an old Highlightly response.
+const highlightlyUpdatedAt=Date.parse(d.highlightly_matches_updated_at||'');
+const highlightlyAgeMs=Date.now()-highlightlyUpdatedAt;
+const highlightlyFresh=Number.isFinite(highlightlyUpdatedAt)&&highlightlyAgeMs>=-2*60*1000&&highlightlyAgeMs<=20*60*1000;
+const highlightlyLive=highlightlyFresh?highlightlyAll.filter(m=>m&&m.status==='in'&&m.home?.name&&m.away?.name):[];
+if(highlightlyAll.length&&!highlightlyFresh)console.warn('Skipping stale Highlightly live fixtures; feed age (minutes):',Number.isFinite(highlightlyAgeMs)?Math.round(highlightlyAgeMs/60000):'unknown');
 // Enrich exact-name ESPN teams and competitions with verified Highlightly artwork when ESPN omits a crest.
 const logoName=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u0600-\u06ff]/g,'');
 const highlightlyTeamLogos=new Map(),highlightlyLeagueLogos=new Map();
@@ -3437,4 +3444,33 @@ html,body,#home{background:#050505!important;background-image:none!important;col
  #home .league .match .match-time{font-size:9px!important}
 }
 @media(prefers-reduced-motion:reduce){#home .league .match,#home .league .match .live:before{transition:none!important;animation:none!important}}
+</style>
+
+<!-- Final cascade correction: this block intentionally follows legacy inline card rules. -->
+<style id="sloom-final-premium-match-cards-v2">
+#home #leagues .league .match{
+ position:relative!important;overflow:hidden!important;margin:10px 0!important;padding:14px 12px 11px!important;
+ border:1px solid #b88a32!important;border-radius:17px!important;
+ background:radial-gradient(ellipse at 50% 0%,#17130a 0%,#090909 58%,#000 100%)!important;
+ box-shadow:0 8px 22px #000a,inset 0 1px #f6d77a18!important;color:#f3d27a!important;
+ transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease!important
+}
+#home #leagues .league .match::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#fff0a8,#e2b94f 45%,#8b641d);pointer-events:none}
+#home #leagues .league .match:hover,#home #leagues .league .match:focus-visible{border-color:#ffe28a!important;box-shadow:0 10px 26px #000b,0 0 0 1px #f2cc632e!important}
+#home #leagues .league .teams{min-height:82px!important;gap:10px!important;padding:2px 3px 8px!important}
+#home #leagues .league .team{color:#f3d27a!important;font-family:Cairo,Arial,sans-serif!important;font-size:clamp(11px,2.8vw,13px)!important;font-weight:800!important;line-height:1.45!important}
+#home #leagues .league .team img{width:43px!important;height:43px!important;border:1px solid #c49a43!important;border-radius:50%!important;background:#000!important;padding:4px!important;object-fit:contain!important;box-shadow:0 3px 10px #0008,0 0 8px #d5ad4b22!important}
+#home #leagues .league .score{min-width:82px!important;min-height:48px!important;display:flex!important;align-items:center!important;justify-content:center!important;border:1px solid #d0a644!important;border-radius:13px!important;background:linear-gradient(145deg,#17130a,#030303)!important;color:#ffe18a!important;font-size:clamp(19px,4.8vw,25px)!important;font-weight:900!important;font-variant-numeric:tabular-nums!important;text-shadow:0 0 12px #e5bd5b55!important;box-shadow:inset 0 1px #f8df9a18,0 4px 12px #0008!important}
+#home #leagues .league .match-meta{display:flex!important;align-items:center!important;justify-content:center!important;min-height:29px!important;margin:4px 0 0!important;padding:5px 9px!important;border:1px solid #76591f!important;border-radius:9px!important;background:#050505!important;color:#dfbd68!important;font-size:11px!important;font-weight:700!important;text-align:center!important}
+#home #leagues .league .match-meta.match-time{min-height:25px!important;border:0!important;background:transparent!important;color:#c9a84f!important;font-size:10px!important;font-weight:600!important}
+#home #leagues .league .match .live,#home #leagues .league .match .match-status.is-halftime{border-color:#e4bd58!important;background:#171106!important;color:#ffe28b!important}
+#home #leagues .league .match:has(.live){border-color:#e0b84e!important;background:radial-gradient(ellipse at 50% 0%,#211907 0%,#090909 62%,#000 100%)!important}
+@media(max-width:520px){
+ #home #leagues .league .match{margin:8px 0!important;padding:11px 8px 9px!important;border-radius:14px!important}
+ #home #leagues .league .teams{min-height:73px!important;gap:5px!important}
+ #home #leagues .league .team img{width:36px!important;height:36px!important}
+ #home #leagues .league .score{min-width:66px!important;min-height:42px!important;font-size:19px!important}
+ #home #leagues .league .match-meta{font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){#home #leagues .league .match{transition:none!important}}
 </style>
