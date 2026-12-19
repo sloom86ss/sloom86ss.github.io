@@ -106,8 +106,25 @@ jobs:
               for match in incoming_matches or []:
                   identity = fixture_identity(match)
                   key = identity or ("id", str(match.get("id") or ""))
-                  if key != ("id", ""):
-                      merged[key] = match
+                  if key == ("id", ""):
+                      continue
+                  previous = merged.get(key)
+                  if previous and previous.get("result_verified") is True and match.get("result_verified") is not True:
+                      previous_score = (
+                          (previous.get("home") or {}).get("score"),
+                          (previous.get("away") or {}).get("score"),
+                      )
+                      incoming_score = (
+                          (match.get("home") or {}).get("score"),
+                          (match.get("away") or {}).get("score"),
+                      )
+                      if previous.get("status") == "post" and match.get("status") == "post" and previous_score == incoming_score and all(value is not None for value in incoming_score):
+                          match = dict(match)
+                          match["result_verified"] = True
+                          match["result_verification"] = previous.get("result_verification") or "api_football_confirmed"
+                          if previous.get("result_source"):
+                              match["result_source"] = previous["result_source"]
+                  merged[key] = match
               return sorted(merged.values(), key=lambda item: item.get("date") or item.get("time") or "")
 
           # Publish refreshed fixtures without dropping unmatched ESPN coverage.
