@@ -386,9 +386,40 @@ def clean(value):
     return re.sub(r"\s+", " ", str(value or "")).strip()
 
 def logo_for(team):
+    """Return an HTTPS team crest across ESPN's alternate response shapes."""
     logos = team.get("logos") or []
-    if logos:
-        return logos[0].get("href") or ""
+    if isinstance(logos, dict):
+        logos = [logos]
+    for item in logos:
+        if isinstance(item, dict):
+            href = item.get("href") or item.get("url") or ""
+            if href.startswith("https://"):
+                return href
+    direct = team.get("logo") or team.get("crest") or ""
+    if isinstance(direct, dict):
+        direct = direct.get("href") or direct.get("url") or ""
+    if isinstance(direct, str) and direct.startswith("https://"):
+        return direct
+    return ""
+
+def league_logo_for(scoreboard):
+    """Extract the competition badge supplied by the ESPN scoreboard payload."""
+    for item in scoreboard.get("leagues") or []:
+        if not isinstance(item, dict):
+            continue
+        logos = item.get("logos") or []
+        if isinstance(logos, dict):
+            logos = [logos]
+        for logo in logos:
+            if isinstance(logo, dict):
+                href = logo.get("href") or logo.get("url") or ""
+                if href.startswith("https://"):
+                    return href
+        direct = item.get("logo") or ""
+        if isinstance(direct, dict):
+            direct = direct.get("href") or direct.get("url") or ""
+        if isinstance(direct, str) and direct.startswith("https://"):
+            return direct
     return ""
 
 def event_match(event, league_name):
@@ -429,6 +460,11 @@ def event_match(event, league_name):
         "home": club(home),
         "away": club(away),
         "status": state,
+        "result_verified": bool(
+            state == "post"
+            and home.get("score") is not None and str(home.get("score")).isdigit()
+            and away.get("score") is not None and str(away.get("score")).isdigit()
+        ),
         "detail": detail,
         "status_detail": clean(status.get("detail") or status.get("description")),
         "status_short": clean(status.get("shortDetail") or status.get("name")),
@@ -604,9 +640,11 @@ def main():
             successful_days = []
             failed_days = []
             date_fallback_used = False
+            league_logo = previous.get("logo") or ""
             for day in DATE_KEYS:
                 try:
                     scoreboard = fetch_json(base_url + "/scoreboard?" + urllib.parse.urlencode({"dates": day, "limit": 100}))
+                    league_logo = league_logo or league_logo_for(scoreboard)
                 except urllib.error.HTTPError as day_error:
                     if day_error.code == 400 and not date_fallback_used:
                         date_fallback_used = True
@@ -636,6 +674,8 @@ def main():
             if failed_days:
                 errors.append(f"{key} scoreboard partial: {len(successful_days)}/{len(DATE_KEYS)} date requests succeeded")
             previous["matches"] = sorted(matches, key=lambda x: x.get("date") or "")
+            if league_logo:
+                previous["logo"] = league_logo
             # Keep the site's Arabic competition label; ESPN's provider label is often English.
             previous["name"] = league_name
             previous["category"] = "football"
