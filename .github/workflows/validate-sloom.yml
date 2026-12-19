@@ -32,3 +32,5 @@ jobs:
           node --check assets/scorebat-archive.js
       - name: Check Python syntax
         run: python -m py_compile scripts/refresh_data.py
+      - name: Run football data verification tests
+        run: python -m unittest discover -s tests -v
