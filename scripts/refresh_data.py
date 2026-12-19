@@ -596,6 +596,10 @@ def verify_finished_match(match, api_fixtures, api_source_status="ok"):
         match["result_verified"] = False
         match["result_verification"] = "missing_score"
         return
+    if espn_home < 0 or espn_away < 0:
+        match["result_verified"] = False
+        match["result_verification"] = "invalid_score"
+        return
 
     home_key = api_football_team_key(match.get("home", {}).get("name"))
     away_key = api_football_team_key(match.get("away", {}).get("name"))
@@ -649,6 +653,9 @@ def verify_finished_match(match, api_fixtures, api_source_status="ok"):
     if api_home is None or api_away is None:
         match["result_verified"] = False
         match["result_verification"] = "api_score_missing"
+    elif api_home < 0 or api_away < 0:
+        match["result_verified"] = False
+        match["result_verification"] = "api_score_invalid"
     elif (espn_home, espn_away) == (api_home, api_away):
         match["result_verified"] = True
         match["result_verification"] = "verified"
@@ -859,7 +866,18 @@ def main():
             for match in matches:
                 verify_finished_match(match, api_fixtures, api_cache.get("status", "unavailable"))
             if failed_days:
-                errors.append(f"{key} scoreboard partial: {len(successful_days)}/{len(DATE_KEYS)} date requests succeeded")
+                # Keep prior fixtures for dates ESPN failed to return; a partial
+                # response must never erase valid games from those calendar days.
+                failed_date_keys = {day for day, _message in failed_days}
+                known_ids = {str(match.get("id") or "") for match in matches}
+                for old_match in previous.get("matches") or []:
+                    old_date = iso(old_match.get("date") or old_match.get("time"))
+                    old_day_key = old_date[:10].replace("-", "") if old_date else ""
+                    old_id = str(old_match.get("id") or "")
+                    if old_day_key in failed_date_keys and old_id and old_id not in known_ids:
+                        matches.append(old_match)
+                        known_ids.add(old_id)
+                errors.append(f"{key} scoreboard partial: {len(successful_days)}/{len(DATE_KEYS)} date requests succeeded; preserved fixtures for failed dates")
             previous["matches"] = sorted(matches, key=lambda x: x.get("date") or "")
             if league_logo:
                 previous["logo"] = league_logo
@@ -868,6 +886,7 @@ def main():
             previous["category"] = "football"
             previous["updated_at"] = NOW_ISO
             previous["stale"] = False
+            previous["partial_update"] = bool(failed_days)
             successful += 1
             try:
                 teams = parse_teams(fetch_json(base_url + "/teams?limit=100")) if previous.get("teams") else []
