@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.refresh_data import api_football_team_key, event_match, verify_finished_match
+from scripts.refresh_data import api_football_team_key, arabic_news_source, event_match, verify_finished_match
 
 
 class MatchVerificationTests(unittest.TestCase):
@@ -96,6 +96,19 @@ class MatchVerificationTests(unittest.TestCase):
         self.assertEqual(match["away"]["id"], "20")
         self.assertEqual(match["home"]["score"], "1")
         self.assertEqual(match["away"]["score"], "0")
+
+class ArabicNewsPresentationTests(unittest.TestCase):
+    def test_english_source_names_are_displayed_in_arabic(self):
+        self.assertEqual(arabic_news_source("BBC Sport"), "بي بي سي سبورت")
+        self.assertEqual(arabic_news_source("The Guardian"), "الغارديان")
+        self.assertEqual(arabic_news_source("Sky Sports"), "سكاي سبورتس")
+
+    def test_english_google_news_publisher_uses_arabic_fallback(self):
+        self.assertEqual(arabic_news_source("Google News", "ESPN"), "مصادر رياضية عربية")
+
+    def test_arabic_google_news_publisher_is_preserved(self):
+        self.assertEqual(arabic_news_source("Google News", "الجزيرة"), "الجزيرة عبر Google News")
+
 
 class RssNewsImageTests(unittest.TestCase):
     def test_prefers_largest_media_thumbnail(self):
