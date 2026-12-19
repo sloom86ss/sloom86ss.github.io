@@ -634,7 +634,7 @@ async function loadMatchEvents(details,leagueKey,eventId){
     detail='مسجل الهدف: '+(scorerName||'لم يحدد المصدر اسم المسجل')+(helpers.length?' · صناعة الهدف: '+helpers.join('، '):' · صانع الهدف غير مؤكد');
    }else if(sub){
     const names=participants.map(arName).filter(Boolean);
-    detail=names.length?names.join(' · ')+(description?' — '+description:''):(description||'تفاصيل التبديل غير متاحة');
+     const incoming=participants.filter(p=>/incoming|player in|substitute in|دخول/.test(roleOf(p))).map(arName).filter(Boolean);const outgoing=participants.filter(p=>/outgoing|player out|substitute out|دخول/.test(roleOf(p))).map(arName).filter(Boolean);const labelled=(incoming.length||outgoing.length)?[...(incoming.length?['دخول: '+incoming.join('، ')]:[]),...(outgoing.length?['خروج: '+outgoing.join('، ')]:[])].join(' · '):names.join(' · ');detail=labelled+(description?' — '+description:'')||'تفاصيل التبديل غير متاحة';
    }else{
     const names=participants.map(arName).filter(Boolean);
     detail=names.length?names.join('، ')+(description?' · '+description:''):detail;
@@ -665,7 +665,8 @@ async function loadMatchEvents(details,leagueKey,eventId){
       try{const u=new URL(raw.trim());return u.protocol==='https:'&&['a.espncdn.com','images.espn.com'].includes(u.hostname.toLowerCase())?u.href:'';}catch{return ''}
      };
      const pitchRows=rows.filter(row=>row.length).map(row=>'<div class="lineup-row">'+row.map(p=>'<div class="lineup-player">'+(playerPhotoUrl(p)?'<span class="lineup-player-avatar"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(playerPhotoUrl(p))+'" alt="'+esc(arName(p)||'صورة اللاعب')+'" onerror="this.remove();this.parentElement.textContent='⚽'"><span class="lineup-shirt">'+esc(String(shirt(p)))+'</span></span>':'<span class="lineup-shirt">'+esc(String(shirt(p)))+'</span>')+'<span class="lineup-player-name">'+esc(arName(p)||arabizePlayer(p.displayName||p.fullName||p.name||'لاعب'))+'</span><small class="lineup-player-pos">'+esc(arabicPosition(p))+'</small></div>').join('')+'</div>').join('');
-     rosterHtml.push('<section class="lineup-team"><div class="lineup-team-head"><span>'+esc(team)+'</span><small>التشكيلة الأساسية · '+starters.length+' لاعباً'+(formation?' · '+esc(formation):'')+'</small></div><div class="lineup-pitch"><span class="lineup-pitch-mark"></span>'+pitchRows+'</div>'+(substitutes.length?'<div class="lineup-substitutes"><b>البدلاء:</b> '+esc(substitutes.map(p=>arabizePlayer(formatPlayer(p))).join('، '))+'</div>':'')+'</section>');
+      const substituteCards=substitutes.map(p=>{const photo=playerPhotoUrl(p),name=arName(p)||arabizePlayer(p.displayName||p.fullName||p.name||'لاعب'),number=shirt(p);return '<span class="lineup-sub-card">'+(photo?'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(photo)+'" alt="'+esc(name)+'" onerror="this.remove()">':'<i>⚽</i>')+'<span><b>'+esc(name)+'</b><small>'+(number?'#'+esc(String(number))+' · ':'')+esc(arabicPosition(p))+'</small></span></span>';}).join('');
+      rosterHtml.push('<section class="lineup-team"><div class="lineup-team-head"><span>'+esc(team)+'</span><small>التشكيلة الأساسية · '+starters.length+' لاعباً'+(formation?' · '+esc(formation):'')+'</small></div><div class="lineup-pitch"><span class="lineup-pitch-mark"></span>'+pitchRows+'</div>'+(substitutes.length?'<div class="lineup-substitutes"><b>البدلاء · '+substitutes.length+'</b><div class="lineup-sub-grid">'+substituteCards+'</div></div>':'')+'</section>');
     }else{
      rosterHtml.push('<div class="event-row"><b>'+esc(team+(formation?' · الخطة '+formation:''))+' — قائمة اللاعبين (تعذر رسم الملعب لعدم اكتمال بيانات المراكز أو التشكيلة): '+esc(athletes.map(p=>arabizePlayer(formatPlayer(p))).join('، '))+'</b></div>');
     }
@@ -1778,7 +1779,7 @@ button:active,.filter:active,.arabic-league-nav button:active{transform:scale(.9
 .lineup-player{color:#fff3cf!important}
 .lineup-shirt{background:linear-gradient(135deg,#f0d47b,#8b6820)!important;color:#171107!important;border:1px solid #f7df91!important}
 .lineup-player-pos{color:#d8bd75!important}
-.lineup-substitutes{border-top:1px solid #806323!important;color:#e8d49b!important}
+ .lineup-substitutes{border-top:1px solid #806323!important;color:#e8d49b!important;padding:10px!important}.lineup-sub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;margin-top:9px}.lineup-sub-card{display:flex;align-items:center;gap:8px;min-width:0;padding:7px;border:1px solid #806323;border-radius:10px;background:linear-gradient(145deg,#17140c,#090909);color:#fff0c5}.lineup-sub-card img,.lineup-sub-card i{width:34px;height:34px;flex:0 0 34px;border-radius:50%;object-fit:cover;border:1px solid #c7a64b;background:#211b0d;display:grid;place-items:center;font-style:normal}.lineup-sub-card>span{display:grid;min-width:0;gap:2px}.lineup-sub-card b{font-size:11px;overflow-wrap:anywhere}.lineup-sub-card small{font-size:10px;color:#d8bd75}
 .match-detail-body .match-stat-track span:first-child{background:#9b4de5!important}
 .match-detail-body .match-stat-track span{flex:0 0 auto!important;width:var(--stat-width,50%)!important}
 .match-detail-body .match-stat-track span:last-child{background:#60417c!important}
