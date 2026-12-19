@@ -385,6 +385,21 @@ def iso(value):
 def has_arabic(value):
     return bool(re.search(r"[\u0600-\u06FF]", str(value or "")))
 
+
+def arabic_news_source(source, publisher=""):
+    """Return an Arabic publisher label; never leak English-only source names into the Arabic feed."""
+    publisher = clean(publisher)
+    if publisher and has_arabic(publisher):
+        return publisher + " عبر Google News"
+    labels = {
+        "BBC Sport": "بي بي سي سبورت",
+        "The Guardian": "الغارديان",
+        "Sky Sports": "سكاي سبورتس",
+        "Google News": "مصادر رياضية عربية",
+    }
+    return labels.get(source, "مصادر رياضية عربية")
+
+
 def clean(value):
     return re.sub(r"\s+", " ", str(value or "")).strip()
 
@@ -804,7 +819,9 @@ def parse_rss(source, url):
         category = "transfers" if any(k in category_text for k in ("transfer", "signing", "deal agreed", "loan move", "joins", "signs for", "انتقال", "صفقة", "تعاقد")) else "news"
         publisher_node = item.find("source")
         publisher = clean(publisher_node.text) if source == "Google News" and publisher_node is not None else ""
-        display_source = (publisher + " عبر Google News") if publisher else source
+        display_source = arabic_news_source(source, publisher)
+        if not has_arabic(description):
+            description = ""
         items.append({"headline": headline, "description": description[:900], "link": link,
                       "image": image_url, "published": published, "fetched_at": NOW_ISO, "source": display_source,
                       "discovery_source": source, "category": category})
