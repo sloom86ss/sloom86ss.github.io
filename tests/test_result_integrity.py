@@ -1,0 +1,74 @@
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import refresh_data
+
+
+def api_fixture(home_name="Sevilla", away_name="Real Madrid", home_score=2, away_score=1, status="FT"):
+    return {
+        "fixture": {
+            "id": 987654,
+            "date": "2026-12-19T18:00:00+00:00",
+            "status": {"short": status, "long": "Match Finished", "elapsed": 90},
+            "venue": {"name": "Test Stadium"},
+        },
+        "teams": {
+            "home": {"id": 1, "name": home_name, "logo": "https://example.com/home.png"},
+            "away": {"id": 2, "name": away_name, "logo": "https://example.com/away.png"},
+        },
+        "goals": {"home": home_score, "away": away_score},
+        "league": {"id": 140},
+    }
+
+
+class ResultIntegrityTests(unittest.TestCase):
+    def test_api_football_final_score_is_verified_and_home_away_preserved(self):
+        match = refresh_data.api_football_match(api_fixture(), "الدوري الإسباني")
+        self.assertEqual(match["home"]["name"], "Sevilla")
+        self.assertEqual(match["away"]["name"], "Real Madrid")
+        self.assertEqual((match["home"]["score"], match["away"]["score"]), ("2", "1"))
+        self.assertIs(match["result_verified"], True)
+        self.assertEqual(match["result_verification"], "api_football_confirmed")
+
+    def test_missing_or_negative_final_score_is_not_verified(self):
+        for home_score, away_score in ((None, 1), (1, None), (-1, 0)):
+            with self.subTest(home_score=home_score, away_score=away_score):
+                match = refresh_data.api_football_match(
+                    api_fixture(home_score=home_score, away_score=away_score), "الدوري الإسباني"
+                )
+                self.assertIs(match["result_verified"], False)
+
+    def test_non_final_fixture_is_not_marked_as_verified(self):
+        match = refresh_data.api_football_match(api_fixture(status="2H"), "الدوري الإسباني")
+        self.assertEqual(match["status"], "in")
+        self.assertIsNone(match["result_verified"])
+
+    def test_espn_home_away_orientation_uses_provider_roles(self):
+        event = {
+            "id": "espn-1",
+            "date": "2026-12-19T18:00:00Z",
+            "status": {"type": {"state": "post", "name": "STATUS_FINAL", "shortDetail": "FT"}},
+            "competitions": [{
+                "competitors": [
+                    {"homeAway": "away", "team": {"id": "2", "displayName": "Real Madrid"}, "score": "1"},
+                    {"homeAway": "home", "team": {"id": "1", "displayName": "Sevilla"}, "score": "2"},
+                ]
+            }]
+        }
+        match = refresh_data.event_match(event, "الدوري الإسباني")
+        self.assertEqual(match["home"]["name"], "Sevilla")
+        self.assertEqual(match["away"]["name"], "Real Madrid")
+        self.assertIs(match["result_verified"], False)
+        self.assertEqual(match["result_verification"], "pending_independent_confirmation")
+
+    def test_ui_hides_unverified_final_scores(self):
+        source = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("g.status==='post'&&g.result_verified===false", source)
+        self.assertIn("النتيجة قيد التحقق", source)
+
+
+if __name__ == "__main__":
+    unittest.main()
