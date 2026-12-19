@@ -579,6 +579,25 @@ async function fetchEspnJson(url,options={}){
  try{return await task;}finally{sloomEspnPending.delete(url);}
 }
 
+function sloomMergeEspnEventLists(data){
+ const seen=new Set();
+ return [data?.plays,data?.keyEvents,data?.commentary]
+  .filter(Array.isArray)
+  .flat()
+  .filter(event=>event&&typeof event==='object')
+  .filter(event=>{
+   const type=String(event.type?.text||event.type?.name||event.type||event.shortText||'').trim();
+   const description=String(event.text||event.shortText||event.description||'').trim();
+   const minute=event.clock?.displayValue||event.clock?.value||event.time?.displayValue||event.time?.value||event.minute?.displayValue||event.minute||'';
+   const team=String(event.team?.id||event.competitor?.id||event.teamId||event.competitorId||'');
+   const key=[type,minute,team,description].join('|').toLowerCase();
+   if(!key.replace(/\\|/g,''))return false;
+   if(seen.has(key))return false;
+   seen.add(key);
+   return true;
+  });
+}
+
 async function loadMatchEvents(details,leagueKey,eventId){
  const body=details.querySelector('.match-detail-body');if(!body)return;
  const panel=document.createElement('section');panel.className='match-events';panel.innerHTML='<h4>تفاصيل المباراة</h4><div class="event-muted">مساعد ESPN: جارٍ جلب التشكيلتين والأهداف والبطاقات والإحصائيات…</div>';body.appendChild(panel);
@@ -587,7 +606,8 @@ async function loadMatchEvents(details,leagueKey,eventId){
  const url='https://site.api.espn.com/apis/site/v2/sports/soccer/'+encodeURIComponent(leaguePath)+'/summary?event='+encodeURIComponent(eventId)+'&lang=ar';
  try{
   const data=await fetchEspnJson(url,{ttl:20000,timeout:10000,retries:1});
-  const eventList=[data.plays,data.keyEvents,data.commentary].find(list=>Array.isArray(list)&&list.length>0)||[];
+  if(data.header?.id&&String(data.header.id)!==String(eventId))throw new Error('ESPN returned a summary for a different fixture');
+  const eventList=sloomMergeEspnEventLists(data);
   const arabicNames={
    'Cristiano Ronaldo':'كريستيانو رونالدو','Lionel Messi':'ليونيل ميسي','Kylian Mbappe':'كيليان مبابي','Kylian Mbappé':'كيليان مبابي',
    'Erling Haaland':'إيرلينغ هالاند','Mohamed Salah':'محمد صلاح','Sadio Mane':'ساديو ماني','Sadio Mané':'ساديو ماني',
