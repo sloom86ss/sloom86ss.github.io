@@ -9,6 +9,9 @@ function arrange(){
  if(ticker&&matches)move(matches,ticker);
  if(matches&&soon)move(soon,matches);
  const nav=document.getElementById('sloomMainMenu');
+ if(nav&&!nav.querySelector('a[href="./ai.html"]')){const ai=document.createElement('a');ai.href='./ai.html';ai.textContent='سلوم AI';nav.appendChild(ai)}
+ if(!document.getElementById('sloom-stadium-fab')){const fab=document.createElement('button');fab.id='sloom-stadium-fab';fab.className='sloom-stadium-fab';fab.type='button';fab.textContent='🏟️ ملعب SLOOM SPORT';fab.setAttribute('aria-label','العودة إلى أعلى ملعب سلوم سبورت');fab.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));document.body.appendChild(fab)}
+
  nav?.querySelectorAll('a[href="#news"]').forEach(a=>a.href='./news.html');
  document.querySelectorAll('a[href="#news"]').forEach(a=>a.href='./news.html');
  const oldTitle=document.querySelector('.sloom-header-top .brand h1');if(oldTitle)oldTitle.textContent='سلوم سبورت';
