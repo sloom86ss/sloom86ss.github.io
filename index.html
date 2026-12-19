@@ -377,7 +377,7 @@ function sloomSmartPosition(p){
  if(ab==='D'||/defender|defence|defense|\bback\b|\b(cb|lb|rb|lwb|rwb|df)\b|دفاع|ظهير/.test(v))return 1;
  if(ab==='M'||/midfielder|midfield|\b(dm|cdm|cm|am|cam|lm|rm|mf)\b|وسط/.test(v))return 2;
  if(ab==='F'||/forward|striker|winger|attacker|\b(fw|st|cf|lw|rw)\b|مهاجم|هجوم/.test(v))return 3;
- return 2;
+ return -1;
 }
 function sloomSmartPlayerName(p){
  const a=p?.athlete||p?.player||p||{};
@@ -389,8 +389,9 @@ function sloomBuildSmartTeam(group){
  const team=group.team?.displayName||group.team?.name||group.team?.abbreviation||'الفريق';
  const roster=group.roster||group.athletes||[];
  const markedStarters=roster.filter(p=>p.starter===true||p.isStarter===true||String(p.status||'').toLowerCase()==='starter');const starters=markedStarters.length===11?markedStarters:[];
- if(starters.length<11)return '';
- const rows=[[],[],[],[]];starters.forEach(p=>rows[sloomSmartPosition(p)].push(p));
+ if(starters.length!==11)return '';
+  const positions=starters.map(sloomSmartPosition);if(positions.some(p=>p<0)||positions.filter(p=>p===0).length!==1)return '';
+ const rows=[[],[],[],[]];starters.forEach((p,i)=>rows[positions[i]].push(p));
  const names=rows.map(row=>row.map(p=>{
   const athlete=p.athlete||p.player||p||{},shirt=p.jersey||p.jerseyNumber||p.number||athlete.jersey||'';
   const position=['حارس','دفاع','وسط','هجوم'][sloomSmartPosition(p)];
@@ -646,7 +647,7 @@ async function loadMatchEvents(details,leagueKey,eventId){
   const eventsHtml=rows.length?'<h4>⚽ أحداث المباراة بالترتيب الزمني</h4><div class="match-event-timeline">'+rows.map(x=>'<article class="match-event-card"><span class="match-event-minute">'+esc(String(x.minute))+'</span><div class="match-event-copy"><b>'+esc(x.label)+'</b><span>'+esc(x.detail)+'</span>'+(x.team?'<small>'+esc(x.team)+'</small>':'')+'</div></article>').join('')+'</div>':'<div class="match-tab-empty">لا توجد أحداث مسجلة أو لم يحدّث المصدر بياناتها بعد.</div>';
   const rosterGroups=Array.isArray(data.rosters)?data.rosters.filter(group=>{const id=String(group.team?.id||group.teamId||'');return !!id&&competitors.some(c=>String(c.id||c.team?.id||'')===id);}):[];
   const arabizePlayer=n=>{const value=String(n||'').trim();return Object.prototype.hasOwnProperty.call(arabicNames,value)?arabicNames[value]:(/[\u0600-\u06FF]/.test(value)?value:transliteratePlayer(value))};
-  const roleGroup=p=>{const a=person(p),raw=p.position??a.position??p.positions?.[0]??a.positions?.[0]??p.type??'';const abbr=String(raw?.abbreviation||p.positionAbbreviation||a.positionAbbreviation||'').trim().toUpperCase();if(abbr==='G'||abbr==='GK')return 0;if(abbr==='D')return 1;if(abbr==='M')return 2;if(abbr==='F')return 3;const pos=[raw?.abbreviation,raw?.displayName,raw?.name,raw?.shortName,typeof raw==='string'?raw:'',p.positionName,a.positionName].filter(Boolean).join(' ').toLowerCase().trim();if(/\b(gk|goalkeeper|goalie|goal keeper)\b|حارس/.test(pos))return 0;if(/\b(cb|lb|rb|lwb|rwb|df|defender|defence|defense|back)\b|ظهير|دفاع/.test(pos))return 1;if(/\b(dm|cdm|cm|am|cam|lm|rm|mf|midfielder|midfield)\b|وسط/.test(pos))return 2;if(/\b(fw|st|cf|lw|rw|forward|striker|winger|attacker)\b|مهاجم|هجوم/.test(pos))return 3;return 2};
+  const roleGroup=p=>{const a=person(p),raw=p.position??a.position??p.positions?.[0]??a.positions?.[0]??p.type??'';const abbr=String(raw?.abbreviation||p.positionAbbreviation||a.positionAbbreviation||'').trim().toUpperCase();if(abbr==='G'||abbr==='GK')return 0;if(abbr==='D')return 1;if(abbr==='M')return 2;if(abbr==='F')return 3;const pos=[raw?.abbreviation,raw?.displayName,raw?.name,raw?.shortName,typeof raw==='string'?raw:'',p.positionName,a.positionName].filter(Boolean).join(' ').toLowerCase().trim();if(/\b(gk|goalkeeper|goalie|goal keeper)\b|حارس/.test(pos))return 0;if(/\b(cb|lb|rb|lwb|rwb|df|defender|defence|defense|back)\b|ظهير|دفاع/.test(pos))return 1;if(/\b(dm|cdm|cm|am|cam|lm|rm|mf|midfielder|midfield)\b|وسط/.test(pos))return 2;if(/\b(fw|st|cf|lw|rw|forward|striker|winger|attacker)\b|مهاجم|هجوم/.test(pos))return 3;return -1};
   const rosterHtml=[];
   rosterGroups.forEach((group,index)=>{
    const team=teamName(group.team),athletes=group.roster||group.athletes||[];
@@ -655,7 +656,7 @@ async function loadMatchEvents(details,leagueKey,eventId){
    const formation=group.formation||group.team?.formation||'';
    const arabicPosition=x=>{const a=person(x),raw=x.position??a.position??x.positions?.[0]??a.positions?.[0]??'',abbr=String(raw?.abbreviation||x.positionAbbreviation||a.positionAbbreviation||'').trim().toUpperCase();if(abbr==='G'||abbr==='GK')return 'حارس مرمى';if(abbr==='D')return 'مدافع';if(abbr==='M')return 'لاعب وسط';if(abbr==='F')return 'مهاجم';const p=[raw?.displayName,raw?.name,raw?.abbreviation,typeof raw==='string'?raw:'',x.positionName,a.positionName].filter(Boolean).join(' ').toLowerCase();if(/\b(gk|goalkeeper|goalie)\b|حارس/.test(p))return 'حارس مرمى';if(/\b(cb|lb|rb|lwb|rwb|df|defender|back)\b|دفاع|ظهير/.test(p))return 'مدافع';if(/\b(dm|cdm|cm|am|cam|lm|rm|mf|midfielder)\b|وسط/.test(p))return 'لاعب وسط';if(/\b(fw|st|cf|lw|rw|forward|striker|winger)\b|مهاجم|هجوم/.test(p))return 'مهاجم';return /[\u0600-\u06FF]/.test(p)?p:'لاعب';};const formatPlayer=x=>{const name=arName(x);return (name||'لاعب')+' ('+arabicPosition(x)+')'};
    if(athletes.length){
-    if(starters.length===11){
+    if(starters.length===11&&starters.every(p=>roleGroup(p)>=0)&&starters.filter(p=>roleGroup(p)===0).length===1){
      const rows=[[],[],[],[]];starters.forEach(p=>rows[roleGroup(p)].push(p));
      const shirt=p=>p.jersey||p.jerseyNumber||p.number||'';
      const playerPhotoUrl=p=>{
@@ -666,7 +667,7 @@ async function loadMatchEvents(details,leagueKey,eventId){
      const pitchRows=rows.filter(row=>row.length).map(row=>'<div class="lineup-row">'+row.map(p=>'<div class="lineup-player">'+(playerPhotoUrl(p)?'<span class="lineup-player-avatar"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(playerPhotoUrl(p))+'" alt="'+esc(arName(p)||'صورة اللاعب')+'" onerror="this.remove();this.parentElement.textContent='⚽'"><span class="lineup-shirt">'+esc(String(shirt(p)))+'</span></span>':'<span class="lineup-shirt">'+esc(String(shirt(p)))+'</span>')+'<span class="lineup-player-name">'+esc(arName(p)||arabizePlayer(p.displayName||p.fullName||p.name||'لاعب'))+'</span><small class="lineup-player-pos">'+esc(arabicPosition(p))+'</small></div>').join('')+'</div>').join('');
      rosterHtml.push('<section class="lineup-team"><div class="lineup-team-head"><span>'+esc(team)+'</span><small>التشكيلة الأساسية · '+starters.length+' لاعباً'+(formation?' · '+esc(formation):'')+'</small></div><div class="lineup-pitch"><span class="lineup-pitch-mark"></span>'+pitchRows+'</div>'+(substitutes.length?'<div class="lineup-substitutes"><b>البدلاء:</b> '+esc(substitutes.map(p=>arabizePlayer(formatPlayer(p))).join('، '))+'</div>':'')+'</section>');
     }else{
-     rosterHtml.push('<div class="event-row"><b>'+esc(team+(formation?' · الخطة '+formation:''))+' — قائمة اللاعبين (التشكيلة الأساسية غير مكتملة أو غير مؤكدة): '+esc(athletes.map(p=>arabizePlayer(formatPlayer(p))).join('، '))+'</b></div>');
+     rosterHtml.push('<div class="event-row"><b>'+esc(team+(formation?' · الخطة '+formation:''))+' — قائمة اللاعبين (تعذر رسم الملعب لعدم اكتمال بيانات المراكز أو التشكيلة): '+esc(athletes.map(p=>arabizePlayer(formatPlayer(p))).join('، '))+'</b></div>');
     }
    }
   });
