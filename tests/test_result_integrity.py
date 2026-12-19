@@ -61,8 +61,23 @@ class ResultIntegrityTests(unittest.TestCase):
         match = refresh_data.event_match(event, "الدوري الإسباني")
         self.assertEqual(match["home"]["name"], "Sevilla")
         self.assertEqual(match["away"]["name"], "Real Madrid")
+        self.assertIs(match["result_verified"], True)
+        self.assertEqual(match["result_verification"], "espn_final_validated")
+
+    def test_espn_final_without_both_scores_is_not_verified(self):
+        event = {
+            "id": "espn-2",
+            "date": "2026-12-19T18:00:00Z",
+            "status": {"type": {"state": "post", "name": "STATUS_FINAL", "shortDetail": "FT"}},
+            "competitions": [{
+                "competitors": [
+                    {"homeAway": "home", "team": {"id": "1", "displayName": "Sevilla"}, "score": "2"},
+                    {"homeAway": "away", "team": {"id": "2", "displayName": "Real Madrid"}, "score": None},
+                ]
+            }]
+        }
+        match = refresh_data.event_match(event, "الدوري الإسباني")
         self.assertIs(match["result_verified"], False)
-        self.assertEqual(match["result_verification"], "pending_independent_confirmation")
 
     def test_ui_hides_unverified_final_scores(self):
         source = (ROOT / "index.html").read_text(encoding="utf-8")
