@@ -1,5 +1,5 @@
 /* SLOOM365SPORT — resilient offline shell */
-const CACHE_NAME="sloom365-shell-v38";
+const CACHE_NAME="sloom365-shell-v39";
 const SHELL=["/","/index.html","/sloom360.html","/ai.html","/manifest.webmanifest","/news.html","/assets/sloom-black-gold.css","/assets/sloom-layout-v2.js","/assets/sloom-news-page.js","/assets/sloom-hero-redesign.css","/assets/sloom-live-player.css","/assets/sloom-hero-redesign.js","/assets/sloom-mobile-navigation.js","/chat.js","/assets/sloom360-logo.svg","/assets/sloom-icon-192.svg","/assets/sloom-icon-512.svg"];
 
 self.addEventListener("install",event=>{
