@@ -124,6 +124,34 @@ class RssNewsImageTests(unittest.TestCase):
         </item>""")
         self.assertEqual(rss_image_url(item), "")
 
+    def test_selects_largest_srcset_image(self):
+        import xml.etree.ElementTree as ET
+        from scripts.refresh_data import rss_image_url
+        item = ET.fromstring("""<item><description><![CDATA[
+          <img srcset="https://cdn.example/640.jpg 640w, https://cdn.example/1280.jpg 1280w">
+        ]]></description></item>""")
+        self.assertEqual(rss_image_url(item), "https://cdn.example/1280.jpg")
+
+    def test_rejects_video_media_content(self):
+        import xml.etree.ElementTree as ET
+        from scripts.refresh_data import rss_image_url
+        item = ET.fromstring("""<item xmlns:media="http://search.yahoo.com/mrss/">
+          <media:content url="https://cdn.example/clip.mp4" type="video/mp4" width="1920" height="1080"/>
+        </item>""")
+        self.assertEqual(rss_image_url(item), "")
+
+    def test_extracts_explicit_espn_article_image(self):
+        from scripts.refresh_data import espn_article_image
+        article = {"images": [
+            {"url": "https://a.espncdn.com/small.jpg", "width": 320, "height": 180},
+            {"url": "https://a.espncdn.com/large.jpg", "width": 1280, "height": 720}
+        ]}
+        self.assertEqual(espn_article_image(article), "https://a.espncdn.com/large.jpg")
+
+    def test_rejects_non_https_espn_image(self):
+        from scripts.refresh_data import espn_article_image
+        self.assertEqual(espn_article_image({"images": [{"url": "http://example.com/x.jpg"}]}), "")
+
 
 if __name__ == "__main__":
     unittest.main()
