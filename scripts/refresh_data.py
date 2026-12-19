@@ -689,9 +689,9 @@ def event_match(event, league_name):
         broadcasts.extend(clean(x) for x in names if clean(x))
     detail = clean(status.get("shortDetail") or status.get("detail") or status.get("description"))
     home_record, away_record = club(home), club(away)
-    def valid_score(value):
-        return value is not None and str(value).strip().isdigit()
-    espn_final_valid = state == "post" and valid_score(home_record.get("score")) and valid_score(away_record.get("score"))
+    # ESPN supplies the fallback score, but a numeric score alone is not
+    # independent confirmation. Keep completed ESPN-only fixtures pending.
+    espn_final_valid = False
     return {
         "id": str(event.get("id") or ""),
         "date": iso(event.get("date")),
