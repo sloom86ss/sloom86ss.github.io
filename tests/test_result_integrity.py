@@ -106,7 +106,7 @@ class ResultIntegrityTests(unittest.TestCase):
 
     def test_publish_merge_gives_precedence_to_the_newer_snapshot(self):
         workflow = (ROOT / ".github/workflows/refresh-football-data.yml").read_text(encoding="utf-8")
-        branch_start = workflow.index('if current_live_stamp and refreshed_stamp and current_live_stamp > refreshed_stamp:')
+        branch_start = workflow.index('if current_live_stamp and (not refreshed_stamp or current_live_stamp > refreshed_stamp):')
         branch_else = workflow.index('              else:', branch_start)
         branch_end = workflow.index('# Never let an old/unverified final score', branch_else)
         current_newer = workflow[branch_start:branch_else]
