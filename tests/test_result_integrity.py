@@ -79,6 +79,31 @@ class ResultIntegrityTests(unittest.TestCase):
         match = refresh_data.event_match(event, "الدوري الإسباني")
         self.assertIs(match["result_verified"], False)
 
+    def test_cross_provider_fixture_identity_is_exact_and_time_scoped(self):
+        espn = {
+            "date": "2026-12-19T18:00:00Z",
+            "home": {"name": "Sevilla"},
+            "away": {"name": "Real Madrid"},
+        }
+        api = {
+            "date": "2026-12-19T18:00:25+00:00",
+            "home": {"name": "Sevilla"},
+            "away": {"name": "Real Madrid"},
+        }
+        reversed_teams = {
+            "date": "2026-12-19T18:00:00Z",
+            "home": {"name": "Real Madrid"},
+            "away": {"name": "Sevilla"},
+        }
+        different_fixture = {
+            "date": "2026-12-19T19:00:00Z",
+            "home": {"name": "Sevilla"},
+            "away": {"name": "Real Madrid"},
+        }
+        self.assertEqual(refresh_data.fixture_identity(espn), refresh_data.fixture_identity(api))
+        self.assertNotEqual(refresh_data.fixture_identity(espn), refresh_data.fixture_identity(reversed_teams))
+        self.assertNotEqual(refresh_data.fixture_identity(espn), refresh_data.fixture_identity(different_fixture))
+
     def test_ui_hides_unverified_final_scores(self):
         source = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("g.status==='post'&&g.result_verified===false", source)
