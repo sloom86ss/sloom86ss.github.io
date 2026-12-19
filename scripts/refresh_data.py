@@ -428,12 +428,21 @@ def api_football_match(item, league_name):
             "abbreviation": "",
         }
     venue = fixture.get("venue") or {}
+    home_score, away_score = goals.get("home"), goals.get("away")
+    valid_final_score = (
+        short in {"FT", "AET", "PEN"}
+        and isinstance(home_score, int) and not isinstance(home_score, bool) and home_score >= 0
+        and isinstance(away_score, int) and not isinstance(away_score, bool) and away_score >= 0
+    )
     return {
         "id": "api-football-" + str(fixture["id"]),
         "date": iso(fixture.get("date")),
         "time": iso(fixture.get("date")),
-        "home": club(home, goals.get("home")),
-        "away": club(away, goals.get("away")),
+        "home": club(home, home_score),
+        "away": club(away, away_score),
+        "result_verified": bool(valid_final_score) if state == "post" else None,
+        "result_verification": "api_football_confirmed" if valid_final_score else ("pending_confirmation" if state == "post" else "not_final"),
+        "result_source": "API-Football",
         "status": state,
         "detail": clean(status_obj.get("long") or short),
         "status_detail": clean(status_obj.get("long") or short),
@@ -679,12 +688,19 @@ def event_match(event, league_name):
         names = item.get("names") or []
         broadcasts.extend(clean(x) for x in names if clean(x))
     detail = clean(status.get("shortDetail") or status.get("detail") or status.get("description"))
+    home_record, away_record = club(home), club(away)
+    # ESPN supplies the fallback score, but a numeric score alone is not
+    # independent confirmation. Keep completed ESPN-only fixtures pending.
+    espn_final_valid = False
     return {
         "id": str(event.get("id") or ""),
         "date": iso(event.get("date")),
         "time": iso(event.get("date")),
-        "home": club(home),
-        "away": club(away),
+        "home": home_record,
+        "away": away_record,
+        "result_verified": bool(espn_final_valid) if state == "post" else None,
+        "result_verification": "espn_final_validated" if espn_final_valid else ("pending_independent_confirmation" if state == "post" else "not_final"),
+        "result_source": "ESPN",
         "status": state,
         "detail": detail,
         "status_detail": clean(status.get("detail") or status.get("description")),
@@ -945,6 +961,20 @@ def parse_rss(source, url):
                       "discovery_source": source, "category": category})
     return items
 
+def fixture_identity(match):
+    """Strict cross-provider fixture key; no fuzzy team-name matching."""
+    home = str((match.get("home") or {}).get("name") or "").strip().casefold()
+    away = str((match.get("away") or {}).get("name") or "").strip().casefold()
+    stamp = iso(match.get("date") or match.get("time") or "")
+    if not home or not away or not stamp:
+        return None
+    try:
+        kickoff = dt.datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(UTC)
+    except (TypeError, ValueError):
+        return None
+    return (home, away, kickoff.replace(second=0, microsecond=0).isoformat())
+
+
 def main():
     if not DATA_FILE.exists():
         raise SystemExit("data.json is missing; refusing to create an incomplete dataset.")
@@ -961,19 +991,18 @@ def main():
     api_football_by_league = {}
     api_football_league_logos = {}
     api_football_ok = False
-    if api_football_key:
+    muscat_today = (NOW + dt.timedelta(hours=4)).date()
+    muscat_day_key = muscat_today.isoformat()
+    suspended_until = str(old.get("api_football_suspended_until") or "")
+    if api_football_key and suspended_until == muscat_day_key:
+        errors.append("API-Football account previously reported suspended; skipped retries for Muscat day.")
+        print("API-Football suspended for today; ESPN fallback retained without another API request.")
+    elif api_football_key:
         try:
-            muscat_today = (NOW + dt.timedelta(hours=4)).date()
-            api_days = [muscat_today.strftime("%Y-%m-%d"),
+            api_days = [(muscat_today - dt.timedelta(days=1)).strftime("%Y-%m-%d"),
+                        muscat_today.strftime("%Y-%m-%d"),
                         (muscat_today + dt.timedelta(days=1)).strftime("%Y-%m-%d")]
-            # Competition badges must not depend on a fixture being scheduled today.
-            for badge_slug, badge_id in API_FOOTBALL_LEAGUES.items():
-                try:
-                    badge_url = fetch_api_football_league_logo(badge_id, api_football_key)
-                    if badge_url:
-                        api_football_league_logos[badge_slug] = badge_url
-                except Exception as badge_error:
-                    errors.append(f"{badge_slug} league badge: {badge_error}")
+            # Use stable public badge URLs; do not spend six extra API calls on league artwork.
             for api_day in api_days:
                 for fixture_item in fetch_api_football_fixtures(api_day, api_football_key):
                     league_info = fixture_item.get("league") or {}
@@ -991,9 +1020,13 @@ def main():
                     if match:
                         api_football_by_league.setdefault(slug, []).append(match)
             api_football_ok = True
+            updated.pop("api_football_suspended_until", None)
             print(f"API-Football connected: {len(api_football_by_league)} mapped competitions received fixture data.")
         except Exception as api_error:
-            errors.append("API-Football unavailable; ESPN fallback retained: " + str(api_error))
+            error_text = str(api_error)
+            if any(token in error_text.lower() for token in ("suspend", "account suspended", "http 401", "http 403")):
+                updated["api_football_suspended_until"] = muscat_day_key
+            errors.append("API-Football unavailable; ESPN fallback retained: " + error_text)
             print("API-Football unavailable; retaining ESPN data for mapped competitions.")
     else:
         errors.append("API_FOOTBALL_KEY is not configured; ESPN fallback retained.")
@@ -1090,6 +1123,7 @@ def main():
     # retaining ESPN matches outside those dates and as a full fallback.
     if api_football_ok:
         api_window = {
+            ((NOW + dt.timedelta(hours=4)).date() - dt.timedelta(days=1)).isoformat(),
             (NOW + dt.timedelta(hours=4)).date().isoformat(),
             ((NOW + dt.timedelta(hours=4)).date() + dt.timedelta(days=1)).isoformat(),
         }
@@ -1105,18 +1139,28 @@ def main():
             if verified_badge.startswith("https://"):
                 previous["logo"] = verified_badge
                 previous["logo_source"] = "API-Football"
+            api_matches = api_football_by_league.get(league_key, [])
+            api_keys = {fixture_identity(match) for match in api_matches}
             retained = []
             for match in previous.get("matches") or []:
-                match_date = iso(match.get("date"))
-                if match_date:
-                    match_day = dt.datetime.fromisoformat(match_date.replace("Z", "+00:00")).date().isoformat()
-                    # Compare using Muscat calendar dates, matching the API request timezone.
-                    match_day = (dt.datetime.fromisoformat(match_date.replace("Z", "+00:00")) +
-                                 dt.timedelta(hours=4)).date().isoformat()
-                    if match_day not in api_window:
-                        retained.append(match)
-            merged = retained + api_football_by_league.get(league_key, [])
-            unique = {str(match.get("id")): match for match in merged if match.get("id")}
+                match_date = iso(match.get("date") or match.get("time"))
+                if not match_date:
+                    retained.append(match)
+                    continue
+                match_day = (dt.datetime.fromisoformat(match_date.replace("Z", "+00:00")) +
+                             dt.timedelta(hours=4)).date().isoformat()
+                # Keep ESPN fixtures outside the API window and any fixture in the
+                # window that API-Football did not return. Exact identity only.
+                if match_day not in api_window or fixture_identity(match) not in api_keys:
+                    retained.append(match)
+            merged = retained + api_matches
+            unique = {}
+            for match in merged:
+                identity = fixture_identity(match)
+                key = identity or ("id", str(match.get("id") or ""))
+                if key[0] == "id" and not key[1]:
+                    key = ("anonymous", str(len(unique)))
+                unique[key] = match
             previous["matches"] = sorted(unique.values(), key=lambda x: x.get("date") or "")
             previous["updated_at"] = NOW_ISO
             previous["stale"] = False
