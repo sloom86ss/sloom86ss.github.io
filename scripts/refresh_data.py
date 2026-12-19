@@ -564,9 +564,15 @@ def fetch_api_football_verification(old, errors):
         return failed["fixtures"], failed
 
 
-def verify_finished_match(match, api_fixtures):
+def verify_finished_match(match, api_fixtures, api_source_status="ok"):
     """Verify only an exact home/away name pair, close kickoff, and finished status."""
     if match.get("status") != "post":
+        return
+    if api_source_status != "ok":
+        # Distinguish an unavailable verification provider from a genuine
+        # no-match result; never label an API outage as an unmatched fixture.
+        match["result_verified"] = False
+        match["result_verification"] = "api_source_unavailable"
         return
     try:
         espn_home = int(match.get("home", {}).get("score"))
@@ -825,7 +831,7 @@ def main():
             events = list(day_events.values())
             matches = [m for m in (event_match(e, league_name) for e in events) if m]
             for match in matches:
-                verify_finished_match(match, api_fixtures)
+                verify_finished_match(match, api_fixtures, api_cache.get("status", "unavailable"))
             if failed_days:
                 errors.append(f"{key} scoreboard partial: {len(successful_days)}/{len(DATE_KEYS)} date requests succeeded")
             previous["matches"] = sorted(matches, key=lambda x: x.get("date") or "")
