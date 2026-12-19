@@ -35,6 +35,15 @@ class FrontendDataSafetyTests(unittest.TestCase):
         self.assertIn("g.status==='post'&&g.result_verified!==true", INDEX)
         self.assertIn("finalScoreUnverified||staleLiveScore", INDEX)
 
+    def test_match_events_merge_all_espn_event_sources_without_duplicate_rows(self):
+        self.assertIn("function sloomMergeEspnEventLists(data)", INDEX)
+        body = function_body(INDEX, "async function loadMatchEvents", "function renderSloomMatchTicker")
+        self.assertIn("sloomMergeEspnEventLists(data)", body)
+        self.assertIn("data.plays", INDEX)
+        self.assertIn("data.keyEvents", INDEX)
+        self.assertIn("data.commentary", INDEX)
+        self.assertIn("data.header?.id", body)
+
     def test_news_freshness_uses_actual_generated_feed_timestamp(self):
         self.assertIn("Array.isArray(sportsData.news_sources)", INDEX)
         self.assertIn("now-newsFeedStamp<=12*60*60*1000", INDEX)
