@@ -688,14 +688,18 @@ def event_match(event, league_name):
         names = item.get("names") or []
         broadcasts.extend(clean(x) for x in names if clean(x))
     detail = clean(status.get("shortDetail") or status.get("detail") or status.get("description"))
+    home_record, away_record = club(home), club(away)
+    def valid_score(value):
+        return value is not None and str(value).strip().isdigit()
+    espn_final_valid = state == "post" and valid_score(home_record.get("score")) and valid_score(away_record.get("score"))
     return {
         "id": str(event.get("id") or ""),
         "date": iso(event.get("date")),
         "time": iso(event.get("date")),
-        "home": club(home),
-        "away": club(away),
-        "result_verified": False if state == "post" else None,
-        "result_verification": "pending_independent_confirmation" if state == "post" else "not_final",
+        "home": home_record,
+        "away": away_record,
+        "result_verified": bool(espn_final_valid) if state == "post" else None,
+        "result_verification": "espn_final_validated" if espn_final_valid else ("pending_independent_confirmation" if state == "post" else "not_final"),
         "result_source": "ESPN",
         "status": state,
         "detail": detail,
