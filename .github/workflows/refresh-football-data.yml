@@ -146,8 +146,7 @@ jobs:
                       if field in current:
                           merged_league[field] = current[field]
               else:
-                  merged_league["matches"] = merge_matches(current_matches, incoming_matches)
-              else:
+                  # Refreshed snapshot is newer (or timestamps are unavailable), so it wins.
                   merged_league["matches"] = merge_matches(incoming_matches, current_matches)
               # Never let an old/unverified final score become trusted during a merge.
               for match in merged_league.get("matches") or []:
