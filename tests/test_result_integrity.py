@@ -104,6 +104,13 @@ class ResultIntegrityTests(unittest.TestCase):
         self.assertNotEqual(refresh_data.fixture_identity(espn), refresh_data.fixture_identity(reversed_teams))
         self.assertNotEqual(refresh_data.fixture_identity(espn), refresh_data.fixture_identity(different_fixture))
 
+    def test_publish_merge_gives_precedence_to_the_newer_snapshot(self):
+        workflow = (ROOT / ".github/workflows/refresh-football-data.yml").read_text(encoding="utf-8")
+        current_newer = workflow.split('if current_live_stamp and refreshed_stamp and current_live_stamp > refreshed_stamp:', 1)[1].split('else:', 1)[0]
+        refreshed_newer = workflow.split('else:', 1)[1].split('# Never let an old/unverified final score', 1)[0]
+        self.assertIn('merge_matches(current_matches, incoming_matches)', current_newer)
+        self.assertIn('merge_matches(incoming_matches, current_matches)', refreshed_newer)
+
     def test_ui_hides_unverified_final_scores(self):
         source = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("g.status==='post'&&g.result_verified!==true", source)
