@@ -101,7 +101,7 @@
   <link rel="stylesheet" href="./assets/scorebat-archive.css?v=6">
   <link rel="stylesheet" href="./assets/sloom-live-player.css?v=9">
   <link rel="stylesheet" href="./assets/sloom-hero-redesign.css?v=3">
-  <link rel="stylesheet" href="./assets/sloom-mobile-identity.css?v=1">\n  <link rel="stylesheet" href="./assets/sloom-black-gold.css?v=7">
+  <link rel="stylesheet" href="./assets/sloom-mobile-identity.css?v=1">\n  <link rel="stylesheet" href="./assets/sloom-black-gold.css?v=8">
   <script src="./assets/sloom-live-player.js?v=22" defer></script>
   <script src="./assets/scorebat-archive.js?v=15" defer></script>
   <script src="./assets/sloom-hero-redesign.js?v=2" defer></script>
@@ -170,6 +170,16 @@
 
  <div class="leagues" id="leagues"><div class="empty">جارٍ تحميل النتائج الرياضية…</div></div>
 </section>
+<section class="sloom-free-sources" id="sloomFreeSources" aria-label="مصدر مجاني احتياطي للنتائج">
+ <details>
+  <summary><span>⚽ مركز النتائج الاحتياطي</span><small>مصدر مجاني إضافي عند الحاجة</small></summary>
+  <div class="sloom-free-sources-inner">
+   <p>نتائج ومواعيد مباشرة من NinjaScore. هذا المركز مستقل عن بيانات بطاقات سلوم، ولا يستبدل نتيجة المباراة إلا بعد مطابقة الفريقين والموعد.</p>
+   <ninjascore-widget type="live-scores" sport="football" lang="ar" theme="dark" accent="e5bf68" bg="101010" text="f5edda" radius="12" label="النتائج المباشرة - مصدر احتياطي" style="display:block;width:100%;min-height:340px"></ninjascore-widget>
+   <p class="sloom-source-credit"><a href="https://ninjascore.com/widgets" target="_blank" rel="noopener noreferrer">مصدر النتائج المجاني: NinjaScore</a></p>
+  </div>
+ </details>
+</section>
 <!-- أرشيف الملخصات moved below match data and news; never display as the current match. -->
 
 
@@ -237,6 +247,7 @@
 <section class="sloom-ai-modal" id="sloomAIModal" role="dialog" aria-modal="false" aria-labelledby="sloomAITitle" hidden><div class="sloom-ai-modal-head"><strong id="sloomAITitle">سلوم AI 👑</strong><button type="button" id="sloomAIClose" aria-label="إغلاق">×</button></div><p>واجهة المساعد الذكي قيد التجهيز والربط بمصدر مجاني موثوق. لن نعرض إجابات وهمية أو نطلب منك اشتراكاً مدفوعاً.</p></section>
 <footer>© <span id="year"></span> SLOOM FOOTBALL365 — منصة كرة القدم العربية<br>يتم تحديث النتائج تلقائياً عند توفر بيانات المصدر.<br><a href="/seo/leagues/" aria-label="جداول الدوريات ومواعيد المباريات">جداول الدوريات ومواعيد المباريات</a><br><div class="broadcast-disclaimer">سياسة حقوق البث: لا يستضيف SLOOM365 أي بث مباشر ولا يعيد رفع أو تضمين أو إعادة توزيع مباريات أو مقاطع محمية. قد نعرض أسماء القنوات الناقلة بوصفها معلومات رياضية تعريفية وفق البيانات المتاحة من مصادر المباريات، ولا يعني ذكر اسم القناة أننا نملك حقوق بثها أو نمثلها. لا يستضيف SLOOM365 بثاً مباشراً ولا يعيد رفع أو تضمين أو إعادة توزيع المباريات أو المقاطع المحمية. روابط المشاهدة — إن توفرت — تقتصر على المواقع الرسمية للناقلين أو أصحاب الحقوق بعد التحقق منها؛ ولا ننشر روابط بث غير رسمية. قد تختلف القنوات حسب الدولة وحقوق النقل، لذا يُرجى الرجوع إلى الناقل للتأكد من جدول البث.</div></footer>
 </main>
+<script async src="https://ninjascore.com/widgets.v1.js"></script>
 
 <script id="sloom365-section-order">
 (()=> {
