@@ -428,12 +428,21 @@ def api_football_match(item, league_name):
             "abbreviation": "",
         }
     venue = fixture.get("venue") or {}
+    home_score, away_score = goals.get("home"), goals.get("away")
+    valid_final_score = (
+        short in {"FT", "AET", "PEN"}
+        and isinstance(home_score, int) and not isinstance(home_score, bool) and home_score >= 0
+        and isinstance(away_score, int) and not isinstance(away_score, bool) and away_score >= 0
+    )
     return {
         "id": "api-football-" + str(fixture["id"]),
         "date": iso(fixture.get("date")),
         "time": iso(fixture.get("date")),
-        "home": club(home, goals.get("home")),
-        "away": club(away, goals.get("away")),
+        "home": club(home, home_score),
+        "away": club(away, away_score),
+        "result_verified": bool(valid_final_score) if state == "post" else None,
+        "result_verification": "api_football_confirmed" if valid_final_score else ("pending_confirmation" if state == "post" else "not_final"),
+        "result_source": "API-Football",
         "status": state,
         "detail": clean(status_obj.get("long") or short),
         "status_detail": clean(status_obj.get("long") or short),
@@ -685,6 +694,9 @@ def event_match(event, league_name):
         "time": iso(event.get("date")),
         "home": club(home),
         "away": club(away),
+        "result_verified": False if state == "post" else None,
+        "result_verification": "pending_independent_confirmation" if state == "post" else "not_final",
+        "result_source": "ESPN",
         "status": state,
         "detail": detail,
         "status_detail": clean(status.get("detail") or status.get("description")),
@@ -961,19 +973,17 @@ def main():
     api_football_by_league = {}
     api_football_league_logos = {}
     api_football_ok = False
-    if api_football_key:
+    muscat_today = (NOW + dt.timedelta(hours=4)).date()
+    muscat_day_key = muscat_today.isoformat()
+    suspended_until = str(old.get("api_football_suspended_until") or "")
+    if api_football_key and suspended_until == muscat_day_key:
+        errors.append("API-Football account previously reported suspended; skipped retries for Muscat day.")
+        print("API-Football suspended for today; ESPN fallback retained without another API request.")
+    elif api_football_key:
         try:
-            muscat_today = (NOW + dt.timedelta(hours=4)).date()
             api_days = [muscat_today.strftime("%Y-%m-%d"),
                         (muscat_today + dt.timedelta(days=1)).strftime("%Y-%m-%d")]
-            # Competition badges must not depend on a fixture being scheduled today.
-            for badge_slug, badge_id in API_FOOTBALL_LEAGUES.items():
-                try:
-                    badge_url = fetch_api_football_league_logo(badge_id, api_football_key)
-                    if badge_url:
-                        api_football_league_logos[badge_slug] = badge_url
-                except Exception as badge_error:
-                    errors.append(f"{badge_slug} league badge: {badge_error}")
+            # Use stable public badge URLs; do not spend six extra API calls on league artwork.
             for api_day in api_days:
                 for fixture_item in fetch_api_football_fixtures(api_day, api_football_key):
                     league_info = fixture_item.get("league") or {}
@@ -991,9 +1001,13 @@ def main():
                     if match:
                         api_football_by_league.setdefault(slug, []).append(match)
             api_football_ok = True
+            updated.pop("api_football_suspended_until", None)
             print(f"API-Football connected: {len(api_football_by_league)} mapped competitions received fixture data.")
         except Exception as api_error:
-            errors.append("API-Football unavailable; ESPN fallback retained: " + str(api_error))
+            error_text = str(api_error)
+            if any(token in error_text.lower() for token in ("suspend", "account suspended", "http 401", "http 403")):
+                updated["api_football_suspended_until"] = muscat_day_key
+            errors.append("API-Football unavailable; ESPN fallback retained: " + error_text)
             print("API-Football unavailable; retaining ESPN data for mapped competitions.")
     else:
         errors.append("API_FOOTBALL_KEY is not configured; ESPN fallback retained.")
