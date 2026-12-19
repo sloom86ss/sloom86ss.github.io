@@ -2,6 +2,9 @@ name: Validate SLOOM match integrity
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - work/sloom365-mainline-integrity
   pull_request:
     branches:
       - main
