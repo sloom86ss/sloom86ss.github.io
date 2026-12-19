@@ -8,7 +8,8 @@ on:
       - "assets/sloom-*.js"
       - "assets/sloom-*.css"
       - "assets/scorebat-archive.js"
-      - "scripts/refresh_data.py"\n      - "tests/**"
+      - "scripts/refresh_data.py"
+      - "tests/**"
       - ".github/workflows/validate-sloom.yml"
   workflow_dispatch:
 
