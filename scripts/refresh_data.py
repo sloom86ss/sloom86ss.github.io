@@ -330,7 +330,14 @@ LEAGUE_NAMES = {
 TRUSTED_RSS = [
     ("BBC Sport", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("The Guardian", "https://www.theguardian.com/football/rss"),
-    ("Sky Sports", "https://www.skysports.com/rss/12040"),
+    ("Sky Sports", "https://www.skysports.com/rss/11095"),
+    # Arabic football publishers discovered through Google News RSS; article links open on the publisher site.
+    ("Google News", "https://news.google.com/rss/search?q=site%3Akooora.com+%D9%83%D8%B1%D8%A9+%D8%A7%D9%84%D9%82%D8%AF%D9%85&hl=ar&gl=OM&ceid=OM:ar"),
+    ("Google News", "https://news.google.com/rss/search?q=site%3Afilgoal.com+%D9%83%D8%B1%D8%A9+%D8%A7%D9%84%D9%82%D8%AF%D9%85&hl=ar&gl=EG&ceid=EG:ar"),
+    ("Google News", "https://news.google.com/rss/search?q=site%3Aaljazeera.net%2Fsport+%D9%83%D8%B1%D8%A9+%D8%A7%D9%84%D9%82%D8%AF%D9%85&hl=ar&gl=OM&ceid=OM:ar"),
+    ("Google News", "https://news.google.com/rss/search?q=site%3Ahesport.com+%D9%83%D8%B1%D8%A9+%D8%A7%D9%84%D9%82%D8%AF%D9%85&hl=ar&gl=MA&ceid=MA:ar"),
+    ("Google News", "https://news.google.com/rss/search?q=site%3Aalyaum.com+%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9+%D9%83%D8%B1%D8%A9&hl=ar&gl=SA&ceid=SA:ar"),
+    ("Google News", "https://news.google.com/rss/search?q=site%3Askynewsarabia.com%2Fsport+%D9%83%D8%B1%D8%A9+%D8%A7%D9%84%D9%82%D8%AF%D9%85&hl=ar&gl=AE&ceid=AE:ar"),
     ("Google News", "https://news.google.com/rss/search?q=%D9%83%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%AF%D9%85&hl=ar&gl=OM&ceid=OM:ar"),
     ("Google News", "https://news.google.com/rss/search?q=%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%84%D8%A7%D8%AA%20%D9%83%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%AF%D9%85&hl=ar&gl=SA&ceid=SA:ar"),
     ("Google News", "https://news.google.com/rss/search?q=%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%20%D9%83%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D8%AF%D9%85&hl=ar&gl=SA&ceid=SA:ar"),
@@ -485,7 +492,20 @@ def parse_rss(source, url):
         headline = clean(item.findtext("title"))
         link = clean(item.findtext("link"))
         published = iso(item.findtext("pubDate"))
-        description = clean(re.sub(r"<[^>]+>", " ", item.findtext("description") or ""))
+        raw_description = item.findtext("description") or ""
+        description = clean(re.sub(r"<[^>]+>", " ", raw_description))
+        image_url = ""
+        for media_node in item.iter():
+            local_name = str(media_node.tag).rsplit("}", 1)[-1].lower()
+            if local_name in ("thumbnail", "content", "enclosure"):
+                candidate = clean(media_node.attrib.get("url") or media_node.attrib.get("href"))
+                if candidate.startswith("https://"):
+                    image_url = candidate
+                    break
+        if not image_url:
+            image_match = re.search(r"<img[^>]+src=[\\"']([^\\"']+)", raw_description, re.I)
+            if image_match and image_match.group(1).startswith("https://"):
+                image_url = image_match.group(1)
         if not headline or not link.startswith("https://") or not published:
             continue
         category_text = (headline + " " + description).lower()
@@ -494,7 +514,7 @@ def parse_rss(source, url):
         publisher = clean(publisher_node.text) if source == "Google News" and publisher_node is not None else ""
         display_source = (publisher + " عبر Google News") if publisher else source
         items.append({"headline": headline, "description": description[:900], "link": link,
-                      "published": published, "fetched_at": NOW_ISO, "source": display_source,
+                      "image": image_url, "published": published, "fetched_at": NOW_ISO, "source": display_source,
                       "discovery_source": source, "category": category})
     return items
 
