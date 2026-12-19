@@ -111,6 +111,7 @@ class ResultIntegrityTests(unittest.TestCase):
         branch_end = workflow.index('# Never let an old/unverified final score', branch_else)
         current_newer = workflow[branch_start:branch_else]
         refreshed_newer = workflow[branch_else:branch_end]
+        self.assertIn('current_live_stamp and (not refreshed_stamp or current_live_stamp > refreshed_stamp)', workflow)
         self.assertIn('merge_matches(current_matches, incoming_matches)', current_newer)
         self.assertIn('merge_matches(incoming_matches, current_matches)', refreshed_newer)
         self.assertIn('previous.get("result_verified") is True and match.get("result_verified") is not True', workflow)
