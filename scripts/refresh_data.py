@@ -961,6 +961,20 @@ def parse_rss(source, url):
                       "discovery_source": source, "category": category})
     return items
 
+def fixture_identity(match):
+    """Strict cross-provider fixture key; no fuzzy team-name matching."""
+    home = str((match.get("home") or {}).get("name") or "").strip().casefold()
+    away = str((match.get("away") or {}).get("name") or "").strip().casefold()
+    stamp = iso(match.get("date") or match.get("time") or "")
+    if not home or not away or not stamp:
+        return None
+    try:
+        kickoff = dt.datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(UTC)
+    except (TypeError, ValueError):
+        return None
+    return (home, away, kickoff.replace(second=0, microsecond=0).isoformat())
+
+
 def main():
     if not DATA_FILE.exists():
         raise SystemExit("data.json is missing; refusing to create an incomplete dataset.")
@@ -1125,18 +1139,28 @@ def main():
             if verified_badge.startswith("https://"):
                 previous["logo"] = verified_badge
                 previous["logo_source"] = "API-Football"
+            api_matches = api_football_by_league.get(league_key, [])
+            api_keys = {fixture_identity(match) for match in api_matches}
             retained = []
             for match in previous.get("matches") or []:
-                match_date = iso(match.get("date"))
-                if match_date:
-                    match_day = dt.datetime.fromisoformat(match_date.replace("Z", "+00:00")).date().isoformat()
-                    # Compare using Muscat calendar dates, matching the API request timezone.
-                    match_day = (dt.datetime.fromisoformat(match_date.replace("Z", "+00:00")) +
-                                 dt.timedelta(hours=4)).date().isoformat()
-                    if match_day not in api_window:
-                        retained.append(match)
-            merged = retained + api_football_by_league.get(league_key, [])
-            unique = {str(match.get("id")): match for match in merged if match.get("id")}
+                match_date = iso(match.get("date") or match.get("time"))
+                if not match_date:
+                    retained.append(match)
+                    continue
+                match_day = (dt.datetime.fromisoformat(match_date.replace("Z", "+00:00")) +
+                             dt.timedelta(hours=4)).date().isoformat()
+                # Keep ESPN fixtures outside the API window and any fixture in the
+                # window that API-Football did not return. Exact identity only.
+                if match_day not in api_window or fixture_identity(match) not in api_keys:
+                    retained.append(match)
+            merged = retained + api_matches
+            unique = {}
+            for match in merged:
+                identity = fixture_identity(match)
+                key = identity or ("id", str(match.get("id") or ""))
+                if key[0] == "id" and not key[1]:
+                    key = ("anonymous", str(len(unique)))
+                unique[key] = match
             previous["matches"] = sorted(unique.values(), key=lambda x: x.get("date") or "")
             previous["updated_at"] = NOW_ISO
             previous["stale"] = False
