@@ -145,3 +145,8 @@ footer{border-top:1px solid #4f3d1d!important;color:#b8aa86!important}
 @keyframes sloomDerbyHeartFloat{0%,100%{transform:translateY(5px) scale(.8);opacity:.25}50%{transform:translateY(-8px) scale(1.2);opacity:.9}}
 @keyframes sloomHeartPulse{0%,100%{transform:scale(.82);opacity:.72}50%{transform:scale(1.18);opacity:1}}
 @media(prefers-reduced-motion:reduce){.sloom-match-card.is-derby:before,.sloom-match-card.is-derby:after,.sloom-derby-hearts{animation:none!important}}
+
+/* Competition selector: crest plus readable league name. */
+.arabic-league-nav button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important}
+.sloom-league-nav-name{display:inline-block!important;color:#f0d58b!important;font:700 12px/1.35 Cairo,Arial,sans-serif!important;white-space:nowrap!important}
+.sloom-league-nav-fallback{font-size:16px!important;filter:drop-shadow(0 1px 4px #d6ad5577)}
