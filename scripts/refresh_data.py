@@ -712,7 +712,7 @@ def parse_standings(payload):
     return sorted(unique.values(), key=lambda x: int(x["rank"]) if x["rank"].isdigit() else 999)
 
 def rss_image_url(item, raw_description=""):
-    """Find the best usable HTTPS image in common RSS/Atom media fields and HTML."""
+    """Choose the best publisher-supplied HTTPS image from RSS media and HTML."""
     candidates = []
     for node in item.iter():
         local_name = str(node.tag).rsplit("}", 1)[-1].lower()
@@ -720,7 +720,12 @@ def rss_image_url(item, raw_description=""):
         candidate = attrs.get("url") or attrs.get("href")
         if local_name in ("thumbnail", "content", "enclosure", "image") and candidate:
             mime = str(attrs.get("type") or "").lower()
-            if local_name == "enclosure" and not (mime.startswith("image/") or re.search(r"\.(?:jpe?g|png|webp|gif)(?:[?#]|$)", candidate, re.I)):
+            extension = urllib.parse.urlsplit(candidate).path.lower()
+            if local_name == "enclosure" and not (mime.startswith("image/") or re.search(r"\.(?:jpe?g|png|webp|gif|avif)$", extension, re.I)):
+                continue
+            if mime and local_name in ("content", "image") and not mime.startswith("image/"):
+                continue
+            if re.search(r"\.(?:mp4|webm|mp3|m4a|aac)$", extension, re.I):
                 continue
             width = int(attrs.get("width") or 0) if str(attrs.get("width") or "").isdigit() else 0
             height = int(attrs.get("height") or 0) if str(attrs.get("height") or "").isdigit() else 0
@@ -728,22 +733,54 @@ def rss_image_url(item, raw_description=""):
         if local_name in ("description", "encoded", "content") and node.text:
             raw_description += " " + node.text
 
-    # RSS publishers often put the image only in content:encoded or lazy HTML attributes.
+    # Parse publisher HTML image attributes and choose the largest srcset variant.
     for match in re.finditer(
-        r"""(?:src|data-src|data-original|data-lazy-src)\s*=\s*["']([^"'\s]+)|srcset\s*=\s*["']([^"']+)""",
+        r"""(?:src|data-src|data-original|data-lazy-src|data-image)\s*=\s*["']([^"'\s]+)|(?:srcset|data-srcset)\s*=\s*["']([^"']+)""",
         raw_description, re.I
     ):
-        value = clean(match.group(1) or match.group(2) or "")
-        if "," in value and match.group(2):
-            value = clean(value.split(",")[0].strip().split(" ")[0])
-        if value.startswith("https://"):
-            candidates.append((0, value))
+        if match.group(1):
+            values = [(0, clean(match.group(1)))]
+        else:
+            values = []
+            for entry in (match.group(2) or "").split(","):
+                parts = entry.strip().split()
+                if not parts:
+                    continue
+                descriptor = parts[1] if len(parts) > 1 else "1x"
+                score_match = re.match(r"([0-9.]+)(w|x)?$", descriptor)
+                score = float(score_match.group(1)) if score_match else 1.0
+                values.append((score, clean(parts[0])))
+        for score, value in values:
+            if urllib.parse.urlsplit(value).scheme == "https":
+                candidates.append((int(score * 1000000), value))
 
-    valid = [(area, url) for area, url in candidates if url.startswith("https://")]
+    valid = [(area, url) for area, url in candidates
+             if urllib.parse.urlsplit(url).scheme == "https"
+             and urllib.parse.urlsplit(url).hostname]
     if not valid:
         return ""
-    # Prefer the largest declared image; otherwise preserve the first publisher-provided image.
     return max(enumerate(valid), key=lambda pair: (pair[1][0], -pair[0]))[1][1]
+
+
+def espn_article_image(article):
+    """Return an HTTPS image explicitly attached to an ESPN article, never a guessed image."""
+    candidates = article.get("images") or []
+    if isinstance(candidates, dict):
+        candidates = [candidates]
+    if isinstance(article.get("image"), str):
+        candidates = [{"url": article["image"]}] + candidates
+    usable = []
+    for entry in candidates:
+        if not isinstance(entry, dict):
+            continue
+        url = clean(entry.get("url") or entry.get("href"))
+        parsed = urllib.parse.urlsplit(url)
+        if parsed.scheme != "https" or not parsed.hostname:
+            continue
+        width = int(entry.get("width") or 0) if str(entry.get("width") or "").isdigit() else 0
+        height = int(entry.get("height") or 0) if str(entry.get("height") or "").isdigit() else 0
+        usable.append((width * height, url))
+    return max(usable, default=(0, ""))[1]
 
 
 def parse_rss(source, url):
@@ -964,7 +1001,7 @@ def main():
             published = iso(item.get("published") or item.get("lastModified"))
             if headline and link.startswith("https://") and published:
                 news.append({"headline": headline, "description": clean(item.get("description"))[:900],
-                             "link": link, "published": published, "fetched_at": NOW_ISO,
+                             "link": link, "image": espn_article_image(item), "published": published, "fetched_at": NOW_ISO,
                              "source": "ESPN", "category": "transfers" if "transfer" in headline.lower() else "news"})
     except Exception as exc:
         errors.append(f"ESPN news: {exc}")
