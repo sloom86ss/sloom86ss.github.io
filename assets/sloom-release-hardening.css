@@ -1,0 +1,80 @@
+/* SLOOM365SPORT release hardening: enforce the approved black-and-gold home layout. */
+:root{
+  color-scheme:dark!important;
+  --bg:#050505!important;--surface:#101010!important;--surface2:#17130b!important;
+  --line:#6f5420!important;--text:#f7f1e3!important;--muted:#c8b98f!important;
+  --sloom-gold:#e6bd59!important;--sloom-gold-bright:#ffe69a!important;
+}
+html,body{background:#050505!important;color:#f7f1e3!important}
+body{background:radial-gradient(ellipse at 50% 0%,#171207 0%,#080808 42%,#030303 82%)!important}
+.sloom-header-top{
+  min-height:48px!important;padding:5px 8px!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  justify-content:center!important;
+}
+.sloom-header-top>.sloom-brand-stack,
+.sloom-header-top>.sloom-menu-toggle,
+.sloom-header-top>.sloom-header-nav{display:none!important;visibility:hidden!important}
+#sloom-header-actions{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  width:min(100%,560px)!important;margin:0 auto!important;gap:9px!important;
+}
+#sloom-header-actions button{
+  display:inline-flex!important;flex:1 1 0!important;min-height:42px!important;
+  justify-content:center!important;border:1px solid #ffe69a!important;
+  border-radius:11px!important;background:linear-gradient(145deg,#f3d985,#bd9138 55%,#8d6722)!important;
+  color:#090806!important;font-weight:900!important;
+}
+#sloom-header-install,#sloom-header-notify{
+  background:linear-gradient(145deg,#f3d985,#bd9138 55%,#8d6722)!important;
+  color:#090806!important;border-color:#ffe69a!important;
+}
+#sloom-video-screen{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:100%!important;max-width:900px!important;aspect-ratio:16/9!important;
+  min-height:190px!important;max-height:500px!important;margin:6px auto 12px!important;
+  overflow:hidden!important;background:#050505!important;border:1px solid #b58a27!important;
+  border-radius:15px!important;box-shadow:0 0 0 1px #e6bd5933,0 10px 30px #000a!important;
+}
+#newsTicker{
+  background:linear-gradient(100deg,#090909,#241b09,#090909)!important;
+  border:1px solid #b58a27!important;color:#fff0bd!important;
+}
+#newsTicker .ticker-label{
+  background:linear-gradient(135deg,#ffe69a,#bd9138)!important;color:#090806!important;
+}
+#newsTicker .ticker-track span{color:#fff0bd!important}
+.sloom-live-priority-card,.sloom-match-alert,.sloom-news-grid .news-card,
+.sloom-main-match-area .league,.sloom-reference-bottom-nav,.sloom-gold-bottom-nav,
+.match-details,.match-detail-body,.club-modal-card{
+  background:linear-gradient(145deg,#171717,#090909)!important;
+  border-color:#6f5420!important;color:#f7f1e3!important;
+}
+.sloom-main-match-area .match,.sloom-main-match-area .match .score,
+.match-detail-body .match-stat-row,.match-detail-body .lineup-player,
+.match-detail-body .lineup-team,.match-detail-body .event-row{
+  background:#111!important;border-color:#59451d!important;color:#f7f1e3!important;
+}
+.sloom-main-match-area .match .score,.match-detail-body h4,
+.match-details>summary,.sloom-live-priority-head h2,.sloom-match-alerts-head h2{
+  color:#ffe69a!important;
+}
+.sloom-main-match-area .arabic-league-nav button.active,
+.sloom-filter-pills .filter.active,#dayFilters .filter.active,
+.sloom-news-filters button.active,.sloom-standings-league-shortcuts button.active,
+.sloom-reference-bottom-nav a.is-active,.sloom-gold-bottom-nav a.is-active{
+  background:linear-gradient(135deg,#ffe69a,#bd9138)!important;
+  border-color:#ffe69a!important;color:#090806!important;
+}
+.sloom-main-match-area .arabic-league-nav button,
+.sloom-filter-pills .filter,#dayFilters .filter,
+.sloom-news-filters button,.sloom-standings-league-shortcuts button{
+  background:#111!important;border:1px solid #59451d!important;color:#ead9ad!important;
+}
+a{color:#e6bd59!important}
+:focus-visible{outline:2px solid #ffe69a!important;outline-offset:2px!important}
+@media(max-width:520px){
+  #sloom-video-screen{min-height:0!important;margin:4px auto 9px!important}
+  #sloom-header-actions{gap:7px!important}
+  #sloom-header-actions button{min-height:40px!important;font-size:11px!important}
+}
