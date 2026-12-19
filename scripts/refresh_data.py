@@ -493,10 +493,9 @@ def fetch_api_football_verification(old, errors):
         return cached.get("fixtures") or [], cached
 
     if cached.get("checked_on") == local_today:
-        # A successful daily response is reused all day. Failed responses are
-        # retried at most once every 30 minutes, so a reactivated account can
-        # recover without waiting for the next Muscat day or burning quota.
-        if cached.get("status") == "ok":
+        # A successful response or a confirmed suspended account is not retried
+        # every five minutes. A suspension needs account-owner action, not polling.
+        if cached.get("status") in {"ok", "account_suspended"}:
             return cached.get("fixtures") or [], cached
         if cached.get("status") == "error":
             try:
@@ -566,15 +565,17 @@ def fetch_api_football_verification(old, errors):
     except Exception as exc:
         # Record the failed attempt for this local day so a 5-minute ESPN refresh
         # schedule cannot burn the free API quota by retrying the same failure.
+        error_text = clean(exc)[:300]
+        suspended = "suspended" in error_text.lower() or "account is suspended" in error_text.lower()
         failed = {
             "checked_on": local_today,
             "checked_at": NOW_ISO,
-            "status": "error",
-            "error": clean(exc)[:300],
+            "status": "account_suspended" if suspended else "error",
+            "error": error_text,
             "fixtures": cached.get("fixtures") or [],
             "fixture_count": len(cached.get("fixtures") or []),
         }
-        errors.append("API-Football verification request failed: " + clean(exc)[:250])
+        errors.append("API-Football verification request failed: " + error_text[:250])
         return failed["fixtures"], failed
 
 
@@ -612,18 +613,29 @@ def verify_finished_match(match, api_fixtures, api_source_status="ok"):
         return
 
     candidates = []
+    reversed_candidates = []
     for fixture in api_fixtures:
         if fixture.get("status") not in {"FT", "AET", "PEN"}:
             continue
-        if fixture.get("home_key") != home_key or fixture.get("away_key") != away_key:
+        direct_order = fixture.get("home_key") == home_key and fixture.get("away_key") == away_key
+        reversed_order = fixture.get("home_key") == away_key and fixture.get("away_key") == home_key
+        if not direct_order and not reversed_order:
             continue
         try:
             fixture_time = dt.datetime.fromisoformat(fixture["date"].replace("Z", "+00:00"))
         except (KeyError, ValueError):
             continue
-        if abs((fixture_time - match_time).total_seconds()) <= 4 * 60 * 60:
-            candidates.append(fixture)
+        if abs((fixture_time - match_time).total_seconds()) > 4 * 60 * 60:
+            continue
+        (candidates if direct_order else reversed_candidates).append(fixture)
 
+    if not candidates and len(reversed_candidates) == 1:
+        # A reversed home/away pair is evidence of a fixture identity conflict,
+        # never permission to swap scores or infer a winner.
+        match["result_verified"] = False
+        match["result_verification"] = "orientation_conflict"
+        match["api_football_fixture_id"] = reversed_candidates[0].get("fixture_id")
+        return
     if len(candidates) != 1:
         match["result_verified"] = False
         match["result_verification"] = "unmatched" if not candidates else "ambiguous_match"
