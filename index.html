@@ -591,7 +591,7 @@ function sloomMergeEspnEventLists(data){
    const minute=event.clock?.displayValue||event.clock?.value||event.time?.displayValue||event.time?.value||event.minute?.displayValue||event.minute||'';
    const team=String(event.team?.id||event.competitor?.id||event.teamId||event.competitorId||'');
    const key=[type,minute,team,description].join('|').toLowerCase();
-   if(!key.replace(/\\|/g,''))return false;
+   if(!type&&!description&&!minute&&!team)return false;
    if(seen.has(key))return false;
    seen.add(key);
    return true;
