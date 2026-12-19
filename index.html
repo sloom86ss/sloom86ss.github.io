@@ -302,7 +302,7 @@ function renderStandings(targetRoot){
  Object.entries(sportsData).forEach(([key,league])=>{
   if(!isSloomAllowedLeague(key)||!leagueIsFresh(league)||!Array.isArray(league.standings)||!league.standings.length)return;
   const card=document.createElement('section');card.className='league standings-league';
-  const title=document.createElement('div');title.className='league-title';title.innerHTML='<b>'+esc(league.name||key)+'</b><span>'+league.standings.length+' فريق</span>';card.appendChild(title);
+  const title=document.createElement('div');title.className='league-title';title.innerHTML=(league.logo?'<img class="sloom-league-logo" loading="lazy" src="'+esc(league.logo)+'" alt="'+esc(league.name||key)+'" onerror="this.hidden=true">':'')+'<b>'+esc(league.name||key)+'</b><span>'+league.standings.length+' فريق</span>';card.appendChild(title);
   const wrap=document.createElement('div');wrap.className='standings-table-wrap';
   const table=document.createElement('table');table.className='full-standings-table';
   table.innerHTML='<thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>الفارق</th><th>النقاط</th></tr></thead>';
@@ -474,13 +474,15 @@ function render(){
  if(leagueNav){
   const navItems=[{key:'all',name:'كل الدوريات'}].concat(Object.entries(sportsData)
    .filter(([key,league])=>isSloomAllowedLeague(key)&&leagueIsFresh(league))
-   .map(([key,league])=>({key,name:league.name||key})));
+   .map(([key,league])=>({key,name:league.name||key,logo:league.logo||''})));
   leagueNav.innerHTML='';
   navItems.forEach(item=>{
    const button=document.createElement('button');
    button.type='button';button.dataset.region=item.key;
    button.className=activeRegion===item.key?'active':'';
-   button.textContent=item.name;
+   button.innerHTML=(item.logo?'<img class="sloom-league-nav-logo" loading="lazy" src="'+esc(item.logo)+'" alt="" onerror="this.hidden=true">':'')+'<span class="sloom-league-nav-fallback" aria-hidden="true">🏆</span>';
+   button.setAttribute('aria-label',item.name);
+   button.title=item.name;
    leagueNav.appendChild(button);
   });
  }
@@ -492,11 +494,11 @@ function render(){
  const card=document.createElement('section');card.className='league';
  const heading=dayGames.length?dayGames.length+' مباراة':upcoming.length?'أقرب المباريات القادمة':'لا توجد مباراة في هذا اليوم';
  const staleLabel=league.stale?'<span class="sloom-data-stale" title="'+esc(league.live_refresh_error||'تعذر التحقق من آخر تحديث')+'">⚠ بيانات غير مؤكدة التحديث</span>':'';
- card.innerHTML='<div class="league-title"><b>'+esc(league.name||key)+'</b><span>'+heading+'</span>'+staleLabel+'</div>';
+ card.innerHTML='<div class="league-title">'+(league.logo?'<img class="sloom-league-logo" loading="lazy" src="'+esc(league.logo)+'" alt="'+esc(league.name||key)+'" onerror="this.hidden=true">':'')+'<b>'+esc(league.name||key)+'</b><span>'+heading+'</span>'+staleLabel+'</div>';
  visibleGames.forEach(g=>{const home=g.home||{},away=g.away||{};const kickoff=Date.parse(g.date||g.time||''),nearKickoff=g.status==='pre'&&Number.isFinite(kickoff)&&kickoff>Date.now()&&kickoff<=Date.now()+12*60*60*1000;
- const state=g.status==='in'?(league.stale?'<span class="match-status is-stale">⚠ تعذر التحقق من المباشر</span>':sloomIsHalftime(g)?'<span class="match-status is-halftime" data-sloom-minute-id="'+esc(g.id||'')+'">استراحة بين الشوطين</span>':'<span class="live" data-sloom-minute-id="'+esc(g.id||'')+'">● مباشر '+esc(sloomMatchMinute(g))+'</span>'):g.status==='post'?'<span class="match-status">انتهت</span>':nearKickoff?'<span class="match-status">⏳ بعد قليل</span>':'<span class="match-status">لم تبدأ</span>';const score=g.status==='pre'?'— : —':esc(home.score??'—')+' : '+esc(away.score??'—');const dt=g.date||g.time;let when='';if(dt){const d=new Date(dt);if(!Number.isNaN(d.getTime()))when=new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(d)+' · بتوقيت عُمان'}
+ const state=g.status==='in'?(league.stale?'<span class="match-status is-stale">⚠ تعذر التحقق من المباشر</span>':sloomIsHalftime(g)?'<span class="match-status is-halftime" data-sloom-minute-id="'+esc(g.id||'')+'">استراحة بين الشوطين</span>':'<span class="live" data-sloom-minute-id="'+esc(g.id||'')+'">● مباشر '+esc(sloomMatchMinute(g))+'</span>'):g.status==='post'?'<span class="match-status">انتهت</span>':nearKickoff?'<span class="match-status">⏳ بعد قليل</span>':'<span class="match-status">لم تبدأ</span>';const finalScoreUnverified=g.status==='post'&&g.result_verified!==true;const score=(g.status==='pre'||finalScoreUnverified)?'— : —':esc(home.score??'—')+' : '+esc(away.score??'—');const dt=g.date||g.time;let when='';if(dt){const d=new Date(dt);if(!Number.isNaN(d.getTime()))when=new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(d)+' · بتوقيت عُمان'}
  const m=document.createElement('div');const derbyLabel=sloomDerbyLabel(home.name,away.name);m.className='match sloom-match-card'+(g.status==='in'?' is-live':'')+(derbyLabel?' is-derby':'');m.dataset.matchId=String(g.id||'');m.dataset.matchState=String(g.status||'');
- m.innerHTML='<div class="sloom-match-card-top"><span class="sloom-match-league">'+esc(league.name||'بطولة')+'</span>'+(derbyLabel?'<span class="sloom-derby-ribbon">✦ '+esc(derbyLabel)+' ✦</span>':'')+'</div><div class="teams"><div class="team"><img loading="lazy" src="'+esc(home.logo||'')+'" onerror="this.hidden=true"><span>'+esc(arTeam(home.name||'الفريق الأول'))+'</span></div><div class="score">'+score+'</div><div class="team away"><img loading="lazy" src="'+esc(away.logo||'')+'" onerror="this.hidden=true"><span>'+esc(arTeam(away.name||'الفريق الثاني'))+'</span></div></div><div class="match-meta">'+state+'</div>'+(when?'<div class="match-meta match-time">'+esc(when)+'</div>':'');
+ m.innerHTML='<div class="sloom-match-card-top">'+(league.logo?'<img class="sloom-match-league-logo" loading="lazy" src="'+esc(league.logo)+'" alt="" onerror="this.hidden=true">':'')+'<span class="sloom-match-league" title="'+esc(league.name||'بطولة')+'">'+esc(league.name||'بطولة')+'</span>'+(derbyLabel?'<span class="sloom-derby-ribbon"><span class="sloom-derby-hearts" aria-hidden="true">♥ ♥ ♥</span> ✦ '+esc(derbyLabel)+' ✦ <span class="sloom-derby-hearts" aria-hidden="true">♥ ♥ ♥</span></span>':'')+'</div><div class="teams"><div class="team"><img loading="lazy" src="'+esc(home.logo||'')+'" onerror="this.hidden=true"><span>'+esc(arTeam(home.name||'الفريق الأول'))+'</span></div><div class="score">'+score+'</div><div class="team away"><img loading="lazy" src="'+esc(away.logo||'')+'" onerror="this.hidden=true"><span>'+esc(arTeam(away.name||'الفريق الثاني'))+'</span></div></div><div class="match-meta">'+(finalScoreUnverified?'<span class="match-status is-stale">⚠ النتيجة قيد التحقق</span>':state)+'</div>'+(when?'<div class="match-meta match-time">'+esc(when)+'</div>':'');
  m.setAttribute('role','button');m.setAttribute('tabindex','0');m.setAttribute('aria-label','اضغط على اسم أحد الفريقين لعرض تفاصيل المباراة');
  m.style.cursor='pointer';
  m.addEventListener('click',()=>{const info={league:league.name||key,leagueKey:key,match:g};if(typeof window.openSloomLiveMatchPage==='function')window.openSloomLiveMatchPage(info);else openMatchModal(info);});
