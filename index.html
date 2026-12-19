@@ -634,7 +634,7 @@ async function loadMatchEvents(details,leagueKey,eventId){
     detail='مسجل الهدف: '+(scorerName||'لم يحدد المصدر اسم المسجل')+(helpers.length?' · صناعة الهدف: '+helpers.join('، '):' · صانع الهدف غير مؤكد');
    }else if(sub){
     const names=participants.map(arName).filter(Boolean);
-     const incoming=participants.filter(p=>/incoming|player in|substitute in|دخول/.test(roleOf(p))).map(arName).filter(Boolean);const outgoing=participants.filter(p=>/outgoing|player out|substitute out|دخول/.test(roleOf(p))).map(arName).filter(Boolean);const labelled=(incoming.length||outgoing.length)?[...(incoming.length?['دخول: '+incoming.join('، ')]:[]),...(outgoing.length?['خروج: '+outgoing.join('، ')]:[])].join(' · '):names.join(' · ');detail=labelled+(description?' — '+description:'')||'تفاصيل التبديل غير متاحة';
+     const incoming=participants.filter(p=>/incoming|player in|substitute in|دخول/.test(roleOf(p))).map(arName).filter(Boolean);const outgoing=participants.filter(p=>/outgoing|player out|substitute out|خروج/.test(roleOf(p))).map(arName).filter(Boolean);const labelled=(incoming.length||outgoing.length)?[...(incoming.length?['دخول: '+incoming.join('، ')]:[]),...(outgoing.length?['خروج: '+outgoing.join('، ')]:[])].join(' · '):names.join(' · ');detail=labelled+(description?' — '+description:'')||'تفاصيل التبديل غير متاحة';
    }else{
     const names=participants.map(arName).filter(Boolean);
     detail=names.length?names.join('، ')+(description?' · '+description:''):detail;
