@@ -1,0 +1,102 @@
+import unittest
+
+from scripts.refresh_data import api_football_team_key, event_match, verify_finished_match
+
+
+class MatchVerificationTests(unittest.TestCase):
+    MATCH_DATE = "2026-12-18T19:00:00Z"
+
+    def make_match(self, home="Arsenal", away="Chelsea", home_score="2", away_score="1"):
+        return {
+            "id": "espn-1",
+            "date": self.MATCH_DATE,
+            "status": "post",
+            "home": {"name": home, "score": home_score},
+            "away": {"name": away, "score": away_score},
+        }
+
+    def make_fixture(self, home="Arsenal", away="Chelsea", home_score=2, away_score=1, fixture_id=77):
+        return {
+            "fixture_id": fixture_id,
+            "date": self.MATCH_DATE,
+            "status": "FT",
+            "home_key": api_football_team_key(home),
+            "away_key": api_football_team_key(away),
+            "home_score": home_score,
+            "away_score": away_score,
+        }
+
+    def test_exact_fixture_and_score_are_verified(self):
+        match = self.make_match()
+        verify_finished_match(match, [self.make_fixture()], "ok")
+        self.assertIs(match["result_verified"], True)
+        self.assertEqual(match["result_verification"], "verified")
+
+    def test_reversed_home_away_is_not_swapped_or_verified(self):
+        match = self.make_match()
+        fixture = self.make_fixture(home="Chelsea", away="Arsenal", home_score=1, away_score=2)
+        verify_finished_match(match, [fixture], "ok")
+        self.assertIs(match["result_verified"], False)
+        self.assertEqual(match["result_verification"], "orientation_conflict")
+        self.assertEqual(match["home"]["name"], "Arsenal")
+        self.assertEqual(match["away"]["name"], "Chelsea")
+
+    def test_score_disagreement_is_flagged(self):
+        match = self.make_match()
+        verify_finished_match(match, [self.make_fixture(home_score=1, away_score=2)], "ok")
+        self.assertIs(match["result_verified"], False)
+        self.assertEqual(match["result_verification"], "conflict")
+
+    def test_duplicate_fixture_candidates_are_ambiguous(self):
+        match = self.make_match()
+        verify_finished_match(match, [self.make_fixture(fixture_id=77), self.make_fixture(fixture_id=78)], "ok")
+        self.assertIs(match["result_verified"], False)
+        self.assertEqual(match["result_verification"], "ambiguous_match")
+
+    def test_unavailable_provider_never_verifies_result(self):
+        match = self.make_match()
+        verify_finished_match(match, [self.make_fixture()], "account_suspended")
+        self.assertIs(match["result_verified"], False)
+        self.assertEqual(match["result_verification"], "api_source_unavailable")
+
+    def test_negative_espn_score_is_rejected(self):
+        match = self.make_match(home_score="-1")
+        verify_finished_match(match, [self.make_fixture()], "ok")
+        self.assertIs(match["result_verified"], False)
+        self.assertEqual(match["result_verification"], "invalid_score")
+
+    def test_missing_score_is_rejected(self):
+        match = self.make_match(home_score=None)
+        verify_finished_match(match, [self.make_fixture()], "ok")
+        self.assertIs(match["result_verified"], False)
+        self.assertEqual(match["result_verification"], "missing_score")
+
+    def test_wrong_fixture_date_is_not_matched(self):
+        match = self.make_match()
+        fixture = self.make_fixture()
+        fixture["date"] = "2026-12-19T01:01:00Z"
+        verify_finished_match(match, [fixture], "ok")
+        self.assertIs(match["result_verified"], False)
+        self.assertEqual(match["result_verification"], "unmatched")
+
+    def test_event_home_and_away_are_resolved_by_provider_role(self):
+        event = {
+            "id": "event-1",
+            "date": self.MATCH_DATE,
+            "status": {"type": {"state": "in", "name": "STATUS_IN_PROGRESS"}},
+            "competitions": [{
+                "competitors": [
+                    {"homeAway": "away", "team": {"id": "20", "displayName": "Chelsea"}, "score": "0"},
+                    {"homeAway": "home", "team": {"id": "10", "displayName": "Arsenal"}, "score": "1"},
+                ]
+            }],
+        }
+        match = event_match(event, "Test League")
+        self.assertEqual(match["home"]["id"], "10")
+        self.assertEqual(match["away"]["id"], "20")
+        self.assertEqual(match["home"]["score"], "1")
+        self.assertEqual(match["away"]["score"], "0")
+
+
+if __name__ == "__main__":
+    unittest.main()
