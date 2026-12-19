@@ -390,3 +390,16 @@ html,body{background:#070707!important;color:#f8f3e7!important}
  .lineup-shirt{width:26px!important;height:26px!important}
  .match-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* Verified player portraits: only render an image URL supplied by ESPN. */
+.lineup-player-avatar{position:relative;display:grid;place-items:center;width:42px;height:42px;margin:0 auto 2px}
+.lineup-player-avatar>img{display:block;width:42px;height:42px;object-fit:cover;object-position:center 20%;border:1px solid #e5bf68;border-radius:50%;background:#17130c;box-shadow:0 2px 9px #000b,0 0 10px rgba(229,191,104,.2)}
+.lineup-player-avatar>.lineup-shirt{position:absolute;inset:auto -3px -2px auto;width:17px;height:17px;border:1px solid #0b0b0b;font-size:9px;box-shadow:0 1px 5px #000}
+.lineup-player:has(.lineup-player-avatar){max-width:96px}
+.lineup-player-name{overflow-wrap:anywhere}
+@media(max-width:520px){
+ .lineup-player-avatar,.lineup-player-avatar>img{width:36px;height:36px}
+ .lineup-player-avatar>.lineup-shirt{width:15px;height:15px;font-size:8px}
+ .lineup-player{max-width:78px}
+}
