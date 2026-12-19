@@ -106,7 +106,7 @@ class ResultIntegrityTests(unittest.TestCase):
 
     def test_ui_hides_unverified_final_scores(self):
         source = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn("g.status==='post'&&g.result_verified===false", source)
+        self.assertIn("g.status==='post'&&g.result_verified!==true", source)
         self.assertIn("النتيجة قيد التحقق", source)
         self.assertNotIn("espn_final_validated", source)
         self.assertNotIn("(/^\\\\d+$/.test", source)
