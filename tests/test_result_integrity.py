@@ -104,6 +104,81 @@ class ResultIntegrityTests(unittest.TestCase):
         self.assertNotEqual(refresh_data.fixture_identity(espn), refresh_data.fixture_identity(reversed_teams))
         self.assertNotEqual(refresh_data.fixture_identity(espn), refresh_data.fixture_identity(different_fixture))
 
+    def test_highlightly_confirms_only_exact_matching_finished_scores(self):
+        espn_match = {
+            "date": "2026-12-19T18:00:00Z",
+            "home": {"name": "Sevilla", "score": "2"},
+            "away": {"name": "Real Madrid", "score": "1"},
+            "status": "post", "result_source": "ESPN", "result_verified": False,
+        }
+        league_data = {"esp.1": {"matches": [espn_match]}}
+        highlightly = [{
+            "date": "2026-12-19T18:00:25+00:00",
+            "home": {"name": "Sevilla", "score": "2"},
+            "away": {"name": "Real Madrid", "score": "1"},
+            "status": "post",
+        }]
+        result = refresh_data.verify_espn_finals_with_highlightly(league_data, highlightly)
+        self.assertEqual(result, {"confirmed": 1, "disagreements": 0})
+        self.assertIs(espn_match["result_verified"], True)
+        self.assertEqual(espn_match["result_verification"], "highlightly_confirmed")
+        self.assertEqual(espn_match["result_source"], "ESPN+Highlightly")
+
+    def test_highlightly_score_disagreement_never_verifies_result(self):
+        espn_match = {
+            "date": "2026-12-19T18:00:00Z",
+            "home": {"name": "Sevilla", "score": "2"},
+            "away": {"name": "Real Madrid", "score": "1"},
+            "status": "post", "result_source": "ESPN", "result_verified": False,
+        }
+        league_data = {"esp.1": {"matches": [espn_match]}}
+        highlightly = [{
+            "date": "2026-12-19T18:00:00Z",
+            "home": {"name": "Sevilla", "score": "1"},
+            "away": {"name": "Real Madrid", "score": "1"},
+            "status": "post",
+        }]
+        result = refresh_data.verify_espn_finals_with_highlightly(league_data, highlightly)
+        self.assertEqual(result, {"confirmed": 0, "disagreements": 1})
+        self.assertIs(espn_match["result_verified"], False)
+        self.assertEqual(espn_match["result_verification"], "provider_score_disagreement")
+
+    def test_highlightly_does_not_match_reversed_teams_or_different_kickoff(self):
+        espn_match = {
+            "date": "2026-12-19T18:00:00Z",
+            "home": {"name": "Sevilla", "score": "2"},
+            "away": {"name": "Real Madrid", "score": "1"},
+            "status": "post", "result_source": "ESPN", "result_verified": False,
+        }
+        league_data = {"esp.1": {"matches": [espn_match]}}
+        highlightly = [
+            {"date": "2026-12-19T18:00:00Z", "home": {"name": "Real Madrid", "score": "1"}, "away": {"name": "Sevilla", "score": "2"}, "status": "post"},
+            {"date": "2026-12-19T19:00:00Z", "home": {"name": "Sevilla", "score": "2"}, "away": {"name": "Real Madrid", "score": "1"}, "status": "post"},
+        ]
+        result = refresh_data.verify_espn_finals_with_highlightly(league_data, highlightly)
+        self.assertEqual(result, {"confirmed": 0, "disagreements": 0})
+        self.assertIs(espn_match["result_verified"], False)
+
+    def test_highlightly_does_not_override_api_football_verification(self):
+        api_match = {
+            "date": "2026-12-19T18:00:00Z",
+            "home": {"name": "Sevilla", "score": "2"},
+            "away": {"name": "Real Madrid", "score": "1"},
+            "status": "post", "result_source": "API-Football",
+            "result_verified": True, "result_verification": "api_football_confirmed",
+        }
+        league_data = {"esp.1": {"matches": [api_match]}}
+        highlightly = [{
+            "date": "2026-12-19T18:00:00Z",
+            "home": {"name": "Sevilla", "score": "3"},
+            "away": {"name": "Real Madrid", "score": "1"},
+            "status": "post",
+        }]
+        result = refresh_data.verify_espn_finals_with_highlightly(league_data, highlightly)
+        self.assertEqual(result, {"confirmed": 0, "disagreements": 0})
+        self.assertIs(api_match["result_verified"], True)
+        self.assertEqual(api_match["result_verification"], "api_football_confirmed")
+
     def test_publish_merge_gives_precedence_to_the_newer_snapshot(self):
         workflow = (ROOT / ".github/workflows/refresh-football-data.yml").read_text(encoding="utf-8")
         branch_start = workflow.index('if current_live_stamp and (not refreshed_stamp or current_live_stamp > refreshed_stamp):')

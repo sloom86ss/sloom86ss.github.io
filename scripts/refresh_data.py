@@ -975,6 +975,66 @@ def fixture_identity(match):
     return (home, away, kickoff.replace(second=0, microsecond=0).isoformat())
 
 
+def verify_espn_finals_with_highlightly(leagues, highlightly_matches):
+    """Verify ESPN final scores only when Highlightly independently agrees exactly.
+
+    Matching is deliberately strict: exact home/away names, the same kickoff
+    minute, both providers marked finished, and identical non-negative scores.
+    Conflicting or ambiguous Highlightly records never verify a result.
+    """
+    candidates = {}
+    for item in highlightly_matches or []:
+        if not isinstance(item, dict) or str(item.get("status") or "").lower() != "post":
+            continue
+        identity = fixture_identity(item)
+        if not identity:
+            continue
+        home_score = (item.get("home") or {}).get("score")
+        away_score = (item.get("away") or {}).get("score")
+        try:
+            scores = (int(home_score), int(away_score))
+            if any(value < 0 for value in scores):
+                continue
+        except (TypeError, ValueError):
+            continue
+        candidates.setdefault(identity, set()).add(scores)
+
+    confirmed = 0
+    disagreements = 0
+    for league in (leagues or {}).values():
+        if not isinstance(league, dict):
+            continue
+        for match in league.get("matches") or []:
+            if not isinstance(match, dict) or match.get("status") != "post":
+                continue
+            if match.get("result_verified") is True or match.get("result_source") != "ESPN":
+                continue
+            identity = fixture_identity(match)
+            score_options = candidates.get(identity) if identity else None
+            # Multiple conflicting records for the same fixture are ambiguous.
+            if not score_options or len(score_options) != 1:
+                continue
+            home_score = (match.get("home") or {}).get("score")
+            away_score = (match.get("away") or {}).get("score")
+            try:
+                espn_scores = (int(home_score), int(away_score))
+                if any(value < 0 for value in espn_scores):
+                    continue
+            except (TypeError, ValueError):
+                continue
+            highlightly_scores = next(iter(score_options))
+            if espn_scores == highlightly_scores:
+                match["result_verified"] = True
+                match["result_verification"] = "highlightly_confirmed"
+                match["result_source"] = "ESPN+Highlightly"
+                confirmed += 1
+            else:
+                match["result_verified"] = False
+                match["result_verification"] = "provider_score_disagreement"
+                disagreements += 1
+    return {"confirmed": confirmed, "disagreements": disagreements}
+
+
 def main():
     if not DATA_FILE.exists():
         raise SystemExit("data.json is missing; refusing to create an incomplete dataset.")
@@ -1208,6 +1268,16 @@ def main():
             print("Highlightly highlights request failed; retaining previously published clips.")
     else:
         print("HIGHLIGHTLY_API_KEY=MISSING; Highlightly matches and highlights skipped.")
+
+    verification = verify_espn_finals_with_highlightly(
+        leagues, updated.get("highlightly_matches") or []
+    )
+    if verification["confirmed"] or verification["disagreements"]:
+        print(
+            "Highlightly independent result check: "
+            f"{verification['confirmed']} confirmed, "
+            f"{verification['disagreements']} score disagreements."
+        )
 
     news = []
     # Only direct RSS feeds from the Arabic publishers listed above are used.
