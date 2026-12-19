@@ -110,6 +110,9 @@ class ResultIntegrityTests(unittest.TestCase):
         self.assertIn("النتيجة قيد التحقق", source)
         self.assertNotIn("espn_final_validated", source)
         self.assertNotIn("(/^\\\\d+$/.test", source)
+        self.assertIn("unverifiedFinal=match.status==='post'&&match.result_verified!==true", source)
+        self.assertIn("resultUnverified=g.status==='post'&&g.result_verified!==true", source)
+        self.assertIn("🏁 نهاية المباراة'+(unverifiedFinal?' · النتيجة قيد التحقق'", source)
 
 
 if __name__ == "__main__":
