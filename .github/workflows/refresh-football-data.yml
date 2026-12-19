@@ -78,10 +78,11 @@ jobs:
           latest_path = Path("data.json")
           refreshed = json.loads(Path("/tmp/sloom365-highlightly-refresh.json").read_text(encoding="utf-8"))
           latest = json.loads(latest_path.read_text(encoding="utf-8"))
-          from datetime import datetime
+          from datetime import datetime, timezone
           def parsed_stamp(value):
               try:
-                  return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+                  stamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+                  return stamp.replace(tzinfo=timezone.utc) if stamp.tzinfo is None else stamp.astimezone(timezone.utc)
               except (TypeError, ValueError):
                   return None
 
