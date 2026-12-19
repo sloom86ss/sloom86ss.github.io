@@ -1,4 +1,5 @@
-/* SLOOM365SPORT — calm black & polished gold identity */\n/* Active theme version 13; legacy purple mobile identity is no longer loaded. */
+/* SLOOM365SPORT — calm black & polished gold identity */
+/* Active theme version 13; legacy purple mobile identity is no longer loaded. */
 :root{--sloom-gold:#e5bf68;--sloom-gold-bright:#ffe7a0;--sloom-ink:#070707;--sloom-panel:#111;--sloom-panel-2:#191919;--sloom-line:#57431f;--sloom-muted:#b9ad91}
 html{background:#070707;color-scheme:dark;scroll-behavior:smooth}
 body{background:radial-gradient(ellipse at 50% -18%,#282012 0,transparent 48%),#070707!important;color:#f8f3e7!important;font-family:Cairo,Arial,sans-serif!important}
