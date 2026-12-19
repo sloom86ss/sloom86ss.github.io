@@ -1,0 +1,50 @@
+/* SLOOM365SPORT — calm black & polished gold identity */
+:root{--sloom-gold:#e5bf68;--sloom-gold-bright:#ffe7a0;--sloom-ink:#070707;--sloom-panel:#111;--sloom-panel-2:#191919;--sloom-line:#57431f;--sloom-muted:#b9ad91}
+html{background:#070707;color-scheme:dark;scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% -18%,#282012 0,transparent 48%),#070707!important;color:#f8f3e7!important;font-family:Cairo,Arial,sans-serif!important}
+.sloom-header-top{background:rgba(7,7,7,.97)!important;border-bottom:1px solid #725725!important;box-shadow:0 8px 24px #000b!important}
+.sloom-header-top .brand h1{color:#ffe8a1!important}.sloom-header-top .brand small{color:#c7a85d!important}
+.sloom-header-weather{display:none!important}
+.sloom-menu-toggle{border:1px solid #80632b!important;background:linear-gradient(145deg,#211b10,#090909)!important}
+.sloom-menu-toggle span{background:#f3d987!important}
+.sloom-header-nav#sloomMainMenu{background:#111!important;border-color:#725725!important}
+.sloom-header-nav#sloomMainMenu a{color:#f7edcf!important}.sloom-header-nav#sloomMainMenu a:hover{background:#302514!important;color:#ffe7a0!important}
+#sloom-header-actions button{border:1px solid #8a6a2e!important;background:linear-gradient(145deg,#282012,#0b0b0b)!important;color:#ffe8a1!important}
+#sloom-header-actions button:hover{border-color:#f0ce79!important;box-shadow:0 0 14px #d5aa4a33}
+#sloom-video-screen{display:block!important;width:min(100% - 24px,980px)!important;max-width:980px!important;margin:14px auto 10px!important;padding:12px!important;border:1px solid #725725!important;border-radius:18px!important;background:linear-gradient(145deg,#17130b,#080808 70%)!important;box-shadow:0 12px 34px #0009,inset 0 1px #ffe7a01c!important}
+.sloom-summary-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;color:#ffe7a0}
+.sloom-summary-heading strong{font-size:clamp(15px,2.2vw,21px);font-weight:900}.sloom-summary-heading small{display:block;color:#c7b88f;font-size:11px;margin-top:3px}.sloom-summary-heading>span{color:#b9a36b;font-size:10px}
+#sloom-video-screen .sloom-summary-screen{width:100%;min-height:180px;aspect-ratio:16/9;overflow:hidden;border:1px solid #5b4723!important;border-radius:13px!important;background:#030303!important}
+#sloom-video-screen .sloom-archive-ui{background:#090909!important;color:#f7edcf!important}
+#sloom-video-screen .sloom-archive-player{background:#000!important;border-color:#6f5525!important}
+#sloom-video-screen .sloom-archive-controls select,#sloom-video-screen .sloom-archive-autoplay{background:#17130b!important;border:1px solid #80632b!important;color:#ffe7a0!important;border-radius:9px!important}
+#newsTicker{height:42px!important;display:flex!important;align-items:center!important;margin:0 auto 14px!important;width:calc(100% - 24px)!important;max-width:980px!important;border:1px solid #6d5428!important;border-radius:11px!important;background:linear-gradient(90deg,#19140a,#090909)!important;overflow:hidden!important}
+#newsTicker .ticker-label{height:100%;display:flex;align-items:center;padding:0 13px;background:linear-gradient(135deg,#e9ca78,#9d762a)!important;color:#151108!important;font-weight:900!important;white-space:nowrap}
+#newsTicker .ticker-window{min-width:0;flex:1;overflow:hidden}
+#newsTicker #tickerTrack{display:flex;align-items:center;gap:28px;width:max-content;min-width:100%;white-space:nowrap;animation:sloomTickerFlow 75s linear infinite}
+#newsTicker:hover #tickerTrack{animation-play-state:paused}
+#newsTicker #tickerTrack>a,#newsTicker #tickerTrack .sloom-highlight-ticker-link{color:#f4e6bd!important;text-decoration:none!important;font-weight:700!important}
+#newsTicker #tickerTrack>a:before{content:"◆";color:#c9a24e;font-size:8px;margin-inline:10px}
+@keyframes sloomTickerFlow{from{transform:translateX(0)}to{transform:translateX(-45%)}}
+.sloom-main-match-area{width:min(100%,1060px);margin:0 auto!important;padding:8px 14px 16px!important}
+.section-head{border-color:#57431f!important}.section-head h3,.section-head h2{color:#ffe7a0!important}
+.sloom-filter-pills .filter{border:1px solid #51401f!important;background:#141414!important;color:#c9bc9b!important}
+.sloom-filter-pills .filter.active{background:linear-gradient(135deg,#e7c66f,#9a742b)!important;border-color:#f5d98a!important;color:#171207!important;box-shadow:0 4px 16px #b58b3c33!important}
+.sloom-main-match-area .league,.upcoming-board,.sloom-standings-section{background:linear-gradient(145deg,#171717,#0b0b0b)!important;border:1px solid #57431f!important;border-radius:16px!important;box-shadow:0 8px 25px #0008!important}
+.sloom-main-match-area .league{padding:12px!important}.sloom-main-match-area .league-title{color:#f6e7c0!important}
+.sloom-main-match-area .match{background:linear-gradient(145deg,#1b1b1b,#101010)!important;border:1px solid #4d3b1d!important;border-radius:14px!important;box-shadow:0 4px 14px #0007!important}
+.sloom-main-match-area .match .score{background:#080808!important;border:1px solid #57431f!important;color:#ffe7a0!important}
+.sloom-main-match-area .match .team img{filter:drop-shadow(0 2px 6px #000)}
+.sloom-main-match-area .match-status,.sloom-main-match-area .match-meta{color:#c9bc9b!important}
+.sloom-main-match-area .match .live{color:#f3d37b!important;background:#3a2b10!important;border:1px solid #876727!important;border-radius:30px;padding:3px 8px}
+.upcoming-board{width:min(100% - 28px,1030px);margin:12px auto!important;padding:14px!important}
+.upcoming-board-head h2{color:#ffe7a0!important}
+.upcoming-board-list .match,.upcoming-board-list .upcoming-match{background:#141414!important;border:1px solid #57431f!important;border-radius:12px!important}
+.sloom-featured-match-bar,.sloom-match-marquee,.sloom-hero-screen,.sloom-mini-ad,.sloom-category-strip,.sloom-quick-grid,.stats,.sloom-header-weather,.install-app-slot{display:none!important}
+.sloom-ai-fab{background:linear-gradient(145deg,#f1d68c,#98702a)!important;border:1px solid #ffe8a1!important;color:#151108!important;box-shadow:0 5px 22px #c79d4433!important}
+.sloom-ai-modal{background:#111!important;border-color:#80632b!important;color:#f8edcf!important}
+.sloom-mobile-bottom-nav{background:rgba(8,8,8,.97)!important;border-color:#6d5428!important}
+.sloom-mobile-bottom-nav .is-active{background:linear-gradient(145deg,#e6c36e,#9b762e)!important;border-color:#ffe7a0!important;color:#171207!important}
+body{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+footer{border-top:1px solid #4f3d1d!important;color:#b8aa86!important}
+@media(max-width:520px){#sloom-video-screen{width:calc(100% - 16px)!important;margin:9px auto!important;padding:8px!important}#newsTicker{width:calc(100% - 16px)!important;height:39px!important}.sloom-summary-heading>span{display:none}.sloom-main-match-area{padding-inline:8px!important}.upcoming-board{width:calc(100% - 16px)}}
