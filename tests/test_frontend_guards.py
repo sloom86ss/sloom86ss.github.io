@@ -5,6 +5,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 INDEX = (ROOT / "index.html").read_text(encoding="utf-8")
 LAYOUT = (ROOT / "assets" / "sloom-layout-v2.js").read_text(encoding="utf-8")
 THEME = (ROOT / "assets" / "sloom-black-gold.css").read_text(encoding="utf-8")
+NEWS_PAGE = (ROOT / "assets" / "sloom-news-page.js").read_text(encoding="utf-8")
 
 
 def function_body(source, start, end):
@@ -42,6 +43,15 @@ class FrontendDataSafetyTests(unittest.TestCase):
     def test_home_news_and_ticker_are_limited_to_twelve_hours(self):
         self.assertIn("now-t>=0&&now-t<=12*60*60*1000", INDEX)
         self.assertIn("Date.now()-t>=0&&Date.now()-t<=12*60*60*1000", INDEX)
+
+    def test_news_page_uses_arabic_publisher_labels(self):
+        self.assertIn("const sourceLabel=value=>", NEWS_PAGE)
+        self.assertIn("مصادر رياضية عربية", NEWS_PAGE)
+        self.assertNotIn("بالإنجليزية", NEWS_PAGE)
+
+    def test_news_page_filters_non_arabic_headlines_and_descriptions(self):
+        self.assertIn(".filter(isArabic)", NEWS_PAGE)
+        self.assertIn("isArabic({headline:item.description})", NEWS_PAGE)
 
     def test_legacy_purple_mobile_stylesheet_is_not_loaded(self):
         self.assertNotIn('href="./assets/sloom-mobile-identity.css', INDEX)
