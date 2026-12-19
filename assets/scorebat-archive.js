@@ -9,6 +9,8 @@
   const player=root.querySelector('#sloomArchivePlayer');
   let autoplayEnabled=true;
   let autoplayTimer=null;
+  let autoAdvanceTimer=null;
+  const AUTO_ADVANCE_FALLBACK_MS=8*60*1000;
   const autoplayButton=document.createElement('button');
   autoplayButton.type='button';
   autoplayButton.className='sloom-archive-autoplay';
@@ -237,7 +239,10 @@
       fillVideos();
       return;
     }
-
+    if(matches.length>1){
+      matchSelect.value='0';
+      fillVideos();
+    }
   }
 
   function showVideo(){
@@ -294,6 +299,11 @@
       iframe.loading='eager';
       iframe.referrerPolicy='strict-origin-when-cross-origin';
       iframe.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block';
+      iframe.addEventListener('load',()=>{
+        if(!autoplayEnabled||matches.length<2)return;
+        if(autoAdvanceTimer)window.clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer=window.setTimeout(()=>{autoAdvanceTimer=null;if(sequence===playSequence)advanceVideo();},AUTO_ADVANCE_FALLBACK_MS);
+      },{once:true});
       player.appendChild(iframe);
     },900);
 
@@ -301,6 +311,7 @@
 
   function cancelPendingPlayback(){
     playSequence++;
+    if(autoAdvanceTimer){window.clearTimeout(autoAdvanceTimer);autoAdvanceTimer=null;}
     if(autoplayTimer){window.clearTimeout(autoplayTimer);autoplayTimer=null;}
     if(activeFailureHandler){
       window.removeEventListener('message',activeFailureHandler);
@@ -323,27 +334,16 @@
     else {player.replaceChildren();player.classList.add('is-empty');player.textContent='لا توجد فيديوهات متاحة لهذه المباراة حالياً.';}
   }
 
-  Promise.allSettled([
-    fetch('./data/scorebat-highlights.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{response:[]}),
-    fetch('./data/youtube-highlights.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{response:[]})
-  ]).then(results=>{
-    const scorebat=results[0].status==='fulfilled'?results[0].value:{response:[]};
-    const youtube=results[1].status==='fulfilled'?results[1].value:{response:[]};
+  fetch('./data/scorebat-highlights.json?ts='+Date.now(),{cache:'no-store'})
+  .then(response=>response.ok?response.json():{response:[]})
+  .then(scorebat=>{
     const scorebatFeed=Array.isArray(scorebat)?scorebat:(Array.isArray(scorebat.response)?scorebat.response:[]);
-    const youtubeFeed=Array.isArray(youtube.response)?youtube.response:[];
-    const officialMatches=youtubeFeed.map(item=>({
-      video_id:'youtube:'+item.video_id,
-      title:item.title,
-      competition:item.competition,
-      date:item.date,
-      source:item.source,
-      official:true,
-      summary_text:item.summary_text||('ملخص نصي مختصر: '+(item.title||'')),
-      source_url:item.source_url,
-      videos:[{title:'ملخص فيديو — '+(item.source||'قناة رسمية'),url:item.embed_url||('https://www.youtube-nocookie.com/embed/'+item.video_id)}]
-    }));
-    matches=deduplicateMatches([...scorebatFeed,...officialMatches]);
-    matches.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+    matches=deduplicateMatches(scorebatFeed);
+    const hasBarcelona=match=>/barcelona|برشلونة/i.test([match.title,match.summary_text,match.homeTeam,match.awayTeam,match.home?.name,match.away?.name].filter(Boolean).join(' '));
+    matches.sort((a,b)=>{
+      const priority=Number(hasBarcelona(b))-Number(hasBarcelona(a));
+      return priority||new Date(b.date||0)-new Date(a.date||0);
+    });
     matchSelect.replaceChildren();
     matches.forEach((match,index)=>{
       const option=document.createElement('option');
