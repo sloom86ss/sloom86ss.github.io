@@ -1095,10 +1095,45 @@ sloomNotificationButton?.addEventListener('click',async()=>{
 });
 function showSloomGoalPopup(match,leagueName,scoringTeam,leagueKey){
  const host=(()=>{let el=document.getElementById('sloom-goal-toast');if(!el){el=document.createElement('aside');el.id='sloom-goal-toast';el.className='sloom-goal-toast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el)}return el})();
- const scorer=match.last_goal?.scorer||match.lastGoal?.scorer||match.scorer||'اسم المسجل غير متاح من المصدر حالياً',minute=match.last_goal?.minute||match.lastGoal?.minute||match.goal_minute||'';
- host.innerHTML='<div class="sloom-goal-toast-head"><span>⚽ هدف جديد</span><button type="button" aria-label="إغلاق">×</button></div><div class="sloom-goal-toast-league">'+esc(leagueName||'مباراة كرة قدم')+'</div><div class="sloom-goal-toast-score"><span>'+esc(arTeam(match.home?.name||'الفريق الأول'))+'</span><b>'+esc(match.home?.score??0)+' : '+esc(match.away?.score??0)+'</b><span>'+esc(arTeam(match.away?.name||'الفريق الثاني'))+'</span></div><div class="sloom-goal-toast-scorer">⚽ '+esc(scoringTeam||'تم تسجيل هدف')+(minute?' · '+esc(minute):'')+'<small>'+esc(scorer)+'</small></div>';
+ const safeEspnImage=value=>{if(typeof value!=='string'||!value.trim())return '';try{const u=new URL(value.trim());return u.protocol==='https:'&&['a.espncdn.com','images.espn.com'].includes(u.hostname.toLowerCase())?u.href:''}catch{return ''}};
+ const safeName=value=>typeof value==='string'?value.trim():'';
+ const initialScorer=match.last_goal?.scorer||match.lastGoal?.scorer||match.scorer||'لم يحدد المصدر اسم المسجل بعد';
+ const scorerName=safeName(typeof initialScorer==='object'?(initialScorer.displayName||initialScorer.fullName||initialScorer.name):initialScorer);
+ const minute=match.last_goal?.minute||match.lastGoal?.minute||match.goal_minute||'';
+ const homeLogo=safeEspnImage(match.home?.logo||match.home?.crest||match.home?.team?.logo||'');
+ const awayLogo=safeEspnImage(match.away?.logo||match.away?.crest||match.away?.team?.logo||'');
+ const teamMark=(url,label)=>url?'<img class="sloom-goal-team-crest" src="'+esc(url)+'" alt="" loading="lazy" onerror="this.remove()">':'<span class="sloom-goal-team-fallback" aria-hidden="true">⚽</span>';
+ host.innerHTML='<div class="sloom-goal-toast-head"><span>⚽ هدف جديد</span><button type="button" aria-label="إغلاق">×</button></div><div class="sloom-goal-toast-league">'+esc(leagueName||'مباراة كرة قدم')+'</div><div class="sloom-goal-toast-score"><span>'+teamMark(homeLogo,'')+'<span>'+esc(arTeam(match.home?.name||'الفريق الأول'))+'</span></span><b>'+esc(match.home?.score??'—')+' : '+esc(match.away?.score??'—')+'</b><span>'+teamMark(awayLogo,'')+'<span>'+esc(arTeam(match.away?.name||'الفريق الثاني'))+'</span></span></div><div class="sloom-goal-toast-scorer"><div class="sloom-goal-player"><span class="sloom-goal-player-photo" aria-hidden="true">⚽</span><span class="sloom-goal-player-copy"><b>'+esc(scoringTeam||'هدف في المباراة')+(minute?' · '+esc(minute):'')+'</b><small>'+esc(scorerName||'لم يحدد المصدر اسم المسجل بعد')+'</small></span></div><small class="sloom-goal-assist" hidden></small></div>';
  host.dataset.matchId=String(match.id||'');host.classList.add('is-visible');host.querySelector('button')?.addEventListener('click',()=>host.classList.remove('is-visible'));clearTimeout(window.sloomGoalToastTimer);window.sloomGoalToastTimer=setTimeout(()=>host.classList.remove('is-visible'),10000);
- if(match.id&&leagueKey&&typeof fetchEspnJson==='function'){const leaguePath=String(leagueKey).replace(/^soccer\//,'');const summaryUrl='https://site.api.espn.com/apis/site/v2/sports/soccer/'+encodeURIComponent(leaguePath)+'/summary?event='+encodeURIComponent(match.id)+'&lang=ar';fetchEspnJson(summaryUrl,{ttl:25000,timeout:7000,retries:0}).then(data=>{const events=[data.keyEvents,data.plays,data.commentary].find(list=>Array.isArray(list)&&list.length)||[];const goals=events.filter(e=>/\bgoal\b|هدف|penalty scored|own goal/i.test(String(e.type?.text||e.type?.name||e.type||'')+' '+String(e.text||e.shortText||e.description||'')));const last=goals[goals.length-1];if(!last||host.dataset.matchId!==String(match.id))return;const people=last.participants||last.athletesInvolved||last.players||[];const scorer=people.find(p=>/scor|goal|مسجل|هداف/i.test(String(p.role||p.type?.text||p.type?.name||p.type||'')))||people[0];const athlete=scorer?.athlete||scorer?.player||scorer||{};const name=athlete.displayNameArabic||athlete.localizedName||athlete.displayName||athlete.fullName||athlete.name||'';const minute=last.clock?.displayValue||last.clock?.value||last.time?.displayValue||last.time?.value||last.minute||'';const line=host.querySelector('.sloom-goal-toast-scorer small');if(line&&name)line.textContent=name;const head=host.querySelector('.sloom-goal-toast-scorer');if(head&&minute&&!head.textContent.includes(String(minute)))head.firstChild.textContent='⚽ '+(scoringTeam||'تم تسجيل هدف')+' · '+minute;}).catch(()=>{});}
+ if(match.id&&leagueKey&&typeof fetchEspnJson==='function'){
+  const leaguePath=String(leagueKey).replace(/^soccer\//,'');
+  const summaryUrl='https://site.api.espn.com/apis/site/v2/sports/soccer/'+encodeURIComponent(leaguePath)+'/summary?event='+encodeURIComponent(match.id)+'&lang=ar';
+  fetchEspnJson(summaryUrl,{ttl:25000,timeout:7000,retries:0}).then(data=>{
+   if(host.dataset.matchId!==String(match.id))return;
+   const events=[data.keyEvents,data.plays,data.commentary].find(list=>Array.isArray(list)&&list.length)||[];
+   const goals=events.filter(e=>/\bgoal\b|هدف|penalty scored|own goal/i.test(String(e.type?.text||e.type?.name||e.type||'')+' '+String(e.text||e.shortText||e.description||'')));
+   const last=goals[goals.length-1];if(!last)return;
+   const people=last.participants||last.athletesInvolved||last.players||[];
+   const roleOf=p=>String(p.role?.displayName||p.role?.name||p.role||p.type?.text||p.type?.name||p.type||'').toLowerCase();
+   const athleteOf=p=>p.athlete||p.player||p;
+   const scorer=people.find(p=>/scor|goal|مسجل|هداف/i.test(roleOf(p)));
+   const assist=people.find(p=>/assist|صانع|ممرر/i.test(roleOf(p)));
+   const athlete=scorer?athleteOf(scorer):null;
+   const name=athlete&&safeName(athlete.displayNameArabic||athlete.localizedName||athlete.displayName||athlete.fullName||athlete.name);
+   const photo=safeEspnImage(athlete?.headshot?.href||athlete?.headshot?.url||athlete?.photo?.href||athlete?.photo?.url||'');
+   const assistAthlete=assist?athleteOf(assist):null;
+   const assistName=assistAthlete&&safeName(assistAthlete.displayNameArabic||assistAthlete.localizedName||assistAthlete.displayName||assistAthlete.fullName||assistAthlete.name);
+   const eventMinute=last.clock?.displayValue||last.clock?.value||last.time?.displayValue||last.time?.value||last.minute||'';
+   const playerPhoto=host.querySelector('.sloom-goal-player-photo');
+   if(playerPhoto&&photo){playerPhoto.innerHTML='<img src="'+esc(photo)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">';}
+   const copy=host.querySelector('.sloom-goal-player-copy');
+   if(copy&&name){const nameNode=copy.querySelector('small');if(nameNode)nameNode.textContent=name;}
+   const title=copy?.querySelector('b');
+   if(title&&eventMinute)title.textContent=(scoringTeam||'هدف في المباراة')+' · '+eventMinute;
+   const assistNode=host.querySelector('.sloom-goal-assist');
+   if(assistNode&&assistName){assistNode.hidden=false;assistNode.textContent='صناعة: '+assistName;}
+  }).catch(()=>{});
+ }
 }
 function notifySloomScoreChanges(previous,next){
  const oldMatches=new Map();
