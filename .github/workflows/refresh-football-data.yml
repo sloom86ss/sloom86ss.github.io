@@ -30,6 +30,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Refresh scores, tables and football news
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: python scripts/refresh_data.py
       - name: Rebase safely and commit refreshed data
         shell: bash
