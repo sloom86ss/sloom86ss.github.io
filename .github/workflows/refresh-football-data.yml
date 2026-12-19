@@ -1,4 +1,4 @@
-name: Refresh SLOOM360 football data (manual fallback)
+name: Refresh SLOOM365SPORT football data
 
 on:
   schedule:
@@ -13,30 +13,51 @@ permissions:
   contents: write
 
 concurrency:
-  group: refresh-sloom360-data
+  group: refresh-sloom365sport-data
   cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Checkout repository
+      - name: Checkout latest repository state
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: Refresh scores, tables and football news
         run: python scripts/refresh_data.py
-      - name: Commit updated data
+      - name: Rebase safely and commit refreshed data
+        shell: bash
         run: |
+          set -euo pipefail
+
           if git diff --quiet -- data.json; then
             echo "No football data changes."
             exit 0
           fi
+
+          # Preserve the newly generated data separately while updating the
+          # checkout to the latest remote commit. Never force-push.
+          cp data.json /tmp/sloom365sport-data.json
+          git checkout -- data.json
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+
+          # Apply this run's fresh data on top of the latest branch state.
+          cp /tmp/sloom365sport-data.json data.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json
+
+          if git diff --cached --quiet; then
+            echo "No football data changes after syncing."
+            exit 0
+          fi
+
           git commit -m "Refresh football scores and news"
-          git push
+          git push origin "HEAD:$GITHUB_REF_NAME"
