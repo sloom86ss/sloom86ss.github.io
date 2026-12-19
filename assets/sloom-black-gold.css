@@ -52,3 +52,5 @@ footer{border-top:1px solid #4f3d1d!important;color:#b8aa86!important}
 .sloom-mobile-bottom-nav,.sloom-ai-fab,.sloom-ai-modal{display:none!important}
 .sloom-stadium-fab{position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;align-items:center;gap:7px;padding:11px 14px;border:1px solid #ffe7a0;border-radius:30px;background:linear-gradient(135deg,#f0d58b,#9d762d);color:#171207;font:900 12px Cairo,Arial,sans-serif;box-shadow:0 6px 22px #c79d4444;cursor:pointer}
 .sloom-stadium-fab:focus-visible{outline:3px solid #ffe7a0;outline-offset:3px}
+
+.news-section-head{display:none!important}
