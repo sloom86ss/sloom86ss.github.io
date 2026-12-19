@@ -382,6 +382,9 @@ def iso(value):
         except Exception:
             return None
 
+def has_arabic(value):
+    return bool(re.search(r"[\u0600-\u06FF]", str(value or "")))
+
 def clean(value):
     return re.sub(r"\s+", " ", str(value or "")).strip()
 
@@ -794,7 +797,8 @@ def parse_rss(source, url):
         raw_description = item.findtext("description") or ""
         image_url = rss_image_url(item, raw_description)
         description = clean(re.sub(r"<[^>]+>", " ", raw_description))
-        if not headline or not link.startswith("https://") or not published:
+        # The public news feed is Arabic-only; never publish untranslated English headlines.
+        if not headline or not has_arabic(headline) or not link.startswith("https://") or not published:
             continue
         category_text = (headline + " " + description).lower()
         category = "transfers" if any(k in category_text for k in ("transfer", "signing", "deal agreed", "loan move", "joins", "signs for", "انتقال", "صفقة", "تعاقد")) else "news"
@@ -1000,9 +1004,10 @@ def main():
             link = clean(item.get("links", {}).get("web", {}).get("href"))
             published = iso(item.get("published") or item.get("lastModified"))
             if headline and link.startswith("https://") and published:
-                news.append({"headline": headline, "description": clean(item.get("description"))[:900],
-                             "link": link, "image": espn_article_image(item), "published": published, "fetched_at": NOW_ISO,
-                             "source": "ESPN", "category": "transfers" if "transfer" in headline.lower() else "news"})
+                if has_arabic(headline):
+                    news.append({"headline": headline, "description": clean(item.get("description"))[:900] if has_arabic(item.get("description")) else "",
+                                 "link": link, "image": espn_article_image(item), "published": published, "fetched_at": NOW_ISO,
+                                 "source": "مصادر رياضية", "category": "transfers" if "انتقال" in headline or "صفقة" in headline else "news"})
     except Exception as exc:
         errors.append(f"ESPN news: {exc}")
 
@@ -1010,8 +1015,12 @@ def main():
     cutoff = NOW - dt.timedelta(days=7)
     for item in news:
         published = iso(item.get("published"))
-        if not published:
+        if not published or not has_arabic(item.get("headline")):
             continue
+        if not has_arabic(item.get("description")):
+            item["description"] = ""
+        if item.get("discovery_source") == "Google News":
+            item["source"] = "مصادر رياضية عربية"
         when = dt.datetime.fromisoformat(published.replace("Z", "+00:00"))
         if when > NOW + dt.timedelta(hours=1) or when < cutoff:
             continue
@@ -1020,7 +1029,9 @@ def main():
     if not fresh_news:
         for item in old.get("news_sources") or []:
             published = iso(item.get("published"))
-            if published and dt.datetime.fromisoformat(published.replace("Z", "+00:00")) >= cutoff:
+            if published and has_arabic(item.get("headline")) and dt.datetime.fromisoformat(published.replace("Z", "+00:00")) >= cutoff:
+                if not has_arabic(item.get("description")):
+                    item["description"] = ""
                 fresh_news.append(item)
         fresh_news = sorted(fresh_news, key=lambda x: x.get("published", ""), reverse=True)[:100]
 
