@@ -711,6 +711,38 @@ def parse_standings(payload):
         unique[row["name"]] = row
     return sorted(unique.values(), key=lambda x: int(x["rank"]) if x["rank"].isdigit() else 999)
 
+def rss_image_url(item, raw_description=""):
+    """Find the best usable HTTPS image in common RSS/Atom media fields and HTML."""
+    candidates = []
+    for node in item.iter():
+        local_name = str(node.tag).rsplit("}", 1)[-1].lower()
+        attrs = node.attrib
+        candidate = attrs.get("url") or attrs.get("href")
+        if local_name in ("thumbnail", "content", "enclosure", "image") and candidate:
+            width = int(attrs.get("width") or 0) if str(attrs.get("width") or "").isdigit() else 0
+            height = int(attrs.get("height") or 0) if str(attrs.get("height") or "").isdigit() else 0
+            candidates.append((width * height, clean(candidate)))
+        if local_name in ("description", "encoded", "content") and node.text:
+            raw_description += " " + node.text
+
+    # RSS publishers often put the image only in content:encoded or lazy HTML attributes.
+    for match in re.finditer(
+        r"""(?:src|data-src|data-original|data-lazy-src)\\s*=\\s*["']([^"'\\s]+)|srcset\\s*=\\s*["']([^"']+)""",
+        raw_description, re.I
+    ):
+        value = clean(match.group(1) or match.group(2) or "")
+        if "," in value and match.group(2):
+            value = clean(value.split(",")[0].strip().split(" ")[0])
+        if value.startswith("https://"):
+            candidates.append((0, value))
+
+    valid = [(area, url) for area, url in candidates if url.startswith("https://")]
+    if not valid:
+        return ""
+    # Prefer the largest declared image; otherwise preserve the first publisher-provided image.
+    return max(enumerate(valid), key=lambda pair: (pair[1][0], -pair[0]))[1][1]
+
+
 def parse_rss(source, url):
     raw = fetch_text(url)
     root = ET.fromstring(raw)
@@ -720,19 +752,8 @@ def parse_rss(source, url):
         link = clean(item.findtext("link"))
         published = iso(item.findtext("pubDate"))
         raw_description = item.findtext("description") or ""
+        image_url = rss_image_url(item, raw_description)
         description = clean(re.sub(r"<[^>]+>", " ", raw_description))
-        image_url = ""
-        for media_node in item.iter():
-            local_name = str(media_node.tag).rsplit("}", 1)[-1].lower()
-            if local_name in ("thumbnail", "content", "enclosure"):
-                candidate = clean(media_node.attrib.get("url") or media_node.attrib.get("href"))
-                if candidate.startswith("https://"):
-                    image_url = candidate
-                    break
-        if not image_url:
-            image_match = re.search(r"""<img[^>]+src=["']([^"']+)""", raw_description, re.I)
-            if image_match and image_match.group(1).startswith("https://"):
-                image_url = image_match.group(1)
         if not headline or not link.startswith("https://") or not published:
             continue
         category_text = (headline + " " + description).lower()
