@@ -493,7 +493,21 @@ def fetch_api_football_verification(old, errors):
         return cached.get("fixtures") or [], cached
 
     if cached.get("checked_on") == local_today:
-        return cached.get("fixtures") or [], cached
+        # A successful daily response is reused all day. Failed responses are
+        # retried at most once every 30 minutes, so a reactivated account can
+        # recover without waiting for the next Muscat day or burning quota.
+        if cached.get("status") == "ok":
+            return cached.get("fixtures") or [], cached
+        if cached.get("status") == "error":
+            try:
+                last_attempt = dt.datetime.fromisoformat(
+                    str(cached.get("checked_at", "")).replace("Z", "+00:00")
+                )
+                age_seconds = (NOW - last_attempt).total_seconds()
+                if 0 <= age_seconds < 30 * 60:
+                    return cached.get("fixtures") or [], cached
+            except (TypeError, ValueError):
+                pass
 
     local_yesterday = (dt.date.fromisoformat(local_today) - dt.timedelta(days=1)).isoformat()
     params = urllib.parse.urlencode({
