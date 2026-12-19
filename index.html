@@ -480,7 +480,7 @@ function render(){
    const button=document.createElement('button');
    button.type='button';button.dataset.region=item.key;
    button.className=activeRegion===item.key?'active':'';
-   button.innerHTML=(item.logo?'<img class="sloom-league-nav-logo" loading="lazy" src="'+esc(item.logo)+'" alt="" onerror="this.hidden=true">':'')+'<span class="sloom-league-nav-fallback" aria-hidden="true">🏆</span>';
+   button.innerHTML=(item.logo?'<img class="sloom-league-nav-logo" loading="lazy" src="'+esc(item.logo)+'" alt="" onerror="this.hidden=true">':'')+'<span class="sloom-league-nav-fallback" aria-hidden="true">🏆</span><span class="sloom-league-nav-name">'+esc(item.name)+'</span>';
    button.setAttribute('aria-label',item.name);
    button.title=item.name;
    leagueNav.appendChild(button);
