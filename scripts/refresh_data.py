@@ -720,7 +720,7 @@ def rss_image_url(item, raw_description=""):
         candidate = attrs.get("url") or attrs.get("href")
         if local_name in ("thumbnail", "content", "enclosure", "image") and candidate:
             mime = str(attrs.get("type") or "").lower()
-            if local_name == "enclosure" and not (mime.startswith("image/") or re.search(r"\\.(?:jpe?g|png|webp|gif)(?:[?#]|$)", candidate, re.I)):
+            if local_name == "enclosure" and not (mime.startswith("image/") or re.search(r"\.(?:jpe?g|png|webp|gif)(?:[?#]|$)", candidate, re.I)):
                 continue
             width = int(attrs.get("width") or 0) if str(attrs.get("width") or "").isdigit() else 0
             height = int(attrs.get("height") or 0) if str(attrs.get("height") or "").isdigit() else 0
