@@ -89,3 +89,21 @@ footer{border-top:1px solid #4f3d1d!important;color:#b8aa86!important}
  .sloom-news-row>a>img,.sloom-news-row>a>.sloom-news-placeholder{width:104px;height:76px}
  .sloom-news-row h2{font-size:13px;line-height:1.6}
 }
+
+/* Premium SLOOM black & polished-gold match cards */
+.sloom-main-match-area .match.sloom-match-card{position:relative;overflow:hidden;padding:14px 14px 12px!important;border:1px solid #80632e!important;border-radius:17px!important;background:radial-gradient(ellipse at 50% 0%,#2a2112 0%,#17130c 43%,#0b0b0b 100%)!important;box-shadow:0 8px 22px #000a,inset 0 1px 0 #ffe7a022!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.sloom-main-match-area .match.sloom-match-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#ffe7a0,#9b742d);opacity:.7}
+.sloom-main-match-area .match.sloom-match-card:hover{transform:translateY(-2px);border-color:#f0cf7c!important;box-shadow:0 12px 28px #000b,0 0 18px #c69b4530!important}
+.sloom-match-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 11px;padding-bottom:8px;border-bottom:1px solid #6b512a66}
+.sloom-match-league{color:#d6c08d;font-size:11px;font-weight:800}.sloom-derby-ribbon{display:inline-flex;align-items:center;padding:3px 9px;border:1px solid #e6c46d;border-radius:999px;background:linear-gradient(135deg,#3a2b10,#171006);color:#ffe7a0;font-size:10px;font-weight:900;box-shadow:0 0 12px #d7ac4b25}
+.sloom-match-card.is-derby{border-color:#c99d49!important;box-shadow:0 0 0 1px #d7ad5540,0 9px 24px #000b!important}.sloom-match-card.is-live{border-color:#e5c16c!important}
+.sloom-match-card .teams{align-items:center;gap:8px}.sloom-match-card .team{min-width:0;gap:7px}.sloom-match-card .team img{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 5px #000)}
+.sloom-match-card .team span{font-size:clamp(12px,2vw,15px);font-weight:900;color:#f8efd9;line-height:1.5}
+.sloom-match-card .score{min-width:88px;padding:7px 10px;border:1px solid #80632e;border-radius:11px;background:linear-gradient(145deg,#2a2112,#090909)!important;color:#ffe7a0!important;font-size:clamp(20px,4vw,27px)!important;font-weight:900;letter-spacing:1px;text-align:center;text-shadow:0 0 12px #e6c46b44}
+.sloom-match-card .match-meta{margin-top:9px;color:#ddc991;font-weight:800}.sloom-match-card .match-time{color:#a99d80;font-size:11px}
+.sloom-goal-toast{position:fixed;z-index:99999;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:min(390px,calc(100vw - 32px));padding:13px 14px;border:1px solid #e7c56f;border-radius:16px;background:linear-gradient(145deg,#21190b,#090909 78%);color:#fff4d5;box-shadow:0 16px 44px #000d,0 0 24px #c79b4533;opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.sloom-goal-toast.is-visible{opacity:1;transform:translateY(0);pointer-events:auto}.sloom-goal-toast-head{display:flex;justify-content:space-between;align-items:center;color:#ffe7a0;font-weight:900;font-size:15px}
+.sloom-goal-toast-head button{border:0;background:transparent;color:#e8d6aa;font-size:23px;cursor:pointer}.sloom-goal-toast-league{margin-top:4px;color:#b9a779;font-size:11px}
+.sloom-goal-toast-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:11px 0;text-align:center;font-size:12px;font-weight:800}.sloom-goal-toast-score b{padding:6px 12px;border:1px solid #8a6b32;border-radius:9px;color:#ffe7a0;font-size:23px;white-space:nowrap}
+.sloom-goal-toast-scorer{padding-top:9px;border-top:1px solid #70552b;color:#ffe7a0;font-weight:800;font-size:12px}.sloom-goal-toast-scorer small{display:block;margin-top:4px;color:#d1c4a4;font-weight:600}
+@media(max-width:480px){.sloom-main-match-area .match.sloom-match-card{padding:12px 10px!important}.sloom-match-card .team img{width:34px;height:34px}.sloom-match-card .score{min-width:68px;padding:6px 7px}.sloom-match-card-top{align-items:flex-start}.sloom-derby-ribbon{font-size:9px}}
