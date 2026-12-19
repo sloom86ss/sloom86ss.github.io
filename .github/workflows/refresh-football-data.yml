@@ -123,12 +123,12 @@ jobs:
               current_matches = current.get("matches") or []
               incoming_matches = incoming.get("matches") or []
               if current_live_stamp and refreshed_stamp and current_live_stamp > refreshed_stamp:
-                  merged_league["matches"] = merge_matches(current_matches, incoming_matches)
+                  merged_league["matches"] = merge_matches(incoming_matches, current_matches)
                   for field in ("updated_at", "stale", "live_checked_at", "live_refresh_error"):
                       if field in current:
                           merged_league[field] = current[field]
               else:
-                  merged_league["matches"] = merge_matches(incoming_matches, current_matches)
+                  merged_league["matches"] = merge_matches(current_matches, incoming_matches)
               # Never let an old/unverified final score become trusted during a merge.
               for match in merged_league.get("matches") or []:
                   if match.get("status") == "post" and match.get("result_verified") is not True:
