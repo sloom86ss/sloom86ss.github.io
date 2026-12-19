@@ -460,11 +460,10 @@ def event_match(event, league_name):
         "home": club(home),
         "away": club(away),
         "status": state,
-        "result_verified": bool(
-            state == "post"
-            and home.get("score") is not None and str(home.get("score")).isdigit()
-            and away.get("score") is not None and str(away.get("score")).isdigit()
-        ),
+        # A completed ESPN score is not independently verified until the
+        # same fixture and score are confirmed by API-Football below.
+        "result_verified": False,
+        "result_verification": "pending_api_football",
         "detail": detail,
         "status_detail": clean(status.get("detail") or status.get("description")),
         "status_short": clean(status.get("shortDetail") or status.get("name")),
@@ -474,6 +473,159 @@ def event_match(event, league_name):
         "broadcast": "، ".join(dict.fromkeys(broadcasts)) or None,
         "league": league_name,
     }
+
+def api_football_team_key(value):
+    """Conservative name key: normalize accents/punctuation, but do not fuzzy-match."""
+    import unicodedata
+    value = unicodedata.normalize("NFKD", clean(value)).encode("ascii", "ignore").decode("ascii").lower()
+    tokens = re.findall(r"[a-z0-9]+", value)
+    ignored = {"fc", "cf", "sc", "afc", "ac", "club", "football"}
+    return " ".join(token for token in tokens if token not in ignored)
+
+
+def fetch_api_football_verification(old, errors):
+    """Fetch one global date window per Muscat day, then reuse its cached fixtures."""
+    api_key = os.environ.get("API_FOOTBALL_KEY", "").strip()
+    local_today = NOW.astimezone(dt.timezone(dt.timedelta(hours=4))).date().isoformat()
+    cached = old.get("api_football_verification") or {}
+    if not api_key:
+        errors.append("API-Football verification skipped: API_FOOTBALL_KEY is not available to this workflow.")
+        return cached.get("fixtures") or [], cached
+
+    if cached.get("checked_on") == local_today:
+        return cached.get("fixtures") or [], cached
+
+    local_yesterday = (dt.date.fromisoformat(local_today) - dt.timedelta(days=1)).isoformat()
+    params = urllib.parse.urlencode({
+        "from": local_yesterday,
+        "to": local_today,
+        "timezone": "Asia/Muscat",
+    })
+    request = urllib.request.Request(
+        "https://v3.football.api-sports.io/fixtures?" + params,
+        headers={"x-apisports-key": api_key, "User-Agent": HEADERS["User-Agent"]},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=25) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        api_errors = payload.get("errors")
+        if api_errors:
+            raise RuntimeError(clean(api_errors)[:300])
+        normalized = []
+        for item in payload.get("response") or []:
+            if not isinstance(item, dict):
+                continue
+            fixture = item.get("fixture") or {}
+            teams = item.get("teams") or {}
+            goals = item.get("goals") or {}
+            status = (fixture.get("status") or {}).get("short") or ""
+            home = teams.get("home") or {}
+            away = teams.get("away") or {}
+            date_value = iso(fixture.get("date"))
+            try:
+                home_goals = int(goals.get("home"))
+                away_goals = int(goals.get("away"))
+            except (TypeError, ValueError):
+                home_goals = away_goals = None
+            if not date_value or not home.get("name") or not away.get("name"):
+                continue
+            normalized.append({
+                "fixture_id": fixture.get("id"),
+                "date": date_value,
+                "status": status,
+                "home": clean(home.get("name")),
+                "away": clean(away.get("name")),
+                "home_key": api_football_team_key(home.get("name")),
+                "away_key": api_football_team_key(away.get("name")),
+                "home_score": home_goals,
+                "away_score": away_goals,
+            })
+        cached = {
+            "checked_on": local_today,
+            "checked_at": NOW_ISO,
+            "status": "ok",
+            "fixtures": normalized,
+            "fixture_count": len(normalized),
+        }
+        print(f"API-Football daily verification cache refreshed: {len(normalized)} fixtures.")
+        return normalized, cached
+    except Exception as exc:
+        # Record the failed attempt for this local day so a 5-minute ESPN refresh
+        # schedule cannot burn the free API quota by retrying the same failure.
+        failed = {
+            "checked_on": local_today,
+            "checked_at": NOW_ISO,
+            "status": "error",
+            "error": clean(exc)[:300],
+            "fixtures": cached.get("fixtures") or [],
+            "fixture_count": len(cached.get("fixtures") or []),
+        }
+        errors.append("API-Football verification request failed: " + clean(exc)[:250])
+        return failed["fixtures"], failed
+
+
+def verify_finished_match(match, api_fixtures):
+    """Verify only an exact home/away name pair, close kickoff, and finished status."""
+    if match.get("status") != "post":
+        return
+    try:
+        espn_home = int(match.get("home", {}).get("score"))
+        espn_away = int(match.get("away", {}).get("score"))
+    except (TypeError, ValueError):
+        match["result_verified"] = False
+        match["result_verification"] = "missing_score"
+        return
+
+    home_key = api_football_team_key(match.get("home", {}).get("name"))
+    away_key = api_football_team_key(match.get("away", {}).get("name"))
+    match_date = iso(match.get("date"))
+    if not home_key or not away_key or not match_date:
+        match["result_verified"] = False
+        match["result_verification"] = "insufficient_match_identity"
+        return
+
+    try:
+        match_time = dt.datetime.fromisoformat(match_date.replace("Z", "+00:00"))
+    except ValueError:
+        match["result_verified"] = False
+        match["result_verification"] = "invalid_match_date"
+        return
+
+    candidates = []
+    for fixture in api_fixtures:
+        if fixture.get("status") not in {"FT", "AET", "PEN"}:
+            continue
+        if fixture.get("home_key") != home_key or fixture.get("away_key") != away_key:
+            continue
+        try:
+            fixture_time = dt.datetime.fromisoformat(fixture["date"].replace("Z", "+00:00"))
+        except (KeyError, ValueError):
+            continue
+        if abs((fixture_time - match_time).total_seconds()) <= 4 * 60 * 60:
+            candidates.append(fixture)
+
+    if len(candidates) != 1:
+        match["result_verified"] = False
+        match["result_verification"] = "unmatched" if not candidates else "ambiguous_match"
+        return
+
+    fixture = candidates[0]
+    api_home = fixture.get("home_score")
+    api_away = fixture.get("away_score")
+    match["api_football_fixture_id"] = fixture.get("fixture_id")
+    match["api_football_score"] = {"home": api_home, "away": api_away}
+    if api_home is None or api_away is None:
+        match["result_verified"] = False
+        match["result_verification"] = "api_score_missing"
+    elif (espn_home, espn_away) == (api_home, api_away):
+        match["result_verified"] = True
+        match["result_verification"] = "verified"
+        match["result_verified_by"] = "API-Football"
+    else:
+        # Keep ESPN's original score visible, but flag the discrepancy for review.
+        match["result_verified"] = False
+        match["result_verification"] = "conflict"
+
 
 def parse_teams(payload):
     result = []
@@ -629,6 +781,7 @@ def main():
     updated = dict(old)
     successful = 0
     errors = []
+    api_fixtures, api_cache = fetch_api_football_verification(old, errors)
     for key, slug in LEAGUES.items():
         previous = dict(leagues.get(key) or {})
         league_name = previous.get("name") or LEAGUE_NAMES.get(slug, key)
@@ -671,6 +824,8 @@ def main():
                 raise RuntimeError(f"all {len(DATE_KEYS)} date requests failed: {details}")
             events = list(day_events.values())
             matches = [m for m in (event_match(e, league_name) for e in events) if m]
+            for match in matches:
+                verify_finished_match(match, api_fixtures)
             if failed_days:
                 errors.append(f"{key} scoreboard partial: {len(successful_days)}/{len(DATE_KEYS)} date requests succeeded")
             previous["matches"] = sorted(matches, key=lambda x: x.get("date") or "")
@@ -782,6 +937,7 @@ def main():
     updated["news_sources"] = fresh_news
     updated["news_sources_updated_at"] = NOW_ISO if fresh_news else old.get("news_sources_updated_at")
     updated["news_errors"] = errors[:30]
+    updated["api_football_verification"] = api_cache
     DATA_FILE.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Updated {successful}/{len(LEAGUES)} leagues; {len(fresh_news)} recent news items; {len(errors)} warnings.")
 
