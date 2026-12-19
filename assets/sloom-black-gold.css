@@ -128,8 +128,8 @@ footer{border-top:1px solid #4f3d1d!important;color:#b8aa86!important}
 
 /* SLOOM365SPORT — authentic competition crests and derby celebration */
 .sloom-league-nav-logo{width:25px;height:25px;object-fit:contain;display:inline-block;vertical-align:middle;filter:drop-shadow(0 1px 4px #d6ad55aa)}
-.sloom-league-nav-fallback{display:none}
-.arabic-league-nav button:has(.sloom-league-nav-logo[hidden]) .sloom-league-nav-fallback{display:inline}
+.sloom-league-nav-fallback{display:inline}
+.arabic-league-nav button:has(.sloom-league-nav-logo:not([hidden])) .sloom-league-nav-fallback{display:none}
 .league-title .sloom-league-logo{width:34px;height:34px;object-fit:contain;vertical-align:middle;margin-inline-end:9px;filter:drop-shadow(0 2px 6px #d6ad5577)}
 .sloom-match-card-top{position:relative;min-height:32px}
 .sloom-match-league-logo{width:28px;height:28px;object-fit:contain;flex:0 0 28px;filter:drop-shadow(0 1px 5px #d6ad5577)}
