@@ -113,6 +113,9 @@ class ResultIntegrityTests(unittest.TestCase):
         refreshed_newer = workflow[branch_else:branch_end]
         self.assertIn('merge_matches(current_matches, incoming_matches)', current_newer)
         self.assertIn('merge_matches(incoming_matches, current_matches)', refreshed_newer)
+        self.assertIn('previous.get("result_verified") is True and match.get("result_verified") is not True', workflow)
+        self.assertIn('previous_score == incoming_score', workflow)
+        self.assertIn('match["result_verified"] = True', workflow)
 
     def test_ui_hides_unverified_final_scores(self):
         source = (ROOT / "index.html").read_text(encoding="utf-8")
