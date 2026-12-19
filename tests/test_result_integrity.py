@@ -61,8 +61,8 @@ class ResultIntegrityTests(unittest.TestCase):
         match = refresh_data.event_match(event, "الدوري الإسباني")
         self.assertEqual(match["home"]["name"], "Sevilla")
         self.assertEqual(match["away"]["name"], "Real Madrid")
-        self.assertIs(match["result_verified"], True)
-        self.assertEqual(match["result_verification"], "espn_final_validated")
+        self.assertIs(match["result_verified"], False)
+        self.assertEqual(match["result_verification"], "pending_independent_confirmation")
 
     def test_espn_final_without_both_scores_is_not_verified(self):
         event = {
@@ -83,6 +83,8 @@ class ResultIntegrityTests(unittest.TestCase):
         source = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("g.status==='post'&&g.result_verified===false", source)
         self.assertIn("النتيجة قيد التحقق", source)
+        self.assertNotIn("espn_final_validated", source)
+        self.assertNotIn("(/^\\\\d+$/.test", source)
 
 
 if __name__ == "__main__":
