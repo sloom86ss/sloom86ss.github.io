@@ -97,6 +97,33 @@ class MatchVerificationTests(unittest.TestCase):
         self.assertEqual(match["home"]["score"], "1")
         self.assertEqual(match["away"]["score"], "0")
 
+class RssNewsImageTests(unittest.TestCase):
+    def test_prefers_largest_media_thumbnail(self):
+        import xml.etree.ElementTree as ET
+        from scripts.refresh_data import rss_image_url
+        item = ET.fromstring("""<item xmlns:media="http://search.yahoo.com/mrss/">
+          <media:thumbnail url="https://cdn.example/small.jpg" width="120" height="80"/>
+          <media:content url="https://cdn.example/large.jpg" width="1200" height="800"/>
+        </item>""")
+        self.assertEqual(rss_image_url(item), "https://cdn.example/large.jpg")
+
+    def test_extracts_lazy_image_from_content_encoded(self):
+        import xml.etree.ElementTree as ET
+        from scripts.refresh_data import rss_image_url
+        item = ET.fromstring("""<item xmlns:content="http://purl.org/rss/1.0/modules/content/">
+          <content:encoded><![CDATA[<div><img data-src="https://cdn.example/story.webp" alt="story"></div>]]></content:encoded>
+        </item>""")
+        self.assertEqual(rss_image_url(item), "https://cdn.example/story.webp")
+
+    def test_ignores_insecure_images_and_audio_enclosures(self):
+        import xml.etree.ElementTree as ET
+        from scripts.refresh_data import rss_image_url
+        item = ET.fromstring("""<item>
+          <enclosure url="https://cdn.example/podcast.mp3" type="audio/mpeg"/>
+          <description><![CDATA[<img src="http://cdn.example/insecure.jpg">]]></description>
+        </item>""")
+        self.assertEqual(rss_image_url(item), "")
+
 
 if __name__ == "__main__":
     unittest.main()
