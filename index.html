@@ -1142,7 +1142,8 @@ function notifySloomScoreChanges(previous,next){
   const old=oldMatches.get(String(m.id));if(!old||m.status!=='in')return;
   const oh=Number(old.home?.score||0),oa=Number(old.away?.score||0),nh=Number(m.home?.score||0),na=Number(m.away?.score||0),oldTotal=oh+oa,newTotal=nh+na;
   if(!Number.isFinite(oldTotal)||!Number.isFinite(newTotal)||newTotal<=oldTotal)return;
-  const scoringTeam=nh>oh?(m.home?.name||'الفريق الأول'):na>oa?(m.away?.name||'الفريق الثاني'):'';
+  const homeDelta=nh-oh,awayDelta=na-oa;
+  const scoringTeam=homeDelta>0&&awayDelta===0?(m.home?.name||'الفريق الأول'):awayDelta>0&&homeDelta===0?(m.away?.name||'الفريق الثاني'):'';
   showSloomGoalPopup(m,league.name||key,scoringTeam,key);
   const title='⚽ هدف جديد — سلوم سبورت',body=(m.home?.name||'الفريق الأول')+' '+nh+' - '+na+' '+(m.away?.name||'الفريق الثاني');
   if(sloomGoalAudioReady)playSloomGoalSound();
