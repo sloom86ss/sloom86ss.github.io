@@ -352,3 +352,41 @@ html,body{background:#070707!important;color:#f8f3e7!important}
  .sloom-match-card .match-meta{margin-top:7px!important}
 }
 @media(prefers-reduced-motion:reduce){.sloom-main-match-area .match.sloom-match-card{transition:none}.sloom-main-match-area .match.sloom-match-card:hover{transform:none}}
+
+
+/* SLOOM match details — consistent black & polished gold identity. */
+.match-details>summary{background:linear-gradient(110deg,#211a0d,#0b0b0b)!important;border:1px solid rgba(229,191,104,.45)!important;border-radius:12px!important;color:#ffe7a0!important}
+.match-tabs{position:sticky;top:0;z-index:4;padding:7px 0;background:linear-gradient(180deg,#090909 78%,rgba(9,9,9,0));}
+.match-tab{border-color:rgba(205,166,82,.48)!important;background:linear-gradient(145deg,#17140e,#090909)!important;color:#e6d2a0!important;transition:border-color .16s ease,background .16s ease,transform .16s ease}
+.match-tab:hover{border-color:#e5bf68!important;transform:translateY(-1px)}
+.match-tab.active{background:linear-gradient(135deg,#f0d58e,#a77c32)!important;border-color:#ffe7a0!important;color:#171207!important;box-shadow:0 3px 12px rgba(202,159,70,.18)}
+.match-tab:focus-visible{outline:2px solid #ffe7a0;outline-offset:2px}
+.match-tab-panel{min-width:0}
+.lineup-team{border-color:rgba(210,172,91,.58)!important;background:linear-gradient(150deg,#15120c,#080808)!important;box-shadow:0 7px 20px rgba(0,0,0,.28)}
+.lineup-team-head{background:linear-gradient(100deg,#29200f,#100e09)!important;border-bottom:1px solid rgba(229,191,104,.25);color:#ffe7a0!important}
+.lineup-team-head small{color:#cdb77f!important}
+.lineup-pitch{position:relative;isolation:isolate;overflow:hidden;min-height:210px;padding:14px 8px!important;border-block:1px solid #8d6c2e!important;background:linear-gradient(180deg,#17140e,#090909 48%,#17140e)!important}
+.lineup-pitch:before{content:"";position:absolute;z-index:-1;inset:7px;border:1px solid rgba(229,191,104,.48);border-radius:5px;background:linear-gradient(90deg,transparent calc(50% - .5px),rgba(229,191,104,.3) 50%,transparent calc(50% + .5px)),radial-gradient(circle at 50% 50%,transparent 0 34px,rgba(229,191,104,.32) 35px 36px,transparent 37px);pointer-events:none}
+.lineup-pitch:after{content:"";position:absolute;z-index:-1;left:50%;top:7px;bottom:7px;width:1px;background:rgba(229,191,104,.25);pointer-events:none}
+.lineup-pitch .lineup-row{position:relative;z-index:1;margin:11px 0}
+.lineup-shirt{width:29px!important;height:29px!important;border:1px solid #ffe7a0;background:linear-gradient(145deg,#f1d58f,#9a7029)!important;color:#171207!important;box-shadow:0 2px 8px #000b,0 0 9px rgba(229,191,104,.16)}
+.lineup-player-name{max-width:86px;color:#fff3d4!important;text-shadow:0 1px 3px #000}
+.lineup-player-pos{color:#d1b879!important}
+.lineup-substitutes{border-top:1px solid rgba(229,191,104,.2);background:#0b0b0b;color:#e4cc91!important}
+.match-info-card,.match-player-performance-card{border-color:rgba(205,166,82,.4)!important;background:linear-gradient(145deg,#17130c,#090909)!important}
+.match-info-card>span,.match-player-performance-card>small{color:#c9b47f!important}
+.match-info-card>b,.match-player-performance-card>b{color:#ffe7a0!important}
+.match-event-card{border-color:rgba(205,166,82,.4)!important;background:linear-gradient(120deg,#1a160e,#090909)!important}
+.match-event-minute{border:1px solid rgba(229,191,104,.35);background:#2a2112!important;color:#ffe7a0!important}
+.match-stat-track{background:#201a0e!important}
+.match-stat-track span:first-child{background:#f0d58e!important}
+.match-stat-track span:last-child{background:#8f6928!important}
+@media(max-width:520px){
+ .match-tabs{gap:4px}
+ .match-tab{padding:9px 2px!important;font-size:10px!important}
+ .lineup-pitch{min-height:190px;padding:10px 5px!important}
+ .lineup-player{max-width:76px}
+ .lineup-player-name{font-size:9px!important}
+ .lineup-shirt{width:26px!important;height:26px!important}
+ .match-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
