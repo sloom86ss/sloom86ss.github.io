@@ -503,7 +503,7 @@ def parse_rss(source, url):
                     image_url = candidate
                     break
         if not image_url:
-            image_match = re.search(r"<img[^>]+src=[\\"']([^\\"']+)", raw_description, re.I)
+            image_match = re.search(r"""<img[^>]+src=["']([^"']+)""", raw_description, re.I)
             if image_match and image_match.group(1).startswith("https://"):
                 image_url = image_match.group(1)
         if not headline or not link.startswith("https://") or not published:
