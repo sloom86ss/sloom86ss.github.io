@@ -425,3 +425,9 @@ html,body{background:#070707!important;color:#f8f3e7!important}
 .sloom-goal-player-copy>small{display:block;margin:0;color:#f5e8c8;font-size:12px;font-weight:700;overflow-wrap:anywhere}
 .sloom-goal-assist:not([hidden]){display:block;margin:8px 0 0 58px;padding:6px 9px;border-inline-start:2px solid #b58b3c;background:#17130c;color:#d9c28e;font-size:11px}
 @media(max-width:480px){.sloom-goal-toast{right:10px;bottom:calc(76px + env(safe-area-inset-bottom));width:calc(100vw - 20px)}.sloom-goal-player-photo{flex-basis:43px;width:43px;height:43px}.sloom-goal-assist:not([hidden]){margin-inline-start:53px}}
+
+/* Unified SLOOM365SPORT black-and-gold finish */
+.sloom-header-weather,.sloom-weather-inline,.sloom-weather-status,.sloom-gps-toggle{display:none!important}
+.sloom-mini-ad{background:linear-gradient(110deg,#111,#1b160c)!important;border-color:#695326!important;color:#d9c9a4!important}
+.sloom-mini-ad-content{color:#c9c0aa!important}
+.sloom-mini-ad-label{border-color:#8d7445!important;color:#e7c77b!important}
