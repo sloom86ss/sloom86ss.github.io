@@ -139,7 +139,7 @@ jobs:
               refreshed_stamp = parsed_stamp(incoming.get("updated_at") or refreshed.get("generated_at"))
               current_matches = current.get("matches") or []
               incoming_matches = incoming.get("matches") or []
-              if current_live_stamp and refreshed_stamp and current_live_stamp > refreshed_stamp:
+              if current_live_stamp and (not refreshed_stamp or current_live_stamp > refreshed_stamp):
                   # Current live snapshot is newer, so it must win for matching fixtures.
                   merged_league["matches"] = merge_matches(current_matches, incoming_matches)
                   for field in ("updated_at", "stale", "live_checked_at", "live_refresh_error"):
