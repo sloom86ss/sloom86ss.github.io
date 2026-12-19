@@ -1,0 +1,34 @@
+name: Validate SLOOM365SPORT frontend and data updater
+
+on:
+  push:
+    paths:
+      - "index.html"
+      - "news.html"
+      - "assets/sloom-*.js"
+      - "assets/sloom-*.css"
+      - "assets/scorebat-archive.js"
+      - "scripts/refresh_data.py"
+      - ".github/workflows/validate-sloom.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/sloom-layout-v2.js
+          node --check assets/sloom-news-page.js
+          node --check assets/scorebat-archive.js
+      - name: Check Python syntax
+        run: python -m py_compile scripts/refresh_data.py
