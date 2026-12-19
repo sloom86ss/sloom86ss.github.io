@@ -101,7 +101,7 @@
   <link rel="stylesheet" href="./assets/scorebat-archive.css?v=6">
   <link rel="stylesheet" href="./assets/sloom-live-player.css?v=9">
   <link rel="stylesheet" href="./assets/sloom-hero-redesign.css?v=3">
-  <link rel="stylesheet" href="./assets/sloom-mobile-identity.css?v=1">\n  <link rel="stylesheet" href="./assets/sloom-black-gold.css?v=11">
+  <link rel="stylesheet" href="./assets/sloom-mobile-identity.css?v=1">\n  <link rel="stylesheet" href="./assets/sloom-black-gold.css?v=12">
   <script src="./assets/sloom-live-player.js?v=22" defer></script>
   <script src="./assets/scorebat-archive.js?v=15" defer></script>
   <script src="./assets/sloom-hero-redesign.js?v=2" defer></script>
@@ -646,7 +646,7 @@ async function loadMatchEvents(details,leagueKey,eventId){
       if(typeof raw!=='string'||!raw.trim())return '';
       try{const u=new URL(raw.trim());return u.protocol==='https:'&&['a.espncdn.com','images.espn.com'].includes(u.hostname.toLowerCase())?u.href:'';}catch{return ''}
      };
-     const pitchRows=rows.filter(row=>row.length).map(row=>'<div class="lineup-row">'+row.map(p=>'<div class="lineup-player">'+(playerPhotoUrl(p)?'<span class="lineup-player-avatar"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(playerPhotoUrl(p))+'" alt="'+esc(arName(p)||'صورة اللاعب')+'" onerror="this.remove()"><span class="lineup-shirt">'+esc(String(shirt(p)))+'</span></span>':'<span class="lineup-shirt">'+esc(String(shirt(p)))+'</span>')+'<span class="lineup-player-name">'+esc(arName(p)||arabizePlayer(p.displayName||p.fullName||p.name||'لاعب'))+'</span><small class="lineup-player-pos">'+esc(arabicPosition(p))+'</small></div>').join('')+'</div>').join('');
+     const pitchRows=rows.filter(row=>row.length).map(row=>'<div class="lineup-row">'+row.map(p=>'<div class="lineup-player">'+(playerPhotoUrl(p)?'<span class="lineup-player-avatar"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(playerPhotoUrl(p))+'" alt="'+esc(arName(p)||'صورة اللاعب')+'" onerror="this.remove();this.parentElement.textContent='⚽'"><span class="lineup-shirt">'+esc(String(shirt(p)))+'</span></span>':'<span class="lineup-shirt">'+esc(String(shirt(p)))+'</span>')+'<span class="lineup-player-name">'+esc(arName(p)||arabizePlayer(p.displayName||p.fullName||p.name||'لاعب'))+'</span><small class="lineup-player-pos">'+esc(arabicPosition(p))+'</small></div>').join('')+'</div>').join('');
      rosterHtml.push('<section class="lineup-team"><div class="lineup-team-head"><span>'+esc(team)+'</span><small>التشكيلة الأساسية · '+starters.length+' لاعباً'+(formation?' · '+esc(formation):'')+'</small></div><div class="lineup-pitch"><span class="lineup-pitch-mark"></span>'+pitchRows+'</div>'+(substitutes.length?'<div class="lineup-substitutes"><b>البدلاء:</b> '+esc(substitutes.map(p=>arabizePlayer(formatPlayer(p))).join('، '))+'</div>':'')+'</section>');
     }else{
      rosterHtml.push('<div class="event-row"><b>'+esc(team+(formation?' · الخطة '+formation:''))+' — اللاعبون: '+esc(athletes.map(p=>arabizePlayer(formatPlayer(p))).join('، '))+'</b></div>');
