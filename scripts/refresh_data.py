@@ -981,7 +981,8 @@ def main():
         print("API-Football suspended for today; ESPN fallback retained without another API request.")
     elif api_football_key:
         try:
-            api_days = [muscat_today.strftime("%Y-%m-%d"),
+            api_days = [(muscat_today - dt.timedelta(days=1)).strftime("%Y-%m-%d"),
+                        muscat_today.strftime("%Y-%m-%d"),
                         (muscat_today + dt.timedelta(days=1)).strftime("%Y-%m-%d")]
             # Use stable public badge URLs; do not spend six extra API calls on league artwork.
             for api_day in api_days:
@@ -1104,6 +1105,7 @@ def main():
     # retaining ESPN matches outside those dates and as a full fallback.
     if api_football_ok:
         api_window = {
+            ((NOW + dt.timedelta(hours=4)).date() - dt.timedelta(days=1)).isoformat(),
             (NOW + dt.timedelta(hours=4)).date().isoformat(),
             ((NOW + dt.timedelta(hours=4)).date() + dt.timedelta(days=1)).isoformat(),
         }
