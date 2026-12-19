@@ -124,3 +124,24 @@ footer{border-top:1px solid #4f3d1d!important;color:#b8aa86!important}
 .sloom-match-card .teams{direction:rtl!important}
 .sloom-match-card .teams>.team{direction:rtl!important;unicode-bidi:isolate!important}
 .sloom-match-card .teams>.score{direction:rtl!important;unicode-bidi:isolate!important;white-space:nowrap!important}
+
+
+/* SLOOM365SPORT — authentic competition crests and derby celebration */
+.sloom-league-nav-logo{width:25px;height:25px;object-fit:contain;display:inline-block;vertical-align:middle;filter:drop-shadow(0 1px 4px #d6ad55aa)}
+.sloom-league-nav-fallback{display:none}
+.arabic-league-nav button:has(.sloom-league-nav-logo[hidden]) .sloom-league-nav-fallback{display:inline}
+.league-title .sloom-league-logo{width:34px;height:34px;object-fit:contain;vertical-align:middle;margin-inline-end:9px;filter:drop-shadow(0 2px 6px #d6ad5577)}
+.sloom-match-card-top{position:relative;min-height:32px}
+.sloom-match-league-logo{width:28px;height:28px;object-fit:contain;flex:0 0 28px;filter:drop-shadow(0 1px 5px #d6ad5577)}
+.sloom-match-league{flex:1;min-width:0}
+.sloom-match-card.is-derby{position:relative;overflow:hidden}
+.sloom-match-card.is-derby:before,.sloom-match-card.is-derby:after{content:"♥";position:absolute;z-index:0;pointer-events:none;color:#e9c46a;text-shadow:0 0 9px #e9c46a,0 0 18px #b21e35;opacity:.72;font-size:20px;animation:sloomDerbyHeartFloat 3.2s ease-in-out infinite}
+.sloom-match-card.is-derby:before{top:8px;right:12%;animation-delay:-.8s}
+.sloom-match-card.is-derby:after{bottom:12px;left:9%;color:#b21e35;animation-delay:-2s}
+.sloom-match-card.is-derby>*{position:relative;z-index:1}
+.sloom-derby-ribbon{gap:5px;white-space:nowrap}
+.sloom-derby-hearts{display:inline-block;color:#ff5368;font-size:13px;letter-spacing:1px;text-shadow:0 0 7px #ff5368;animation:sloomHeartPulse 1.1s ease-in-out infinite}
+.sloom-derby-hearts:last-child{animation-delay:.55s}
+@keyframes sloomDerbyHeartFloat{0%,100%{transform:translateY(5px) scale(.8);opacity:.25}50%{transform:translateY(-8px) scale(1.2);opacity:.9}}
+@keyframes sloomHeartPulse{0%,100%{transform:scale(.82);opacity:.72}50%{transform:scale(1.18);opacity:1}}
+@media(prefers-reduced-motion:reduce){.sloom-match-card.is-derby:before,.sloom-match-card.is-derby:after,.sloom-derby-hearts{animation:none!important}}
