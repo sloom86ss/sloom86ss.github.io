@@ -179,7 +179,17 @@ $('clear').addEventListener('click',()=>{selected=[];activeSlot=null;drawPitch()
 $('save').addEventListener('click',()=>{try{localStorage.setItem('sloom-stadium-lineup-v1',JSON.stringify({club:currentClub,formation:formation.value,players:selected,updatedAt:new Date().toISOString()}));$('saveStatus').textContent='تم حفظ التشكيلة على هذا الجهاز.'}catch(e){$('saveStatus').textContent='تعذر الحفظ على هذا الجهاز.'}});
 $('share').addEventListener('click',async()=>{const text='تشكيلة ملعب SLOOM — '+(currentClub?.name||'')+'\nالخطة: '+formation.value+'\n'+selected.map((p,i)=>(i+1)+'. '+p.name+' — '+p.position).join('\n');try{if(navigator.share)await navigator.share({title:'تشكيلتي | ملعب SLOOM',text});else if(navigator.clipboard){await navigator.clipboard.writeText(text);$('saveStatus').textContent='تم نسخ التشكيلة لمشاركتها.'}}catch(e){}});
 async function init(){
- try{const response=await json('./data.json?stadium='+Date.now());clubs=loadClubs(response);drawClubs();if(!clubs.length)clubStatus.textContent='لا توجد شعارات أندية في مصدر البيانات الحالي.';}
+ try{
+  const response=await json('./data.json?stadium='+Date.now());clubs=loadClubs(response);drawClubs();
+  if(!clubs.length)clubStatus.textContent='لا توجد شعارات أندية في مصدر البيانات الحالي.';
+  try{
+   const saved=JSON.parse(localStorage.getItem('sloom-stadium-lineup-v1')||'null');
+   if(saved&&saved.club&&Array.isArray(saved.players)){
+    const club=clubs.find(t=>t.id===String(saved.club.id)&&t.league===saved.club.league)||clubs.find(t=>t.id===String(saved.club.id));
+    if(club){formation.value=formations[saved.formation]?saved.formation:'4-3-3';selected=saved.players.slice(0,11);await chooseClub(club);$('saveStatus').textContent='استعدنا تشكيلتك المحفوظة.';}
+   }
+  }catch(_){}
+ }
  catch(e){grid.innerHTML='<div class="empty">تعذر تحميل الأندية. تحقق من الاتصال ثم حدّث الصفحة.</div>';clubStatus.textContent='فشل تحميل بيانات الأندية.'}
 }
 init();
