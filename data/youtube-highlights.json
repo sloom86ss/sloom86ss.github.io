@@ -1,9 +1,50 @@
 {
-  "updated_at": "2026-12-20T00:50:27.339800+00:00",
+  "updated_at": "2026-12-20T05:49:48.916673+00:00",
   "provider": "Official YouTube channel Atom feeds",
   "source_count": 14,
-  "successful_new_or_seen": 57,
-  "failures": [],
+  "successful_new_or_seen": 18,
+  "failures": [
+    {
+      "channel": "Bundesliga",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Serie A",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Ligue 1",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Saudi Pro League",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Iraq Stars League",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Thai League Official",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "OmanFA",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Liga Profesional de Fútbol de la AFA",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Qatar Stars League",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Confederação Brasileira de Futebol",
+      "error": "HTTP Error 503: Service Unavailable"
+    }
+  ],
   "response": [
     {
       "video_id": "_PB4Dn1l_1E",
