@@ -1360,7 +1360,7 @@ async function loadMatchEvents(details,leagueKey,eventId,expectedMatch){
      const rows=[[],[],[],[]];starters.forEach(p=>rows[roleGroup(p)].push(p));
      const shirt=p=>p.jersey||p.jerseyNumber||p.number||'';
      const pitchRows=rows.filter(row=>row.length).map(row=>'<div class="lineup-row">'+row.map(p=>playerButton(p)).join('')+'</div>').join('');
-     rosterHtml.push('<section class="lineup-team"><div class="lineup-team-head"><span>'+esc(team)+'</span><small>التشكيلة الأساسية · '+starters.length+' لاعباً'+(formation?' · '+esc(formation):'')+'</small></div><div class="lineup-pitch"><span class="lineup-pitch-mark"></span>'+pitchRows+'</div>'+(substitutes.length?'<div class="lineup-substitutes"><b>البدلاء:</b><div class="sloom-substitute-buttons">'+substitutes.map(p=>playerButton(p)).join('')+'</div></div>':'')+'</section>');
+     rosterHtml.push('<section class="lineup-team"><div class="lineup-team-head"><span>'+esc(team)+'</span><small>'+(expectedMatch?.status==='pre'?'التشكيلة المتوقعة':'التشكيلة الأساسية')+' · '+starters.length+' لاعباً'+(formation?' · '+esc(formation):'')+'</small></div><div class="lineup-pitch"><span class="lineup-pitch-mark"></span>'+pitchRows+'</div>'+(substitutes.length?'<div class="lineup-substitutes"><b>البدلاء:</b><div class="sloom-substitute-buttons">'+substitutes.map(p=>playerButton(p)).join('')+'</div></div>':'')+'</section>');
     }else{
      rosterHtml.push('<div class="event-row"><b>'+esc(team+(formation?' · الخطة '+formation:''))+' — اللاعبون: </b><div class="sloom-substitute-buttons">'+athletes.map(p=>playerButton(p)).join('')+'</div></div>');
     }
