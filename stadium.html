@@ -142,6 +142,7 @@ function drawPitch(){
   for(let j=0;j<count;j++){
    const slot=document.createElement('button');slot.type='button';slot.className='slot';slot.dataset.slot=String(idx);slot.draggable=!!selected[idx];
    const p=selected[idx];
+   if(activeSlot===idx)slot.classList.add('drop-target');
    if(p){slot.classList.add('filled');slot.innerHTML=(p.image?'<img src="'+esc(p.image)+'" alt="">':'<span class="avatar"></span>')+'<b>'+esc(p.name)+'</b><small>'+esc(p.position)+'</small>'}
    else slot.innerHTML='<b>'+(row===0?'حارس':row===1?'دفاع':row===rows.length-1?'هجوم':'وسط')+'</b><small>'+(activeSlot===idx?'اختر لاعباً':'مركز فارغ')+'</small>';
    line.appendChild(slot);idx++;
@@ -152,15 +153,19 @@ function drawPitch(){
 function addPlayer(p){
  if(selected.some(x=>x&&x.id===p.id)){rosterStatus.textContent='هذا اللاعب موجود بالفعل في التشكيلة.';return}
  const rows=formations[formation.value]||formations['4-3-3'],total=rows.reduce((a,b)=>a+b,0);
- let target=activeSlot!==null&&activeSlot<total&&!selected[activeSlot]?activeSlot:null;
+ let target=activeSlot!==null&&activeSlot<total?activeSlot:null;
  if(target===null){const candidates=Array.from({length:total},(_,i)=>i).filter(i=>!selected[i]&&slotRole(i,rows)===role(p));target=candidates[0]??Array.from({length:total},(_,i)=>i).find(i=>!selected[i]);}
  if(target===undefined){rosterStatus.textContent='اكتملت التشكيلة. أزل لاعباً أولاً.';return}
  selected[target]=p;activeSlot=null;drawPitch();rosterStatus.textContent='تمت إضافة '+p.name+'. اسحب اللاعب داخل الملعب لتغيير مركزه.';
 }
 pitch.addEventListener('click',e=>{
  const slot=e.target.closest('[data-slot]');if(!slot)return;const i=Number(slot.dataset.slot);
- if(selected[i]){const p=selected[i];selected[i]=null;activeSlot=i;drawPitch();rosterStatus.textContent='أزلنا '+p.name+'. اختر لاعباً لملء المركز.'}
- else{activeSlot=i;rosterStatus.textContent='تم تحديد المركز. اختر لاعباً من القائمة.'}
+ if(activeSlot!==null){
+  if(activeSlot===i){activeSlot=null;drawPitch();rosterStatus.textContent='تم إلغاء تحديد المركز.';return}
+  const moving=selected[activeSlot]||null;selected[activeSlot]=selected[i]||null;selected[i]=moving;activeSlot=null;drawPitch();rosterStatus.textContent='تم تعديل مواقع اللاعبين على الملعب.';return;
+ }
+ activeSlot=i;drawPitch();
+ rosterStatus.textContent=selected[i]?'تم تحديد '+selected[i].name+'. اضغط على مركز آخر لنقله إليه.':'تم تحديد المركز. اختر لاعباً من القائمة لإضافته.';
 });
 pitch.addEventListener('dragstart',e=>{const slot=e.target.closest('[data-slot]');if(!slot||!selected[Number(slot.dataset.slot)]){e.preventDefault();return}dragIndex=Number(slot.dataset.slot);e.dataTransfer.setData('text/plain',String(dragIndex));e.dataTransfer.effectAllowed='move';slot.classList.add('dragging')});
 pitch.addEventListener('dragend',()=>{dragIndex=null;pitch.querySelectorAll('.slot').forEach(x=>x.classList.remove('dragging','drop-target'))});
