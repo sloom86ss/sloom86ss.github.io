@@ -1,51 +1,43 @@
 {
-  "updated_at": "2026-12-20T05:49:48.916673+00:00",
+  "updated_at": "2026-12-20T11:14:44.029937+00:00",
   "provider": "Official YouTube channel Atom feeds",
   "source_count": 14,
-  "successful_new_or_seen": 18,
-  "failures": [
-    {
-      "channel": "Bundesliga",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Serie A",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Ligue 1",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Saudi Pro League",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Iraq Stars League",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Thai League Official",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "OmanFA",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Liga Profesional de Fútbol de la AFA",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Qatar Stars League",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Confederação Brasileira de Futebol",
-      "error": "HTTP Error 503: Service Unavailable"
-    }
-  ],
+  "successful_new_or_seen": 55,
+  "failures": [],
   "response": [
+    {
+      "video_id": "0mqiY0Z-lXU",
+      "title": "Assist of the Week nominees - RSL Matchweek 16",
+      "competition": "دوري روشن السعودي",
+      "date": "2026-12-20T10:00:27+00:00",
+      "source": "Saudi Pro League",
+      "source_url": "https://www.youtube.com/watch?v=0mqiY0Z-lXU",
+      "embed_url": "https://www.youtube-nocookie.com/embed/0mqiY0Z-lXU",
+      "summary_text": "ملخص نصي: للاشتراك في قناة الدوري السعودي للمحترفين: https://bit.ly/SPLYTube تابعنا على منصات أخرى: 👇 الموقع: https://bit.ly/SPL_Web_AR انستقرام: https://bit.ly/IG_SPL_AR إكس (تويتر): https://bit.ly/SPL_X_AR تيكتوك: https://bit.ly/SPL_TikTok فيسبوك: https://bit.ly/SPL_FB",
+      "country": "Saudi Arabia"
+    },
+    {
+      "video_id": "-wZeJAyzmvU",
+      "title": "BCare Save of the Week nominees - RSL Matchweek 16",
+      "competition": "دوري روشن السعودي",
+      "date": "2026-12-20T09:57:51+00:00",
+      "source": "Saudi Pro League",
+      "source_url": "https://www.youtube.com/watch?v=-wZeJAyzmvU",
+      "embed_url": "https://www.youtube-nocookie.com/embed/-wZeJAyzmvU",
+      "summary_text": "ملخص نصي: للاشتراك في قناة الدوري السعودي للمحترفين: https://bit.ly/SPLYTube تابعنا على منصات أخرى: 👇 الموقع: https://bit.ly/SPL_Web_AR انستقرام: https://bit.ly/IG_SPL_AR إكس (تويتر): https://bit.ly/SPL_X_AR تيكتوك: https://bit.ly/SPL_TikTok فيسبوك: https://bit.ly/SPL_FB",
+      "country": "Saudi Arabia"
+    },
+    {
+      "video_id": "3KJrN1qdGzY",
+      "title": "I Bianconeri Dominano All’Olimpico | ROMA-JUVENTUS | HIGHLIGHTS | SERIE A ENILIVE 2026/27",
+      "competition": "الدوري الإيطالي",
+      "date": "2026-12-20T01:44:08+00:00",
+      "source": "Serie A",
+      "source_url": "https://www.youtube.com/watch?v=3KJrN1qdGzY",
+      "embed_url": "https://www.youtube-nocookie.com/embed/3KJrN1qdGzY",
+      "summary_text": "ملخص نصي: Kolo Muani 18’ Woltemade 42’ Conceicao 79’ La Juve si impone sulla Roma all’Olimpico con una prestazione da dieci in pagella; a segno quasi tutto il reparto offensivo con Kolo Muani, Woltemade e Conceicao che siglano la vittoria bianconera | Serie A ENILIVE 2026/27 #Highlights #RomaJuve #SerieAEnilive Alla fine degli highlights seguiranno 60 secondi senza commento con le migliori azioni della partita. If you enjoyed ",
+      "country": "Italy"
+    },
     {
       "video_id": "_PB4Dn1l_1E",
       "title": "Paz Risponde A Pulisic | MILAN-COMO | HIGHLIGHTS | SERIE A ENILIVE 2026/27",
@@ -55,17 +47,6 @@
       "source_url": "https://www.youtube.com/watch?v=_PB4Dn1l_1E",
       "embed_url": "https://www.youtube-nocookie.com/embed/_PB4Dn1l_1E",
       "summary_text": "ملخص نصي: Pulisic 40’ Paz 62’ Nico Paz salva il Como, riportando il risultato in equilibrio dopo il vantaggio rossonero firmato da Pulisic nel primo tempo | Serie A ENILIVE 2026/27 #Highlights #MilanComo #SerieAEnilive Alla fine degli highlights seguiranno 60 secondi senza commento con le migliori azioni della partita. If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: insta",
-      "country": "Italy"
-    },
-    {
-      "video_id": "3KJrN1qdGzY",
-      "title": "I Bianconeri Dominano All’Olimpico | ROMA-JUVENTUS | HIGHLIGHTS | SERIE A ENILIVE 2026/27",
-      "competition": "الدوري الإيطالي",
-      "date": "2026-12-19T22:40:35+00:00",
-      "source": "Serie A",
-      "source_url": "https://www.youtube.com/watch?v=3KJrN1qdGzY",
-      "embed_url": "https://www.youtube-nocookie.com/embed/3KJrN1qdGzY",
-      "summary_text": "ملخص نصي: Kolo Muani 18’ Woltemade 42’ Conceicao 79’ La Juve si impone sulla Roma all’Olimpico con una prestazione da dieci in pagella; a segno quasi tutto il reparto offensivo con Kolo Muani, Woltemade e Conceicao che siglano la vittoria bianconera | Serie A ENILIVE 2026/27 #Highlights #RomaJuve #SerieAEnilive Alla fine degli highlights seguiranno 60 secondi senza commento con le migliori azioni della partita. If you enjoyed ",
       "country": "Italy"
     },
     {
@@ -3873,28 +3854,6 @@
       "embed_url": "https://www.youtube-nocookie.com/embed/HQlnqkbPK8s",
       "summary_text": "ملخص نصي: شاهد || هدف الكرخ في مرمى ديالى بتوقيع اللاعب يانيك زاكري#دوري_نجوم_العراق",
       "country": "Iraq"
-    },
-    {
-      "video_id": "ohVIt7X3q1w",
-      "title": "1. FC Nürnberg vs. VfL Bochum 1848 | Matchday 14 - Bundesliga 2 2026/27",
-      "competition": "الدوري الألماني",
-      "date": "2026-12-05T14:28:35+00:00",
-      "source": "Bundesliga",
-      "source_url": "https://www.youtube.com/watch?v=ohVIt7X3q1w",
-      "embed_url": "https://www.youtube-nocookie.com/embed/ohVIt7X3q1w",
-      "summary_text": "ملخص نصي: Enjoy the FULL MATCH between 1. FC Nürnberg and VfL Bochum 1848 from matchday 14 of the Bundesliga 2 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesliga drama. Don",
-      "country": "Germany"
-    },
-    {
-      "video_id": "qLFH7xZZad8",
-      "title": "1. FC Kaiserslautern vs. SpVgg Greuther Fürth | Matchday 14 - Bundesliga 2 2026/27",
-      "competition": "الدوري الألماني",
-      "date": "2026-12-05T14:27:20+00:00",
-      "source": "Bundesliga",
-      "source_url": "https://www.youtube.com/watch?v=qLFH7xZZad8",
-      "embed_url": "https://www.youtube-nocookie.com/embed/qLFH7xZZad8",
-      "summary_text": "ملخص نصي: Enjoy the FULL MATCH between 1. FC Kaiserslautern and SpVgg Greuther Fürth from matchday 14 of the Bundesliga 2 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesliga",
-      "country": "Germany"
     }
   ]
 }
