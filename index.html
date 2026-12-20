@@ -1286,9 +1286,10 @@ function render(){
  const staleLabel=league.stale?'<span class="sloom-data-stale" title="'+esc(league.live_refresh_error||'تعذر التحقق من آخر تحديث')+'">⚠ بيانات غير مؤكدة التحديث</span>':'';
  card.innerHTML='<div class="league-title">'+(league.logo?'<img class="sloom-league-title-logo" loading="lazy" decoding="async" src="'+esc(league.logo)+'" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">':'')+'<b>'+esc(league.name||key)+'</b><span>'+heading+'</span>'+staleLabel+'</div>';
  visibleGames.forEach(g=>{const home=g.home||{},away=g.away||{};const kickoff=Date.parse(g.date||g.time||''),nearKickoff=g.status==='pre'&&Number.isFinite(kickoff)&&kickoff>Date.now()&&kickoff<=Date.now()+30*60*1000;
- const resultUnverified=g.status==='post'&&!(g.result_verified===true||(Number.isFinite(Number(home.score))&&Number.isFinite(Number(away.score))));const state=g.status==='in'?(league.stale?'<span class="match-status is-stale">⚠ تعذر التحقق من المباشر</span>':sloomIsHalftime(g)?'<span class="match-status is-halftime" data-sloom-minute-id="'+esc(g.id||'')+'">استراحة بين الشوطين</span>':'<span class="live" data-sloom-minute-id="'+esc(g.id||'')+'">● جارية الآن · الدقيقة '+esc(sloomMatchMinute(g))+'</span>'):g.status==='post'?(resultUnverified?'<span class="match-status">انتهت · النتيجة قيد التحقق</span>':'<span class="match-status">انتهت</span>'):nearKickoff?'<span class="match-status">⏳ بعد قليل</span>':Number.isFinite(kickoff)&&kickoff<=Date.now()?'<span class="match-status">بانتظار تحديث المصدر</span>':'<span class="match-status">لم تبدأ</span>';const score=g.status==='pre'?'— : —':resultUnverified?'— : —':esc(home.score??'—')+' : '+esc(away.score??'—');const dt=g.date||g.time;let when='';if(dt){const d=new Date(dt);if(!Number.isNaN(d.getTime()))when=new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(d)+' · بتوقيت عُمان'}
+ const validFinalScore=home.score!==null&&home.score!==undefined&&away.score!==null&&away.score!==undefined&&Number.isFinite(Number(home.score))&&Number.isFinite(Number(away.score));const resultUnverified=g.status==='post'&&!(g.result_verified===true||validFinalScore);const homeScore=Number(home.score),awayScore=Number(away.score);const finishedWinner=g.status==='post'&&!resultUnverified&&validFinalScore?(homeScore>awayScore?'home':awayScore>homeScore?'away':'draw'):'';const state=g.status==='in'?(league.stale?'<span class="match-status is-stale">⚠ تعذر التحقق من المباشر</span>':sloomIsHalftime(g)?'<span class="match-status is-halftime" data-sloom-minute-id="'+esc(g.id||'')+'">استراحة بين الشوطين</span>':'<span class="live" data-sloom-minute-id="'+esc(g.id||'')+'">● جارية الآن · الدقيقة '+esc(sloomMatchMinute(g))+'</span>'):g.status==='post'?(resultUnverified?'<span class="match-status">انتهت · النتيجة قيد التحقق</span>':'<span class="match-status">انتهت</span>'):nearKickoff?'<span class="match-status">⏳ بعد قليل</span>':Number.isFinite(kickoff)&&kickoff<=Date.now()?'<span class="match-status">بانتظار تحديث المصدر</span>':'<span class="match-status">لم تبدأ</span>';const score=g.status==='pre'?'— : —':resultUnverified?'— : —':esc(home.score??'—')+' : '+esc(away.score??'—');const dt=g.date||g.time;let when='';if(dt){const d=new Date(dt);if(!Number.isNaN(d.getTime()))when=new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(d)+' · بتوقيت عُمان'}
  const m=document.createElement('div');m.className='match';
- m.innerHTML='<div class="teams" dir="ltr"><div class="team home-team" data-side="home"><small class="team-side-label">المضيف</small><img loading="lazy" src="'+esc(home.logo||'')+'" alt="" onerror="this.hidden=true"><span>'+esc(arTeam(home.name||'الفريق الأول'))+'</span></div><div class="score" dir="ltr" aria-label="نتيجة صاحب الأرض ثم الضيف">'+score+'</div><div class="team away away-team" data-side="away"><small class="team-side-label">الضيف</small><img loading="lazy" src="'+esc(away.logo||'')+'" alt="" onerror="this.hidden=true"><span>'+esc(arTeam(away.name||'الفريق الثاني'))+'</span></div></div><div class="match-meta">'+state+'</div>'+(when?'<div class="match-meta match-time">'+esc(when)+'</div>':'');
+ m.__sloomMatchInfo={league:league.name||key,leagueKey:key,match:g};
+ m.innerHTML='<div class="teams" dir="ltr"><div class="team home-team" data-side="home"><small class="team-side-label">'+(finishedWinner==='home'?'الفائز':finishedWinner==='away'?'الخاسر':finishedWinner==='draw'?'تعادل':'المضيف')+'</small><img loading="lazy" src="'+esc(home.logo||'')+'" alt="" onerror="this.hidden=true"><span>'+esc(arTeam(home.name||'الفريق الأول'))+'</span></div><div class="score" dir="ltr" aria-label="نتيجة صاحب الأرض ثم الضيف">'+score+'</div><div class="team away away-team" data-side="away"><small class="team-side-label">'+(finishedWinner==='away'?'الفائز':finishedWinner==='home'?'الخاسر':finishedWinner==='draw'?'تعادل':'الضيف')+'</small><img loading="lazy" src="'+esc(away.logo||'')+'" alt="" onerror="this.hidden=true"><span>'+esc(arTeam(away.name||'الفريق الثاني'))+'</span></div></div><div class="match-meta">'+state+'</div>'+(when?'<div class="match-meta match-time">'+esc(when)+'</div>':'');
  m.setAttribute('role','button');m.setAttribute('tabindex','0');m.setAttribute('aria-label',arTeam(home.name||'الفريق الأول')+' '+score+' '+arTeam(away.name||'الفريق الثاني')+'، اضغط لعرض التفاصيل');
  m.style.cursor='pointer';
  m.addEventListener('click',()=>{const info={league:league.name||key,leagueKey:key,match:g};openMatchModal(info);});
@@ -3021,6 +3022,58 @@ const news=document.getElementById('news');news?.querySelector('.news-source-not
 </style>
 
 </body>
+
+<style id="sloom-match-detail-modal-reliability-v1">
+#clubModal{z-index:100600!important}
+#clubModal.open{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#clubModal .club-dialog{display:block!important;visibility:visible!important;opacity:1!important;width:min(100%,680px)!important;max-height:88dvh!important;overflow:auto!important;background:linear-gradient(155deg,#17130a,#070707)!important;border:1px solid #b58a35!important;color:#f7efd9!important}
+#clubModal .club-modal-head{grid-template-columns:44px minmax(0,1fr) 44px auto!important;background:#100e09!important;border-color:#80632a!important}
+#clubModal .club-modal-head>img{width:40px!important;height:40px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}
+#clubModal .match-detail-body,#clubModal .match-events{display:block!important;visibility:visible!important;opacity:1!important;min-height:48px!important}
+#clubModal .event-muted,#clubModal .match-tab-empty{color:#e8d7a9!important;background:#111!important;border-color:#6d5424!important}
+</style>
+<script id="sloom-match-detail-click-fix-v1">
+(()=>{'use strict';
+function openSelectedMatch(card){
+ if(!card)return;
+ const id=card.dataset.sloomMatchId;
+ const info=card.__sloomMatchInfo;
+ if(info&&typeof openMatchModal==='function'){
+  try{openMatchModal(info);return true}catch(error){console.error('[SLOOM match details]',error)}
+ }
+ return false;
+}
+document.addEventListener('click',event=>{
+ const card=event.target.closest('#leagues .match');
+ if(!card)return;
+ event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+ if(!openSelectedMatch(card)){
+  const modal=document.getElementById('clubModal'),body=document.getElementById('clubModalBody');
+  if(modal&&body){body.innerHTML='<div class="event-muted">تعذر فتح تفاصيل هذه المباراة. يرجى تحديث الصفحة والمحاولة مرة أخرى.</div>';modal.classList.add('open');document.body.style.overflow='hidden';}
+ }
+},true);
+document.addEventListener('keydown',event=>{
+ if(event.key!=='Enter'&&event.key!==' ')return;
+ const card=event.target.closest?.('#leagues .match');if(!card)return;
+ event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();openSelectedMatch(card);
+},true);
+const originalRender=window.render;
+function bindMatchCards(){
+ document.querySelectorAll('#leagues .match').forEach(card=>{
+  if(card.dataset.sloomDetailBound==='1')return;
+  card.dataset.sloomDetailBound='1';
+  const group=card.closest('.league');
+  const title=group?.querySelector('.league-title b')?.textContent||'مباراة';
+  const name=card.querySelectorAll('.team span');
+  const imgs=card.querySelectorAll('.team img');
+  const score=card.querySelector('.score')?.textContent||'';
+  // Attach exact fixture data in the render path below; no reconstruction from visible labels.
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindMatchCards,{once:true});else bindMatchCards();
+const observer=new MutationObserver(bindMatchCards);observer.observe(document.getElementById('leagues')||document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </html>
 
 <style id="sloom-goal-popup-v1">
