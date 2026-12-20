@@ -19,7 +19,13 @@ const dict={
 'بحث':'Search','ابحث عن النادي...':'Search for a club...','اختر ناديك':'Choose your club',
 'اختر ناديك مباشرة من شعاره، ثم اصنع تشكيلتك بالطريقة التي تريدها.':'Choose your club by its crest, then build your lineup your way.',
 'العودة للمباريات':'Back to matches','ابحث عن لاعب...':'Search for a player...','إضافة':'Add','حفظ التشكيلة':'Save lineup','مشاركة':'Share','مسح التشكيلة':'Clear lineup',
-'تشكيلتك الخاصة':'Your lineup','خطة اللعب':'Formation','تغيير النادي':'Change club'
+'تشكيلتك الخاصة':'Your lineup','خطة اللعب':'Formation','تغيير النادي':'Change club',
+'آخر أخبار كرة القدم':'Latest football news','أخبار عربية من مصادر رياضية موثوقة، مرتبة من الأحدث إلى الأقدم. لا نعرض الأخبار التي تجاوز عمرها 12 ساعة.':'Arabic news from trusted sports sources, newest first. Stories older than 12 hours are not shown.',
+'ابحث في عناوين الأخبار...':'Search news headlines...','ابحث في الأخبار':'Search news','تصنيفات الأخبار':'News categories','الكل':'All','أخبار':'News','انتقالات':'Transfers',
+'جارٍ تحميل الأخبار...':'Loading news...','جارٍ تحميل أحدث الأخبار...':'Loading the latest news...','المحتوى من المصادر الأصلية؛ اضغط على الخبر لقراءة التقرير كاملاً لدى الناشر.':'Content is from original sources. Open a story to read the full report from its publisher.',
+'اختر لاعباً لإضافته إلى التشكيلة.':'Choose a player to add to the lineup.','تشكيلة النادي':'Club lineup','إضافة لاعب يدوياً':'Add a player manually',
+'تم حفظ التشكيلة على هذا الجهاز.':'Lineup saved on this device.','لا توجد قائمة لاعبين منشورة حالياً.':'No published player roster is currently available.',
+'الأندية المتاحة:':'Available clubs:','اختر لاعباً من القائمة.':'Choose a player from the list.'
 };
 const attrMap={'aria-label':{'القائمة الرئيسية':'Main navigation','التنقل الرئيسي':'Main navigation','شريط أخبار كرة القدم':'Football news ticker','اختيار يوم المباريات':'Choose match day','اختر لغة الموقع':'Choose site language'}};
 function apply(lang){
