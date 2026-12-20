@@ -1215,19 +1215,19 @@ function render(){
    .filter(([key,league])=>isSloomAllowedLeague(key)&&leagueIsFresh(league))
    .map(([key,league])=>({key,name:sloomLeagueLabel(key,league),logo:league.logo||''}))
    .sort((a,b)=>a.key==='soccer/uefa.champions'?-1:b.key==='soccer/uefa.champions'?1:a.name.localeCompare(b.name,'ar'));
-  const topFiveKeys=['soccer/eng.1','soccer/esp.1','soccer/ita.1','soccer/ger.1','soccer/fra.1'];const featured=[{key:'all',name:'كل الدوريات',logo:''},...topFiveKeys.map(key=>leagueItems.find(item=>item.key===key)).filter(Boolean)];
+  const featured=leagueItems.filter(item=>item.logo);
   let strip=document.getElementById('sloomFeaturedLeagues');
   if(!strip){strip=document.createElement('section');strip.id='sloomFeaturedLeagues';strip.className='sloom-featured-leagues';}
   strip.replaceChildren();
   if(featured.length){
    const head=document.createElement('div');head.className='sloom-featured-leagues-head';
-   const title=document.createElement('h2');title.textContent='اختر الدوري';head.append(title);strip.appendChild(head);
+   /* Logo-only league selector: no heading or all-leagues tile. */
    const track=document.createElement('div');track.className='sloom-featured-leagues-track';
    featured.forEach(item=>{
     const card=document.createElement('button');card.type='button';card.className='sloom-featured-league-card'+(activeRegion===item.key?' is-featured':'');card.dataset.region=item.key;card.setAttribute('aria-label',item.name);
     const emblem=document.createElement('span');emblem.className='sloom-featured-league-emblem';
     if(item.logo){const img=document.createElement('img');img.src=item.logo;img.alt=item.name;img.loading='lazy';img.referrerPolicy='no-referrer';img.style.cssText='width:100%;height:100%;object-fit:contain';img.addEventListener('error',()=>{emblem.textContent='⚽';},{once:true});emblem.appendChild(img);}else{emblem.textContent='🏆';emblem.setAttribute('aria-label','كل الدوريات');}
-    const name=document.createElement('strong');name.textContent=item.name;card.append(emblem,name);
+    card.append(emblem);
     card.addEventListener('click',()=>{activeRegion=item.key;render();document.getElementById('matches')?.scrollIntoView({behavior:'smooth',block:'start'});});
     track.appendChild(card);
    });
@@ -3703,3 +3703,58 @@ html,body,#home{background:#050505!important;background-image:none!important;col
 #home>.sloom-header-top .sloom-chat-nav-button,#home>.sloom-header-top [data-sloom-menu-ai],#home>.sloom-header-top a[href*="sloomChat"],#home>.sloom-header-top button[aria-label*="شات"],#home>.sloom-header-top button[aria-label*="Chat"]{display:none!important;visibility:hidden!important;pointer-events:none!important}
 @media(max-width:390px){#home>.sloom-header-top{padding:7px!important}#home>.sloom-header-top .sloom-logo-animated{width:51px!important;height:51px!important}#home #sloom-header-actions{gap:5px!important}#home #sloomLanguageToggle{padding:7px 8px!important;font-size:10px!important}#home #sloom-header-install,#home #sloom-header-notify{font-size:10px!important}}
 </style>
+
+
+<style id="sloom-approved-design-v3">
+/* Approved SLOOM black-and-gold identity; original crests remain untouched. */
+#home>.sloom-header-top{display:flex!important;justify-content:center!important;min-height:64px!important;margin:0 auto 8px!important;padding:8px!important}
+#home>.sloom-header-top>.sloom-brand-stack{display:flex!important;align-items:center!important}
+#home>.sloom-header-top>.sloom-menu-toggle,#home>.sloom-header-top>.sloom-header-nav{display:none!important}
+#home>.sloom-header-top .brand{display:flex!important;align-items:center!important;gap:10px!important}
+#home>.sloom-header-top .brand h1{color:#ffe49a!important}
+#home>.sloom-header-top .brand small{color:#c8a34c!important}
+#home .sloom-logo-animated{width:66px!important;height:66px!important;max-width:none!important;filter:drop-shadow(0 0 10px #d7ae4b66)!important}
+#sloom-video-screen{display:block!important;width:calc(100% - 20px)!important;max-width:960px!important;margin:8px auto 12px!important;border:1px solid #a77e2a!important;border-radius:14px!important;background:#050505!important;overflow:hidden!important}
+#sloom-video-screen>.section-head{display:none!important}
+#sloom-video-screen .sloom-summary-screen{display:block!important;min-height:190px!important;border:0!important;border-radius:0!important;background:#030303!important}
+#sloom-video-screen .sloom-archive-player{min-height:190px!important}
+#sloomFeaturedLeagues{display:block!important;margin:8px auto 14px!important;padding:4px 0!important;border:0!important;background:transparent!important}
+#sloomFeaturedLeagues .sloom-featured-leagues-head{display:none!important}
+#sloomFeaturedLeagues .sloom-featured-leagues-track{display:flex!important;align-items:center!important;gap:17px!important;padding:7px 5px 12px!important;overflow-x:auto!important}
+#sloomFeaturedLeagues .sloom-featured-league-card{display:flex!important;flex:0 0 62px!important;min-width:62px!important;min-height:58px!important;align-items:center!important;justify-content:center!important;padding:3px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#sloomFeaturedLeagues .sloom-featured-league-emblem{display:flex!important;width:52px!important;height:52px!important;align-items:center!important;justify-content:center!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#sloomFeaturedLeagues .sloom-featured-league-emblem img{width:100%!important;height:100%!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;padding:0!important;box-shadow:none!important}
+#sloomFeaturedLeagues .sloom-featured-league-card strong{display:none!important}
+#home #leagues .league .match{margin:8px 5px!important;padding:12px 10px!important;border:1px solid #9b762d!important;border-radius:13px!important;background:linear-gradient(145deg,#11100c,#050505 72%)!important;box-shadow:0 4px 16px #0009,inset 0 1px #f5d98216!important}
+#home #leagues .league .teams{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:8px!important;min-height:62px!important}
+#home #leagues .league .team{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-width:0!important;text-align:center!important}
+#home #leagues .league .team small,#home #leagues .league .team .team-side-label{display:none!important}
+#home #leagues .league .team img{display:block!important;flex:0 0 42px!important;width:42px!important;height:42px!important;max-width:42px!important;max-height:42px!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;padding:0!important;box-shadow:none!important;filter:none!important}
+#home #leagues .league .team span{display:block!important;min-width:0!important;color:#f4e5bb!important;font-size:clamp(11px,2.8vw,14px)!important;font-weight:800!important;line-height:1.45!important;overflow-wrap:anywhere!important}
+#home #leagues .league .score{min-width:64px!important;min-height:42px!important;padding:4px 8px!important;border:1px solid #b68c36!important;border-radius:9px!important;background:#090806!important;color:#ffe39a!important;font-size:clamp(19px,5vw,25px)!important;font-weight:950!important}
+#home #leagues .league .match-meta{color:#d3b96f!important;font-size:11px!important}
+#home #leagues .league .match-status,#home #leagues .league .live{color:#f0d58b!important}
+@media(max-width:420px){
+ #home #leagues .league .match{padding:10px 6px!important}
+ #home #leagues .league .team{gap:4px!important}
+ #home #leagues .league .team img{flex-basis:34px!important;width:34px!important;height:34px!important;max-width:34px!important;max-height:34px!important}
+ #home #leagues .league .score{min-width:52px!important;font-size:19px!important}
+ #sloomFeaturedLeagues .sloom-featured-league-card{flex-basis:54px!important;min-width:54px!important}
+ #sloomFeaturedLeagues .sloom-featured-league-emblem{width:45px!important;height:45px!important}
+}
+</style>
+<script id="sloom-approved-layout-order-v3">
+(()=>{'use strict';
+const arrange=()=>{
+ const home=document.getElementById('home');if(!home)return;
+ const header=home.querySelector('.sloom-header-top');
+ const hero=home.querySelector('.sloom-hero-screen');
+ const ticker=home.querySelector('.sloom-match-marquee');
+ if(header&&hero&&ticker){header.insertAdjacentElement('afterend',hero);hero.insertAdjacentElement('afterend',ticker);}
+ const video=document.getElementById('sloom-video-screen');
+ if(video){video.setAttribute('aria-label','شاشة العرض');const head=video.querySelector('.section-head');if(head)head.remove();}
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});else arrange();
+})();
+</script>
+
