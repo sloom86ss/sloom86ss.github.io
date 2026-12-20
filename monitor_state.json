@@ -1,6 +1,6 @@
 {
-  "healthy": false,
-  "checked_at": "2026-12-20T04:56:00.255065+00:00",
+  "healthy": true,
+  "checked_at": "2026-12-20T22:51:19.993288+00:00",
   "checks": {
     "homepage": {
       "ok": true,
@@ -23,8 +23,8 @@
       "detail": "sitemap.xml وrobots.txt سليمان"
     },
     "sports_data": {
-      "ok": false,
-      "detail": "البيانات قديمة منذ 156 دقيقة"
+      "ok": true,
+      "detail": "JSON سليم؛ 168 بطولة؛ 266 مباراة؛ 39 خبر؛ عمر البيانات 26 دقيقة"
     }
   }
 }
