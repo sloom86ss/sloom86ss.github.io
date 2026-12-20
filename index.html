@@ -1280,7 +1280,7 @@ async function fetchEspnJson(url,options={}){
 
 async function loadMatchEvents(details,leagueKey,eventId,expectedMatch){
  const body=details.querySelector('.match-detail-body');if(!body)return;
- const panel=document.createElement('section');panel.className='match-events';panel.innerHTML='<h4>تفاصيل المباراة</h4><div class="event-muted">مساعد ESPN: جارٍ جلب التشكيلتين والأهداف والبطاقات والإحصائيات…</div>';body.appendChild(panel);
+ const panel=document.createElement('section');panel.className='match-events';panel.innerHTML='<h4>الأهداف والأحداث</h4><div class="event-muted">جارٍ جلب الأحداث المؤكدة من المصدر…</div>';body.appendChild(panel);
  if(!eventId){panel.innerHTML='<h4>تفاصيل المباراة</h4><div class="event-muted">لا يتوفر معرّف المباراة لدى المصدر.</div>';return}
  const leaguePath=String(leagueKey||'').replace(/^soccer\//,'');
  const url='https://site.api.espn.com/apis/site/v2/sports/soccer/'+encodeURIComponent(leaguePath)+'/summary?event='+encodeURIComponent(eventId)+'&lang=ar';
@@ -1426,15 +1426,11 @@ async function loadMatchEvents(details,leagueKey,eventId,expectedMatch){
    ['الحكم',referee?.displayName||referee?.fullName||referee?.name]
   ].filter(x=>x[1]!==undefined&&x[1]!==null&&String(x[1]).trim()!=='');
   const matchHtml='<div class="match-detail-body"><div class="match-info-grid">'+infoRows.map(x=>'<article class="match-info-card"><span>'+esc(x[0])+'</span><b>'+esc(String(x[1]))+'</b></article>').join('')+'</div></div>';
-  panel.innerHTML='<nav class="match-tabs" aria-label="أقسام المباراة">'+
-   '<button class="match-tab" data-tab="matches"><span class="tab-icon">▦</span><span>المباريات</span></button>'+
-   '<button class="match-tab active" data-tab="lineup"><span class="tab-icon">👕</span><span>التشكيل</span></button>'+
-   '<button class="match-tab" data-tab="live"><span class="tab-icon">📡</span><span>مباشر</span></button>'+
-   '<button class="match-tab" data-tab="stats"><span class="tab-icon">▥</span><span>إحصائيات</span></button></nav>'+
-   '<section class="match-tab-panel" data-panel="matches">'+matchHtml+'</section>'+
-   '<section class="match-tab-panel active" data-panel="lineup">'+lineupHtml+'</section>'+
-   '<section class="match-tab-panel" data-panel="live">'+liveHtml+eventsHtml+'</section>'+
-   '<section class="match-tab-panel" data-panel="stats">'+statsHtml+playerStatsHtml+'</section>';
+  panel.innerHTML='<nav class="match-tabs" aria-label="تفاصيل المباراة">'+
+   '<button class="match-tab active" data-tab="events"><span>⚽ الأهداف والأحداث</span></button>'+
+   (rosterHtml.length?'<button class="match-tab" data-tab="lineup"><span>👕 التشكيلات</span></button>':'')+'</nav>'+
+   '<section class="match-tab-panel active" data-panel="events">'+eventsHtml+'</section>'+
+   (rosterHtml.length?'<section class="match-tab-panel" data-panel="lineup">'+lineupHtml+'</section>':'');
   const playerProfile=document.createElement('aside');playerProfile.className='sloom-player-profile';playerProfile.hidden=true;playerProfile.setAttribute('role','dialog');playerProfile.setAttribute('aria-label','بطاقة اللاعب');playerProfile.style.cssText='position:sticky;bottom:8px;z-index:12;display:flex;align-items:center;gap:12px;margin:10px 0;padding:12px;border:1px solid #d4af37;border-radius:14px;background:linear-gradient(135deg,#17130a,#090909);color:#f7f1e3;box-shadow:0 10px 28px #000b';const profileClose=document.createElement('button');profileClose.type='button';profileClose.textContent='إغلاق ×';profileClose.style.cssText='margin-inline-start:auto;align-self:flex-start;border:1px solid #9b7932;border-radius:8px;background:#201a0d;color:#f5d98a;padding:6px 9px';profileClose.addEventListener('click',()=>{playerProfile.hidden=true});playerProfile.appendChild(profileClose);panel.appendChild(playerProfile);panel.addEventListener('click',event=>{const teamChoice=event.target.closest('.sloom-lineup-team-choice');if(teamChoice){const selected=teamChoice.dataset.lineupTeamIndex;panel.querySelectorAll('.sloom-lineup-team-choice').forEach(button=>button.classList.toggle('active',button===teamChoice));panel.querySelectorAll('.lineup-team-panel').forEach(teamPanel=>{teamPanel.hidden=teamPanel.dataset.lineupTeamIndex!==selected});return;}const button=event.target.closest('.sloom-player-button');if(!button)return;const player=rosterPlayers[Number(button.dataset.playerIndex)];if(!player)return;playerProfile.replaceChildren();if(player.image){const photo=document.createElement('img');photo.src=player.image;photo.alt='';photo.loading='lazy';photo.style.cssText='width:58px;height:58px;border-radius:50%;object-fit:cover;border:1px solid #d4af37';photo.onerror=()=>photo.hidden=true;playerProfile.appendChild(photo)}const copy=document.createElement('div');copy.style.cssText='min-width:0;display:grid;gap:4px';const name=document.createElement('b');name.textContent=player.name;name.style.color='#f4d58e';const meta=document.createElement('span');meta.textContent=player.team+' · '+player.position+(player.number?' · رقم '+player.number:'');meta.style.cssText='font-size:12px;color:#d7c9a5';copy.append(name,meta);playerProfile.appendChild(copy);const close=profileClose.cloneNode(true);close.addEventListener('click',()=>{playerProfile.hidden=true});playerProfile.appendChild(close);playerProfile.hidden=false;});panel.querySelectorAll('.match-tab').forEach(btn=>btn.addEventListener('click',()=>{
    panel.querySelectorAll('.match-tab').forEach(x=>x.classList.toggle('active',x===btn));
    panel.querySelectorAll('.match-tab-panel').forEach(x=>x.classList.toggle('active',x.dataset.panel===btn.dataset.tab));
@@ -1537,12 +1533,12 @@ function openMatchModal(info,fromAuto=false){
  const home=arTeam(h.name||'الفريق الأول'),away=arTeam(a.name||'الفريق الثاني');
  const resultUnverified=g.status==='post'&&g.result_verified!==true;const score=g.status==='pre'?'لم تبدأ':resultUnverified?'النتيجة قيد التحقق':String(h.score??'—')+' - '+String(a.score??'—');
  const when=g.date||g.time?new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(new Date(g.date||g.time))+' · بتوقيت عُمان':'الوقت غير متاح';
- clubModalBody.innerHTML='<div class="club-modal-head">'+(h.logo?'<img src="'+esc(h.logo)+'" alt="">':'')+'<div><h3 id="clubModalTitle">'+esc(home)+' × '+esc(away)+'</h3><small>'+esc(league)+'</small></div><button class="club-close" data-club-close>إغلاق ✕</button></div><div class="club-facts">'+(resultUnverified?'':'<div class="club-fact"><span>النتيجة</span><b>'+esc(score)+'</b></div>')+'<div class="club-fact"><span>حالة المباراة</span><b>'+esc(g.status==='in'?(sloomIsHalftime(g)?'استراحة بين الشوطين':'مباشرة'):g.status==='post'?'انتهت':(Date.parse(g.date||g.time||'')>=Date.now()&&Date.parse(g.date||g.time||'')<=Date.now()+30*60*1000?'بعد قليل':'لم تبدأ'))+'</b></div><div class="club-fact"><span>الموعد</span><b>'+esc(when)+'</b></div><div class="club-fact"><span>الملعب</span><b>'+esc(g.venue||'غير متوفر')+'</b></div><div class="club-fact"><span>جميع القنوات الناقلة</span><b>'+esc(verifiedBroadcastName(g)||'لم يذكر المصدر قناة ناقلة')+'</b></div></div><button type="button" id="openSloomMatchWatch" class="sloom-match-watch-button">📺 خيارات المشاهدة والناقلين الرسميين</button><button type="button" id="openSloomMatchHighlights" class="sloom-match-highlights-button">🎬 ملخصات وأهداف المباراة</button><div id="matchModalEvents" class="match-detail-body"><div class="event-muted">جارٍ تحميل التشكيلتين والأحداث…</div></div>';
+ clubModalBody.innerHTML='<div class="club-modal-head sloom-compact-match-head">'+(h.logo?'<img src="'+esc(h.logo)+'" alt="">':'')+'<div><h3 id="clubModalTitle">'+esc(home)+' × '+esc(away)+'</h3><small>'+esc(league)+'</small><strong class="sloom-compact-score">'+esc(score)+'</strong><small class="sloom-compact-status">'+esc(g.status==='in'?(sloomIsHalftime(g)?'استراحة بين الشوطين':'مباشر · '+sloomMatchMinute(g)):g.status==='post'?'انتهت':(Date.parse(g.date||g.time||'')>=Date.now()&&Date.parse(g.date||g.time||'')<=Date.now()+30*60*1000?'بعد قليل':'لم تبدأ'))+'</small></div>'+(a.logo?'<img src="'+esc(a.logo)+'" alt="">':'')+'<button class="club-close" data-club-close>×</button></div><div id="matchModalEvents" class="match-detail-body"><div class="event-muted">جارٍ تحميل الأهداف والأحداث المؤكدة…</div></div>';
  if(sloomIsDerbyMatch(g,{name:league})){
   const derbyBadge=document.createElement('div');
   derbyBadge.className='sloom-match-derby-detail';
   derbyBadge.textContent='♥ ديربي · مواجهة جماهيرية كبرى ♥';
-  clubModalBody.querySelector('.club-facts')?.before(derbyBadge);
+  clubModalBody.querySelector('.club-modal-head')?.after(derbyBadge);
   const derbyCopy=document.createElement('p');derbyCopy.className='sloom-derby-copy';derbyCopy.textContent='ليلة كروية بطابع خاص؛ تنافس وتاريخ وحماس في مواجهة ينتظرها عشاق الفريقين. نعرض تفاصيلها وفق ما يؤكده مصدر المباراة.';derbyBadge.after(derbyCopy);
  }
  document.getElementById('openSloomMatchWatch')?.addEventListener('click',()=>{if(typeof window.openSloomLiveMatchPage==='function')window.openSloomLiveMatchPage(info);});
@@ -2938,6 +2934,27 @@ const news=document.getElementById('news');news?.querySelector('.news-source-not
 <script id="sloom-header-chat-cleanup-v1">
 (()=>{const clean=()=>{const h=document.querySelector('#home>.sloom-header-top');if(!h)return;h.querySelectorAll('a,button').forEach(el=>{const t=(el.textContent||'').trim();if(/شات سلوم|SLOOM CHAT/i.test(t)){el.remove();}});const toggle=document.getElementById('sloomLanguageToggle');const actions=document.getElementById('sloom-header-actions');if(toggle&&actions&&toggle.parentElement!==actions)actions.prepend(toggle.closest('.sloom-language-control')||toggle);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();})();
 </script>
+
+
+<style id="sloom-compact-match-modal-v1">
+#clubModal .club-modal-card{max-width:620px!important;max-height:min(82vh,760px)!important;overflow:auto!important;border:1px solid #b88b35!important;border-radius:18px!important;background:linear-gradient(145deg,#15120b,#050505)!important}
+#clubModal .sloom-compact-match-head{display:grid!important;grid-template-columns:54px minmax(0,1fr) 54px 32px!important;align-items:center!important;gap:9px!important;padding:12px!important;border-bottom:1px solid #80652b!important}
+#clubModal .sloom-compact-match-head>img{width:50px!important;height:50px!important;object-fit:contain!important;border-radius:50%!important;border:1px solid #9b7932!important;background:#050505!important;padding:4px!important}
+#clubModal .sloom-compact-match-head h3{margin:0 0 4px!important;font-size:14px!important;color:#f5df9d!important}
+#clubModal .sloom-compact-match-head small{display:block!important;color:#cbbd9b!important;font-size:10px!important}
+#clubModal .sloom-compact-score{display:block!important;margin:4px 0!important;color:#ffe69a!important;font-size:23px!important;font-weight:1000!important}
+#clubModal .sloom-compact-status{color:#e2c477!important;font-weight:800!important}
+#clubModal .club-modal-head .club-close{grid-column:4!important;grid-row:1!important;min-width:30px!important;min-height:30px!important}
+#clubModal .match-details>summary{display:none!important}
+#clubModal .match-details{border:0!important;background:transparent!important;box-shadow:none!important}
+#clubModal .match-detail-body{padding:8px!important}
+#clubModal .match-tabs{display:flex!important;gap:7px!important;justify-content:center!important;margin:6px 0 12px!important}
+#clubModal .match-tab{flex:1 1 0!important;min-height:38px!important;border-radius:10px!important}
+#clubModal .match-tab-panel{display:none!important}
+#clubModal .match-tab-panel.active{display:block!important}
+#clubModal .match-event-timeline{gap:7px!important}
+@media(max-width:480px){#clubModal .sloom-compact-match-head{grid-template-columns:43px minmax(0,1fr) 43px 28px!important;gap:6px!important;padding:9px!important}#clubModal .sloom-compact-match-head>img{width:41px!important;height:41px!important}#clubModal .sloom-compact-match-head h3{font-size:12px!important}#clubModal .sloom-compact-score{font-size:20px!important}}
+</style>
 
 </body>
 </html>
