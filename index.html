@@ -587,6 +587,70 @@ html[lang=en] .sloom-header-nav a{text-align:left}
 @keyframes sloomDerbyHeartFloat{0%{transform:translateY(10px) scale(.7);opacity:0}18%{opacity:.9}85%{opacity:.45}100%{transform:translateY(-27px) scale(1.1);opacity:0}}
 @media(prefers-reduced-motion:reduce){.sloom-derby-hearts span{animation:none;opacity:.7}}
 </style>
+
+<style id="sloom-clean-logo-cards-header-v2">
+/* Clean, open logo treatment: no square/circle containers around club or league crests. */
+#home>.sloom-header-top{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#home>.sloom-header-top .sloom-logo-animated{border:0!important;border-radius:0!important;background:transparent!important;padding:0!important;box-shadow:none!important;object-fit:contain!important}
+#home #sloomFeaturedLeagues{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:8px 0!important}
+#home .sloom-featured-leagues-track{display:flex!important;align-items:center!important;gap:20px!important;overflow-x:auto!important;padding:8px 5px!important}
+#home .sloom-featured-league-card{display:flex!important;flex:0 0 76px!important;min-width:76px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:5px 2px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#home .sloom-featured-league-emblem{display:flex!important;width:54px!important;height:54px!important;align-items:center!important;justify-content:center!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#home .sloom-featured-league-emblem img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;padding:0!important;box-shadow:none!important}
+#home .sloom-featured-league-card strong{font-size:10px!important;line-height:1.35!important;text-align:center!important;color:#dfc77f!important}
+#home #leagues .league .team img,#home .league .match .team img,#home .sloom-live-priority-team img,#home .team-logo{
+ width:clamp(37px,10vw,49px)!important;height:clamp(37px,10vw,49px)!important;
+ border:0!important;border-radius:0!important;background:transparent!important;padding:0!important;
+ object-fit:contain!important;box-shadow:none!important;filter:drop-shadow(0 2px 4px #0009)!important
+}
+/* Lighter match presentation: keep teams, score and status readable without nested boxes. */
+#home #leagues .league .match{
+ border:0!important;border-bottom:1px solid #6e5525!important;border-radius:0!important;
+ background:linear-gradient(90deg,transparent,#111 18%,#111 82%,transparent)!important;
+ box-shadow:none!important;margin:5px 0!important;padding:13px 8px!important
+}
+#home #leagues .league .match:before{display:none!important}
+#home #leagues .league .teams{min-height:70px!important;padding:3px 0 7px!important;gap:7px!important}
+#home #leagues .league .team{gap:5px!important}
+#home #leagues .league .score{min-width:62px!important;min-height:39px!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;font-size:clamp(19px,5vw,24px)!important}
+#home #leagues .league .match-meta{border:0!important;border-radius:0!important;background:transparent!important;padding:3px!important}
+#home #leagues .league .match-meta.match-time{border:0!important}
+#home .sloom-live-priority-card .sloom-live-priority-teams .sloom-live-priority-score{border:0!important;background:transparent!important;box-shadow:none!important}
+#home .sloom-gold-bottom-nav a[href*="lineup-builder"]{display:none!important}
+#home .sloom-gold-bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#clubModal .match-tab[data-tab="lineup"],#clubModal .match-tab-panel[data-panel="lineup"]{display:none!important}
+#clubModal .match-tabs{justify-content:center!important}
+#clubModal .match-tab[data-tab="events"]{flex:1 1 100%!important}
+@media(max-width:520px){
+ #home .sloom-featured-leagues-track{gap:15px!important}
+ #home .sloom-featured-league-card{flex-basis:65px!important;min-width:65px!important}
+ #home .sloom-featured-league-emblem{width:47px!important;height:47px!important}
+ #home #leagues .league .match{padding:10px 5px!important}
+ #home #leagues .league .score{min-width:52px!important}
+}
+</style>
+<script id="sloom-header-chat-and-lineup-cleanup-v2">
+(()=>{'use strict';
+const clean=()=>{
+ const home=document.getElementById('home');if(!home)return;
+ const header=home.querySelector('.sloom-header-top');
+ if(header){
+  header.querySelectorAll('a,button,[role="button"]').forEach(el=>{
+   const t=(el.textContent||'').trim();
+   const a=(el.getAttribute('aria-label')||'')+' '+(el.getAttribute('title')||'');
+   if(/شات\s*سلوم|سلوم\s*شات|SLOOM\s*CHAT/i.test(t+' '+a))el.remove();
+  });
+  header.querySelectorAll('.sloom-chat-nav-button,[data-sloom-chat],a[href*="sloomChat"]').forEach(el=>el.remove());
+ }
+ home.querySelectorAll('.sloom-gold-bottom-nav a[href*="lineup-builder"],.sloom-gold-bottom-nav a[aria-label*="التشكيلات"]').forEach(el=>el.remove());
+ const nav=home.querySelector('.sloom-gold-bottom-nav');if(nav)nav.style.gridTemplateColumns='repeat(4,minmax(0,1fr))';
+ const modal=document.getElementById('clubModal');
+ if(modal){modal.querySelectorAll('.match-tab[data-tab="lineup"],.match-tab-panel[data-panel="lineup"]').forEach(el=>el.remove());}
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();
+const observer=new MutationObserver(clean);observer.observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </head>
 <body><main class="wrap" id="home">
 
