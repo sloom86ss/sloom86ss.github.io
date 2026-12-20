@@ -591,7 +591,7 @@ html[lang=en] .sloom-header-nav a{text-align:left}
 <body><main class="wrap" id="home">
 
 <header class="sloom-header-top">
- <div class="sloom-brand-stack"><div class="brand"><img class="sloom-logo-animated" src="assets/sloom365-crown.svg" alt="شعار سلوم 365 سبورت الذهبي" style="width:40px;height:40px;max-width:12vw;object-fit:contain;flex:none"><div><h1>سلوم 365 سبورت</h1><small>SLOOM 365 SPORT</small></div></div>
+ <div class="sloom-brand-stack"><div class="brand"><img class="sloom-logo-animated" src="assets/sloom-crown-ball.svg" alt="شعار سلوم 365 سبورت الذهبي" style="width:40px;height:40px;max-width:12vw;object-fit:contain;flex:none"><div><h1>سلوم 365 سبورت</h1><small>SLOOM 365 SPORT</small></div></div>
  </div>
  <button class="sloom-menu-toggle" id="sloomMenuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sloomMainMenu"><span></span><span></span><span></span></button>
  <nav class="sloom-header-nav" id="sloomMainMenu" aria-label="القائمة الرئيسية">
@@ -3564,3 +3564,25 @@ html,body,#home{background:#050505!important;background-image:none!important;col
 
 <!-- SLOOM365SPORT final black-and-gold navigation and layout layer. -->
 <link rel="stylesheet" href="./assets/sloom-release-hardening.css?v=2">
+
+
+<!-- Final approved SLOOM header: crown + football black/gold, language in place of chat. -->
+<style id="sloom-approved-crown-ball-language-header-v1">
+#home>.sloom-header-top{display:grid!important;grid-template-columns:minmax(0,1fr) 46px!important;grid-template-rows:auto auto!important;align-items:center!important;gap:9px!important;padding:9px 11px!important;border:1px solid #9b792e!important;border-radius:15px!important;background:linear-gradient(145deg,#17130a,#050505)!important}
+#home>.sloom-header-top>.sloom-brand-stack{display:flex!important;grid-column:1!important;grid-row:1!important;visibility:visible!important;opacity:1!important}
+#home>.sloom-header-top .brand{display:flex!important;align-items:center!important;gap:10px!important}
+#home>.sloom-header-top .brand h1{color:#f4dc91!important}
+#home>.sloom-header-top .brand small{color:#c9a64d!important}
+#home>.sloom-header-top .sloom-logo-animated{display:block!important;width:58px!important;height:58px!important;max-width:none!important;object-fit:contain!important;filter:drop-shadow(0 0 9px #d8b45b88)!important}
+#home>.sloom-header-top>#sloomMenuToggle{display:flex!important;grid-column:2!important;grid-row:1!important;justify-self:end!important;width:44px!important;height:44px!important;align-items:center!important;justify-content:center!important;border:1px solid #a98536!important;border-radius:11px!important;background:#080808!important}
+#home>.sloom-header-top>#sloomMainMenu{grid-column:1/-1!important;grid-row:3!important}
+#home #sloom-header-actions{display:flex!important;visibility:visible!important;opacity:1!important;grid-column:1/-1!important;grid-row:2!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;width:100%!important;gap:8px!important;margin:0!important}
+#home #sloom-header-actions .sloom-language-control{display:inline-flex!important;flex:0 0 auto!important;order:0!important}
+#home #sloomLanguageToggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:41px!important;padding:8px 13px!important;border:1px solid #f0d58a!important;border-radius:10px!important;background:linear-gradient(135deg,#e5ca7b,#a47a2b)!important;color:#171208!important;font-weight:1000!important}
+#home #sloomLanguageMenu{z-index:100500!important}
+#home #sloom-header-install{order:1!important}
+#home #sloom-header-notify{order:2!important}
+#home #sloom-header-install,#home #sloom-header-notify{display:inline-flex!important;visibility:visible!important;opacity:1!important;flex:1 1 0!important;min-width:0!important;min-height:41px!important;align-items:center!important;justify-content:center!important;padding:7px 6px!important;border:1px solid #80652b!important;border-radius:10px!important;background:#111!important;color:#f0d58a!important;font-size:11px!important;font-weight:900!important;white-space:nowrap!important}
+#home>.sloom-header-top .sloom-chat-nav-button,#home>.sloom-header-top [data-sloom-menu-ai],#home>.sloom-header-top a[href*="sloomChat"],#home>.sloom-header-top button[aria-label*="شات"],#home>.sloom-header-top button[aria-label*="Chat"]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+@media(max-width:390px){#home>.sloom-header-top{padding:7px!important}#home>.sloom-header-top .sloom-logo-animated{width:51px!important;height:51px!important}#home #sloom-header-actions{gap:5px!important}#home #sloomLanguageToggle{padding:7px 8px!important;font-size:10px!important}#home #sloom-header-install,#home #sloom-header-notify{font-size:10px!important}}
+</style>
