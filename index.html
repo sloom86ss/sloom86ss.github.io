@@ -2724,7 +2724,7 @@ body{padding-bottom:82px!important}
  <a href="#matches" aria-label="المباريات">⚽ <span>المباريات</span></a>
  <a href="./news.html" aria-label="الأخبار">📰 <span>الأخبار</span></a>
 </nav>
-<button id="sloomStadiumFab" type="button" aria-label="فتح صفحة الملاعب"><span class="sloom-stadium-icon" aria-hidden="true">🏟</span><span>ملعب</span></button>
+<button id="sloomStadiumFab" type="button" aria-label="فتح ملعب SLOOM"><span class="sloom-stadium-icon" aria-hidden="true">🏟</span><span>ملعب SLOOM</span></button>
 <section id="sloomStadiumScreen" aria-hidden="true" aria-label="صفحة الملاعب">
  <div id="sloomStadiumPanel" role="dialog" aria-modal="true" aria-labelledby="sloomStadiumTitle">
   <header class="sloom-stadium-head"><span style="font-size:27px" aria-hidden="true">🏟</span><div><h2 id="sloomStadiumTitle">ملاعب المباريات</h2><p>الملاعب التي وردت أسماؤها من بيانات المباريات</p></div><button id="sloomStadiumClose" type="button">إغلاق ✕</button></header>
@@ -2873,16 +2873,7 @@ const news=document.getElementById('news');news?.querySelector('.news-source-not
 </script>
 
 
-<script id="sloom-stadium-screen-script">
-(()=>{const fab=document.getElementById('sloomStadiumFab'),screen=document.getElementById('sloomStadiumScreen'),close=document.getElementById('sloomStadiumClose'),search=document.getElementById('sloomStadiumSearch'),list=document.getElementById('sloomStadiumList');if(!fab||!screen||!close||!search||!list)return;
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function stadiums(){const map=new Map(),data=window.sportsData||(typeof sportsData!=='undefined'?sportsData:{});Object.entries(data||{}).forEach(([key,league])=>(league?.matches||[]).forEach(game=>{const venue=String(game.venue||'').trim();if(!venue)return;const id=venue.toLocaleLowerCase();if(!map.has(id))map.set(id,{venue,league:league.name||league.shortName||key,home:game.home?.name||'',away:game.away?.name||'',date:game.date||game.time||''});}));return [...map.values()].sort((a,b)=>a.venue.localeCompare(b.venue,'ar'));}
-let rows=[];function draw(){const q=search.value.trim().toLocaleLowerCase();const filtered=rows.filter(x=>[x.venue,x.league,x.home,x.away].join(' ').toLocaleLowerCase().includes(q));if(!filtered.length){list.innerHTML='<div class="sloom-stadium-empty">'+(rows.length?'لا توجد نتائج مطابقة لبحثك.':'لا تتوفر حاليًا أسماء ملاعب مؤكدة في بيانات المباريات المحمّلة. ستظهر تلقائيًا عند توفرها من المصدر.')+'</div>';return;}list.innerHTML=filtered.map(x=>'<article class="sloom-stadium-card"><b>🏟 '+esc(x.venue)+'</b><span>'+esc(x.league)+' · '+esc([x.home,x.away].filter(Boolean).join(' × ')||'مباراة')+'</span></article>').join('');}
-function open(){rows=stadiums();search.value='';draw();screen.classList.add('is-open');screen.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';search.focus();}
-function shut(){screen.classList.remove('is-open');screen.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-fab.addEventListener('click',open);close.addEventListener('click',shut);screen.addEventListener('click',e=>{if(e.target===screen)shut();});search.addEventListener('input',draw);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&screen.classList.contains('is-open'))shut();});
-})();
-</script>
+<script id="sloom-stadium-screen-script">(()=>{const fab=document.getElementById("sloomStadiumFab");if(fab)fab.addEventListener("click",()=>{window.location.href="./stadium.html"});})();</script>
 </body>
 </html>
 
