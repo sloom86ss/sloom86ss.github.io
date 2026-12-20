@@ -1,21 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
-<title id="title">SLOOM Crown Football</title><desc id="desc">A glossy gold crown above a black and gold football on a black circular field.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title desc">
+<title id="title">SLOOM Football Crown</title>
+<desc id="desc">Gold football above a polished gold crown on transparent background.</desc>
 <defs>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5c7"/><stop offset=".22" stop-color="#f5d879"/><stop offset=".52" stop-color="#c18d2c"/><stop offset=".78" stop-color="#f7df91"/><stop offset="1" stop-color="#8a5d17"/></linearGradient>
- <radialGradient id="black" cx="35%" cy="25%" r="80%"><stop stop-color="#29251a"/><stop offset=".55" stop-color="#090909"/><stop offset="1" stop-color="#000"/></radialGradient>
- <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5c7"/><stop offset=".22" stop-color="#f5d879"/><stop offset=".52" stop-color="#bd8d32"/><stop offset=".78" stop-color="#f7df91"/><stop offset="1" stop-color="#815714"/></linearGradient>
+ <filter id="glow" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<circle cx="80" cy="80" r="75" fill="url(#black)" stroke="url(#gold)" stroke-width="4"/>
-<circle cx="80" cy="80" r="67" fill="none" stroke="#8b6827" stroke-width="1.4"/>
-<g filter="url(#glow)" stroke="#fff0b5" stroke-width="2.2" stroke-linejoin="round">
- <path d="M34 47 53 61 78 24 105 61 127 43 117 83H43Z" fill="url(#gold)"/>
- <path d="M43 88H117L111 98H49Z" fill="url(#gold)"/>
+<g filter="url(#glow)" stroke="url(#gold)" stroke-width="2.6" stroke-linejoin="round">
+ <circle cx="90" cy="48" r="31" fill="#080808"/>
+ <path d="m90 34 12 9-5 14H83l-5-14Z" fill="url(#gold)"/>
+ <path d="m90 34 0-16M102 43l15-6M97 57l10 14M83 57 73 71M78 43l-15-6" fill="none"/>
+ <path d="M63 28 73 20M117 28 107 20M59 49 49 53M121 49 131 53" fill="none"/>
+ <path d="M37 101 61 116 88 82 117 116 143 99 132 145H48Z" fill="url(#gold)"/>
+ <path d="M48 151H132L125 162H55Z" fill="url(#gold)"/>
+ <circle cx="37" cy="101" r="4" fill="#fff0b5"/><circle cx="88" cy="82" r="4" fill="#fff0b5"/><circle cx="143" cy="99" r="4" fill="#fff0b5"/>
 </g>
-<g transform="translate(80 119)" stroke="url(#gold)" stroke-width="2.5" stroke-linejoin="round">
- <circle r="27" fill="#080808"/>
- <path d="m0-11 10 7-4 12h-12l-4-12Z" fill="url(#gold)"/>
- <path d="m0-11 0-15M10-4l15-5M6 8l9 13M-6 8l-9 13M-10-4l-15-5" fill="none"/>
- <path d="M-25-9  -18-20M25-9 18-20M-15 21-19 16M15 21 19 16" fill="none"/>
-</g>
-<text x="80" y="108" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="900" letter-spacing="1.5" fill="#f4d77d">SLOOM</text>
 </svg>
