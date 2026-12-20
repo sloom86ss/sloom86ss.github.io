@@ -7,7 +7,7 @@
  const nav=document.createElement('nav');nav.className='sloom-mobile-bottom-nav';nav.setAttribute('aria-label','أقسام الموقع');
  const items=[
   {label:'المباريات',icon:'⚽',href:'#matches'},
-  {label:'الأخبار',icon:'📰',href:'#news'},
+  {label:'الأخبار',icon:'📰',href:'./news.html'},
   {label:'ترتيب الأندية',icon:'🏆',href:'#standingsTables'},
   {label:'الهدافون',icon:'🥇',href:'#leagueLeaders'},
   {label:'الملخصات',icon:'🎬',href:'#sloom-video-screen'}
