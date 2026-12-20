@@ -1210,13 +1210,52 @@ def main():
         print("HIGHLIGHTLY_API_KEY=MISSING; Highlightly matches and highlights skipped.")
 
     news = []
-    # Only direct RSS feeds from the Arabic publishers listed above are used.
+    # GNews is called once per scheduled hourly refresh (10 results maximum).
+    # Keep only Arabic football stories whose final publisher domain is trusted.
+    gnews_key = os.environ.get("GNEWS_API_KEY", "").strip()
+    if gnews_key:
+        try:
+            gnews_items = fetch_gnews_news(gnews_key)
+            publisher_names = {
+                "kooora.com": "كووورة",
+                "youm7.com": "اليوم السابع",
+                "hesport.com": "هسبورت",
+                "aawsat.com": "الشرق الأوسط",
+                "filgoal.com": "FilGoal",
+                "btolat.com": "بطولات",
+                "alwatan.com.sa": "الوطن",
+                "alyaum.com": "اليوم",
+                "skynewsarabia.com": "سكاي نيوز عربية",
+                "aljazeera.net": "الجزيرة نت",
+            }
+            football_terms = re.compile(
+                r"(كرة القدم|الدوري|دوري|كأس|كاس|نادي|الهلال|النصر|الاتحاد|الأهلي|الاهلي|"
+                r"ريال مدريد|برشلونة|ليفربول|مانشستر|رونالدو|ميسي|صلاح|انتقال|صفقة|مدرب|لاعب|"
+                r"football|soccer|champions league|premier league|transfer|goal|goals)",
+                re.I,
+            )
+            accepted = 0
+            for item in gnews_items:
+                host = (urllib.parse.urlparse(clean(item.get("link"))).hostname or "").lower()
+                domain = next((d for d in TRUSTED_NEWS_HOSTS if host == d or host.endswith("." + d)), "")
+                if not domain or not football_terms.search((item.get("headline") or "") + " " + (item.get("description") or "")):
+                    continue
+                item["source"] = publisher_names.get(domain, domain)
+                news.append(item)
+                accepted += 1
+            print(f"GNews: {len(gnews_items)} Arabic sports candidates; {accepted} trusted Arabic football stories accepted.")
+        except Exception as exc:
+            errors.append("GNews Arabic sports: " + str(exc))
+            print("GNews request failed; continuing with publisher RSS feeds.")
+    else:
+        print("GNEWS_API_KEY=MISSING; continuing with publisher RSS feeds.")
+
+    # Direct RSS feeds from Arabic publishers remain the primary editorial source.
     for source, url in TRUSTED_RSS:
         try:
             news.extend(parse_rss(source, url))
         except Exception as exc:
             errors.append(f"{source} RSS: {exc}")
-    # News intake is limited to direct Arabic publisher RSS feeds above.
 
     dedup = {}
     cutoff = NOW - dt.timedelta(hours=12)
