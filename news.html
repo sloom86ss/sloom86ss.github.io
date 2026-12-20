@@ -38,10 +38,22 @@
 @media(max-width:640px){.news-shell{width:calc(100% - 18px)}.grid{grid-template-columns:1fr;gap:10px}.card{grid-template-columns:112px minmax(0,1fr);min-height:118px}.thumb{width:112px;min-height:118px}.copy{padding:9px 10px}.title{font-size:13px}.desc{font-size:10px}.news-top{padding-top:13px}.brand{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
+
+<style id="sloom-language-switcher-style">
+.news-head-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.sloom-language-control{position:relative;display:inline-flex;align-items:center}
+#sloomLanguageToggle{min-height:38px;padding:7px 11px;border:1px solid #a98536;border-radius:9px;background:linear-gradient(120deg,#17130a,#080808);color:#f3d88e;font:800 12px Cairo,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+#sloomLanguageMenu{position:absolute;z-index:10050;top:calc(100% + 7px);inset-inline-end:0;min-width:145px;padding:6px;border:1px solid #a98536;border-radius:11px;background:#090909;box-shadow:0 12px 30px #000b}
+#sloomLanguageMenu[hidden]{display:none!important}
+#sloomLanguageMenu button{display:block;width:100%;padding:9px 10px;border:0;border-radius:7px;background:transparent;color:#f3e5c2;text-align:start;font:700 12px Cairo,Arial,sans-serif;cursor:pointer}
+#sloomLanguageMenu button[aria-pressed=true],#sloomLanguageMenu button:hover{background:#211a0b;color:#f3d88e}
+html[lang=en] body{direction:ltr}
+html[lang=en] header{direction:ltr}
+</style>
 </head>
 <body>
 <div class="news-shell">
-<header class="news-top"><div class="brand">👑 سلوم 365 سبورت</div><a class="back" href="./index.html">العودة للمباريات ←</a></header>
+<header class="news-top"><div class="brand">👑 سلوم 365 سبورت</div><div class="news-head-actions"><div class="sloom-language-control"><button id="sloomLanguageToggle" type="button" aria-expanded="false" aria-controls="sloomLanguageMenu">🌐 اللغة</button><div id="sloomLanguageMenu" hidden role="group"><button type="button" data-sloom-language-option="ar" aria-pressed="true">🇴🇲 العربية</button><button type="button" data-sloom-language-option="en" aria-pressed="false">🇬🇧 English</button></div></div><a class="back" href="./index.html">العودة للمباريات ←</a></div></header>
 <main>
 <section class="hero"><div class="eyebrow">SLOOM SPORT · NEWSROOM</div><h1>آخر أخبار كرة القدم</h1><p>أخبار عربية من مصادر رياضية موثوقة، مرتبة من الأحدث إلى الأقدم. لا نعرض الأخبار التي تجاوز عمرها 12 ساعة.</p></section>
 <div class="tools"><input id="search" class="search" type="search" placeholder="ابحث في عناوين الأخبار..." aria-label="ابحث في الأخبار"></div>
@@ -94,5 +106,6 @@ filters.forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.filter
 search.addEventListener('input',render);load();
 })();
 </script>
+<script src="./assets/sloom-language.js?v=1" defer></script>
 </body>
 </html>
