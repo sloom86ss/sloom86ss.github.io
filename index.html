@@ -1500,7 +1500,7 @@ function renderUpcoming(){
  list.innerHTML='';
  shown.forEach(({league,match,ts})=>{
   const h=match.home||{},a=match.away||{},mins=Math.max(1,Math.ceil((ts-now)/60000));
-  const secondsLeft=ts-now;const label=secondsLeft<=30000?'بعد قليل':mins<=1?'خلال دقيقة':'بعد '+mins+' دقيقة';
+  const secondsLeft=ts-now;const label=secondsLeft<=30*60*1000?'بعد قليل':mins<=1?'خلال دقيقة':'بعد '+mins+' دقيقة';
   const when=new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(new Date(ts))+' · بتوقيت عُمان';
   const card=document.createElement('article'),derby=sloomIsDerbyMatch(match,league);card.className='upcoming-board-card'+(derby?' is-derby':'');
   card.innerHTML=(derby?'<div class="sloom-derby-hearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span><span>♥</span></div><div class="sloom-derby-ribbon">♥ ديربي · قمة المواجهات ♥</div><p class="sloom-derby-copy">مواجهة منتظرة تجمع فريقين بينهما تاريخ كروي ومنافسة جماهيرية خاصة.</p>':'')+'<div class="upcoming-board-league">'+esc(league.name||'بطولة')+'</div><div class="upcoming-board-teams"><div class="upcoming-board-team">'+(h.logo?'<img loading="lazy" src="'+esc(h.logo)+'" alt="">':'')+'<span>'+esc(arTeam(h.name||'الفريق الأول'))+'</span></div><div class="live-board-score">VS</div><div class="upcoming-board-team">'+(a.logo?'<img loading="lazy" src="'+esc(a.logo)+'" alt="">':'')+'<span>'+esc(arTeam(a.name||'الفريق الثاني'))+'</span></div></div><div class="upcoming-board-time"><strong>'+label+'</strong><span>'+esc(when)+' · بتوقيت عُمان</span></div>';
