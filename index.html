@@ -1416,7 +1416,15 @@ async function loadMatchEvents(details,leagueKey,eventId,expectedMatch){
   const minuteOrder=value=>{const match=String(value??'').match(/(\d{1,3})(?:\s*\+\s*(\d{1,2}))?/);return match?Number(match[1])*100+Number(match[2]||0):null;};
   rows.sort((a,b)=>{const am=minuteOrder(a.minute),bm=minuteOrder(b.minute);if(am===null&&bm===null)return 0;if(am===null)return 1;if(bm===null)return -1;return am-bm;});
   const eventsHtml=rows.length?'<h4>⚽ أحداث المباراة بالترتيب الزمني</h4><div class="match-event-timeline">'+rows.map(x=>'<article class="match-event-card"><span class="match-event-minute">'+esc(String(x.minute))+'</span>'+(x.scorerImage?'<img class="match-event-player-avatar" loading="lazy" decoding="async" src="'+esc(x.scorerImage)+'" alt="" referrerpolicy="no-referrer" style="width:38px;height:38px;flex:0 0 38px;object-fit:cover;border-radius:50%;border:1px solid #d4af37">':'')+'<div class="match-event-copy"><b>'+esc(x.label)+'</b><span>'+esc(x.detail)+'</span>'+(x.team?'<small>'+esc(x.team)+'</small>':'')+'</div></article>').join('')+'</div>':'<div class="match-tab-empty">لا توجد أحداث مسجلة أو لم يحدّث المصدر بياناتها بعد.</div>';
-  const rosterGroups=Array.isArray(data.rosters)?data.rosters:[];
+  const fixtureTeamIds=new Set((data.header?.competitions?.[0]?.competitors||[]).map(c=>String(c.id||c.team?.id||'')).filter(Boolean));
+  const matchesFixtureTeam=group=>{
+   const id=String(group.team?.id||group.teamId||'');
+   if(id)return fixtureTeamIds.has(id);
+   const name=normalizeTeamName(teamName(group.team));
+   return !!name&&(name===eh||name===ea);
+  };
+  const rosterGroups=(Array.isArray(data.rosters)?data.rosters:[]).filter(matchesFixtureTeam);
+  const boxscorePlayerGroups=(data.boxscore?.players||[]).filter(matchesFixtureTeam);
   const arabizePlayer=n=>{const value=String(n||'').trim();return Object.prototype.hasOwnProperty.call(arabicNames,value)?arabicNames[value]:(/[\u0600-\u06FF]/.test(value)?value:transliteratePlayer(value))};
   const roleGroup=p=>{const a=person(p),raw=p.position??a.position??p.positions?.[0]??a.positions?.[0]??p.type??'';const abbr=String(raw?.abbreviation||p.positionAbbreviation||a.positionAbbreviation||'').trim().toUpperCase();if(abbr==='G'||abbr==='GK')return 0;if(abbr==='D')return 1;if(abbr==='M')return 2;if(abbr==='F')return 3;const pos=[raw?.abbreviation,raw?.displayName,raw?.name,raw?.shortName,typeof raw==='string'?raw:'',p.positionName,a.positionName].filter(Boolean).join(' ').toLowerCase().trim();if(/\b(gk|goalkeeper|goalie|goal keeper)\b|حارس/.test(pos))return 0;if(/\b(cb|lb|rb|lwb|rwb|df|defender|defence|defense|back)\b|ظهير|دفاع/.test(pos))return 1;if(/\b(dm|cdm|cm|am|cam|lm|rm|mf|midfielder|midfield)\b|وسط/.test(pos))return 2;if(/\b(fw|st|cf|lw|rw|forward|striker|winger|attacker)\b|مهاجم|هجوم/.test(pos))return 3;return 2};
   const rosterHtml=[],rosterPlayers=[];
@@ -1438,14 +1446,14 @@ async function loadMatchEvents(details,leagueKey,eventId,expectedMatch){
    }
   });
   if(!rosterHtml.length){
-   (data.boxscore?.players||[]).forEach(group=>{
+   boxscorePlayerGroups.forEach(group=>{
     const team=teamName(group.team);
     const athletes=(group.statistics||[]).flatMap(x=>x.athletes||[]);
     const names=athletes.map(arName).filter(Boolean);
     if(athletes.length)rosterHtml.push('<section class="lineup-team"><div class="lineup-team-head"><span>'+esc(team)+'</span><small>قائمة اللاعبين المتاحة من المصدر</small></div><div class="sloom-substitute-buttons">'+athletes.filter(x=>arName(x)).map(p=>playerButton(p)).join('')+'</div></section>');
    });
   }
-  const lineupTeamLabels=rosterGroups.filter(group=>(group.roster||group.athletes||[]).length).map(group=>teamName(group.team));if(!lineupTeamLabels.length)(data.boxscore?.players||[]).forEach(group=>{if((group.statistics||[]).some(x=>(x.athletes||[]).length))lineupTeamLabels.push(teamName(group.team))});const lineupChoices=lineupTeamLabels.map((name,index)=>'<button type="button" class="sloom-lineup-team-choice'+(index===0?' active':'')+'" data-lineup-team-index="'+index+'">'+esc(name)+'</button>').join('');const lineupPanels=rosterHtml.map((html,index)=>'<div class="lineup-team-panel" data-lineup-team-index="'+index+'"'+(index===0?'':' hidden')+'>'+html+'</div>').join('');const lineupEmpty=expectedMatch?.status==='pre'?'لم ينشر المصدر تشكيلة متوقعة موثوقة لهذه المباراة حتى الآن.':'لم ينشر المصدر التشكيلة الرسمية لهذه المباراة حتى الآن.';const lineupHtml=rosterHtml.length?'<h4>👕 تشكيلات الفريقين</h4><div class="sloom-lineup-team-choices" role="group" aria-label="اختر الفريق لعرض تشكيلته">'+lineupChoices+'</div><div class="lineup-section">'+lineupPanels+'</div>':'<div class="match-tab-empty">'+lineupEmpty+'</div>';
+  const lineupTeamLabels=rosterGroups.filter(group=>(group.roster||group.athletes||[]).length).map(group=>teamName(group.team));if(!lineupTeamLabels.length)boxscorePlayerGroups.forEach(group=>{if((group.statistics||[]).some(x=>(x.athletes||[]).length))lineupTeamLabels.push(teamName(group.team))});const lineupChoices=lineupTeamLabels.map((name,index)=>'<button type="button" class="sloom-lineup-team-choice'+(index===0?' active':'')+'" data-lineup-team-index="'+index+'">'+esc(name)+'</button>').join('');const lineupPanels=rosterHtml.map((html,index)=>'<div class="lineup-team-panel" data-lineup-team-index="'+index+'"'+(index===0?'':' hidden')+'>'+html+'</div>').join('');const lineupEmpty=expectedMatch?.status==='pre'?'لم ينشر المصدر تشكيلة متوقعة موثوقة لهذه المباراة حتى الآن.':'لم ينشر المصدر التشكيلة الرسمية لهذه المباراة حتى الآن.';const lineupHtml=rosterHtml.length?'<h4>👕 تشكيلات الفريقين</h4><div class="sloom-lineup-team-choices" role="group" aria-label="اختر الفريق لعرض تشكيلته">'+lineupChoices+'</div><div class="lineup-section">'+lineupPanels+'</div>':'<div class="match-tab-empty">'+lineupEmpty+'</div>';
   const rawStatsGroups=Array.isArray(data.boxscore?.teams)?data.boxscore.teams:[];
   const competitorsForStats=data.header?.competitions?.[0]?.competitors||[];
   const teamId=group=>String(group.team?.id||group.teamId||'');
