@@ -628,7 +628,6 @@ HIGHLIGHTLY_LEAGUE_ALIASES = {
     "premierleague": "soccer/eng.1",
     "englishpremierleague": "soccer/eng.1",
     "laliga": "soccer/esp.1",
-    "lalig ea": "soccer/esp.1",
     "seriea": "soccer/ita.1",
     "bundesliga": "soccer/ger.1",
     "ligue1": "soccer/fra.1",
@@ -639,15 +638,10 @@ HIGHLIGHTLY_LEAGUE_ALIASES = {
     "uefaeuropaleague": "soccer/uefa.europa",
     "europaleague": "soccer/uefa.europa",
     "uefaeuropaconferenceleague": "soccer/uefa.europa.conf",
-    "fa cup": "soccer/eng.fa",
     "facup": "soccer/eng.fa",
-    "copa del rey": "soccer/esp.copa_del_rey",
     "copadelrey": "soccer/esp.copa_del_rey",
-    "coppa italia": "soccer/ita.coppa_italia",
     "coppaitalia": "soccer/ita.coppa_italia",
-    "dfb pokal": "soccer/ger.dfb_pokal",
     "dfbpokal": "soccer/ger.dfb_pokal",
-    "coupe de france": "soccer/fra.coupe_de_france",
     "coupedefrance": "soccer/fra.coupe_de_france",
 }
 
