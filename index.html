@@ -4222,7 +4222,7 @@ const clean=()=>{
  if(menu){
   let link=menu.querySelector('[data-sloom-menu-ai]');
   if(!link){link=document.createElement('a');link.dataset.sloomMenuAi='1';menu.appendChild(link);}
-  link.href='#sloomChatPanel';link.textContent='✦ SLOOM AI';
+  if(link.getAttribute('href')!=='#sloomChatPanel')link.href='#sloomChatPanel';if(link.textContent!=='✦ SLOOM AI')link.textContent='✦ SLOOM AI';
  }
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();
