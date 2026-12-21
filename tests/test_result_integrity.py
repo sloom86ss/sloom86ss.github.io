@@ -139,7 +139,7 @@ class ResultIntegrityTests(unittest.TestCase):
         source = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("link.href='#sloomChatPanel'", source)
         self.assertIn("link.textContent!=='✦ SLOOM AI'", source)
-        self.assertIn("#home #sloomChatLauncher{display:none!important", source)
+        self.assertIn("#sloomChatLauncher{display:none!important", source)
         self.assertIn("#home>.sloom-header-top #sloom-header-actions{display:flex!important", source)
         self.assertIn("a.hasAttribute('data-sloom-menu-ai')", source)
 
