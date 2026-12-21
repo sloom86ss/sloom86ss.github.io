@@ -620,7 +620,7 @@ def enrich_highlightly_match_logos(matches, max_requests=18):
 def _league_match_key(value):
     """Unicode-safe exact competition-name key; never fuzzy-match a different league."""
     value = clean(value).casefold()
-    value = re.sub(r"[\\u064b-\\u065f\\u0670]", "", value)
+    value = re.sub(r"[\u064b-\u065f\u0670]", "", value)
     return re.sub(r"[^\\w]+", "", value, flags=re.UNICODE)
 
 
