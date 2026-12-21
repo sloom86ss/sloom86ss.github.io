@@ -232,7 +232,7 @@
   function closePage(){
     if(!overlay||overlay.hidden)return;
     openSequence++;
-    stopPlayer();if(externalWindowTimer){clearInterval(externalWindowTimer);externalWindowTimer=null;}overlay.hidden=true;document.body.classList.remove('sloom-live-page-open');if(previousBodyOverflow!==null){document.body.style.overflow=previousBodyOverflow;previousBodyOverflow=null;}
+    stopPlayer();if(externalWindowTimer){clearInterval(externalWindowTimer);externalWindowTimer=null;}overlay.hidden=true;document.body.classList.remove('sloom-live-page-open');if(typeof window.sloomSetScrollLock==='function'){window.sloomSetScrollLock('live-match',false);}else if(previousBodyOverflow!==null){document.body.style.overflow=previousBodyOverflow;previousBodyOverflow=null;}
   }
   function isYouTubeSource(source){
     for(const value of [source?.embedUrl,source?.officialUrl]){try{const host=new URL(value).hostname.toLowerCase();if(['youtube.com','www.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com','youtu.be','www.youtu.be'].includes(host))return true;}catch(_){}}
@@ -305,7 +305,7 @@
     const broadcastName=text(g.broadcast||'').trim();
     broadcast.hidden=!broadcastName;
     broadcast.textContent=broadcastName?'القنوات المذكورة في بيانات المباراة: '+broadcastName+' — قد تختلف حسب بلد المشاهد ولا تعني توفر بث مجاني.':'';
-    if(root.hidden)previousBodyOverflow=document.body.style.overflow;root.hidden=false;document.body.classList.add('sloom-live-page-open');document.body.style.overflow='hidden';
+    if(root.hidden){if(typeof window.sloomSetScrollLock==='function'){window.sloomSetScrollLock('live-match',true);}else previousBodyOverflow=document.body.style.overflow;}root.hidden=false;document.body.classList.add('sloom-live-page-open');document.body.style.overflow='hidden';
     renderBroadcasterGuide(root,info,sequence);
     renderFreePlatforms(root,sequence);
     updateExternalAvailability(root,g);
