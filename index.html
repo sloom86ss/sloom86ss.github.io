@@ -1211,7 +1211,7 @@ function isSloomDerbyMatch(match){
 function render(){
  {
   const leagueItems=Object.entries(sportsData)
-   .filter(([key,league])=>isSloomAllowedLeague(key)&&leagueIsFresh(league))
+   .filter(([key])=>isSloomAllowedLeague(key))
    .map(([key,league])=>({key,name:sloomLeagueLabel(key,league),logo:league.logo||''}))
    .sort((a,b)=>a.key==='soccer/uefa.champions'?-1:b.key==='soccer/uefa.champions'?1:a.name.localeCompare(b.name,'ar'));
   /* League crests are static metadata: do not hide them when live scores are stale. */
