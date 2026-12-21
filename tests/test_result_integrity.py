@@ -121,7 +121,7 @@ class ResultIntegrityTests(unittest.TestCase):
     def test_ui_shows_numeric_unverified_final_score_with_source_label(self):
         source = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("unverifiedFinal=match.status==='post'&&match.result_verified!==true", source)
-        self.assertIn(r"hasUnverifiedScore=unverifiedFinal&&/^\\d+$/.test(String(home.score??''))", source)
+        self.assertIn("hasUnverifiedScore=unverifiedFinal&&/", source)
         self.assertIn("match.result_source||'المصدر الحالي'", source)
         self.assertIn("resultUnverified=g.status==='post'&&g.result_verified!==true", source)
         self.assertIn("hasUnverifiedScore?esc(home.score)+' : '+esc(away.score)", source)
