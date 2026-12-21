@@ -6,7 +6,7 @@
   const CONFIG_URL='./data/sloom-live-sources.json';
   const BROADCASTERS_URL='./data/sloom-broadcasters.json';
   let configPromise=null,overlay=null,activeFrame=null,externalWindowTimer=null,currentMatchInfo=null;
-  let openSequence=0;
+  let openSequence=0,previousBodyOverflow=null;
   const text=(value)=>String(value??'');
   const safeHttps=(value)=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:null;}catch(_){return null;}};
   const matchKey=(info)=>text(info?.match?.id||'').trim();
@@ -232,7 +232,7 @@
   function closePage(){
     if(!overlay||overlay.hidden)return;
     openSequence++;
-    stopPlayer();if(externalWindowTimer){clearInterval(externalWindowTimer);externalWindowTimer=null;}overlay.hidden=true;document.body.classList.remove('sloom-live-page-open');document.body.style.overflow='';
+    stopPlayer();if(externalWindowTimer){clearInterval(externalWindowTimer);externalWindowTimer=null;}overlay.hidden=true;document.body.classList.remove('sloom-live-page-open');if(previousBodyOverflow!==null){document.body.style.overflow=previousBodyOverflow;previousBodyOverflow=null;}
   }
   function isYouTubeSource(source){
     for(const value of [source?.embedUrl,source?.officialUrl]){try{const host=new URL(value).hostname.toLowerCase();if(['youtube.com','www.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com','youtu.be','www.youtu.be'].includes(host))return true;}catch(_){}}
@@ -305,7 +305,7 @@
     const broadcastName=text(g.broadcast||'').trim();
     broadcast.hidden=!broadcastName;
     broadcast.textContent=broadcastName?'القنوات المذكورة في بيانات المباراة: '+broadcastName+' — قد تختلف حسب بلد المشاهد ولا تعني توفر بث مجاني.':'';
-    root.hidden=false;document.body.classList.add('sloom-live-page-open');document.body.style.overflow='hidden';
+    if(root.hidden)previousBodyOverflow=document.body.style.overflow;root.hidden=false;document.body.classList.add('sloom-live-page-open');document.body.style.overflow='hidden';
     renderBroadcasterGuide(root,info,sequence);
     renderFreePlatforms(root,sequence);
     updateExternalAvailability(root,g);
