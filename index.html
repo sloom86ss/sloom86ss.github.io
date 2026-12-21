@@ -4196,3 +4196,36 @@ clean();
 if(document.body&&'MutationObserver'in window)new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+
+<style id="sloom-header-ai-final-cleanup-v1">
+/* Header: keep the sports brand, hamburger, language, install and notifications; AI is menu-only. */
+#home>.sloom-header-top #sloom-header-actions{display:flex!important;visibility:visible!important;opacity:1!important}
+#home>.sloom-header-top>.sloom-header-nav{display:none!important}
+#home>.sloom-header-top>.sloom-header-nav.is-open{display:flex!important;visibility:visible!important;opacity:1!important}
+#home>.sloom-header-top .sloom-menu-toggle{display:flex!important;visibility:visible!important;opacity:1!important}
+#home #sloomChatLauncher{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#home #sloomChatPanel.is-open{display:grid!important;position:fixed!important;right:max(12px,env(safe-area-inset-right))!important;bottom:max(16px,env(safe-area-inset-bottom))!important;z-index:100600!important;width:min(360px,calc(100vw - 24px))!important;height:min(510px,calc(100dvh - 32px))!important}
+#home #sloom-video-screen{display:block!important;visibility:visible!important;opacity:1!important}
+</style>
+<script id="sloom-header-ai-final-cleanup-v1-js">
+(()=>{'use strict';
+const clean=()=>{
+ const header=document.querySelector('#home>.sloom-header-top');
+ if(header){
+  header.querySelectorAll('a,button,[role="button"]').forEach(node=>{
+   if(node.closest('#sloomMainMenu'))return;
+   const label=((node.textContent||'')+' '+(node.getAttribute('aria-label')||'')).toLocaleLowerCase();
+   if(label.includes('شات سلوم')||label.includes('sloom ai')||label.includes('اسأل سلوم ai'))node.remove();
+  });
+ }
+ const menu=document.getElementById('sloomMainMenu');
+ if(menu){
+  let link=menu.querySelector('[data-sloom-menu-ai]');
+  if(!link){link=document.createElement('a');link.dataset.sloomMenuAi='1';menu.appendChild(link);}
+  link.href='#sloomChatPanel';link.textContent='✦ SLOOM AI';
+ }
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();
+if(document.body&&'MutationObserver'in window)new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
