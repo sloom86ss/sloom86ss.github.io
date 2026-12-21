@@ -3021,7 +3021,7 @@ const setView=(view)=>{
  window.scrollTo({top:0,behavior:'smooth'});
 };
 home.dataset.sloomView='matches';
-menuBtn?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const open=menu?.classList.toggle('is-open');menuBtn.setAttribute('aria-expanded',String(!!open));});
+/* Menu button click is handled only by sloom-hamburger-navigation-v1-js. */
 document.addEventListener('click',e=>{
  const navLink=e.target.closest('.sloom-gold-bottom-nav a[data-sloom-tab]');
  if(navLink){const tab=navLink.dataset.sloomTab;if(tab==='matches'||tab==='news'){e.preventDefault();setView(tab);}else if(tab==='ai'){e.preventDefault();const launcher=document.getElementById('sloomChatLauncher');if(launcher)launcher.click();else document.getElementById('sloomAIButton')?.click();}else if(tab==='favorite'){e.preventDefault();setView('matches');document.getElementById('sloomPushPreferences')?.scrollIntoView({behavior:'smooth'});}return;}
