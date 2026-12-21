@@ -135,5 +135,21 @@ class ResultIntegrityTests(unittest.TestCase):
         self.assertIn("resultUnverified?'<span class=\"match-status\">انتهت · النتيجة قيد التحقق</span>'", source)
 
 
+    def test_header_ai_is_only_available_from_the_menu(self):
+        source = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("link.href='#sloomChatPanel'", source)
+        self.assertIn("link.textContent!=='✦ SLOOM AI'", source)
+        self.assertIn("#home #sloomChatLauncher{display:none!important", source)
+        self.assertIn("#home>.sloom-header-top #sloom-header-actions{display:flex!important", source)
+        self.assertIn("a.hasAttribute('data-sloom-menu-ai')", source)
+
+    def test_live_refresh_failure_does_not_hide_existing_fixtures(self):
+        source = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("setInterval(load,60000)", source)
+        self.assertIn("},15000)", source)
+        self.assertIn("if(league&&league.live_refresh_error!==reason)", source)
+        self.assertNotIn("if(league&&!league.stale){league.stale=true;freshnessChanged=true;}", source)
+
+
 if __name__ == "__main__":
     unittest.main()
