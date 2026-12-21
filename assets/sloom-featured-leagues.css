@@ -30,3 +30,16 @@
 #sloomGoalPopup .sgp-scorer img,#sloomGoalPopup .sgp-scorer-fallback{width:38px;height:38px;flex:0 0 38px;object-fit:cover;border-radius:50%;background:#171d2a;color:#ffd83d;display:grid;place-items:center;border:2px solid #fff8}
 #sloomGoalPopup .sgp-scorer small{display:block;font-size:11px;font-weight:900;margin-top:2px;white-space:normal}
 #sloomGoalPopup .sgp-progress:after{animation-duration:12s}
+
+
+/* SLOOM365SPORT final palette correction: league selector must stay black and polished gold. */
+.sloom-featured-leagues-head h2{color:#ffe69a!important}
+.sloom-featured-leagues-head a{color:#d7b45c!important}
+.sloom-featured-leagues-track{scrollbar-color:#9b7428 #080808!important}
+.sloom-featured-league-card{border:1px solid #76591f!important;background:linear-gradient(155deg,#1b160a,#090909 78%)!important;color:#f7f0df!important;box-shadow:0 4px 14px #0009,inset 0 1px #f4d77b12!important}
+.sloom-featured-league-card.is-featured{border:1.5px solid #ffe69a!important;background:linear-gradient(155deg,#30240b,#0b0a07 78%)!important;box-shadow:0 0 0 1px #d7b45c55,0 6px 18px #000b!important}
+.sloom-featured-league-emblem{background:linear-gradient(145deg,#1b160a,#080808)!important;color:#ffe69a!important;border:1px solid #76591f!important}
+.sloom-featured-league-card strong{color:#ffe69a!important}
+.sloom-featured-league-card>small{color:#c2ad78!important}
+.sloom-featured-league-status{border-color:#9b7428!important;background:#171207!important;color:#ffe69a!important}
+.sloom-featured-league-status.is-live{border-color:#d7b45c!important;background:#30240b!important;color:#ffe69a!important}

@@ -205,5 +205,20 @@ class ResultIntegrityTests(unittest.TestCase):
         self.assertNotIn("if(league&&!league.stale){league.stale=true;freshnessChanged=true;}", source)
 
 
+
+    def test_browser_score_digit_validation_and_live_leader_labels(self):
+        source = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn(r"const validScore=/^\d+$/.test", source)
+        self.assertNotIn(r"const validScore=/^\\d+$/.test", source)
+        self.assertIn("liveLeader=g.status==='in'", source)
+        self.assertIn("finishedWinner=g.status==='post'&&g.result_verified===true", source)
+
+    def test_lineup_navigation_is_visible_and_has_four_destinations(self):
+        source = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<a href="./lineup-builder/" data-sloom-lineup-nav="1"', source)
+        self.assertNotIn('.sloom-gold-bottom-nav a[href*="lineup-builder"]', source)
+        self.assertIn(".sloom-gold-bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}", source)
+
+
 if __name__ == "__main__":
     unittest.main()
