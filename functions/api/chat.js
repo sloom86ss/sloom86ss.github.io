@@ -111,7 +111,7 @@ export async function onRequestPost({ request, env }) {
   if (!question) return json({ error: "اكتب سؤالاً واضحاً لا يتجاوز 1000 حرف." }, 400);
 
   const context = safeContext(body?.context || {});
-  if (!context.dataset_fresh) {
+  if (FOOTBALL_NEWS_RE.test(question) && !context.dataset_fresh) {
     return json({ error: "توقفت الإجابة الذكية لأن آخر تحديث للبيانات تجاوز 90 دقيقة. لا نعرض معلومات قديمة على أنها مباشرة." }, 409);
   }
 
@@ -136,7 +136,11 @@ export async function onRequestPost({ request, env }) {
   if (!key) return json({ error: "خدمة الذكاء الاصطناعي لم تُفعّل بعد. أضف المفتاح السري في إعدادات Cloudflare Pages." }, 503);
 
   const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-  const system = "أنت مساعد SLOOM365 لكرة القدم فقط. أجب بالعربية الفصحى الواضحة. اعتمد حصراً على JSON المرفق. لا تخترع نتائج أو مواعيد أو إحصائيات أو تشكيلات أو إصابات أو قنوات. لا تعرض أي معلومة غير موجودة في البيانات. ميّز التحليل عن الحقائق، وميّز الشائعة عن الخبر المؤكد. إذا لم تتوفر المعلومة فقل إنها غير متاحة. لا تصف أي خبر بأنه حصري دون دليل صريح في المصدر.";
+  const system = "أنت مساعد SLOOM AI عربي عام. أجب عن المعرفة والتقنية والتعليم والترجمة والكتابة والرياضة. عند السؤال عن مباريات أو نتائج أو أخبار رياضية، اعتمد حصراً على JSON المرفق إذا كان حديثاً، ولا تخترع نتائج أو أسماء مسجلين أو تشكيلات أو قنوات. إذا كانت البيانات غير متاحة فصرّح بذلك. ميّز الحقائق عن التحليل ولا تختلق مصادر. لا تخترع نتائج أو مواعيد أو إحصائيات أو تشكيلات أو إصابات أو قنوات. لا تعرض أي معلومة غير موجودة في البيانات. ميّز التحليل عن الحقائق، وميّز الشائعة عن الخبر المؤكد. إذا لم تتوفر المعلومة فقل إنها غير متاحة. لا تصف أي خبر بأنه حصري دون دليل صريح في المصدر.";
+  const history = Array.isArray(body?.history) ? body.history.slice(-10).map((item) => ({
+    role: item?.role === "model" ? "model" : "user",
+    parts: [{ text: cleanText(item?.text, 1000) }]
+  })).filter((item) => item.parts[0].text) : [];
   const prompt = "بيانات كرة القدم المؤكدة زمنياً بصيغة JSON:\n" +
     JSON.stringify(context) + "\n\nسؤال المستخدم: " + question;
 
@@ -152,7 +156,7 @@ export async function onRequestPost({ request, env }) {
         signal: controller.signal,
         body: JSON.stringify({
           system_instruction: { parts: [{ text: system }] },
-          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          contents: [...history, { role: "user", parts: [{ text: prompt }] }],
           generationConfig: { temperature: 0.2, maxOutputTokens: 1000 }
         })
       }
@@ -177,7 +181,7 @@ export async function onRequestPost({ request, env }) {
 
 export async function onRequest({ request, env }) {
   if (request.method === "GET") {
-    return json({ turnstileSiteKey: cleanText(env.TURNSTILE_SITE_KEY, 200) });
+    return json({ turnstileSiteKey: cleanText(env.TURNSTILE_SITE_KEY, 200), turnstileRequired: Boolean(env.TURNSTILE_SECRET_KEY) });
   }
   return json({ error: "استخدم POST." }, 405);
 }
