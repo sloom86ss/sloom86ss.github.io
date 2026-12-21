@@ -617,6 +617,103 @@ def enrich_highlightly_match_logos(matches, max_requests=18):
     print(f"Highlightly artwork fallback: {league_added} league badges and {team_added} team badges added; {requests_made} lookups.")
     return league_added, team_added
 
+def _league_match_key(value):
+    """Unicode-safe exact competition-name key; never fuzzy-match a different league."""
+    value = clean(value).casefold()
+    value = re.sub(r"[\\u064b-\\u065f\\u0670]", "", value)
+    return re.sub(r"[^\\w]+", "", value, flags=re.UNICODE)
+
+
+HIGHLIGHTLY_LEAGUE_ALIASES = {
+    "premierleague": "soccer/eng.1",
+    "englishpremierleague": "soccer/eng.1",
+    "laliga": "soccer/esp.1",
+    "lalig ea": "soccer/esp.1",
+    "seriea": "soccer/ita.1",
+    "bundesliga": "soccer/ger.1",
+    "ligue1": "soccer/fra.1",
+    "saudiproleague": "soccer/ksa.1",
+    "saudipremierleague": "soccer/ksa.1",
+    "championsleague": "soccer/uefa.champions",
+    "uefachampionsleague": "soccer/uefa.champions",
+    "uefaeuropaleague": "soccer/uefa.europa",
+    "europaleague": "soccer/uefa.europa",
+    "uefaeuropaconferenceleague": "soccer/uefa.europa.conf",
+    "fa cup": "soccer/eng.fa",
+    "facup": "soccer/eng.fa",
+    "copa del rey": "soccer/esp.copa_del_rey",
+    "copadelrey": "soccer/esp.copa_del_rey",
+    "coppa italia": "soccer/ita.coppa_italia",
+    "coppaitalia": "soccer/ita.coppa_italia",
+    "dfb pokal": "soccer/ger.dfb_pokal",
+    "dfbpokal": "soccer/ger.dfb_pokal",
+    "coupe de france": "soccer/fra.coupe_de_france",
+    "coupedefrance": "soccer/fra.coupe_de_france",
+}
+
+
+def merge_highlightly_league_matches(leagues, matches):
+    """Add only exact-competition, previously absent fixtures; never overwrite an existing score."""
+    by_name = {}
+    for league_key, league in leagues.items():
+        name_key = _league_match_key(league.get("name"))
+        if name_key:
+            by_name.setdefault(name_key, []).append(league_key)
+
+    added = 0
+    ambiguous = 0
+    unmatched = 0
+    for incoming in matches or []:
+        raw_name = clean(incoming.get("league"))
+        name_key = _league_match_key(raw_name)
+        alias_key = re.sub(r"[^a-z0-9]+", "", raw_name.casefold())
+        target = HIGHLIGHTLY_LEAGUE_ALIASES.get(alias_key)
+        candidates = [target] if target in leagues else by_name.get(name_key, [])
+        # An exact name that maps to multiple competitions is unsafe.
+        if len(candidates) != 1:
+            if candidates:
+                ambiguous += 1
+            else:
+                unmatched += 1
+            continue
+        league_key = candidates[0]
+        league = leagues[league_key]
+        identity = fixture_identity(incoming)
+        if not identity:
+            continue
+        existing = {fixture_identity(item) for item in (league.get("matches") or [])}
+        if identity in existing:
+            # Preserve the existing provider's score/status. Fill artwork only when absent.
+            for current in league.get("matches") or []:
+                if fixture_identity(current) == identity:
+                    if not current.get("league_logo") and incoming.get("league_logo"):
+                        current["league_logo"] = incoming["league_logo"]
+                        current["league_logo_source"] = "Highlightly"
+                    for side in ("home", "away"):
+                        current_team = current.get(side) or {}
+                        incoming_team = incoming.get(side) or {}
+                        if not current_team.get("logo") and incoming_team.get("logo"):
+                            current_team["logo"] = incoming_team["logo"]
+                            current_team["logo_source"] = "Highlightly"
+                    break
+            continue
+        record = dict(incoming)
+        record["league_key"] = league_key
+        record["result_source"] = "Highlightly"
+        # A provider's final state/score is not independently verified here.
+        if record.get("status") == "post":
+            record["result_verified"] = False
+            record["result_verification"] = "pending_independent_confirmation"
+        league.setdefault("matches", []).append(record)
+        league["matches"].sort(key=lambda item: item.get("date") or item.get("time") or "")
+        league["updated_at"] = NOW_ISO
+        league["stale"] = False
+        added += 1
+
+    print(f"Highlightly league mapping: {added} new fixtures added; {unmatched} unmatched and {ambiguous} ambiguous competitions skipped.")
+    return {"added": added, "unmatched": unmatched, "ambiguous": ambiguous}
+
+
 def enrich_missing_team_logos(leagues, max_requests=18):
     # Free TheSportsDB search is limited to one result per team query.
     # Exact normalized-name matching prevents assigning a rival's badge.
@@ -1190,6 +1287,7 @@ def main():
         try:
             highlightly_matches = fetch_highlightly_matches(highlightly_key)
             enrich_highlightly_match_logos(highlightly_matches, max_requests=18)
+            merge_highlightly_league_matches(leagues, highlightly_matches)
             updated["highlightly_matches"] = highlightly_matches
             updated["highlightly_matches_updated_at"] = NOW_ISO
             updated["highlightly_matches_provider"] = "Highlightly"
