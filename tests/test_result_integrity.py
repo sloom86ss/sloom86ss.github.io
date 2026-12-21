@@ -118,15 +118,37 @@ class ResultIntegrityTests(unittest.TestCase):
         self.assertIn('previous_score == incoming_score', workflow)
         self.assertIn('match["result_verified"] = True', workflow)
 
-    def test_ui_hides_unverified_final_scores(self):
+    def test_ui_shows_numeric_unverified_final_score_with_source_label(self):
         source = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn("g.status==='post'&&g.result_verified!==true", source)
+        self.assertIn("unverifiedFinal=match.status==='post'&&match.result_verified!==true", source)
+        self.assertIn("hasUnverifiedScore=unverifiedFinal&&/", source)
+        self.assertIn("match.result_source||'المصدر الحالي'", source)
+        self.assertIn("resultUnverified=g.status==='post'&&g.result_verified!==true", source)
+        self.assertIn("hasUnverifiedScore?esc(home.score)+' : '+esc(away.score)", source)
+        self.assertIn("بانتظار التأكيد", source)
         self.assertIn("النتيجة قيد التحقق", source)
         self.assertNotIn("espn_final_validated", source)
-        self.assertNotIn("(/^\\\\d+$/.test", source)
-        self.assertIn("unverifiedFinal=match.status==='post'&&match.result_verified!==true", source)
-        self.assertIn("resultUnverified=g.status==='post'&&g.result_verified!==true", source)
-        self.assertIn("🏁 نهاية المباراة'+(unverifiedFinal?' · النتيجة قيد التحقق'", source)
+
+    def test_unverified_final_score_never_implies_a_winner(self):
+        source = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("g.status==='post'&&g.result_verified===true", source)
+        self.assertIn("resultUnverified?'<span class=\"match-status\">انتهت · النتيجة قيد التحقق</span>'", source)
+
+
+    def test_header_ai_is_only_available_from_the_menu(self):
+        source = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("link.href='#sloomChatPanel'", source)
+        self.assertIn("link.textContent!=='✦ SLOOM AI'", source)
+        self.assertIn("#sloomChatLauncher{display:none!important", source)
+        self.assertIn("#home>.sloom-header-top #sloom-header-actions{display:flex!important", source)
+        self.assertIn("a.hasAttribute('data-sloom-menu-ai')", source)
+
+    def test_live_refresh_failure_does_not_hide_existing_fixtures(self):
+        source = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("setInterval(load,60000)", source)
+        self.assertIn("},15000)", source)
+        self.assertIn("if(league&&league.live_refresh_error!==reason)", source)
+        self.assertNotIn("if(league&&!league.stale){league.stale=true;freshnessChanged=true;}", source)
 
 
 if __name__ == "__main__":
