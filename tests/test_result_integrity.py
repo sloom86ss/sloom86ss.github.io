@@ -113,6 +113,7 @@ class ResultIntegrityTests(unittest.TestCase):
             "id": "highlightly-1",
             "date": "2026-12-22T18:00:00Z",
             "league": "Premier League",
+            "league_logo": "https://example.com/premier-league.png",
             "status": "in",
             "home": {"name": "Arsenal", "score": "1"},
             "away": {"name": "Chelsea", "score": "0"},
@@ -122,6 +123,8 @@ class ResultIntegrityTests(unittest.TestCase):
         self.assertEqual(len(leagues["soccer/eng.1"]["matches"]), 1)
         self.assertEqual(len(leagues["soccer/esp.1"]["matches"]), 0)
         self.assertEqual(leagues["soccer/eng.1"]["matches"][0]["league_key"], "soccer/eng.1")
+        self.assertEqual(leagues["soccer/eng.1"]["logo"], "https://example.com/premier-league.png")
+        self.assertEqual(leagues["soccer/eng.1"]["logo_source"], "Highlightly (exact competition mapping)")
 
     def test_highlightly_does_not_overwrite_existing_score_or_verify_final(self):
         existing = {
