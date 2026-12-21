@@ -616,11 +616,7 @@ html[lang=en] .sloom-header-nav a{text-align:left}
 #home #leagues .league .match-meta{border:0!important;border-radius:0!important;background:transparent!important;padding:3px!important}
 #home #leagues .league .match-meta.match-time{border:0!important}
 #home .sloom-live-priority-card .sloom-live-priority-teams .sloom-live-priority-score{border:0!important;background:transparent!important;box-shadow:none!important}
-#home .sloom-gold-bottom-nav a[href*="lineup-builder"]{display:none!important}
-#home .sloom-gold-bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-#clubModal .match-tab[data-tab="lineup"],#clubModal .match-tab-panel[data-panel="lineup"]{display:none!important}
 #clubModal .match-tabs{justify-content:center!important}
-#clubModal .match-tab[data-tab="events"]{flex:1 1 100%!important}
 @media(max-width:520px){
  #home .sloom-featured-leagues-track{gap:15px!important}
  #home .sloom-featured-league-card{flex-basis:65px!important;min-width:65px!important}
@@ -629,28 +625,24 @@ html[lang=en] .sloom-header-nav a{text-align:left}
  #home #leagues .league .score{min-width:52px!important}
 }
 </style>
-<script id="sloom-header-chat-and-lineup-cleanup-v2">
-(()=>{'use strict';
-const clean=()=>{
- const home=document.getElementById('home');if(!home)return;
- const header=home.querySelector('.sloom-header-top');
- if(header){
-  header.querySelectorAll('a,button,[role="button"]').forEach(el=>{
-   const t=(el.textContent||'').trim();
-   const a=(el.getAttribute('aria-label')||'')+' '+(el.getAttribute('title')||'');
-   if(/شات\s*سلوم|سلوم\s*شات|SLOOM\s*CHAT/i.test(t+' '+a))el.remove();
-  });
-  header.querySelectorAll('.sloom-chat-nav-button,[data-sloom-chat],a[href*="sloomChat"]').forEach(el=>el.remove());
- }
- home.querySelectorAll('.sloom-gold-bottom-nav a[href*="lineup-builder"],.sloom-gold-bottom-nav a[aria-label*="التشكيلات"]').forEach(el=>el.remove());
- const nav=home.querySelector('.sloom-gold-bottom-nav');if(nav)nav.style.gridTemplateColumns='repeat(4,minmax(0,1fr))';
- const modal=document.getElementById('clubModal');
- if(modal){modal.querySelectorAll('.match-tab[data-tab="lineup"],.match-tab-panel[data-panel="lineup"]').forEach(el=>el.remove());}
-};
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();
-const observer=new MutationObserver(clean);observer.observe(document.documentElement,{childList:true,subtree:true});
-})();
-</script>
+<script id="sloom-header-chat-and-lineup-cleanup-v2">/* disabled: legacy cleanup removed valid lineup tabs and navigation */</script>
+
+<style id="sloom-unified-repair-black-gold-v1">
+#sloomSmartChat,#sloomChatPanel{color:#f4e7c2!important}
+#sloomChatLauncher{background:linear-gradient(135deg,#1b160b,#050505)!important;color:#f4d98c!important;border-color:#c6a04d!important}
+#sloomChatLauncher .sloom-chat-crown,#sloomChatClose,.sloom-chat-avatar{background:linear-gradient(145deg,#f4d98c,#9a7025)!important;color:#171208!important;border-color:#c6a04d!important}
+#sloomChatPanel{background:#080808!important;border:1px solid #9b792f!important;color:#f5ecd6!important}
+.sloom-chat-head,.sloom-chat-compose{background:linear-gradient(120deg,#17130a,#080808)!important;border-color:#8c6b2b!important}
+.sloom-chat-head-copy small{color:#cbb783!important}
+.sloom-chat-msg{background:#17140d!important;border-color:#80652c!important;color:#f5ecd6!important}
+.sloom-chat-msg.user{background:#30240d!important;border-color:#c09a43!important;color:#fff0c4!important}
+.sloom-chat-suggestions button,#sloomChatInput{background:#0b0b0b!important;border-color:#8c6b2b!important;color:#f4e7c2!important}
+#sloomChatSend{background:linear-gradient(135deg,#f1d78c,#a87b2c)!important;color:#171208!important;border-color:#e0bd68!important}
+#clubModal .match-tab[data-tab="lineup"],#clubModal .match-tab-panel[data-panel="lineup"]{display:revert!important;visibility:visible!important}
+#home .sloom-gold-bottom-nav a[href*="lineup-builder"],#home .sloom-gold-bottom-nav a[aria-label*="التشكيلات"]{display:flex!important}
+#home[data-sloom-view="matches"] #sloom-video-screen,#home[data-sloom-view="matches"] #newsTicker,#home[data-sloom-view="matches"] #sloomFeaturedLeagues{display:block!important;visibility:visible!important;opacity:1!important}
+#home[data-sloom-view="matches"] #newsTicker{display:flex!important}
+</style>
 </head>
 <body><main class="wrap" id="home">
 
@@ -2920,7 +2912,7 @@ html,body,#home{background:#050505!important;background-image:none!important;col
 .sloom-gold-bottom-nav{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:fixed!important;z-index:2147483000!important;left:0!important;right:0!important;bottom:0!important;background:#050505!important;background-image:none!important;border-top:1px solid #b28b35!important;box-shadow:0 -5px 18px #000!important}
 .sloom-gold-bottom-nav a{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:relative!important;z-index:2147483001!important;touch-action:manipulation!important;cursor:pointer!important;color:#e6d5a8!important}
 .sloom-gold-bottom-nav a.is-active{background:linear-gradient(135deg,#f0d98a,#ad8128)!important;color:#171208!important}
-#home[data-sloom-view="matches"]> :not(.sloom-header-top):not(.sloom-main-match-area){display:none!important}
+#home[data-sloom-view="matches"]> :not(.sloom-header-top):not(#sloom-video-screen):not(#newsTicker):not(#sloomFeaturedLeagues):not(.sloom-main-match-area){display:none!important}
 #home[data-sloom-view="news"]> :not(.sloom-header-top):not(#news):not(.sloom-editorial-layout){display:none!important}
 #home[data-sloom-view="archive"]> :not(.sloom-header-top):not(#sloom-video-screen){display:none!important}
 #home[data-sloom-view="standings"]> :not(.sloom-header-top):not(.sloom-standings-section){display:none!important}
@@ -2929,9 +2921,9 @@ html,body,#home{background:#050505!important;background-image:none!important;col
 #home[data-sloom-view="news"]>.sloom-editorial-layout,
 #home[data-sloom-view="archive"]>#sloom-video-screen,
 #home[data-sloom-view="standings"]>.sloom-standings-section{display:block!important;visibility:visible!important}
+#home[data-sloom-view="matches"] #sloom-video-screen,
 #home[data-sloom-view="matches"] #newsTicker,
-#home[data-sloom-view="matches"] .sloom-hero-screen,
-#home[data-sloom-view="matches"] .sloom-match-marquee{display:none!important}
+#home[data-sloom-view="matches"] #sloomFeaturedLeagues{display:block!important;visibility:visible!important;opacity:1!important}
 #home[data-sloom-view="news"] .sloom-news-grid{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
 #home[data-sloom-view="news"] .news-card{display:grid!important;grid-template-columns:minmax(108px,36%) minmax(0,1fr)!important;min-height:126px!important;background:#101010!important;border:1px solid #80652b!important}
 #home[data-sloom-view="news"] .news-card>img{display:block!important;width:100%!important;min-height:126px!important;max-height:180px!important;object-fit:cover!important}
@@ -3835,28 +3827,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }
 #home #leagues .league .match:has(.live){border-color:#e5c46f!important;box-shadow:inset 0 0 0 1px #f0d58a25,0 0 18px #c49a3a22!important}
 </style>
-<script id="sloom-remove-lineup-nav-and-legacy-chat-v4">
-(()=>{'use strict';
-const clean=()=>{
- const home=document.getElementById('home')||document;
- home.querySelectorAll('.sloom-gold-bottom-nav a,.sloom-bottom-dock a,nav a').forEach(el=>{
-  const label=((el.textContent||'')+' '+(el.getAttribute('aria-label')||'')+' '+(el.getAttribute('href')||'')).trim();
-  if(/التشكيلات|صانع التشكيلات|lineup-builder/i.test(label))el.remove();
-  if(/شات\s*سلوم|سلوم\s*شات|SLOOM\s*CHAT/i.test(label))el.remove();
- });
- const nav=home.querySelector('.sloom-gold-bottom-nav');
- if(nav){nav.style.gridTemplateColumns='repeat('+Math.max(1,nav.querySelectorAll('a').length)+',minmax(0,1fr))';}
- home.querySelectorAll('.sloom-header-top a,.sloom-header-top button').forEach(el=>{
-  const label=(el.textContent||'')+' '+(el.getAttribute('aria-label')||'');
-  if(/شات\s*سلوم|سلوم\s*شات|SLOOM\s*CHAT/i.test(label))el.remove();
- });
- const screen=document.getElementById('sloom-video-screen');
- if(screen)screen.querySelectorAll('.section-head,.sloom-summary-heading,.sloom-summary-title,[data-role="summary-heading"]').forEach(el=>el.remove());
-};
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();
-if('MutationObserver'in window){let queued=false;new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;clean()})}).observe(document.getElementById('home')||document.documentElement,{childList:true,subtree:true});}
-})();
-</script>
+<script id="sloom-remove-lineup-nav-and-legacy-chat-v4">/* disabled: legacy cleanup removed valid lineup navigation */</script>
 
 
 <!-- SLOOM365SPORT approved reference composition: centered crest, display, league marks, ticker, fixtures. -->
@@ -4007,32 +3978,25 @@ if('MutationObserver'in window){let queued=false;new MutationObserver(()=>{if(qu
 }
 @media(prefers-reduced-motion:reduce){#home>.sloom-header-top .sloom-logo-animated{animation:none!important}}
 </style>
-<script id="sloom-final-reference-order-v5">
-(()=>{'use strict';
+<script id="sloom-final-reference-order-v5">(()=>{'use strict';
+ const home=document.getElementById('home');if(!home)return;
+ let queued=false;
  const place=()=>{
-  const home=document.getElementById('home');if(!home)return;
   const header=home.querySelector(':scope > .sloom-header-top');
-  const screen=document.getElementById('sloom-video-screen');
-  const leagues=document.getElementById('sloomFeaturedLeagues');
-  const ticker=document.getElementById('newsTicker');
+  const nodes=['sloom-video-screen','newsTicker','sloomFeaturedLeagues'];
   const matches=home.querySelector(':scope > .sloom-main-match-area');
   if(!header)return;
-  if(screen&&screen.parentElement===home&&header.nextElementSibling!==screen)header.insertAdjacentElement('afterend',screen);
-  const anchor=screen&&screen.parentElement===home?screen:header;
-  if(leagues&&leagues.parentElement!==home)home.insertBefore(leagues,anchor.nextElementSibling);
-  if(leagues&&leagues.parentElement===home&&leagues.previousElementSibling!==anchor)anchor.insertAdjacentElement('afterend',leagues);
-  const afterLeagues=(leagues&&leagues.parentElement===home)?leagues:anchor;
-  if(ticker&&ticker.parentElement===home&&afterLeagues.nextElementSibling!==ticker)afterLeagues.insertAdjacentElement('afterend',ticker);
-  const afterTicker=ticker&&ticker.parentElement===home?ticker:afterLeagues;
-  if(matches&&matches.parentElement===home&&afterTicker.nextElementSibling!==matches)afterTicker.insertAdjacentElement('afterend',matches);
-  const oldNav=home.querySelector('.sloom-category-strip');if(oldNav)oldNav.setAttribute('aria-hidden','true');
+  let anchor=header;
+  for(const id of nodes){
+   const node=document.getElementById(id);if(!node)continue;
+   if(node.parentElement!==home)home.insertBefore(node,anchor.nextElementSibling);
+   else if(node.previousElementSibling!==anchor)anchor.insertAdjacentElement('afterend',node);
+   anchor=node;
+  }
+  if(matches){if(matches.parentElement!==home)home.insertBefore(matches,anchor.nextElementSibling);else if(matches.previousElementSibling!==anchor)anchor.insertAdjacentElement('afterend',matches);}
  };
- const run=()=>{place();requestAnimationFrame(place);setTimeout(place,80);setTimeout(place,450);};
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
- if('MutationObserver'in window){
-  let queued=false;
-  new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;place()})})
-   .observe(document.getElementById('home')||document.documentElement,{childList:true,subtree:true});
- }
-})();
-</script>
+ const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;place()});};
+ const start=()=>{place();schedule();};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+ if('MutationObserver'in window)new MutationObserver(schedule).observe(home,{childList:true,subtree:true});
+})();</script>
