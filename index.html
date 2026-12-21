@@ -2950,7 +2950,7 @@ document.addEventListener('click',e=>{
  const navLink=e.target.closest('.sloom-gold-bottom-nav a[data-sloom-tab]');
  if(navLink){const tab=navLink.dataset.sloomTab;if(tab==='matches'||tab==='news'){e.preventDefault();setView(tab);}else if(tab==='ai'){e.preventDefault();const launcher=document.getElementById('sloomChatLauncher');if(launcher)launcher.click();else document.getElementById('sloomAIButton')?.click();}else if(tab==='favorite'){e.preventDefault();setView('matches');document.getElementById('sloomPushPreferences')?.scrollIntoView({behavior:'smooth'});}return;}
  const a=e.target.closest('#sloomMainMenu a');
- if(a){const href=a.getAttribute('href');const map={'#home':'matches','#matches':'matches','#news':'news','#sloom-video-screen':'archive','#standingsTables':'standings'};if(map[href]){e.preventDefault();setView(map[href]);}}
+ if(a){const href=a.getAttribute('href');if(href==='#matches'&&/الغد/.test((a.textContent||'').trim())){e.preventDefault();setView('matches');if(typeof selectSloomDay==='function')selectSloomDay('tomorrow');return;}const map={'#home':'matches','#matches':'matches','#news':'news','#sloom-video-screen':'archive','#standingsTables':'standings'};if(map[href]){e.preventDefault();setView(map[href]);}}
  if(menu&&menu.classList.contains('is-open')&&!menu.contains(e.target)&&!menuBtn?.contains(e.target)){menu.classList.remove('is-open');menuBtn?.setAttribute('aria-expanded','false');}
 },true);
 document.querySelectorAll('#sloomMainMenu a[href="#matches"]').forEach((a,i)=>{if(i===1)a.textContent='مباريات الغد';});
