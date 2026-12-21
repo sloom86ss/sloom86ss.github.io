@@ -43,3 +43,73 @@
 .sloom-featured-league-card>small{color:#c2ad78!important}
 .sloom-featured-league-status{border-color:#9b7428!important;background:#171207!important;color:#ffe69a!important}
 .sloom-featured-league-status.is-live{border-color:#d7b45c!important;background:#30240b!important;color:#ffe69a!important}
+
+
+/* SLOOM365SPORT final visual guard — black and polished gold only. */
+:root{color-scheme:dark}
+#home,#home main,#home .sloom-header-top,#home .sloom-match-marquee,
+#home .sloom-featured-match-bar,#home .sloom-category-strip,
+#home .upcoming-board,#home .sloom-hero-screen,#home #sloom-video-screen,
+#home .sloom-live-priority-card,#home .sloom-match-alert,
+#home .sloom-standings-section,#home .sloom-editorial-section,
+#home .sloom-news-grid .news-card,#home .sloom-press-card{
+ background-color:#080808!important;color:#f5edda!important;border-color:#80632a!important;
+}
+#home a,#home .sloom-category-strip a{color:#e6c875!important}
+#home .sloom-featured-leagues-head h2,
+#home .sloom-featured-leagues-head a{color:#f1d78e!important}
+#home #newsTicker{
+ background:linear-gradient(100deg,#100d07,#211807,#100d07)!important;
+ color:#f5edda!important;border:1px solid #80632a!important;
+}
+#home #newsTicker .ticker-label{background:#080808!important;color:#f1d78e!important}
+#home #newsTicker .ticker-track span{color:#f5edda!important}
+#home .sloom-match-marquee,#home .stat,#home .sloom-featured-match-bar{
+ background:linear-gradient(100deg,#100d07,#1b1509,#100d07)!important;
+ border-color:#80632a!important;color:#f5edda!important;
+}
+#home .score,#home .stat b,#home .upcoming-board-score,
+#home .live-board-score{color:#f1d78e!important}
+#home .live,#home .match-status.live,#home .sloom-live-priority-status{
+ color:#e8c66d!important
+}
+#home .sloom-live-priority-card.is-derby{
+ border-color:#e2bd62!important;
+ background:linear-gradient(135deg,#211a0c,#090909 65%,#171107)!important;
+}
+#home .sloom-hero-screen,#home #sloom-video-screen{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;max-width:900px!important;aspect-ratio:16/9!important;
+ min-height:190px!important;border:1px solid #b58b3b!important;
+ background:#050505!important;
+}
+#home #sloomFeaturedLeagues .sloom-featured-league-card{
+ border:1px solid #80632a!important;
+ background:linear-gradient(155deg,#211a0c,#090909 78%)!important;
+ color:#f5edda!important;
+}
+#home #sloomFeaturedLeagues .sloom-featured-league-card.is-featured{
+ border-color:#f1d78e!important;
+ background:linear-gradient(155deg,#30240c,#090909 78%)!important;
+}
+#home #sloomFeaturedLeagues .sloom-featured-league-emblem{
+ background:transparent!important;border-color:#80632a!important;
+}
+#home #sloomFeaturedLeagues .sloom-featured-league-card strong{color:#f1d78e!important}
+#home #sloomFeaturedLeagues .sloom-featured-league-card>small{color:#cdb77d!important}
+#home nav.sloom-gold-bottom-nav{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ background:linear-gradient(180deg,#171207,#050505)!important;
+ border-top:1px solid #a17b32!important;
+}
+#home nav.sloom-gold-bottom-nav a,
+#home nav.sloom-gold-bottom-nav a[data-sloom-lineup-nav]{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ color:#e6c875!important;pointer-events:auto!important;
+}
+#home nav.sloom-gold-bottom-nav a[data-sloom-lineup-nav] b,
+#home nav.sloom-gold-bottom-nav a[data-sloom-lineup-nav] span{display:block!important}
+#home nav.sloom-gold-bottom-nav a b{color:#f1d78e!important}
+#home .sloom-header-nav a:hover,#home .sloom-header-nav a:focus{
+ background:#211a0c!important;color:#ffe8a3!important;border-color:#b58b3b!important
+}
