@@ -1876,7 +1876,6 @@ async function refreshLiveScores(){
   const league=sportsData[key];
   if(result.status==='rejected'){
    const reason=String(result.reason?.message||result.reason||'تعذر التحقق من مصدر النتائج');
-   if(league&&!league.stale){league.stale=true;freshnessChanged=true;}
    if(league&&league.live_refresh_error!==reason){league.live_refresh_error=reason;freshnessChanged=true;}
    console.warn('[SLOOM 365 SPORT live refresh]',key,reason);
   }
@@ -1895,7 +1894,7 @@ async function refreshLiveScores(){
  }finally{sloomLiveRefreshInFlight=false;}
 }
 
-document.getElementById('year').textContent=new Date().getFullYear();load();setInterval(load,300000);
+document.getElementById('year').textContent=new Date().getFullYear();load();setInterval(load,60000);
 // Refresh live scores and recent completed results every 15 seconds.
 setInterval(()=>{if(!document.hidden)refreshLiveScores().catch(e=>console.warn('[SLOOM 365 SPORT live scores]',e));},15000);
 setInterval(updateSloomMinuteDisplays,1000);
@@ -3026,7 +3025,7 @@ document.addEventListener('click',e=>{
  const navLink=e.target.closest('.sloom-gold-bottom-nav a[data-sloom-tab]');
  if(navLink){const tab=navLink.dataset.sloomTab;if(tab==='matches'||tab==='news'){e.preventDefault();setView(tab);}else if(tab==='ai'){e.preventDefault();const launcher=document.getElementById('sloomChatLauncher');if(launcher)launcher.click();else document.getElementById('sloomAIButton')?.click();}else if(tab==='favorite'){e.preventDefault();setView('matches');document.getElementById('sloomPushPreferences')?.scrollIntoView({behavior:'smooth'});}return;}
  const a=e.target.closest('#sloomMainMenu a');
- if(a){const href=a.getAttribute('href');if(href==='#matches'&&/الغد/.test((a.textContent||'').trim())){e.preventDefault();setView('matches');if(typeof selectSloomDay==='function')selectSloomDay('tomorrow');return;}const map={'#home':'matches','#matches':'matches','#news':'news','#sloom-video-screen':'archive','#standingsTables':'standings'};if(map[href]){e.preventDefault();setView(map[href]);}}
+ if(a){const href=a.getAttribute('href');if(a.hasAttribute('data-sloom-menu-ai')||href==='#sloomChatPanel'){e.preventDefault();const panel=document.getElementById('sloomChatPanel'),launcher=document.getElementById('sloomChatLauncher');if(panel)panel.classList.add('is-open');if(launcher)launcher.setAttribute('aria-expanded','true');document.getElementById('sloomChatInput')?.focus();menu?.classList.remove('is-open');menuBtn?.setAttribute('aria-expanded','false');return;}if(href==='#matches'&&/الغد/.test((a.textContent||'').trim())){e.preventDefault();setView('matches');if(typeof selectSloomDay==='function')selectSloomDay('tomorrow');return;}const map={'#home':'matches','#matches':'matches','#news':'news','#sloom-video-screen':'archive','#standingsTables':'standings'};if(map[href]){e.preventDefault();setView(map[href]);}}
  if(menu&&menu.classList.contains('is-open')&&!menu.contains(e.target)&&!menuBtn?.contains(e.target)){menu.classList.remove('is-open');menuBtn?.setAttribute('aria-expanded','false');}
 },true);
 document.querySelectorAll('#sloomMainMenu a[href="#matches"]').forEach((a,i)=>{if(i===1)a.textContent='مباريات الغد';});
@@ -3602,7 +3601,7 @@ function setup(){
  if(menu){
   const existing=menu.querySelector('a[href="#standingsTables"]');
   if(existing){existing.textContent='🏆 ترتيب الأندية';existing.dataset.sloomStandingsOpen='1';}
-  if(!menu.querySelector('a[href="#sloomAIModal"]')){const link=document.createElement('a');link.href='#sloomAIModal';link.textContent='✦ شات سلوم AI';link.dataset.sloomMenuAI='1';menu.appendChild(link);}
+  {let link=menu.querySelector('[data-sloom-menu-ai]');if(!link){link=document.createElement('a');link.dataset.sloomMenuAI='1';menu.appendChild(link);}link.href='#sloomChatPanel';link.textContent='✦ SLOOM AI';}
  }
  if(menu&&!menu.dataset.sloomStandingsBound){
   menu.dataset.sloomStandingsBound='1';
