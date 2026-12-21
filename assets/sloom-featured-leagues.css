@@ -113,3 +113,9 @@
 #home .sloom-header-nav a:hover,#home .sloom-header-nav a:focus{
  background:#211a0c!important;color:#ffe8a3!important;border-color:#b58b3b!important
 }
+
+/* Header controls: language selector plus the two agreed quick actions. */
+#home #sloom-header-actions{display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;gap:7px!important}
+#home #sloom-header-notify{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#home #sloom-header-install{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#home #sloomLanguageToggle{color:#f1d78e!important;border-color:#80632a!important;background:#100d07!important}
