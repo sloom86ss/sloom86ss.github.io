@@ -118,15 +118,21 @@ class ResultIntegrityTests(unittest.TestCase):
         self.assertIn('previous_score == incoming_score', workflow)
         self.assertIn('match["result_verified"] = True', workflow)
 
-    def test_ui_hides_unverified_final_scores(self):
+    def test_ui_shows_numeric_unverified_final_score_with_source_label(self):
         source = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn("g.status==='post'&&g.result_verified!==true", source)
+        self.assertIn("unverifiedFinal=match.status==='post'&&match.result_verified!==true", source)
+        self.assertIn("hasUnverifiedScore=unverifiedFinal&&/^\\\\d+$/.test(String(home.score??''))", source)
+        self.assertIn("match.result_source||'المصدر الحالي'", source)
+        self.assertIn("resultUnverified=g.status==='post'&&g.result_verified!==true", source)
+        self.assertIn("hasUnverifiedScore?esc(home.score)+' : '+esc(away.score)", source)
+        self.assertIn("بانتظار التأكيد", source)
         self.assertIn("النتيجة قيد التحقق", source)
         self.assertNotIn("espn_final_validated", source)
-        self.assertNotIn("(/^\\\\d+$/.test", source)
-        self.assertIn("unverifiedFinal=match.status==='post'&&match.result_verified!==true", source)
-        self.assertIn("resultUnverified=g.status==='post'&&g.result_verified!==true", source)
-        self.assertIn("🏁 نهاية المباراة'+(unverifiedFinal?' · النتيجة قيد التحقق'", source)
+
+    def test_unverified_final_score_never_implies_a_winner(self):
+        source = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("g.status==='post'&&g.result_verified===true", source)
+        self.assertIn("resultUnverified?'<span class=\"match-status\">انتهت · النتيجة قيد التحقق</span>'", source)
 
 
 if __name__ == "__main__":
