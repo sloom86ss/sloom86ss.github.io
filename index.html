@@ -1214,7 +1214,8 @@ function render(){
    .filter(([key,league])=>isSloomAllowedLeague(key)&&leagueIsFresh(league))
    .map(([key,league])=>({key,name:sloomLeagueLabel(key,league),logo:league.logo||''}))
    .sort((a,b)=>a.key==='soccer/uefa.champions'?-1:b.key==='soccer/uefa.champions'?1:a.name.localeCompare(b.name,'ar'));
-  const featured=leagueItems.filter(item=>item.logo);
+  /* League crests are static metadata: do not hide them when live scores are stale. */
+  const featured=leagueItems;
   let strip=document.getElementById('sloomFeaturedLeagues');
   if(!strip){strip=document.createElement('section');strip.id='sloomFeaturedLeagues';strip.className='sloom-featured-leagues';}
   strip.replaceChildren();
@@ -1441,7 +1442,7 @@ async function loadMatchEvents(details,leagueKey,eventId,expectedMatch){
    const starters=athletes.filter(x=>x.starter===true||x.isStarter===true||String(x.status||'').toLowerCase()==='starter');
    const substitutes=athletes.filter(x=>!starters.includes(x));
    const formation=group.formation||group.team?.formation||'';
-   const arabicPosition=x=>{const a=person(x),raw=x.position??a.position??x.positions?.[0]??a.positions?.[0]??'',abbr=String(raw?.abbreviation||x.positionAbbreviation||a.positionAbbreviation||'').trim().toUpperCase();if(abbr==='G'||abbr==='GK')return 'حارس مرمى';if(abbr==='D')return 'مدافع';if(abbr==='M')return 'لاعب وسط';if(abbr==='F')return 'مهاجم';const p=[raw?.displayName,raw?.name,raw?.abbreviation,typeof raw==='string'?raw:'',x.positionName,a.positionName].filter(Boolean).join(' ').toLowerCase();if(/\b(gk|goalkeeper|goalie)\b|حارس/.test(p))return 'حارس مرمى';if(/\b(cb|lb|rb|lwb|rwb|df|defender|back)\b|دفاع|ظهير/.test(p))return 'مدافع';if(/\b(dm|cdm|cm|am|cam|lm|rm|mf|midfielder)\b|وسط/.test(p))return 'لاعب وسط';if(/\b(fw|st|cf|lw|rw|forward|striker|winger)\b|مهاجم|هجوم/.test(p))return 'مهاجم';return /[\u0600-\u06FF]/.test(p)?p:'لاعب';};const formatPlayer=x=>{const name=arName(x);return (name||'لاعب')+' ('+arabicPosition(x)+')'};const playerButton=x=>{const a=person(x),name=arName(x)||arabizePlayer(x.displayName||x.fullName||x.name||'لاعب'),rawImage=a.headshot?.href||a.headshot?.url||a.headshot||a.image?.href||a.image||'',image=/^https:\/\//i.test(String(rawImage))?String(rawImage):'',number=x.jersey||x.jerseyNumber||x.number||a.jersey||a.jerseyNumber||a.number||'',index=rosterPlayers.push({name,team,position:arabicPosition(x),number,image})-1;return '<button type="button" class="lineup-player sloom-player-button" data-player-index="'+index+'" aria-label="تفاصيل اللاعب '+esc(name)+'">'+(image?'<img class="sloom-player-avatar" loading="lazy" decoding="async" src="'+esc(image)+'" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">':'')+'<span class="lineup-shirt">'+esc(String(number))+'</span><span class="lineup-player-name">'+esc(name)+'</span><small class="lineup-player-pos">'+esc(arabicPosition(x))+'</small></button>'};
+   const arabicPosition=x=>{const a=person(x),raw=x.position??a.position??x.positions?.[0]??a.positions?.[0]??'',abbr=String(raw?.abbreviation||x.positionAbbreviation||a.positionAbbreviation||'').trim().toUpperCase();if(abbr==='G'||abbr==='GK')return 'حارس مرمى';if(abbr==='D')return 'مدافع';if(abbr==='M')return 'لاعب وسط';if(abbr==='F')return 'مهاجم';const p=[raw?.displayName,raw?.name,raw?.abbreviation,typeof raw==='string'?raw:'',x.positionName,a.positionName].filter(Boolean).join(' ').toLowerCase();if(/\b(gk|goalkeeper|goalie)\b|حارس/.test(p))return 'حارس مرمى';if(/\b(cb|lb|rb|lwb|rwb|df|defender|back)\b|دفاع|ظهير/.test(p))return 'مدافع';if(/\b(dm|cdm|cm|am|cam|lm|rm|mf|midfielder)\b|وسط/.test(p))return 'لاعب وسط';if(/\b(fw|st|cf|lw|rw|forward|striker|winger)\b|مهاجم|هجوم/.test(p))return 'مهاجم';return /[\u0600-\u06FF]/.test(p)?p:'لاعب';};const formatPlayer=x=>{const name=arName(x);return (name||'لاعب')+' ('+arabicPosition(x)+')'};const playerButton=x=>{const a=person(x),name=arName(x)||arabizePlayer(x.displayName||x.fullName||x.name||'لاعب'),rawImage=a.headshot?.href||a.headshot?.url||a.headshot||a.image?.href||a.image||'',playerId=a.id||x.id||'',fallbackImage=/^\d+$/.test(String(playerId))?'https://a.espncdn.com/i/headshots/soccer/players/full/'+playerId+'.png':'',image=/^https:\/\//i.test(String(rawImage))?String(rawImage):fallbackImage,number=x.jersey||x.jerseyNumber||x.number||a.jersey||a.jerseyNumber||a.number||'',index=rosterPlayers.push({name,team,position:arabicPosition(x),number,image})-1;return '<button type="button" class="lineup-player sloom-player-button" data-player-index="'+index+'" aria-label="تفاصيل اللاعب '+esc(name)+'">'+(image?'<img class="sloom-player-avatar" loading="lazy" decoding="async" src="'+esc(image)+'" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">':'')+'<span class="lineup-shirt">'+esc(String(number))+'</span><span class="lineup-player-name">'+esc(name)+'</span><small class="lineup-player-pos">'+esc(arabicPosition(x))+'</small></button>'};
    if(athletes.length){
     if(starters.length){
      const rows=[[],[],[],[]];starters.forEach(p=>rows[roleGroup(p)].push(p));
@@ -1953,11 +1954,12 @@ function updateSloomNotificationButton(){
  if(!sloomNotificationButton)return;
  if(!('Notification' in window)){sloomNotificationButton.textContent='🔔 الإشعارات غير مدعومة';sloomNotificationButton.disabled=true;return;}
  if(Notification.permission==='granted'){sloomNotificationButton.textContent='🔔 الإشعارات مفعّلة';sloomNotificationEnabled=true;}
- else if(Notification.permission==='denied'){sloomNotificationButton.textContent='🔔 الإشعارات محظورة';sloomNotificationEnabled=false;}
+ else if(Notification.permission==='denied'){sloomNotificationButton.textContent='🔔 الإشعارات محظورة';sloomNotificationEnabled=false;if(sloomNotificationHelp)sloomNotificationHelp.textContent='الإشعارات محظورة من إعدادات المتصفح. افتح إعدادات الموقع ثم الإشعارات واختر السماح، وبعدها أعد تحميل الموقع.';}
  else{sloomNotificationButton.textContent='🔔 تفعيل الإشعارات';}
 }
 sloomNotificationButton?.addEventListener('click',async()=>{
  unlockSloomGoalSound();
+ if('Notification' in window&&Notification.permission==='denied'){if(sloomNotificationHelp)sloomNotificationHelp.textContent='المتصفح حظر الإشعارات سابقاً؛ لن يظهر طلب السماح مرة أخرى من الموقع. افتح إعدادات المتصفح > إعدادات الموقع > sloom86ss.github.io > الإشعارات > سماح، ثم أعد تحميل الصفحة.';updateSloomNotificationButton();return;}
  if(!('Notification' in window)){if(sloomNotificationHelp)sloomNotificationHelp.textContent='متصفحك لا يدعم إشعارات الويب.';return;}
  if(!('serviceWorker' in navigator)){if(sloomNotificationHelp)sloomNotificationHelp.textContent='يلزم متصفح يدعم Service Worker لتفعيل التنبيهات.';return;}
  try{
@@ -4162,5 +4164,32 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (()=>{const nav=document.querySelector('#home nav.sloom-gold-bottom-nav');if(!nav)return;
 const clean=()=>nav.querySelectorAll('a').forEach(link=>{const label=(link.textContent+' '+(link.getAttribute('aria-label')||'')+' '+link.getAttribute('href')).toLowerCase();if(label.includes('lineup-builder')||label.includes('التشكيلات')||label.includes('التشكيلة'))link.remove();});
 clean();new MutationObserver(clean).observe(nav,{childList:true,subtree:true});
+})();
+</script>
+
+<style id="sloom-postlaunch-visibility-fixes-v3">
+/* Show all available league crests even when a scoreboard feed is temporarily stale. */
+#home #sloomFeaturedLeagues{display:block!important;visibility:visible!important;opacity:1!important}
+#home .sloom-featured-leagues-track{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:10px 8px!important;max-height:220px!important;overflow-y:auto!important;overflow-x:hidden!important;align-items:center!important;scrollbar-width:thin!important}
+#home .sloom-featured-league-card{width:100%!important;min-width:0!important;min-height:64px!important;flex:none!important}
+#home .sloom-featured-league-emblem{width:48px!important;height:48px!important;flex:none!important}
+#home .sloom-featured-league-emblem img{visibility:visible!important;opacity:1!important;filter:none!important;object-fit:contain!important}
+#home .sloom-ai-fab,#home #sloomAIButton{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+#home nav.sloom-gold-bottom-nav a[href*="lineup-builder"],
+#home nav.sloom-gold-bottom-nav a[aria-label*="التشكيلة"],
+#home nav.sloom-gold-bottom-nav a[data-sloom-tab="lineups"]{display:none!important}
+</style>
+<script id="sloom-postlaunch-visibility-fixes-v3-js">
+(()=>{'use strict';
+const clean=()=>{
+ const ai=document.querySelectorAll('#sloomAIButton,.sloom-ai-fab');
+ ai.forEach(node=>node.remove());
+ document.querySelectorAll('#home nav.sloom-gold-bottom-nav a,#home .sloom-gold-bottom-nav a').forEach(link=>{
+  const label=(link.textContent+' '+(link.getAttribute('aria-label')||'')+' '+(link.getAttribute('href')||'')).toLocaleLowerCase();
+  if(/lineup-builder|التشكيلة|التشكيلات/.test(label))link.remove();
+ });
+};
+clean();
+if(document.body&&'MutationObserver'in window)new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
