@@ -3601,7 +3601,7 @@ function setup(){
  if(menu){
   const existing=menu.querySelector('a[href="#standingsTables"]');
   if(existing){existing.textContent='🏆 ترتيب الأندية';existing.dataset.sloomStandingsOpen='1';}
-  {let link=menu.querySelector('[data-sloom-menu-ai]');if(!link){link=document.createElement('a');link.dataset.sloomMenuAI='1';menu.appendChild(link);}link.href='#sloomChatPanel';link.textContent='✦ SLOOM AI';}
+  {let link=menu.querySelector('[data-sloom-menu-ai]');if(!link){link=document.createElement('a');link.setAttribute('data-sloom-menu-ai','1');menu.appendChild(link);}link.href='#sloomChatPanel';link.textContent='✦ SLOOM AI';}
  }
  if(menu&&!menu.dataset.sloomStandingsBound){
   menu.dataset.sloomStandingsBound='1';
@@ -4221,7 +4221,7 @@ const clean=()=>{
  const menu=document.getElementById('sloomMainMenu');
  if(menu){
   let link=menu.querySelector('[data-sloom-menu-ai]');
-  if(!link){link=document.createElement('a');link.dataset.sloomMenuAi='1';menu.appendChild(link);}
+  if(!link){link=document.createElement('a');link.setAttribute('data-sloom-menu-ai','1');menu.appendChild(link);}
   if(link.getAttribute('href')!=='#sloomChatPanel')link.href='#sloomChatPanel';if(link.textContent!=='✦ SLOOM AI')link.textContent='✦ SLOOM AI';
  }
 };
