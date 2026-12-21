@@ -672,6 +672,9 @@ def merge_highlightly_league_matches(leagues, matches):
             continue
         league_key = candidates[0]
         league = leagues[league_key]
+        if not clean(league.get("logo")) and clean(incoming.get("league_logo")):
+            league["logo"] = incoming["league_logo"]
+            league["logo_source"] = "Highlightly (exact competition mapping)"
         identity = fixture_identity(incoming)
         if not identity:
             continue
