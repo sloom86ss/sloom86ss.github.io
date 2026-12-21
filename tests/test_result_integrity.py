@@ -104,6 +104,60 @@ class ResultIntegrityTests(unittest.TestCase):
         self.assertNotEqual(refresh_data.fixture_identity(espn), refresh_data.fixture_identity(reversed_teams))
         self.assertNotEqual(refresh_data.fixture_identity(espn), refresh_data.fixture_identity(different_fixture))
 
+    def test_highlightly_fixture_is_attached_to_exact_competition(self):
+        leagues = {
+            "soccer/eng.1": {"name": "الدوري الإنجليزي الممتاز", "matches": []},
+            "soccer/esp.1": {"name": "الدوري الإسباني", "matches": []},
+        }
+        fixture = {
+            "id": "highlightly-1",
+            "date": "2026-12-22T18:00:00Z",
+            "league": "Premier League",
+            "league_logo": "https://example.com/premier-league.png",
+            "status": "in",
+            "home": {"name": "Arsenal", "score": "1"},
+            "away": {"name": "Chelsea", "score": "0"},
+        }
+        result = refresh_data.merge_highlightly_league_matches(leagues, [fixture])
+        self.assertEqual(result["added"], 1)
+        self.assertEqual(len(leagues["soccer/eng.1"]["matches"]), 1)
+        self.assertEqual(len(leagues["soccer/esp.1"]["matches"]), 0)
+        self.assertEqual(leagues["soccer/eng.1"]["matches"][0]["league_key"], "soccer/eng.1")
+        self.assertEqual(leagues["soccer/eng.1"]["logo"], "https://example.com/premier-league.png")
+        self.assertEqual(leagues["soccer/eng.1"]["logo_source"], "Highlightly (exact competition mapping)")
+
+    def test_highlightly_does_not_overwrite_existing_score_or_verify_final(self):
+        existing = {
+            "id": "espn-1", "date": "2026-12-22T18:00:00Z",
+            "home": {"name": "Arsenal", "score": "2"},
+            "away": {"name": "Chelsea", "score": "0"},
+            "status": "in", "result_verified": None,
+        }
+        incoming = {
+            "id": "highlightly-1", "date": "2026-12-22T18:00:00Z",
+            "league": "Premier League", "status": "post",
+            "home": {"name": "Arsenal", "score": "1"},
+            "away": {"name": "Chelsea", "score": "0"},
+        }
+        leagues = {"soccer/eng.1": {"name": "الدوري الإنجليزي الممتاز", "matches": [existing]}}
+        result = refresh_data.merge_highlightly_league_matches(leagues, [incoming])
+        self.assertEqual(result["added"], 0)
+        self.assertEqual(len(leagues["soccer/eng.1"]["matches"]), 1)
+        self.assertEqual(leagues["soccer/eng.1"]["matches"][0]["home"]["score"], "2")
+
+    def test_highlightly_final_fixture_is_unverified_when_added(self):
+        incoming = {
+            "id": "highlightly-2", "date": "2026-12-22T19:00:00Z",
+            "league": "Premier League", "status": "post",
+            "home": {"name": "Liverpool", "score": "2"},
+            "away": {"name": "Everton", "score": "1"},
+        }
+        leagues = {"soccer/eng.1": {"name": "الدوري الإنجليزي الممتاز", "matches": []}}
+        refresh_data.merge_highlightly_league_matches(leagues, [incoming])
+        saved = leagues["soccer/eng.1"]["matches"][0]
+        self.assertIs(saved["result_verified"], False)
+        self.assertEqual(saved["result_verification"], "pending_independent_confirmation")
+
     def test_publish_merge_gives_precedence_to_the_newer_snapshot(self):
         workflow = (ROOT / ".github/workflows/refresh-football-data.yml").read_text(encoding="utf-8")
         branch_start = workflow.index('if current_live_stamp and (not refreshed_stamp or current_live_stamp > refreshed_stamp):')

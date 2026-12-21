@@ -58,6 +58,8 @@ jobs:
           fi
       - name: Validate football data refresh script syntax
         run: python -m py_compile scripts/refresh_data.py
+      - name: Run football data integrity regression tests
+        run: python -m unittest discover -s tests -v
       - name: Refresh scores, tables and football news
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
