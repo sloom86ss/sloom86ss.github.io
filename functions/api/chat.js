@@ -137,6 +137,10 @@ export async function onRequestPost({ request, env }) {
 
   const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const system = "أنت مساعد SLOOM365 لكرة القدم فقط. أجب بالعربية الفصحى الواضحة. اعتمد حصراً على JSON المرفق. لا تخترع نتائج أو مواعيد أو إحصائيات أو تشكيلات أو إصابات أو قنوات. لا تعرض أي معلومة غير موجودة في البيانات. ميّز التحليل عن الحقائق، وميّز الشائعة عن الخبر المؤكد. إذا لم تتوفر المعلومة فقل إنها غير متاحة. لا تصف أي خبر بأنه حصري دون دليل صريح في المصدر.";
+  const history = Array.isArray(body?.history) ? body.history.slice(-10).map((item) => ({
+    role: item?.role === "model" ? "model" : "user",
+    parts: [{ text: cleanText(item?.text, 1000) }]
+  })).filter((item) => item.parts[0].text) : [];
   const prompt = "بيانات كرة القدم المؤكدة زمنياً بصيغة JSON:\n" +
     JSON.stringify(context) + "\n\nسؤال المستخدم: " + question;
 
@@ -152,7 +156,7 @@ export async function onRequestPost({ request, env }) {
         signal: controller.signal,
         body: JSON.stringify({
           system_instruction: { parts: [{ text: system }] },
-          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          contents: [...history, { role: "user", parts: [{ text: prompt }] }],
           generationConfig: { temperature: 0.2, maxOutputTokens: 1000 }
         })
       }
