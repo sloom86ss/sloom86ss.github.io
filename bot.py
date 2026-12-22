@@ -724,6 +724,7 @@ def preserve_recent_verified_final_matches(previous, current, max_age_hours=48):
             continue
         matches = list(current_league.get("matches") or [])
         existing = set()
+        existing_ids = {str(match.get("id")) for match in matches if match.get("id")}
         for match in matches:
             identity = fixture_identity(match)
             if identity:
@@ -737,11 +738,14 @@ def preserve_recent_verified_final_matches(previous, current, max_age_hours=48):
             age = now - kickoff
             if age < timedelta(0) or age > timedelta(hours=max_age_hours):
                 continue
+            old_id = str(old_match.get("id") or "")
             identity = fixture_identity(old_match)
-            if not identity or identity in existing or score_pair(old_match) is None:
+            if not identity or identity in existing or (old_id and old_id in existing_ids) or score_pair(old_match) is None:
                 continue
             matches.append(dict(old_match))
             existing.add(identity)
+            if old_id:
+                existing_ids.add(old_id)
             preserved += 1
         current_league["matches"] = matches
     return preserved
