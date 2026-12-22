@@ -1,5 +1,6 @@
 import sys
 import unittest
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 from pathlib import Path
 
@@ -377,6 +378,50 @@ class ResultIntegrityTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/bot.yml").read_text(encoding="utf-8")
         self.assertIn("bot.preserve_verified_match_fields(latest, generated)", workflow)
         self.assertIn("bot.preserve_secondary_provider_data(latest, generated)", workflow)
+
+
+
+    def test_secondary_provider_keeps_yesterdays_verified_api_football_final(self):
+        yesterday_muscat = (datetime.now(timezone.utc) + timedelta(hours=4)).date() - timedelta(days=1)
+        kickoff_utc = datetime.combine(yesterday_muscat, datetime.min.time(), tzinfo=timezone.utc) + timedelta(hours=10)
+        kickoff = kickoff_utc.isoformat().replace("+00:00", "Z")
+        api_match = {
+            "id": "api-football-yesterday-1", "date": kickoff,
+            "home": {"name": "Chelsea", "score": "0"},
+            "away": {"name": "Aston Villa", "score": "2"},
+            "status": "post", "result_verified": True,
+            "result_verification": "api_football_confirmed",
+            "result_source": "API-Football",
+        }
+        previous = {"leagues": {"soccer/eng.1": {"matches": [api_match]}}}
+        current = {"leagues": {"soccer/eng.1": {"matches": []}}}
+        bot.preserve_secondary_provider_data(previous, current)
+        saved = current["leagues"]["soccer/eng.1"]["matches"]
+        self.assertEqual(len(saved), 1)
+        self.assertEqual(saved[0]["id"], "api-football-yesterday-1")
+        self.assertIs(saved[0]["result_verified"], True)
+
+    def test_secondary_provider_does_not_fuzzy_merge_similarly_named_teams(self):
+        tomorrow_muscat = (datetime.now(timezone.utc) + timedelta(hours=4)).date()
+        kickoff_utc = datetime.combine(tomorrow_muscat, datetime.min.time(), tzinfo=timezone.utc) + timedelta(hours=10)
+        kickoff = kickoff_utc.isoformat().replace("+00:00", "Z")
+        api_match = {
+            "id": "api-football-united-1", "date": kickoff,
+            "home": {"name": "Manchester United", "score": "1"},
+            "away": {"name": "Chelsea", "score": "0"},
+            "status": "in", "result_verified": None,
+        }
+        espn_match = {
+            "id": "espn-united-1", "date": kickoff,
+            "home": {"name": "United", "score": "0"},
+            "away": {"name": "Chelsea", "score": "0"},
+            "status": "in",
+        }
+        previous = {"leagues": {"soccer/eng.1": {"matches": [api_match]}}}
+        current = {"leagues": {"soccer/eng.1": {"matches": [espn_match]}}}
+        bot.preserve_secondary_provider_data(previous, current)
+        saved = current["leagues"]["soccer/eng.1"]["matches"]
+        self.assertEqual({m["id"] for m in saved}, {"api-football-united-1", "espn-united-1"})
 
 
 
