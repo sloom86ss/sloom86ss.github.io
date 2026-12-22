@@ -1146,21 +1146,41 @@ def _verified_score_pair(match):
     return tuple(scores)
 
 
+def _highlightly_competition_key(name, leagues):
+    """Resolve a Highlightly competition only by a known alias or one exact normalized name."""
+    raw_name = clean(name)
+    if not raw_name:
+        return None
+    alias_key = re.sub(r"[^a-z0-9]+", "", raw_name.casefold())
+    target = HIGHLIGHTLY_LEAGUE_ALIASES.get(alias_key)
+    if target in (leagues or {}):
+        return target
+    name_key = _league_match_key(raw_name)
+    if not name_key:
+        return None
+    candidates = [
+        key for key, league in (leagues or {}).items()
+        if isinstance(league, dict) and _league_match_key(league.get("name")) == name_key
+    ]
+    return candidates[0] if len(candidates) == 1 else None
+
+
 def verify_espn_finals_with_highlightly(leagues, highlightly_matches):
-    """Verify ESPN finals only when an exact, finished Highlightly fixture agrees."""
+    """Verify ESPN finals only when exact competition, fixture, kickoff, and score all agree."""
     candidates = {}
     for item in highlightly_matches or []:
         if not isinstance(item, dict) or str(item.get("status") or "").lower() != "post":
             continue
+        league_key = _highlightly_competition_key(item.get("league"), leagues)
         identity = fixture_identity(item)
         scores = _verified_score_pair(item)
-        if identity and scores is not None:
-            candidates.setdefault(identity, set()).add(scores)
+        if league_key and identity and scores is not None:
+            candidates.setdefault((league_key, identity), set()).add(scores)
 
     confirmed = 0
     disagreements = 0
     ambiguous = 0
-    for league in (leagues or {}).values():
+    for league_key, league in (leagues or {}).items():
         if not isinstance(league, dict):
             continue
         for match in league.get("matches") or []:
@@ -1169,7 +1189,7 @@ def verify_espn_finals_with_highlightly(leagues, highlightly_matches):
             if match.get("result_verified") is True or match.get("result_source") != "ESPN":
                 continue
             identity = fixture_identity(match)
-            options = candidates.get(identity) if identity else None
+            options = candidates.get((league_key, identity)) if identity else None
             if not options:
                 continue
             if len(options) != 1:
