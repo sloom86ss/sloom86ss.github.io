@@ -80,7 +80,10 @@ jobs:
           latest_path = Path("data.json")
           refreshed = json.loads(Path("/tmp/sloom365-highlightly-refresh.json").read_text(encoding="utf-8"))
           latest = json.loads(latest_path.read_text(encoding="utf-8"))
-          from datetime import datetime, timezone
+          from datetime import datetime, timezone, timedelta
+          import sys
+          sys.path.insert(0, "scripts")
+          import refresh_data
           def parsed_stamp(value):
               try:
                   stamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
@@ -186,14 +189,21 @@ jobs:
               link = str(item.get("link") or "")
               host = (urllib.parse.urlparse(link).hostname or "").lower()
               trusted = any(host == domain or host.endswith("." + domain) for domain in allowed_hosts)
-              if link.startswith("https://") and trusted and re.search(r"[\u0600-\u06FF]", headline):
+              if link.startswith("https://") and trusted and re.search(r"[\u0600-\u06FF]", headline) and refresh_data.is_association_football_news(item):
                   news.append(item)
           if news:
               latest["news_sources"] = news
               latest["news_sources_updated_at"] = refreshed.get("news_sources_updated_at")
               print(f"Published {len(news)} Arabic stories from trusted publishers only.")
           else:
-              print("No verified Arabic publisher stories in this run; preserving the previously published Arabic news feed.")
+              now_utc = datetime.now(timezone.utc)
+              latest["news_sources"] = [
+                  item for item in (latest.get("news_sources") or [])
+                  if refresh_data.is_association_football_news(item)
+                  and parsed_stamp(item.get("published"))
+                  and now_utc - timedelta(hours=12) <= parsed_stamp(item.get("published")) <= now_utc + timedelta(minutes=5)
+              ]
+              print(f"No new Arabic stories; retained {len(latest['news_sources'])} relevant stories from the last 12 hours only.")
           latest["news_errors"] = [e for e in (refreshed.get("news_errors") or []) if not str(e).startswith("Google News:")]
           publishers = sorted({str(item.get("source") or "") for item in news if item.get("source")})
           images = sum(1 for item in news if str(item.get("image") or "").startswith("https://"))

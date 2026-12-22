@@ -690,6 +690,67 @@ def preserve_verified_match_fields(previous, current):
     return preserved
 
 
+
+def preserve_recent_verified_final_matches(previous, current, max_age_hours=48):
+    """Keep recent independently verified finals when the fast ESPN feed omits them."""
+    now = datetime.now(timezone.utc)
+    current_leagues = current.setdefault("leagues", {})
+    preserved = 0
+
+    def fixture_identity(match):
+        home = str((match.get("home") or {}).get("name") or "").strip().casefold()
+        away = str((match.get("away") or {}).get("name") or "").strip().casefold()
+        kickoff = parse_published(match.get("date") or match.get("time"))
+        if not home or not away or not kickoff:
+            return None
+        return (home, away, int(kickoff.timestamp() // 60))
+
+    def score_pair(match):
+        values = []
+        for side in ("home", "away"):
+            raw = (match.get(side) or {}).get("score")
+            value = str(raw).strip() if raw is not None and not isinstance(raw, bool) else ""
+            if not re.fullmatch(r"\d+", value):
+                return None
+            number = int(value)
+            if number > 9007199254740991:
+                return None
+            values.append(number)
+        return tuple(values)
+
+    for league_key, old_league in (previous.get("leagues") or {}).items():
+        current_league = current_leagues.get(league_key)
+        if not isinstance(current_league, dict):
+            continue
+        matches = list(current_league.get("matches") or [])
+        existing = set()
+        existing_ids = {str(match.get("id")) for match in matches if match.get("id")}
+        for match in matches:
+            identity = fixture_identity(match)
+            if identity:
+                existing.add(identity)
+        for old_match in old_league.get("matches") or []:
+            if not isinstance(old_match, dict) or old_match.get("status") != "post" or old_match.get("result_verified") is not True:
+                continue
+            kickoff = parse_published(old_match.get("date") or old_match.get("time"))
+            if not kickoff:
+                continue
+            age = now - kickoff
+            if age < timedelta(0) or age > timedelta(hours=max_age_hours):
+                continue
+            old_id = str(old_match.get("id") or "")
+            identity = fixture_identity(old_match)
+            if not identity or identity in existing or (old_id and old_id in existing_ids) or score_pair(old_match) is None:
+                continue
+            matches.append(dict(old_match))
+            existing.add(identity)
+            if old_id:
+                existing_ids.add(old_id)
+            preserved += 1
+        current_league["matches"] = matches
+    return preserved
+
+
 def notify_match_changes(previous, current):
     old_matches = {}
     for league in (previous.get("leagues") or {}).values():
