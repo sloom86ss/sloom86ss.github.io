@@ -37,12 +37,13 @@ jobs:
           import re
           from pathlib import Path
           html = Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script\\b([^>]*)>(.*?)</script\\s*>", html, flags=re.I | re.S)
+          scripts = re.findall(r"<script\b([^>]*)>(.*?)</script\s*>", html, flags=re.I | re.S)
           count = 0
           for attrs, body in scripts:
-              if re.search(r"\\bsrc\\s*=", attrs, flags=re.I):
+              lowered = attrs.lower()
+              if "src=" in lowered:
                   continue
-              if re.search(r'application/ld\\+json|application/json|text/template', attrs, flags=re.I):
+              if any(kind in lowered for kind in ("application/ld+json", "application/json", "text/template")):
                   continue
               if not body.strip():
                   continue
