@@ -116,7 +116,7 @@ class ResultIntegrityTests(unittest.TestCase):
         fixture = {
             "id": "highlightly-1",
             "date": "2026-12-22T18:00:00Z",
-            "league": "Premier League",
+            "league": "Premier League", "country": "England",
             "league_logo": "https://example.com/premier-league.png",
             "status": "in",
             "home": {"name": "Arsenal", "score": "1"},
@@ -139,7 +139,7 @@ class ResultIntegrityTests(unittest.TestCase):
         }
         incoming = {
             "id": "highlightly-1", "date": "2026-12-22T18:00:00Z",
-            "league": "Premier League", "status": "post",
+            "league": "Premier League", "country": "England", "status": "post",
             "home": {"name": "Arsenal", "score": "1"},
             "away": {"name": "Chelsea", "score": "0"},
         }
@@ -152,7 +152,7 @@ class ResultIntegrityTests(unittest.TestCase):
     def test_highlightly_final_fixture_is_unverified_when_added(self):
         incoming = {
             "id": "highlightly-2", "date": "2026-12-22T19:00:00Z",
-            "league": "Premier League", "status": "post",
+            "league": "Premier League", "country": "England", "status": "post",
             "home": {"name": "Liverpool", "score": "2"},
             "away": {"name": "Everton", "score": "1"},
         }
@@ -276,7 +276,7 @@ class ResultIntegrityTests(unittest.TestCase):
         }
         leagues = {"soccer/esp.1": {"matches": [espn_match]}}
         highlightly = [{
-            "league": "La Liga",
+            "league": "La Liga", "country": "Spain",
             "date": "2026-12-23T18:00:40+00:00",
             "home": {"name": "Sevilla", "score": "2"},
             "away": {"name": "Real Madrid", "score": "1"},
@@ -296,7 +296,7 @@ class ResultIntegrityTests(unittest.TestCase):
         }
         leagues = {"soccer/esp.1": {"matches": [espn_match]}}
         reversed_match = {
-            "league": "La Liga",
+            "league": "La Liga", "country": "Spain",
             "date": "2026-12-23T18:00:00Z",
             "home": {"name": "Real Madrid", "score": "2"},
             "away": {"name": "Sevilla", "score": "1"},
@@ -323,7 +323,7 @@ class ResultIntegrityTests(unittest.TestCase):
         }
         leagues = {"soccer/esp.1": {"matches": [match]}}
         conflicting = [{
-            "league": "La Liga",
+            "league": "La Liga", "country": "Spain",
             "date": "2026-12-23T18:00:00Z",
             "home": {"name": "Sevilla", "score": "0"},
             "away": {"name": "Real Madrid", "score": "1"},
@@ -433,7 +433,7 @@ class ResultIntegrityTests(unittest.TestCase):
         previous_stamp = (refresh_data.NOW - timedelta(hours=6)).isoformat().replace("+00:00", "Z")
         previous_highlightly = [{
             "id": "highlightly-chelsea-villa",
-            "league": "Premier League",
+            "league": "Premier League", "country": "England",
             "date": "2026-12-21T20:00:00Z",
             "home": {"name": "Chelsea", "score": "0"},
             "away": {"name": "Aston Villa", "score": "2"},
@@ -490,7 +490,7 @@ class ResultIntegrityTests(unittest.TestCase):
         }
         leagues = {"soccer/eng.1": {"name": "الدوري الإنجليزي الممتاز", "matches": [espn_match]}}
         wrong_competition = [{
-            "league": "La Liga",
+            "league": "La Liga", "country": "Spain",
             "date": "2026-12-23T18:00:00Z",
             "home": {"name": "Chelsea", "score": "0"},
             "away": {"name": "Aston Villa", "score": "2"},
@@ -505,6 +505,82 @@ class ResultIntegrityTests(unittest.TestCase):
     def test_hourly_refresh_workflow_does_not_cancel_active_collection(self):
         workflow = (ROOT / ".github/workflows/refresh-football-data.yml").read_text(encoding="utf-8")
         self.assertIn("cancel-in-progress: false", workflow)
+
+
+
+    def test_generic_premier_league_is_resolved_by_country_not_name_alone(self):
+        leagues = {"soccer/eng.1": {"name": "الدوري الإنجليزي الممتاز", "matches": []}}
+        jamaica_fixture = {
+            "id": "highlightly-jamaica-1", "league": "Premier League", "country": "Jamaica",
+            "date": "2026-12-23T18:00:00Z",
+            "home": {"name": "Chapelton", "score": "2"},
+            "away": {"name": "Montego Bay United", "score": "1"},
+            "status": "post",
+        }
+        result = refresh_data.merge_highlightly_league_matches(leagues, [jamaica_fixture])
+        self.assertEqual(result["added"], 0)
+        self.assertEqual(result["unmatched"], 1)
+        self.assertEqual(leagues["soccer/eng.1"]["matches"], [])
+
+        england_fixture = dict(jamaica_fixture)
+        england_fixture.update({
+            "id": "highlightly-england-1", "country": "England",
+            "home": {"name": "Chelsea", "score": "1"},
+            "away": {"name": "Arsenal", "score": "0"},
+        })
+        result = refresh_data.merge_highlightly_league_matches(leagues, [england_fixture])
+        self.assertEqual(result["added"], 1)
+        self.assertEqual(leagues["soccer/eng.1"]["matches"][0]["home"]["name"], "Chelsea")
+
+    def test_ligue1_from_tunisia_is_not_misfiled_under_france(self):
+        leagues = {"soccer/fra.1": {"name": "الدوري الفرنسي", "matches": []}}
+        fixture = {
+            "id": "highlightly-tunisia-1", "league": "Ligue 1", "country": "Tunisia",
+            "date": "2026-12-23T18:00:00Z",
+            "home": {"name": "ES Tunis", "score": "3"},
+            "away": {"name": "ES Zarzis", "score": "0"},
+            "status": "post",
+        }
+        result = refresh_data.merge_highlightly_league_matches(leagues, [fixture])
+        self.assertEqual(result["added"], 0)
+        self.assertEqual(result["unmatched"], 1)
+        self.assertEqual(leagues["soccer/fra.1"]["matches"], [])
+
+    def test_supported_country_specific_highlightly_competition_maps_exactly(self):
+        leagues = {"soccer/idn.1": {"name": "الدوري الإندونيسي", "matches": []}}
+        fixture = {
+            "id": "highlightly-indonesia-1", "league": "Liga 1", "country": "Indonesia",
+            "date": "2026-12-23T18:00:00Z",
+            "home": {"name": "Persebaya Surabaya", "score": "0"},
+            "away": {"name": "Persik Kediri", "score": "2"},
+            "status": "post",
+        }
+        result = refresh_data.merge_highlightly_league_matches(leagues, [fixture])
+        self.assertEqual(result["added"], 1)
+        self.assertEqual(leagues["soccer/idn.1"]["matches"][0]["league_key"], "soccer/idn.1")
+
+    def test_old_highlightly_fixtures_misfiled_by_generic_league_names_are_removed(self):
+        misplaced = {
+            "id": "highlightly-uganda-1", "league": "Premier League", "country": "Uganda",
+            "date": "2026-12-22T13:00:00Z",
+            "home": {"name": "Police", "score": "0"},
+            "away": {"name": "URA", "score": "1"},
+            "status": "post", "result_source": "Highlightly",
+        }
+        leagues = {
+            "soccer/eng.1": {"name": "الدوري الإنجليزي الممتاز", "matches": [misplaced]},
+            "soccer/fra.1": {"name": "الدوري الفرنسي", "matches": [{
+                "id": "highlightly-tunisia-2", "league": "Ligue 1", "country": "Tunisia",
+                "date": "2026-12-22T13:00:00Z",
+                "home": {"name": "ES Tunis", "score": "3"},
+                "away": {"name": "ES Zarzis", "score": "0"},
+                "status": "post", "result_source": "Highlightly",
+            }]},
+        }
+        removed = refresh_data.remove_misplaced_highlightly_matches(leagues)
+        self.assertEqual(removed, 2)
+        self.assertEqual(leagues["soccer/eng.1"]["matches"], [])
+        self.assertEqual(leagues["soccer/fra.1"]["matches"], [])
 
 
 

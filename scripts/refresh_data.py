@@ -625,18 +625,14 @@ def _league_match_key(value):
 
 
 HIGHLIGHTLY_LEAGUE_ALIASES = {
-    "premierleague": "soccer/eng.1",
+    # Explicit, competition-specific names only. Generic "Premier League",
+    # "Ligue 1", "Serie A", and "Bundesliga" are intentionally not global aliases.
     "englishpremierleague": "soccer/eng.1",
     "laliga": "soccer/esp.1",
-    "seriea": "soccer/ita.1",
-    "bundesliga": "soccer/ger.1",
-    "ligue1": "soccer/fra.1",
     "saudiproleague": "soccer/ksa.1",
     "saudipremierleague": "soccer/ksa.1",
-    "championsleague": "soccer/uefa.champions",
     "uefachampionsleague": "soccer/uefa.champions",
     "uefaeuropaleague": "soccer/uefa.europa",
-    "europaleague": "soccer/uefa.europa",
     "uefaeuropaconferenceleague": "soccer/uefa.europa.conf",
     "facup": "soccer/eng.fa",
     "copadelrey": "soccer/esp.copa_del_rey",
@@ -645,32 +641,115 @@ HIGHLIGHTLY_LEAGUE_ALIASES = {
     "coupedefrance": "soccer/fra.coupe_de_france",
 }
 
+HIGHLIGHTLY_COUNTRY_LEAGUE_ALIASES = {
+    ("england", "premierleague"): "soccer/eng.1",
+    ("spain", "laliga"): "soccer/esp.1",
+    ("italy", "seriea"): "soccer/ita.1",
+    ("germany", "bundesliga"): "soccer/ger.1",
+    ("france", "ligue1"): "soccer/fra.1",
+    ("saudiarabia", "saudiproleague"): "soccer/ksa.1",
+    ("saudiarabia", "saudipremierleague"): "soccer/ksa.1",
+    ("indonesia", "liga1"): "soccer/idn.1",
+    ("southafrica", "premiersoccerleague"): "soccer/rsa.1",
+    ("southafrica", "premierleague"): "soccer/rsa.1",
+    ("portugal", "primeiraliga"): "soccer/por.1",
+    ("portugal", "ligaportugal"): "soccer/por.1",
+    ("scotland", "premiership"): "soccer/sco.1",
+    ("turkey", "superlig"): "soccer/tur.1",
+    ("japan", "j1league"): "soccer/jpn.1",
+    ("brazil", "seriea"): "soccer/bra.1",
+    ("brazil", "brasileiraoseriea"): "soccer/bra.1",
+    ("argentina", "ligaprofesional"): "soccer/arg.1",
+    ("unitedstates", "majorleaguesoccer"): "soccer/usa.1",
+}
+
+HIGHLIGHTLY_ALIAS_COUNTRIES = {
+    "englishpremierleague": "england",
+    "laliga": "spain",
+    "saudiproleague": "saudiarabia",
+    "saudipremierleague": "saudiarabia",
+    "uefachampionsleague": "europe",
+    "uefaeuropaleague": "europe",
+    "uefaeuropaconferenceleague": "europe",
+    "facup": "england",
+    "copadelrey": "spain",
+    "coppaitalia": "italy",
+    "dfbpokal": "germany",
+    "coupedefrance": "france",
+}
+
+
+def _highlightly_country_key(value):
+    key = re.sub(r"[^a-z0-9]+", "", clean(value).casefold())
+    aliases = {
+        "uk": "england",
+        "unitedkingdom": "england",
+        "usa": "unitedstates",
+        "us": "unitedstates",
+        "ksa": "saudiarabia",
+        "uae": "unitedarabemirates",
+        "turkiye": "turkey",
+    }
+    return aliases.get(key, key)
+
+
+def _highlightly_competition_key(incoming, leagues):
+    """Resolve a provider competition only when country and league identify one supported league."""
+    raw_name = clean(incoming.get("league")) if isinstance(incoming, dict) else clean(incoming)
+    country = _highlightly_country_key(incoming.get("country")) if isinstance(incoming, dict) else ""
+    alias_key = re.sub(r"[^a-z0-9]+", "", raw_name.casefold())
+    target = HIGHLIGHTLY_COUNTRY_LEAGUE_ALIASES.get((country, alias_key))
+    if target in (leagues or {}):
+        return target
+
+    target = HIGHLIGHTLY_LEAGUE_ALIASES.get(alias_key)
+    expected_country = HIGHLIGHTLY_ALIAS_COUNTRIES.get(alias_key)
+    if target in (leagues or {}) and (not country or not expected_country or country == expected_country):
+        return target
+    if target and country and expected_country and country != expected_country:
+        return None
+
+    name_key = _league_match_key(raw_name)
+    if not name_key:
+        return None
+    candidates = [
+        key for key, league in (leagues or {}).items()
+        if isinstance(league, dict) and _league_match_key(league.get("name")) == name_key
+    ]
+    return candidates[0] if len(candidates) == 1 else None
+
+
+def remove_misplaced_highlightly_matches(leagues):
+    """Remove old Highlightly fixtures whose country/competition no longer resolves to their league."""
+    removed = 0
+    for league_key, league in (leagues or {}).items():
+        if not isinstance(league, dict):
+            continue
+        kept = []
+        for match in league.get("matches") or []:
+            if isinstance(match, dict) and match.get("result_source") == "Highlightly":
+                resolved = _highlightly_competition_key(match, leagues)
+                if resolved != league_key:
+                    removed += 1
+                    continue
+            kept.append(match)
+        league["matches"] = kept
+    if removed:
+        print(f"Removed {removed} Highlightly fixtures with unsupported or mismatched competition identity.")
+    return removed
+
 
 def merge_highlightly_league_matches(leagues, matches):
-    """Add only exact-competition, previously absent fixtures; never overwrite an existing score."""
-    by_name = {}
-    for league_key, league in leagues.items():
-        name_key = _league_match_key(league.get("name"))
-        if name_key:
-            by_name.setdefault(name_key, []).append(league_key)
-
+    """Add only country-verified competition fixtures; never overwrite an existing score."""
+    remove_misplaced_highlightly_matches(leagues)
     added = 0
     ambiguous = 0
     unmatched = 0
     for incoming in matches or []:
-        raw_name = clean(incoming.get("league"))
-        name_key = _league_match_key(raw_name)
-        alias_key = re.sub(r"[^a-z0-9]+", "", raw_name.casefold())
-        target = HIGHLIGHTLY_LEAGUE_ALIASES.get(alias_key)
-        candidates = [target] if target in leagues else by_name.get(name_key, [])
-        # An exact name that maps to multiple competitions is unsafe.
-        if len(candidates) != 1:
-            if candidates:
-                ambiguous += 1
-            else:
-                unmatched += 1
+        league_key = _highlightly_competition_key(incoming, leagues)
+        if not league_key:
+            unmatched += 1
             continue
-        league_key = candidates[0]
         league = leagues[league_key]
         if not clean(league.get("logo")) and clean(incoming.get("league_logo")):
             league["logo"] = incoming["league_logo"]
@@ -1146,32 +1225,13 @@ def _verified_score_pair(match):
     return tuple(scores)
 
 
-def _highlightly_competition_key(name, leagues):
-    """Resolve a Highlightly competition only by a known alias or one exact normalized name."""
-    raw_name = clean(name)
-    if not raw_name:
-        return None
-    alias_key = re.sub(r"[^a-z0-9]+", "", raw_name.casefold())
-    target = HIGHLIGHTLY_LEAGUE_ALIASES.get(alias_key)
-    if target in (leagues or {}):
-        return target
-    name_key = _league_match_key(raw_name)
-    if not name_key:
-        return None
-    candidates = [
-        key for key, league in (leagues or {}).items()
-        if isinstance(league, dict) and _league_match_key(league.get("name")) == name_key
-    ]
-    return candidates[0] if len(candidates) == 1 else None
-
-
 def verify_espn_finals_with_highlightly(leagues, highlightly_matches):
     """Verify ESPN finals only when exact competition, fixture, kickoff, and score all agree."""
     candidates = {}
     for item in highlightly_matches or []:
         if not isinstance(item, dict) or str(item.get("status") or "").lower() != "post":
             continue
-        league_key = _highlightly_competition_key(item.get("league"), leagues)
+        league_key = _highlightly_competition_key(item, leagues)
         identity = fixture_identity(item)
         scores = _verified_score_pair(item)
         if league_key and identity and scores is not None:
