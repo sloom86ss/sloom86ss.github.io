@@ -464,5 +464,17 @@ class ResultIntegrityTests(unittest.TestCase):
 
 
 
+    def test_home_highlight_player_is_scorebat_only_and_rejects_youtube_embeds(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        archive = (ROOT / "assets" / "scorebat-archive.js").read_text(encoding="utf-8")
+        self.assertIn("scorebat-archive.js", home)
+        self.assertNotIn("highlightly-archive.js", home)
+        self.assertNotIn("youtube-highlights.json", home)
+        self.assertIn("allowedScoreBat=['scorebat.com','www.scorebat.com']", archive)
+        self.assertIn("YouTube is intentionally disabled in the archive", archive)
+        self.assertIn("return null", archive)
+
+
+
 if __name__ == "__main__":
     unittest.main()
