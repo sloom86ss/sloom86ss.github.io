@@ -660,5 +660,40 @@ class ResultIntegrityTests(unittest.TestCase):
 
 
 
+    def test_news_filter_excludes_american_football_and_rugby_but_keeps_soccer(self):
+        self.assertFalse(refresh_data.is_association_football_news({
+            "headline": "\"كان\" كرة القدم الأمريكية في المغرب",
+            "description": "اختيار المغرب لاحتضان كأس إفريقيا لكرة القدم الأمريكية.",
+        }))
+        self.assertFalse(refresh_data.is_association_football_news({
+            "headline": "NFL announces new season schedule",
+            "description": "American football league update.",
+        }))
+        self.assertTrue(refresh_data.is_association_football_news({
+            "headline": "ريال مدريد يفوز في الدوري الإسباني",
+            "description": "كرة القدم الإسبانية.",
+        }))
+
+    def test_all_news_surfaces_limit_articles_to_twelve_hours(self):
+        editorial = (ROOT / "assets" / "sloom-editorial-feed.js").read_text(encoding="utf-8")
+        news_page = (ROOT / "news.html").read_text(encoding="utf-8")
+        sloom360 = (ROOT / "sloom360.html").read_text(encoding="utf-8")
+        ai_page = (ROOT / "ai.html").read_text(encoding="utf-8")
+        self.assertIn("12*3600000", editorial)
+        self.assertNotIn("7*86400000", editorial)
+        self.assertIn("recent(n.published,12)", sloom360)
+        self.assertNotIn("recent(n.published,168)", sloom360)
+        self.assertIn("fresh(a.published,12)", ai_page)
+        self.assertNotIn("fresh(a.published,168)", ai_page)
+        self.assertIn("cutoff=Date.now()-12*3600000", news_page)
+
+    def test_news_publish_workflows_exclude_non_soccer_articles(self):
+        bot_workflow = (ROOT / ".github/workflows/bot.yml").read_text(encoding="utf-8")
+        refresh_workflow = (ROOT / ".github/workflows/refresh-football-data.yml").read_text(encoding="utf-8")
+        self.assertIn("refresh_data.is_association_football_news(item)", bot_workflow)
+        self.assertIn("refresh_data.is_association_football_news(item)", refresh_workflow)
+
+
+
 if __name__ == "__main__":
     unittest.main()
