@@ -380,6 +380,7 @@ class ResultIntegrityTests(unittest.TestCase):
     def test_five_minute_workflow_reconciles_latest_verified_snapshot_before_publish(self):
         workflow = (ROOT / ".github/workflows/bot.yml").read_text(encoding="utf-8")
         self.assertIn("bot.preserve_verified_match_fields(latest, generated)", workflow)
+        self.assertIn("bot.preserve_recent_verified_final_matches(latest, generated)", workflow)
         self.assertIn("bot.preserve_secondary_provider_data(latest, generated)", workflow)
         self.assertIn("refresh_data.retain_recent_highlightly_matches", workflow)
         self.assertIn("refresh_data.merge_highlightly_league_matches", workflow)
@@ -692,6 +693,57 @@ class ResultIntegrityTests(unittest.TestCase):
         refresh_workflow = (ROOT / ".github/workflows/refresh-football-data.yml").read_text(encoding="utf-8")
         self.assertIn("refresh_data.is_association_football_news(item)", bot_workflow)
         self.assertIn("refresh_data.is_association_football_news(item)", refresh_workflow)
+
+
+
+    def test_fast_collector_keeps_recent_verified_final_when_espn_omits_it(self):
+        kickoff = (datetime.now(timezone.utc) - timedelta(hours=24)).isoformat().replace("+00:00", "Z")
+        previous = {"leagues": {"soccer/eng.1": {"matches": [{
+            "id": "verified-omitted-1", "date": kickoff,
+            "home": {"name": "Chelsea", "score": "0"},
+            "away": {"name": "Aston Villa", "score": "2"},
+            "status": "post", "result_verified": True,
+            "result_verification": "highlightly_confirmed",
+            "result_source": "ESPN+Highlightly",
+        }]}}}
+        current = {"leagues": {"soccer/eng.1": {"matches": []}}}
+        preserved = bot.preserve_recent_verified_final_matches(previous, current)
+        self.assertEqual(preserved, 1)
+        match = current["leagues"]["soccer/eng.1"]["matches"][0]
+        self.assertIs(match["result_verified"], True)
+        self.assertEqual(match["result_source"], "ESPN+Highlightly")
+
+    def test_fast_collector_does_not_keep_verified_finals_older_than_48_hours(self):
+        kickoff = (datetime.now(timezone.utc) - timedelta(hours=49)).isoformat().replace("+00:00", "Z")
+        previous = {"leagues": {"soccer/eng.1": {"matches": [{
+            "id": "verified-stale-1", "date": kickoff,
+            "home": {"name": "Chelsea", "score": "0"},
+            "away": {"name": "Aston Villa", "score": "2"},
+            "status": "post", "result_verified": True,
+        }]}}}
+        current = {"leagues": {"soccer/eng.1": {"matches": []}}}
+        preserved = bot.preserve_recent_verified_final_matches(previous, current)
+        self.assertEqual(preserved, 0)
+        self.assertEqual(current["leagues"]["soccer/eng.1"]["matches"], [])
+
+    def test_fast_collector_does_not_restore_old_score_over_a_changed_fixture_score(self):
+        kickoff = (datetime.now(timezone.utc) - timedelta(hours=24)).isoformat().replace("+00:00", "Z")
+        previous = {"leagues": {"soccer/eng.1": {"matches": [{
+            "id": "verified-changed-1", "date": kickoff,
+            "home": {"name": "Chelsea", "score": "0"},
+            "away": {"name": "Aston Villa", "score": "2"},
+            "status": "post", "result_verified": True,
+        }]}}}
+        current = {"leagues": {"soccer/eng.1": {"matches": [{
+            "id": "espn-new-id", "date": kickoff,
+            "home": {"name": "Chelsea", "score": "1"},
+            "away": {"name": "Aston Villa", "score": "2"},
+            "status": "post", "result_verified": False,
+        }]}}}
+        preserved = bot.preserve_recent_verified_final_matches(previous, current)
+        self.assertEqual(preserved, 0)
+        self.assertEqual(len(current["leagues"]["soccer/eng.1"]["matches"]), 1)
+        self.assertIs(current["leagues"]["soccer/eng.1"]["matches"][0]["result_verified"], False)
 
 
 
