@@ -23,7 +23,7 @@ async function init(){
  try{
   const response=await fetch('./data.json?editorial='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('news unavailable');
   const data=await response.json(),all=[...(data.news_sources||[]),...Object.values(data.leagues||{}).flatMap(l=>l.news||[])];
-  const unique=new Map();all.forEach(item=>{const url=safeUrl(item.link),published=Date.parse(item.published||'');if(url&&item.headline&&trusted.test(String(item.source||''))&&Number.isFinite(published)&&Date.now()-published>=0&&Date.now()-published<7*86400000)unique.set(url,item)});
+  const unique=new Map();all.forEach(item=>{const url=safeUrl(item.link),published=Date.parse(item.published||'');if(url&&item.headline&&trusted.test(String(item.source||''))&&Number.isFinite(published)&&Date.now()-published>=0&&Date.now()-published<12*3600000&&!/(كرة\s+القدم\s+(?:الأمريكية|الامريكية)|كرة\s+قدم\s+أمريكية|الكرة\s+الأمريكية|american\s+football|flag\s+football|\bNFL\b|rugby)/i.test((item.headline||'')+' '+(item.description||'')))unique.set(url,item)});
   const items=[...unique.values()].sort((a,b)=>Date.parse(b.published)-Date.parse(a.published));
   const videos=items.filter(item=>new URL(item.link).pathname.includes('/video')||/^(watch:|video:)/i.test(item.headline||'')).slice(0,6);
   const press=items.filter(item=>/(press conference|press-conference|interview|speaks|tells|conference|مؤتمر صحفي|مقابلة|تصريحات|لقاء مع)/i.test((item.headline||'')+' '+(item.description||''))).slice(0,6);
