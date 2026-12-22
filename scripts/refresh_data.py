@@ -514,6 +514,20 @@ def iso(value):
 def clean(value):
     return re.sub(r"\s+", " ", str(value or "")).strip()
 
+
+NON_ASSOCIATION_FOOTBALL_PATTERN = re.compile(
+    r"(?:كرة\s+القدم\s+(?:الأمريكية|الامريكية)|كرة\s+قدم\s+أمريكية|الكرة\s+الأمريكية|american\s+football|flag\s+football|\bNFL\b|rugby(?:\s+(?:league|union))?)",
+    re.IGNORECASE,
+)
+
+
+def is_association_football_news(item):
+    """Reject American football/rugby stories from the association-football news feed."""
+    if not isinstance(item, dict):
+        return False
+    text = clean(f"{item.get('headline') or ''} {item.get('description') or ''}")
+    return bool(text) and not NON_ASSOCIATION_FOOTBALL_PATTERN.search(text)
+
 def translate_news_to_arabic(value):
     """Translate an English news field to Arabic; preserve source text on failure."""
     value = clean(value)
@@ -1628,6 +1642,7 @@ def main():
     fresh_news = [
         item for item in fresh_news
         if re.search(r"[\u0600-\u06FF]", clean(item.get("headline")))
+        and is_association_football_news(item)
         and (lambda host: any(host == domain or host.endswith("." + domain) for domain in TRUSTED_NEWS_HOSTS))(
             (urllib.parse.urlparse(clean(item.get("link"))).hostname or "").lower()
         )
