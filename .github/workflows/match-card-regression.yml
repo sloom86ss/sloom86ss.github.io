@@ -1,0 +1,56 @@
+name: SLOOM match card and highlights regression checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "assets/sloom-premium-match-cards.css"
+      - "assets/scorebat-archive.js"
+      - "tests/**"
+      - ".github/workflows/match-card-regression.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: python -m pip install requests
+      - name: Run result integrity and UI regression tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Check archive JavaScript syntax
+        run: node --check assets/scorebat-archive.js
+      - name: Check inline home-page JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script\b([^>]*)>(.*?)</script\s*>", html, flags=re.I | re.S)
+          count = 0
+          for attrs, body in scripts:
+              lowered = attrs.lower()
+              if "src=" in lowered:
+                  continue
+              if any(kind in lowered for kind in ("application/ld+json", "application/json", "text/template")):
+                  continue
+              if not body.strip():
+                  continue
+              Path(f"/tmp/sloom-inline-{count}.js").write_text(body, encoding="utf-8")
+              count += 1
+          if not count:
+              raise SystemExit("No inline JavaScript blocks were found")
+          print(f"Extracted {count} inline JavaScript blocks")
+          PY
+          for file in /tmp/sloom-inline-*.js; do node --check "$file"; done

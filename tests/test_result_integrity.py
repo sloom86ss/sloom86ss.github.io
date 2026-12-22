@@ -746,6 +746,26 @@ class ResultIntegrityTests(unittest.TestCase):
         self.assertIs(current["leagues"]["soccer/eng.1"]["matches"][0]["result_verified"], False)
 
 
+    def test_match_card_keeps_team_names_horizontal_and_removes_source_noise(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        css = (ROOT / "assets" / "sloom-premium-match-cards.css").read_text(encoding="utf-8")
+        self.assertIn("sloom-team-name", html)
+        self.assertIn("ar-OM-u-nu-arab", html)
+        self.assertIn("westernDigits(home.score)", html)
+        self.assertNotIn("scoreSourceNote", html)
+        self.assertNotIn("بانتظار تأكيد النتيجة", html)
+        self.assertNotIn("بانتظار تحديث المصدر", html)
+        self.assertIn("overflow-wrap:normal!important", css)
+        self.assertIn("word-break:normal!important", css)
+
+    def test_scorebat_archive_falls_back_to_available_matches_when_barcelona_is_absent(self):
+        script = (ROOT / "assets" / "scorebat-archive.js").read_text(encoding="utf-8")
+        self.assertIn("option value=\\"all\\"", script)
+        self.assertIn("const showAll=clubSelect.value==='all'||!hasBarcelonaMatches", script)
+        self.assertIn("لا تتوفر ملخصات برشلونة في موجز ScoreBat الحالي", script)
+        self.assertIn("لا توجد ملخصات متاحة حالياً", script)
+
+
 
 if __name__ == "__main__":
     unittest.main()
