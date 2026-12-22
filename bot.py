@@ -648,6 +648,45 @@ def preserve_verified_match_fields(previous, current):
                     if old.get(field) not in (None, ""):
                         match[field] = old[field]
                 preserved += 1
+            # Preserve an independently verified final result only when the
+            # refreshed feed still identifies the same completed fixture and score.
+            if old.get("result_verified") is True and old.get("status") == "post" and match.get("status") == "post":
+                old_home = str((old.get("home") or {}).get("name") or "").strip().casefold()
+                old_away = str((old.get("away") or {}).get("name") or "").strip().casefold()
+                new_home = str((match.get("home") or {}).get("name") or "").strip().casefold()
+                new_away = str((match.get("away") or {}).get("name") or "").strip().casefold()
+                old_kickoff = parse_published(old.get("date") or old.get("time"))
+                new_kickoff = parse_published(match.get("date") or match.get("time"))
+
+                def safe_score_pair(item):
+                    values = []
+                    for side in ("home", "away"):
+                        raw = (item.get(side) or {}).get("score")
+                        value = str(raw).strip() if raw is not None and not isinstance(raw, bool) else ""
+                        if not re.fullmatch(r"\d+", value):
+                            return None
+                        number = int(value)
+                        if number > 9007199254740991:
+                            return None
+                        values.append(number)
+                    return tuple(values)
+
+                same_kickoff_minute = bool(
+                    old_kickoff and new_kickoff
+                    and int(old_kickoff.timestamp() // 60) == int(new_kickoff.timestamp() // 60)
+                )
+                if (
+                    old_home and old_away and old_home == new_home and old_away == new_away
+                    and same_kickoff_minute
+                    and safe_score_pair(old) is not None
+                    and safe_score_pair(old) == safe_score_pair(match)
+                ):
+                    match["result_verified"] = True
+                    for field in ("result_verification", "result_source"):
+                        if old.get(field):
+                            match[field] = old[field]
+                    preserved += 1
+
     return preserved
 
 
