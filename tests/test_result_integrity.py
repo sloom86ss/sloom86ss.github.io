@@ -1,5 +1,6 @@
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -218,6 +219,115 @@ class ResultIntegrityTests(unittest.TestCase):
         self.assertIn('<a href="./lineup-builder/" data-sloom-lineup-nav="1"', source)
         self.assertNotIn('.sloom-gold-bottom-nav a[href*="lineup-builder"]', source)
         self.assertIn(".sloom-gold-bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}", source)
+
+
+    def test_arabic_competition_names_normalize_without_fuzzy_matching(self):
+        self.assertEqual(refresh_data._league_match_key("الدَّوْري الإنجليزي الممتاز"), "الدوريالإنجليزيالممتاز")
+        leagues = {
+            "soccer/eng.1": {"name": "الدوري الإنجليزي الممتاز", "matches": []},
+            "soccer/esp.1": {"name": "الدوري الإسباني", "matches": []},
+        }
+        incoming = {
+            "id": "highlightly-arabic-league",
+            "date": "2026-12-23T18:00:00Z",
+            "league": "الدوري الإنجليزي الممتاز",
+            "status": "in",
+            "home": {"name": "Arsenal", "score": "1"},
+            "away": {"name": "Chelsea", "score": "0"},
+        }
+        result = refresh_data.merge_highlightly_league_matches(leagues, [incoming])
+        self.assertEqual(result["added"], 1)
+        self.assertEqual(len(leagues["soccer/eng.1"]["matches"]), 1)
+        self.assertEqual(len(leagues["soccer/esp.1"]["matches"]), 0)
+
+    def test_api_football_partial_date_failure_keeps_successful_fixtures(self):
+        fixture = api_fixture()
+        with patch.object(
+            refresh_data,
+            "fetch_api_football_fixtures",
+            side_effect=[[fixture], RuntimeError("HTTP 429"), []],
+        ):
+            fixtures, successful, failed = refresh_data.fetch_api_football_window(
+                ["2026-12-22", "2026-12-23", "2026-12-24"], "test-key"
+            )
+        self.assertEqual(fixtures, [fixture])
+        self.assertEqual(successful, ["2026-12-22", "2026-12-24"])
+        self.assertEqual(len(failed), 1)
+        self.assertIn("HTTP 429", failed[0])
+
+    def test_api_football_all_date_failures_raise_instead_of_claiming_connected(self):
+        with patch.object(
+            refresh_data,
+            "fetch_api_football_fixtures",
+            side_effect=RuntimeError("HTTP 403"),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "all fixture-date requests failed"):
+                refresh_data.fetch_api_football_window(["2026-12-23"], "test-key")
+
+    def test_highlightly_confirms_only_exact_matching_espn_final(self):
+        espn_match = {
+            "date": "2026-12-23T18:00:00Z",
+            "home": {"name": "Sevilla", "score": "2"},
+            "away": {"name": "Real Madrid", "score": "1"},
+            "status": "post", "result_source": "ESPN", "result_verified": False,
+        }
+        leagues = {"soccer/esp.1": {"matches": [espn_match]}}
+        highlightly = [{
+            "date": "2026-12-23T18:00:40+00:00",
+            "home": {"name": "Sevilla", "score": "2"},
+            "away": {"name": "Real Madrid", "score": "1"},
+            "status": "post",
+        }]
+        result = refresh_data.verify_espn_finals_with_highlightly(leagues, highlightly)
+        self.assertEqual(result["confirmed"], 1)
+        self.assertIs(espn_match["result_verified"], True)
+        self.assertEqual(espn_match["result_source"], "ESPN+Highlightly")
+
+    def test_highlightly_disagreement_and_reversed_teams_never_verify(self):
+        espn_match = {
+            "date": "2026-12-23T18:00:00Z",
+            "home": {"name": "Sevilla", "score": "2"},
+            "away": {"name": "Real Madrid", "score": "1"},
+            "status": "post", "result_source": "ESPN", "result_verified": False,
+        }
+        leagues = {"soccer/esp.1": {"matches": [espn_match]}}
+        reversed_match = {
+            "date": "2026-12-23T18:00:00Z",
+            "home": {"name": "Real Madrid", "score": "2"},
+            "away": {"name": "Sevilla", "score": "1"},
+            "status": "post",
+        }
+        result = refresh_data.verify_espn_finals_with_highlightly(leagues, [reversed_match])
+        self.assertEqual(result["confirmed"], 0)
+        self.assertIs(espn_match["result_verified"], False)
+
+        disagreement = dict(reversed_match)
+        disagreement["home"] = {"name": "Sevilla", "score": "1"}
+        disagreement["away"] = {"name": "Real Madrid", "score": "1"}
+        result = refresh_data.verify_espn_finals_with_highlightly(leagues, [disagreement])
+        self.assertEqual(result["disagreements"], 1)
+        self.assertEqual(espn_match["result_verification"], "provider_score_disagreement")
+
+    def test_highlightly_does_not_override_api_football_verified_result(self):
+        match = {
+            "date": "2026-12-23T18:00:00Z",
+            "home": {"name": "Sevilla", "score": "2"},
+            "away": {"name": "Real Madrid", "score": "1"},
+            "status": "post", "result_source": "API-Football", "result_verified": True,
+            "result_verification": "api_football_confirmed",
+        }
+        leagues = {"soccer/esp.1": {"matches": [match]}}
+        conflicting = [{
+            "date": "2026-12-23T18:00:00Z",
+            "home": {"name": "Sevilla", "score": "0"},
+            "away": {"name": "Real Madrid", "score": "1"},
+            "status": "post",
+        }]
+        result = refresh_data.verify_espn_finals_with_highlightly(leagues, conflicting)
+        self.assertEqual(result["confirmed"], 0)
+        self.assertIs(match["result_verified"], True)
+        self.assertEqual(match["result_verification"], "api_football_confirmed")
+
 
 
 if __name__ == "__main__":
