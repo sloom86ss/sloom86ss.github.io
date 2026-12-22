@@ -591,11 +591,14 @@ class ResultIntegrityTests(unittest.TestCase):
         self.assertIn("sloom-match-league-logo", html)
         self.assertIn("sloom-match-details", html)
         self.assertIn("sloom-match-status", html)
+        self.assertIn("cardCenterValue", html)
+        self.assertIn("sloom-team-logo-fallback", html)
         self.assertIn("sloom-match-card", html)
         self.assertIn("#leagues .league .match.sloom-match-card", css)
         self.assertIn("#leagues .sloom-match-competition", css)
         self.assertIn("#leagues .sloom-match-footer", css)
         self.assertIn("#leagues .sloom-match-details", css)
+        self.assertIn(".sloom-team-logo-fallback", css)
 
     def test_league_logo_strip_uses_curated_competition_order(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
