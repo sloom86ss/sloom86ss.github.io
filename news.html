@@ -97,7 +97,7 @@ async function load(){
  try{
   const response=await fetch('./data.json?news_page='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('feed unavailable');
   const data=await response.json(),cutoff=Date.now()-12*3600000;
-  all=(data.news_sources||[]).filter(x=>safeUrl(x.link)&&arabic(x.headline)&&Number.isFinite(Date.parse(x.published))&&Date.parse(x.published)<=Date.now()+300000&&Date.parse(x.published)>=cutoff).sort((a,b)=>Date.parse(b.published)-Date.parse(a.published));
+  all=(data.news_sources||[]).filter(x=>safeUrl(x.link)&&arabic(x.headline)&&!/(كرة\s+القدم\s+(?:الأمريكية|الامريكية)|كرة\s+قدم\s+أمريكية|الكرة\s+الأمريكية|american\s+football|flag\s+football|\bNFL\b|rugby)/i.test((x.headline||'')+' '+(x.description||''))&&Number.isFinite(Date.parse(x.published))&&Date.parse(x.published)<=Date.now()+300000&&Date.parse(x.published)>=cutoff).sort((a,b)=>Date.parse(b.published)-Date.parse(a.published));
   updated.textContent='آخر مزامنة: '+dateText(data.generated_at);
   render();
  }catch(_){grid.innerHTML='<div class="error">تعذر تحميل الأخبار حالياً. حاول تحديث الصفحة لاحقاً.</div>';count.textContent='تعذر الاتصال بمصدر الأخبار'}
