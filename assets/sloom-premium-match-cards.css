@@ -99,3 +99,12 @@
  #leagues .sloom-match-details{font-size:10px!important;min-height:27px!important;padding:3px 9px!important}
 }
 @media(prefers-reduced-motion:reduce){#leagues .league .match.sloom-match-card{transition:none!important}}
+
+#leagues .league .match.sloom-match-card .sloom-team-logo-fallback{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:42px!important;height:42px!important;border:1px solid #d1a94d!important;border-radius:50%!important;
+ background:radial-gradient(circle,#30240c,#080705)!important;color:#f6d982!important;
+ font-size:22px!important;box-shadow:0 2px 8px #000b!important;
+}
+#leagues .league .match.sloom-match-card .sloom-team-logo-fallback[hidden]{display:none!important}
+@media(max-width:520px){#leagues .league .match.sloom-match-card .sloom-team-logo-fallback{width:36px!important;height:36px!important;font-size:19px!important}}
