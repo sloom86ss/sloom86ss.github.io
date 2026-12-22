@@ -116,7 +116,7 @@ class ResultIntegrityTests(unittest.TestCase):
         fixture = {
             "id": "highlightly-1",
             "date": "2026-12-22T18:00:00Z",
-            "league": "Premier League",
+            "league": "Premier League", "country": "England",
             "league_logo": "https://example.com/premier-league.png",
             "status": "in",
             "home": {"name": "Arsenal", "score": "1"},
