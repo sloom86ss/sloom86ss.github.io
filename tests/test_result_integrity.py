@@ -139,7 +139,7 @@ class ResultIntegrityTests(unittest.TestCase):
         }
         incoming = {
             "id": "highlightly-1", "date": "2026-12-22T18:00:00Z",
-            "league": "Premier League", "status": "post",
+            "league": "Premier League", "country": "England", "status": "post",
             "home": {"name": "Arsenal", "score": "1"},
             "away": {"name": "Chelsea", "score": "0"},
         }
@@ -152,7 +152,7 @@ class ResultIntegrityTests(unittest.TestCase):
     def test_highlightly_final_fixture_is_unverified_when_added(self):
         incoming = {
             "id": "highlightly-2", "date": "2026-12-22T19:00:00Z",
-            "league": "Premier League", "status": "post",
+            "league": "Premier League", "country": "England", "status": "post",
             "home": {"name": "Liverpool", "score": "2"},
             "away": {"name": "Everton", "score": "1"},
         }
@@ -323,7 +323,7 @@ class ResultIntegrityTests(unittest.TestCase):
         }
         leagues = {"soccer/esp.1": {"matches": [match]}}
         conflicting = [{
-            "league": "La Liga",
+            "league": "La Liga", "country": "Spain",
             "date": "2026-12-23T18:00:00Z",
             "home": {"name": "Sevilla", "score": "0"},
             "away": {"name": "Real Madrid", "score": "1"},
@@ -490,7 +490,7 @@ class ResultIntegrityTests(unittest.TestCase):
         }
         leagues = {"soccer/eng.1": {"name": "الدوري الإنجليزي الممتاز", "matches": [espn_match]}}
         wrong_competition = [{
-            "league": "La Liga",
+            "league": "La Liga", "country": "Spain",
             "date": "2026-12-23T18:00:00Z",
             "home": {"name": "Chelsea", "score": "0"},
             "away": {"name": "Aston Villa", "score": "2"},
