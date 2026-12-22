@@ -5,7 +5,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT))
 import refresh_data
+import bot
 
 
 def api_fixture(home_name="Sevilla", away_name="Real Madrid", home_score=2, away_score=1, status="FT"):
@@ -327,6 +329,54 @@ class ResultIntegrityTests(unittest.TestCase):
         self.assertEqual(result["confirmed"], 0)
         self.assertIs(match["result_verified"], True)
         self.assertEqual(match["result_verification"], "api_football_confirmed")
+
+
+
+    def test_five_minute_espn_collector_preserves_exact_verified_final_result(self):
+        previous = {"leagues": {"soccer/eng.1": {"matches": [{
+            "id": "espn-verified-1", "date": "2026-12-23T18:00:00Z",
+            "home": {"name": "Chelsea", "score": "0"},
+            "away": {"name": "Aston Villa", "score": "2"},
+            "status": "post", "result_verified": True,
+            "result_verification": "highlightly_confirmed",
+            "result_source": "ESPN+Highlightly",
+        }]}}}
+        current = {"leagues": {"soccer/eng.1": {"matches": [{
+            "id": "espn-verified-1", "date": "2026-12-23T18:00:20Z",
+            "home": {"name": "Chelsea", "score": "0"},
+            "away": {"name": "Aston Villa", "score": "2"},
+            "status": "post",
+        }]}}}
+        bot.preserve_verified_match_fields(previous, current)
+        match = current["leagues"]["soccer/eng.1"]["matches"][0]
+        self.assertIs(match["result_verified"], True)
+        self.assertEqual(match["result_verification"], "highlightly_confirmed")
+        self.assertEqual(match["result_source"], "ESPN+Highlightly")
+
+    def test_five_minute_espn_collector_drops_verification_when_score_or_fixture_changes(self):
+        previous = {"leagues": {"soccer/eng.1": {"matches": [{
+            "id": "espn-verified-2", "date": "2026-12-23T18:00:00Z",
+            "home": {"name": "Chelsea", "score": "0"},
+            "away": {"name": "Aston Villa", "score": "2"},
+            "status": "post", "result_verified": True,
+            "result_verification": "highlightly_confirmed",
+            "result_source": "ESPN+Highlightly",
+        }]}}}
+        current = {"leagues": {"soccer/eng.1": {"matches": [{
+            "id": "espn-verified-2", "date": "2026-12-23T18:00:00Z",
+            "home": {"name": "Chelsea", "score": "1"},
+            "away": {"name": "Aston Villa", "score": "2"},
+            "status": "post",
+        }]}}}
+        bot.preserve_verified_match_fields(previous, current)
+        match = current["leagues"]["soccer/eng.1"]["matches"][0]
+        self.assertNotIn("result_verified", match)
+        self.assertNotIn("result_source", match)
+
+    def test_five_minute_workflow_reconciles_latest_verified_snapshot_before_publish(self):
+        workflow = (ROOT / ".github/workflows/bot.yml").read_text(encoding="utf-8")
+        self.assertIn("bot.preserve_verified_match_fields(latest, generated)", workflow)
+        self.assertIn("bot.preserve_secondary_provider_data(latest, generated)", workflow)
 
 
 
