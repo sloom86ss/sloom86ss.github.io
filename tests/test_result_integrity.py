@@ -636,5 +636,29 @@ class ResultIntegrityTests(unittest.TestCase):
 
 
 
+    def test_approved_match_card_is_one_integrated_component(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        css = (ROOT / "assets/sloom-premium-match-cards.css").read_text(encoding="utf-8")
+        self.assertIn("sloom-match-competition", html)
+        self.assertIn("sloom-match-league-logo", html)
+        self.assertIn("sloom-match-details", html)
+        self.assertIn("sloom-match-status", html)
+        self.assertIn("sloom-match-card", html)
+        self.assertIn("cardCenterValue", html)
+        self.assertIn("sloom-team-logo-fallback", html)
+        self.assertIn("#leagues .league .match.sloom-match-card", css)
+        self.assertIn("#leagues .sloom-match-competition", css)
+        self.assertIn("#leagues .sloom-match-footer", css)
+        self.assertIn("#leagues .sloom-match-details", css)
+        self.assertIn(".sloom-team-logo-fallback", css)
+
+    def test_league_logo_strip_uses_curated_competition_order(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        expected = "['soccer/esp.1','soccer/eng.1','soccer/ita.1','soccer/ger.1','soccer/fra.1','soccer/ksa.1','soccer/uefa.champions','soccer/uefa.europa','soccer/uefa.europa.conf']"
+        self.assertIn(expected, html)
+        self.assertIn("const leagueItems=featuredOrder.map", html)
+
+
+
 if __name__ == "__main__":
     unittest.main()
