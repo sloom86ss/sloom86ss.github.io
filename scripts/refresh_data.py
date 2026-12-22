@@ -719,6 +719,46 @@ def _highlightly_competition_key(incoming, leagues):
     return candidates[0] if len(candidates) == 1 else None
 
 
+
+def retain_recent_highlightly_matches(previous_matches, previous_updated_at, leagues):
+    """Keep only recent, country-resolved Highlightly fixtures through the five-minute ESPN refresh."""
+    retained = []
+    seen = set()
+    for item in previous_matches or []:
+        if not isinstance(item, dict):
+            continue
+        status = str(item.get("status") or "").lower()
+        if status not in {"pre", "in", "post"}:
+            continue
+        fetched_value = item.get("fetched_at") or previous_updated_at
+        fetched_stamp = iso(fetched_value)
+        if not fetched_stamp:
+            continue
+        try:
+            fetched_at = dt.datetime.fromisoformat(fetched_stamp.replace("Z", "+00:00")).astimezone(UTC)
+        except (TypeError, ValueError):
+            continue
+        age = NOW - fetched_at
+        if age < -dt.timedelta(minutes=5):
+            continue
+        max_age = (
+            dt.timedelta(hours=36) if status == "post"
+            else dt.timedelta(minutes=15) if status == "in"
+            else dt.timedelta(hours=6)
+        )
+        if age > max_age:
+            continue
+        if not _highlightly_competition_key(item, leagues):
+            continue
+        identity = fixture_identity(item)
+        if not identity or identity in seen:
+            continue
+        seen.add(identity)
+        record = dict(item)
+        record["fetched_at"] = fetched_stamp
+        retained.append(record)
+    return retained
+
 def remove_misplaced_highlightly_matches(leagues):
     """Remove old Highlightly fixtures whose country/competition no longer resolves to their league."""
     removed = 0

@@ -104,7 +104,21 @@ jobs:
           import bot
           verified_preserved = bot.preserve_verified_match_fields(latest, generated)
           secondary_preserved = bot.preserve_secondary_provider_data(latest, generated)
-          print(f"Preserved {verified_preserved} verified match fields and {secondary_preserved} secondary-provider fixtures from latest main.")
+          sys.path.insert(0, "scripts")
+          import refresh_data
+          recent_highlightly = refresh_data.retain_recent_highlightly_matches(
+              latest.get("highlightly_matches") or [],
+              latest.get("highlightly_matches_updated_at"),
+              generated.get("leagues") or {},
+          )
+          highlightly_merge = refresh_data.merge_highlightly_league_matches(
+              generated.get("leagues") or {}, recent_highlightly
+          )
+          print(
+              f"Preserved {verified_preserved} verified match fields, "
+              f"{secondary_preserved} secondary-provider fixtures, and "
+              f"{highlightly_merge['added']} country-matched Highlightly fixtures."
+          )
           preserved_keys = (
               "highlightly_matches",
               "highlightly_matches_updated_at",

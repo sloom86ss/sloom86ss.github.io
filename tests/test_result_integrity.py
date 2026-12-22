@@ -381,6 +381,8 @@ class ResultIntegrityTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/bot.yml").read_text(encoding="utf-8")
         self.assertIn("bot.preserve_verified_match_fields(latest, generated)", workflow)
         self.assertIn("bot.preserve_secondary_provider_data(latest, generated)", workflow)
+        self.assertIn("refresh_data.retain_recent_highlightly_matches", workflow)
+        self.assertIn("refresh_data.merge_highlightly_league_matches", workflow)
         self.assertIn("cancel-in-progress: false", workflow)
 
 
@@ -581,6 +583,56 @@ class ResultIntegrityTests(unittest.TestCase):
         self.assertEqual(removed, 2)
         self.assertEqual(leagues["soccer/eng.1"]["matches"], [])
         self.assertEqual(leagues["soccer/fra.1"]["matches"], [])
+
+
+
+    def test_five_minute_collector_preserves_recent_country_matched_highlightly_fixtures(self):
+        leagues = {
+            "soccer/eng.1": {"name": "الدوري الإنجليزي الممتاز", "matches": []},
+            "soccer/esp.1": {"name": "الدوري الإسباني", "matches": []},
+        }
+        previous = [
+            {
+                "id": "highlightly-england-recent",
+                "league": "Premier League", "country": "England",
+                "date": "2026-12-23T18:00:00Z",
+                "home": {"name": "Chelsea", "score": "1"},
+                "away": {"name": "Arsenal", "score": "0"},
+                "status": "post", "fetched_at": refresh_data.NOW_ISO,
+            },
+            {
+                "id": "highlightly-uganda-recent",
+                "league": "Premier League", "country": "Uganda",
+                "date": "2026-12-23T18:00:00Z",
+                "home": {"name": "Police", "score": "0"},
+                "away": {"name": "URA", "score": "1"},
+                "status": "post", "fetched_at": refresh_data.NOW_ISO,
+            },
+        ]
+        recent = refresh_data.retain_recent_highlightly_matches(
+            previous, refresh_data.NOW_ISO, leagues
+        )
+        result = refresh_data.merge_highlightly_league_matches(leagues, recent)
+        self.assertEqual(result["added"], 1)
+        self.assertEqual(len(leagues["soccer/eng.1"]["matches"]), 1)
+        self.assertEqual(leagues["soccer/eng.1"]["matches"][0]["home"]["name"], "Chelsea")
+        self.assertEqual(leagues["soccer/esp.1"]["matches"], [])
+
+    def test_five_minute_collector_does_not_preserve_stale_live_highlightly_fixture(self):
+        leagues = {"soccer/eng.1": {"name": "الدوري الإنجليزي الممتاز", "matches": []}}
+        stale_stamp = (refresh_data.NOW - timedelta(minutes=20)).isoformat().replace("+00:00", "Z")
+        previous = [{
+            "id": "highlightly-live-stale",
+            "league": "Premier League", "country": "England",
+            "date": "2026-12-23T18:00:00Z",
+            "home": {"name": "Chelsea", "score": "1"},
+            "away": {"name": "Arsenal", "score": "0"},
+            "status": "in", "fetched_at": stale_stamp,
+        }]
+        recent = refresh_data.retain_recent_highlightly_matches(
+            previous, stale_stamp, leagues
+        )
+        self.assertEqual(recent, [])
 
 
 
