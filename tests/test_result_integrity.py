@@ -425,5 +425,44 @@ class ResultIntegrityTests(unittest.TestCase):
 
 
 
+    def test_recent_previous_day_highlightly_final_remains_available_for_verification(self):
+        previous_stamp = (refresh_data.NOW - timedelta(hours=6)).isoformat().replace("+00:00", "Z")
+        previous_highlightly = [{
+            "id": "highlightly-chelsea-villa",
+            "date": "2026-12-21T20:00:00Z",
+            "home": {"name": "Chelsea", "score": "0"},
+            "away": {"name": "Aston Villa", "score": "2"},
+            "status": "post",
+        }]
+        retained = refresh_data.retain_recent_highlightly_finals(
+            [], previous_highlightly, previous_stamp, max_age_hours=36
+        )
+        espn_match = {
+            "date": "2026-12-21T20:00Z",
+            "home": {"name": "Chelsea", "score": "0"},
+            "away": {"name": "Aston Villa", "score": "2"},
+            "status": "post", "result_source": "ESPN", "result_verified": False,
+        }
+        result = refresh_data.verify_espn_finals_with_highlightly(
+            {"soccer/eng.1": {"matches": [espn_match]}}, retained
+        )
+        self.assertEqual(result["confirmed"], 1)
+        self.assertIs(espn_match["result_verified"], True)
+
+    def test_old_highlightly_finals_expire_instead_of_verifying_from_stale_cache(self):
+        old_stamp = (refresh_data.NOW - timedelta(hours=40)).isoformat().replace("+00:00", "Z")
+        old_final = {
+            "date": "2026-12-21T20:00:00Z",
+            "home": {"name": "Chelsea", "score": "0"},
+            "away": {"name": "Aston Villa", "score": "2"},
+            "status": "post",
+        }
+        retained = refresh_data.retain_recent_highlightly_finals(
+            [], [old_final], old_stamp, max_age_hours=36
+        )
+        self.assertEqual(retained, [])
+
+
+
 if __name__ == "__main__":
     unittest.main()
