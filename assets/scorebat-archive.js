@@ -77,7 +77,7 @@
       player.textContent='لا توجد ملخصات لهذا الاختيار في الأرشيف الحالي.';
     }
     const note=root.querySelector('.sloom-archive-match-note');
-    if(note)note.textContent=clubSelect.value==='all'?'عرض أحدث الملخصات المتاحة من ScoreBat.':'ملخصات برشلونة فقط من ScoreBat، مرتبة من الأحدث إلى الأقدم.';
+    if(note)note.textContent=clubSelect.value==='all'||!matches.some(isBarcelonaMatch)?'عرض أحدث الملخصات المتاحة من ScoreBat.':'ملخصات برشلونة فقط من ScoreBat، مرتبة من الأحدث إلى الأقدم.';
   });
   function findOfficialHighlight(match){
     const home=[match?.home?.name,match?.home?.short_name].filter(Boolean).map(normalizeTeam);
@@ -400,6 +400,11 @@
     matches=deduplicateMatches(scorebatFeed);
     matches.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
     const hasBarcelonaMatches=matches.some(isBarcelonaMatch);
+    const barcelonaOnly=clubSelect.querySelector('option[value="barcelona"]');
+    if(barcelonaOnly){
+      barcelonaOnly.disabled=!hasBarcelonaMatches;
+      if(!hasBarcelonaMatches)barcelonaOnly.textContent='برشلونة فقط — لا تتوفر حالياً';
+    }
     if(!hasBarcelonaMatches)clubSelect.value='all';
     const clubAll=clubSelect.querySelector('option[value="all"]');
     if(clubAll)clubAll.textContent=hasBarcelonaMatches?'كل الملخصات المتاحة':'كل الملخصات المتاحة — لا توجد برشلونة حالياً';
