@@ -999,6 +999,7 @@ def fetch_highlightly_matches(api_key):
             "league_logo": league_logo if league_logo.startswith("https://") else "",
             "country": clean((item.get("country") or {}).get("name")) if isinstance(item.get("country"), dict) else "",
             "provider": "Highlightly",
+            "fetched_at": NOW_ISO,
         })
     return matches
 
@@ -1069,6 +1070,46 @@ def fixture_identity(match):
     return (home, away, kickoff.replace(second=0, microsecond=0).isoformat())
 
 
+
+
+def retain_recent_highlightly_finals(current_matches, previous_matches, previous_updated_at, max_age_hours=36):
+    """Retain only recently fetched prior-day finals so yesterday can still be independently verified."""
+    cutoff = NOW - dt.timedelta(hours=max_age_hours)
+    merged = []
+    seen = set()
+
+    for item in current_matches or []:
+        if not isinstance(item, dict):
+            continue
+        record = dict(item)
+        record.setdefault("fetched_at", NOW_ISO)
+        identity = fixture_identity(record)
+        if identity:
+            seen.add(identity)
+        merged.append(record)
+
+    for item in previous_matches or []:
+        if not isinstance(item, dict) or str(item.get("status") or "").lower() != "post":
+            continue
+        fetched_value = item.get("fetched_at") or previous_updated_at
+        fetched_stamp = iso(fetched_value)
+        if not fetched_stamp:
+            continue
+        try:
+            fetched_at = dt.datetime.fromisoformat(fetched_stamp.replace("Z", "+00:00")).astimezone(UTC)
+        except (TypeError, ValueError):
+            continue
+        if fetched_at < cutoff or fetched_at > NOW + dt.timedelta(minutes=5):
+            continue
+        record = dict(item)
+        record["fetched_at"] = fetched_stamp
+        identity = fixture_identity(record)
+        if not identity or identity in seen:
+            continue
+        seen.add(identity)
+        merged.append(record)
+
+    return merged
 
 def fetch_api_football_window(api_days, api_key):
     """Fetch each date independently; preserve successful days if another date fails."""
@@ -1369,7 +1410,13 @@ def main():
     highlightly_key = os.environ.get("HIGHLIGHTLY_API_KEY", "").strip()
     if highlightly_key:
         try:
-            highlightly_matches = fetch_highlightly_matches(highlightly_key)
+            fresh_highlightly_matches = fetch_highlightly_matches(highlightly_key)
+            highlightly_matches = retain_recent_highlightly_finals(
+                fresh_highlightly_matches,
+                old.get("highlightly_matches") or [],
+                old.get("highlightly_matches_updated_at"),
+                max_age_hours=36,
+            )
             enrich_highlightly_match_logos(highlightly_matches, max_requests=18)
             merge_highlightly_league_matches(leagues, highlightly_matches)
             updated["highlightly_matches"] = highlightly_matches
