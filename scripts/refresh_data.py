@@ -621,7 +621,7 @@ def _league_match_key(value):
     """Unicode-safe exact competition-name key; never fuzzy-match a different league."""
     value = clean(value).casefold()
     value = re.sub(r"[\u064b-\u065f\u0670]", "", value)
-    return re.sub(r"[^\\w]+", "", value, flags=re.UNICODE)
+    return re.sub(r"[^\w]+", "", value, flags=re.UNICODE)
 
 
 HIGHLIGHTLY_LEAGUE_ALIASES = {
@@ -999,6 +999,7 @@ def fetch_highlightly_matches(api_key):
             "league_logo": league_logo if league_logo.startswith("https://") else "",
             "country": clean((item.get("country") or {}).get("name")) if isinstance(item.get("country"), dict) else "",
             "provider": "Highlightly",
+            "fetched_at": NOW_ISO,
         })
     return matches
 
@@ -1069,6 +1070,146 @@ def fixture_identity(match):
     return (home, away, kickoff.replace(second=0, microsecond=0).isoformat())
 
 
+
+
+def retain_recent_highlightly_finals(current_matches, previous_matches, previous_updated_at, max_age_hours=36):
+    """Retain only recently fetched prior-day finals so yesterday can still be independently verified."""
+    cutoff = NOW - dt.timedelta(hours=max_age_hours)
+    merged = []
+    seen = set()
+
+    for item in current_matches or []:
+        if not isinstance(item, dict):
+            continue
+        record = dict(item)
+        record.setdefault("fetched_at", NOW_ISO)
+        identity = fixture_identity(record)
+        if identity:
+            seen.add(identity)
+        merged.append(record)
+
+    for item in previous_matches or []:
+        if not isinstance(item, dict) or str(item.get("status") or "").lower() != "post":
+            continue
+        fetched_value = item.get("fetched_at") or previous_updated_at
+        fetched_stamp = iso(fetched_value)
+        if not fetched_stamp:
+            continue
+        try:
+            fetched_at = dt.datetime.fromisoformat(fetched_stamp.replace("Z", "+00:00")).astimezone(UTC)
+        except (TypeError, ValueError):
+            continue
+        if fetched_at < cutoff or fetched_at > NOW + dt.timedelta(minutes=5):
+            continue
+        record = dict(item)
+        record["fetched_at"] = fetched_stamp
+        identity = fixture_identity(record)
+        if not identity or identity in seen:
+            continue
+        seen.add(identity)
+        merged.append(record)
+
+    return merged
+
+def fetch_api_football_window(api_days, api_key):
+    """Fetch each date independently; preserve successful days if another date fails."""
+    fixtures = []
+    successful_days = []
+    failed_days = []
+    for api_day in api_days:
+        try:
+            day_fixtures = fetch_api_football_fixtures(api_day, api_key)
+        except Exception as day_error:
+            failed_days.append(f"{api_day}: {type(day_error).__name__}: {day_error}")
+            continue
+        successful_days.append(api_day)
+        fixtures.extend(day_fixtures or [])
+    if not successful_days:
+        raise RuntimeError("all fixture-date requests failed: " + " | ".join(failed_days))
+    return fixtures, successful_days, failed_days
+
+
+def _verified_score_pair(match):
+    """Return a safe non-negative score pair, or None for missing/invalid values."""
+    scores = []
+    for side in ("home", "away"):
+        raw = (match.get(side) or {}).get("score")
+        if isinstance(raw, bool):
+            return None
+        value = str(raw).strip() if raw is not None else ""
+        if not re.fullmatch(r"\d+", value):
+            return None
+        number = int(value)
+        if number > 9007199254740991:
+            return None
+        scores.append(number)
+    return tuple(scores)
+
+
+def _highlightly_competition_key(name, leagues):
+    """Resolve a Highlightly competition only by a known alias or one exact normalized name."""
+    raw_name = clean(name)
+    if not raw_name:
+        return None
+    alias_key = re.sub(r"[^a-z0-9]+", "", raw_name.casefold())
+    target = HIGHLIGHTLY_LEAGUE_ALIASES.get(alias_key)
+    if target in (leagues or {}):
+        return target
+    name_key = _league_match_key(raw_name)
+    if not name_key:
+        return None
+    candidates = [
+        key for key, league in (leagues or {}).items()
+        if isinstance(league, dict) and _league_match_key(league.get("name")) == name_key
+    ]
+    return candidates[0] if len(candidates) == 1 else None
+
+
+def verify_espn_finals_with_highlightly(leagues, highlightly_matches):
+    """Verify ESPN finals only when exact competition, fixture, kickoff, and score all agree."""
+    candidates = {}
+    for item in highlightly_matches or []:
+        if not isinstance(item, dict) or str(item.get("status") or "").lower() != "post":
+            continue
+        league_key = _highlightly_competition_key(item.get("league"), leagues)
+        identity = fixture_identity(item)
+        scores = _verified_score_pair(item)
+        if league_key and identity and scores is not None:
+            candidates.setdefault((league_key, identity), set()).add(scores)
+
+    confirmed = 0
+    disagreements = 0
+    ambiguous = 0
+    for league_key, league in (leagues or {}).items():
+        if not isinstance(league, dict):
+            continue
+        for match in league.get("matches") or []:
+            if not isinstance(match, dict) or match.get("status") != "post":
+                continue
+            if match.get("result_verified") is True or match.get("result_source") != "ESPN":
+                continue
+            identity = fixture_identity(match)
+            options = candidates.get((league_key, identity)) if identity else None
+            if not options:
+                continue
+            if len(options) != 1:
+                ambiguous += 1
+                continue
+            espn_scores = _verified_score_pair(match)
+            if espn_scores is None:
+                continue
+            highlightly_scores = next(iter(options))
+            if espn_scores == highlightly_scores:
+                match["result_verified"] = True
+                match["result_verification"] = "highlightly_confirmed"
+                match["result_source"] = "ESPN+Highlightly"
+                confirmed += 1
+            else:
+                match["result_verified"] = False
+                match["result_verification"] = "provider_score_disagreement"
+                disagreements += 1
+    return {"confirmed": confirmed, "disagreements": disagreements, "ambiguous": ambiguous}
+
 def main():
     if not DATA_FILE.exists():
         raise SystemExit("data.json is missing; refusing to create an incomplete dataset.")
@@ -1097,31 +1238,38 @@ def main():
                         muscat_today.strftime("%Y-%m-%d"),
                         (muscat_today + dt.timedelta(days=1)).strftime("%Y-%m-%d")]
             # Use stable public badge URLs; do not spend six extra API calls on league artwork.
-            for api_day in api_days:
-                for fixture_item in fetch_api_football_fixtures(api_day, api_football_key):
-                    league_info = fixture_item.get("league") or {}
-                    league_id = league_info.get("id")
-                    slug = next((k for k, value in API_FOOTBALL_LEAGUES.items()
-                                 if value == league_id), None)
-                    if not slug:
-                        continue
-                    old_league = leagues.get(slug) or {}
-                    league_logo = clean(league_info.get("logo"))
-                    if league_logo.startswith("https://"):
-                        api_football_league_logos[slug] = league_logo
-                    arabic_league_name = old_league.get("name") or LEAGUE_NAMES.get(slug.split("/")[-1], slug)
-                    match = api_football_match(fixture_item, arabic_league_name)
-                    if match:
-                        api_football_by_league.setdefault(slug, []).append(match)
+            api_fixture_items, successful_api_days, failed_api_days = fetch_api_football_window(api_days, api_football_key)
+            for fixture_item in api_fixture_items:
+                league_info = fixture_item.get("league") or {}
+                league_id = league_info.get("id")
+                slug = next((k for k, value in API_FOOTBALL_LEAGUES.items()
+                             if value == league_id), None)
+                if not slug:
+                    continue
+                old_league = leagues.get(slug) or {}
+                league_logo = clean(league_info.get("logo"))
+                if league_logo.startswith("https://"):
+                    api_football_league_logos[slug] = league_logo
+                arabic_league_name = old_league.get("name") or LEAGUE_NAMES.get(slug.split("/")[-1], slug)
+                match = api_football_match(fixture_item, arabic_league_name)
+                if match:
+                    api_football_by_league.setdefault(slug, []).append(match)
             api_football_ok = True
             updated.pop("api_football_suspended_until", None)
-            print(f"API-Football connected: {len(api_football_by_league)} mapped competitions received fixture data.")
+            print(
+                "API-Football connected: "
+                f"{len(successful_api_days)}/{len(api_days)} date requests succeeded; "
+                f"{sum(len(items) for items in api_football_by_league.values())} fixtures "
+                f"across {len(api_football_by_league)} mapped competitions."
+            )
+            if failed_api_days:
+                print("API-Football partial-date warnings: " + " | ".join(failed_api_days))
         except Exception as api_error:
-            error_text = str(api_error)
-            if any(token in error_text.lower() for token in ("suspend", "account suspended", "http 401", "http 403")):
+            diagnostic = f"{type(api_error).__name__}: {api_error}"
+            if any(token in diagnostic.lower() for token in ("suspend", "account suspended", "http 401", "http 403")):
                 updated["api_football_suspended_until"] = muscat_day_key
-            errors.append("API-Football unavailable; ESPN fallback retained: " + error_text)
-            print("API-Football unavailable; retaining ESPN data for mapped competitions.")
+            errors.append("API-Football unavailable; ESPN fallback retained: " + diagnostic)
+            print("API-Football unavailable; retaining ESPN data. Diagnostic: " + diagnostic)
     else:
         errors.append("API_FOOTBALL_KEY is not configured; ESPN fallback retained.")
         print("API_FOOTBALL_KEY=MISSING; ESPN fallback retained.")
@@ -1282,12 +1430,25 @@ def main():
     highlightly_key = os.environ.get("HIGHLIGHTLY_API_KEY", "").strip()
     if highlightly_key:
         try:
-            highlightly_matches = fetch_highlightly_matches(highlightly_key)
+            fresh_highlightly_matches = fetch_highlightly_matches(highlightly_key)
+            highlightly_matches = retain_recent_highlightly_finals(
+                fresh_highlightly_matches,
+                old.get("highlightly_matches") or [],
+                old.get("highlightly_matches_updated_at"),
+                max_age_hours=36,
+            )
             enrich_highlightly_match_logos(highlightly_matches, max_requests=18)
             merge_highlightly_league_matches(leagues, highlightly_matches)
             updated["highlightly_matches"] = highlightly_matches
             updated["highlightly_matches_updated_at"] = NOW_ISO
             updated["highlightly_matches_provider"] = "Highlightly"
+            verification = verify_espn_finals_with_highlightly(leagues, highlightly_matches)
+            print(
+                "Highlightly independent final-score check: "
+                f"{verification['confirmed']} confirmed, "
+                f"{verification['disagreements']} disagreements, "
+                f"{verification['ambiguous']} ambiguous."
+            )
             print(f"Highlightly matches connected: {len(highlightly_matches)} fixtures received.")
         except Exception as exc:
             errors.append("Highlightly matches: " + str(exc))

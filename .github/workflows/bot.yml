@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: refresh-sloom360-primary-data
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   update-data:
@@ -96,6 +96,15 @@ jobs:
           generated_path = Path("data.json")
           generated = json.loads(generated_path.read_text(encoding="utf-8"))
           latest = json.loads(Path("/tmp/sloom365-latest-main.json").read_text(encoding="utf-8"))
+          # A concurrent hourly refresh may have verified a final score after
+          # this five-minute collector started. Reconcile integrity and secondary
+          # provider data against the newest main snapshot before publishing.
+          import sys
+          sys.path.insert(0, ".")
+          import bot
+          verified_preserved = bot.preserve_verified_match_fields(latest, generated)
+          secondary_preserved = bot.preserve_secondary_provider_data(latest, generated)
+          print(f"Preserved {verified_preserved} verified match fields and {secondary_preserved} secondary-provider fixtures from latest main.")
           preserved_keys = (
               "highlightly_matches",
               "highlightly_matches_updated_at",
