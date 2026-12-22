@@ -139,7 +139,7 @@ jobs:
               link = str(item.get("link") or "")
               host = (urlparse(link).hostname or "").lower()
               headline = str(item.get("headline") or "")
-              if link.startswith("https://") and any(host == domain or host.endswith("." + domain) for domain in allowed_hosts) and arabic.search(headline):
+              if link.startswith("https://") and any(host == domain or host.endswith("." + domain) for domain in allowed_hosts) and arabic.search(headline) and refresh_data.is_association_football_news(item):
                   trusted_news.append(item)
           if trusted_news:
               generated["news_sources"] = trusted_news
@@ -150,7 +150,7 @@ jobs:
                   link = str(item.get("link") or "")
                   host = (urlparse(link).hostname or "").lower()
                   headline = str(item.get("headline") or "")
-                  if link.startswith("https://") and any(host == domain or host.endswith("." + domain) for domain in allowed_hosts) and arabic.search(headline):
+                  if link.startswith("https://") and any(host == domain or host.endswith("." + domain) for domain in allowed_hosts) and arabic.search(headline) and refresh_data.is_association_football_news(item):
                       latest_news.append(item)
               generated["news_sources"] = latest_news
               generated["news_sources_updated_at"] = latest.get("news_sources_updated_at")
