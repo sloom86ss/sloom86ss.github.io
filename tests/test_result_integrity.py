@@ -502,5 +502,11 @@ class ResultIntegrityTests(unittest.TestCase):
 
 
 
+    def test_hourly_refresh_workflow_does_not_cancel_active_collection(self):
+        workflow = (ROOT / ".github/workflows/refresh-football-data.yml").read_text(encoding="utf-8")
+        self.assertIn("cancel-in-progress: false", workflow)
+
+
+
 if __name__ == "__main__":
     unittest.main()
