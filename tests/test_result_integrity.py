@@ -381,6 +381,7 @@ class ResultIntegrityTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/bot.yml").read_text(encoding="utf-8")
         self.assertIn("bot.preserve_verified_match_fields(latest, generated)", workflow)
         self.assertIn("bot.preserve_secondary_provider_data(latest, generated)", workflow)
+        self.assertIn("cancel-in-progress: false", workflow)
 
 
 
