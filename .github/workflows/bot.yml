@@ -103,6 +103,7 @@ jobs:
           sys.path.insert(0, ".")
           import bot
           verified_preserved = bot.preserve_verified_match_fields(latest, generated)
+          verified_finals_preserved = bot.preserve_recent_verified_final_matches(latest, generated)
           secondary_preserved = bot.preserve_secondary_provider_data(latest, generated)
           sys.path.insert(0, "scripts")
           import refresh_data
@@ -115,7 +116,7 @@ jobs:
               generated.get("leagues") or {}, recent_highlightly
           )
           print(
-              f"Preserved {verified_preserved} verified match fields, "
+              f"Preserved {verified_preserved} verified match fields and {verified_finals_preserved} omitted verified finals, "
               f"{secondary_preserved} secondary-provider fixtures, and "
               f"{highlightly_merge['added']} country-matched Highlightly fixtures."
           )
