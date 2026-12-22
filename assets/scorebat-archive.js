@@ -3,7 +3,7 @@
   'use strict';
   const root=document.querySelector('#sloom-video-screen .sloom-summary-screen');
   if(!root)return;
-  root.innerHTML='<div class="sloom-archive-ui" dir="rtl"><div class="sloom-archive-controls"><label>ملخصات النادي<select id="sloomArchiveClub"><option value="barcelona">برشلونة فقط</option></select></label><label>المباراة الحالية<select id="sloomArchiveMatch"><option>جارٍ تحميل الأرشيف…</option></select></label><label>الملخص<select id="sloomArchiveVideo" disabled><option>جارٍ التحميل</option></select></label></div><p class="sloom-archive-match-note" aria-live="polite"></p><div class="sloom-archive-player" id="sloomArchivePlayer"><span>جارٍ تحميل فيديوهات الملخصات…</span></div></div>';
+  root.innerHTML='<div class="sloom-archive-ui" dir="rtl"><div class="sloom-archive-controls"><label>ملخصات النادي<select id="sloomArchiveClub"><option value="barcelona">برشلونة فقط</option><option value="all">كل الملخصات المتاحة</option></select></label><label>المباراة الحالية<select id="sloomArchiveMatch"><option>جارٍ تحميل الأرشيف…</option></select></label><label>الملخص<select id="sloomArchiveVideo" disabled><option>جارٍ التحميل</option></select></label></div><p class="sloom-archive-match-note" aria-live="polite"></p><div class="sloom-archive-player" id="sloomArchivePlayer"><span>جارٍ تحميل فيديوهات الملخصات…</span></div></div>';
   const clubSelect=root.querySelector('#sloomArchiveClub');
   const matchSelect=root.querySelector('#sloomArchiveMatch');
   const videoSelect=root.querySelector('#sloomArchiveVideo');
@@ -45,8 +45,10 @@
   function renderMatchOptions(preferredIndex){
     const preferred=Number.isInteger(preferredIndex)?String(preferredIndex):matchSelect.value;
     matchSelect.replaceChildren();
+    const hasBarcelonaMatches=matches.some(isBarcelonaMatch);
+    const showAll=clubSelect.value==='all'||!hasBarcelonaMatches;
     matches.forEach((match,index)=>{
-      if(!isBarcelonaMatch(match))return;
+      if(!showAll&&!isBarcelonaMatch(match))return;
       const option=document.createElement('option');
       option.value=String(index);
       const date=match.date?new Date(match.date):null;
@@ -59,7 +61,7 @@
     }else{
       const option=document.createElement('option');
       option.value='';
-      option.textContent='لا توجد ملخصات برشلونة في موجز ScoreBat الحالي';
+      option.textContent='لا توجد ملخصات متاحة في موجز ScoreBat الحالي';
       matchSelect.appendChild(option);
     }
     return matchSelect.value!=='';
@@ -75,7 +77,7 @@
       player.textContent='لا توجد ملخصات لهذا الاختيار في الأرشيف الحالي.';
     }
     const note=root.querySelector('.sloom-archive-match-note');
-    if(note)note.textContent='ملخصات برشلونة فقط من ScoreBat، مرتبة من الأحدث إلى الأقدم.';
+    if(note)note.textContent=clubSelect.value==='all'?'عرض أحدث الملخصات المتاحة من ScoreBat.':'ملخصات برشلونة فقط من ScoreBat، مرتبة من الأحدث إلى الأقدم.';
   });
   function findOfficialHighlight(match){
     const home=[match?.home?.name,match?.home?.short_name].filter(Boolean).map(normalizeTeam);
@@ -397,6 +399,12 @@
     const scorebatFeed=Array.isArray(scorebat)?scorebat:(Array.isArray(scorebat.response)?scorebat.response:[]);
     matches=deduplicateMatches(scorebatFeed);
     matches.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+    const hasBarcelonaMatches=matches.some(isBarcelonaMatch);
+    if(!hasBarcelonaMatches)clubSelect.value='all';
+    const clubAll=clubSelect.querySelector('option[value="all"]');
+    if(clubAll)clubAll.textContent=hasBarcelonaMatches?'كل الملخصات المتاحة':'كل الملخصات المتاحة — لا توجد برشلونة حالياً';
+    const archiveNote=root.querySelector('.sloom-archive-match-note');
+    if(archiveNote)archiveNote.textContent=hasBarcelonaMatches?'ملخصات برشلونة من ScoreBat، مرتبة من الأحدث إلى الأقدم.':'لا تتوفر ملخصات برشلونة في موجز ScoreBat الحالي؛ نعرض الملخصات المتاحة بدلاً من ترك الشاشة فارغة.';
     renderMatchOptions();
     if(matches.length&&matchSelect.value!==''){fillVideos();observeHighlightsTicker();if(pendingMatchRequest)window.sloomOpenHighlightsForMatch(pendingMatchRequest.homeName,pendingMatchRequest.awayName);}
     else {player.classList.add('is-empty');player.textContent='لا توجد ملخصات متاحة حالياً.';}
