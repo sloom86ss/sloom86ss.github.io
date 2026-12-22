@@ -1,6 +1,14 @@
 name: SLOOM match card and highlights regression checks
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "assets/sloom-premium-match-cards.css"
+      - "assets/scorebat-archive.js"
+      - "tests/**"
+      - ".github/workflows/match-card-regression.yml"
   pull_request:
     branches: [main]
     paths:
