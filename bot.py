@@ -729,11 +729,13 @@ def preserve_secondary_provider_data(previous, current):
     }
 
     def team_key(value):
-        return re.sub(r"[^a-z0-9]+", "", str(value or "").lower())
+        return re.sub(r"[^\w]+", "", str(value or "").casefold(), flags=re.UNICODE)
 
     def same_team(left, right):
+        # Exact normalized names only: substring matching can confuse clubs
+        # such as "United" and "Manchester United" and suppress a real fixture.
         a, b = team_key(left), team_key(right)
-        return bool(a and b and (a == b or (min(len(a), len(b)) >= 6 and (a in b or b in a))))
+        return bool(a and b and a == b)
 
     preserved_fixtures = 0
     for league_key in api_leagues:
@@ -747,7 +749,7 @@ def preserve_secondary_provider_data(previous, current):
             if not kickoff:
                 continue
             match_day = (kickoff + timedelta(hours=4)).date()
-            if muscat_today <= match_day <= muscat_today + timedelta(days=1):
+            if muscat_today - timedelta(days=1) <= match_day <= muscat_today + timedelta(days=1):
                 cached.append(match)
 
         if not cached:
