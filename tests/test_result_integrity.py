@@ -276,6 +276,7 @@ class ResultIntegrityTests(unittest.TestCase):
         }
         leagues = {"soccer/esp.1": {"matches": [espn_match]}}
         highlightly = [{
+            "league": "La Liga",
             "date": "2026-12-23T18:00:40+00:00",
             "home": {"name": "Sevilla", "score": "2"},
             "away": {"name": "Real Madrid", "score": "1"},
@@ -295,6 +296,7 @@ class ResultIntegrityTests(unittest.TestCase):
         }
         leagues = {"soccer/esp.1": {"matches": [espn_match]}}
         reversed_match = {
+            "league": "La Liga",
             "date": "2026-12-23T18:00:00Z",
             "home": {"name": "Real Madrid", "score": "2"},
             "away": {"name": "Sevilla", "score": "1"},
@@ -321,6 +323,7 @@ class ResultIntegrityTests(unittest.TestCase):
         }
         leagues = {"soccer/esp.1": {"matches": [match]}}
         conflicting = [{
+            "league": "La Liga",
             "date": "2026-12-23T18:00:00Z",
             "home": {"name": "Sevilla", "score": "0"},
             "away": {"name": "Real Madrid", "score": "1"},
@@ -429,6 +432,7 @@ class ResultIntegrityTests(unittest.TestCase):
         previous_stamp = (refresh_data.NOW - timedelta(hours=6)).isoformat().replace("+00:00", "Z")
         previous_highlightly = [{
             "id": "highlightly-chelsea-villa",
+            "league": "Premier League",
             "date": "2026-12-21T20:00:00Z",
             "home": {"name": "Chelsea", "score": "0"},
             "away": {"name": "Aston Villa", "score": "2"},
@@ -473,6 +477,27 @@ class ResultIntegrityTests(unittest.TestCase):
         self.assertIn("allowedScoreBat=['scorebat.com','www.scorebat.com']", archive)
         self.assertIn("YouTube is intentionally disabled in the archive", archive)
         self.assertIn("return null", archive)
+
+
+
+    def test_highlightly_same_teams_and_kickoff_in_wrong_competition_do_not_verify(self):
+        espn_match = {
+            "date": "2026-12-23T18:00:00Z",
+            "home": {"name": "Chelsea", "score": "0"},
+            "away": {"name": "Aston Villa", "score": "2"},
+            "status": "post", "result_source": "ESPN", "result_verified": False,
+        }
+        leagues = {"soccer/eng.1": {"name": "الدوري الإنجليزي الممتاز", "matches": [espn_match]}}
+        wrong_competition = [{
+            "league": "La Liga",
+            "date": "2026-12-23T18:00:00Z",
+            "home": {"name": "Chelsea", "score": "0"},
+            "away": {"name": "Aston Villa", "score": "2"},
+            "status": "post",
+        }]
+        result = refresh_data.verify_espn_finals_with_highlightly(leagues, wrong_competition)
+        self.assertEqual(result["confirmed"], 0)
+        self.assertIs(espn_match["result_verified"], False)
 
 
 
