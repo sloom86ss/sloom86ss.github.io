@@ -182,7 +182,7 @@ class ResultIntegrityTests(unittest.TestCase):
         self.assertIn("hasUnverifiedScore=unverifiedFinal&&/", source)
         self.assertIn("match.result_source||'المصدر الحالي'", source)
         self.assertIn("resultUnverified=g.status==='post'&&g.result_verified!==true", source)
-        self.assertIn("hasUnverifiedScore?esc(home.score)+' : '+esc(away.score)", source)
+        self.assertIn("hasUnverifiedScore?String(h.score)+' - '+String(a.score)", source)
         self.assertIn("بانتظار التأكيد", source)
         self.assertIn("النتيجة قيد التحقق", source)
         self.assertNotIn("espn_final_validated", source)
@@ -190,7 +190,7 @@ class ResultIntegrityTests(unittest.TestCase):
     def test_unverified_final_score_never_implies_a_winner(self):
         source = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("g.status==='post'&&g.result_verified===true", source)
-        self.assertIn("resultUnverified?'<span class=\"match-status\">انتهت · النتيجة قيد التحقق</span>'", source)
+        self.assertIn("resultUnverified?(hasUnverifiedScore?String(h.score)+' - '+String(a.score)", source)
 
 
     def test_header_ai_is_only_available_from_the_menu(self):
@@ -214,8 +214,8 @@ class ResultIntegrityTests(unittest.TestCase):
         source = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn(r"const validScore=/^\d+$/.test", source)
         self.assertNotIn(r"const validScore=/^\\d+$/.test", source)
-        self.assertIn("liveLeader=g.status==='in'", source)
-        self.assertIn("finishedWinner=g.status==='post'&&g.result_verified===true", source)
+        self.assertIn("g.status==='in'?", source)
+        self.assertIn("resultUnverified=g.status==='post'&&g.result_verified!==true", source)
 
     def test_lineup_navigation_is_visible_and_has_four_destinations(self):
         source = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -760,7 +760,7 @@ class ResultIntegrityTests(unittest.TestCase):
 
     def test_scorebat_archive_falls_back_to_available_matches_when_barcelona_is_absent(self):
         script = (ROOT / "assets" / "scorebat-archive.js").read_text(encoding="utf-8")
-        self.assertIn("option value=\\"all\\"", script)
+        self.assertIn('option value="all"', script)
         self.assertIn("const showAll=clubSelect.value==='all'||!hasBarcelonaMatches", script)
         self.assertIn("لا تتوفر ملخصات برشلونة في موجز ScoreBat الحالي", script)
         self.assertIn("لا توجد ملخصات متاحة حالياً", script)

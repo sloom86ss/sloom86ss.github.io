@@ -1286,17 +1286,17 @@ function render(){
  const staleLabel=league.stale?'<span class="sloom-data-stale" title="'+esc(league.live_refresh_error||'تعذر التحقق من آخر تحديث')+'">⚠ بيانات غير مؤكدة التحديث</span>':'';
  card.innerHTML='<div class="league-title">'+(league.logo?'<img class="sloom-league-title-logo" loading="lazy" decoding="async" src="'+esc(league.logo)+'" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">':'')+'<b>'+esc(league.name||key)+'</b><span>'+heading+'</span>'+staleLabel+'</div>';
  visibleGames.forEach(g=>{const home=g.home||{},away=g.away||{};const kickoff=Date.parse(g.date||g.time||''),nearKickoff=g.status==='pre'&&Number.isFinite(kickoff)&&kickoff>Date.now()&&kickoff<=Date.now()+30*60*1000;
- const resultUnverified=g.status==='post'&&g.result_verified!==true;const homeScore=Number(home.score),awayScore=Number(away.score);const validScore=/^\d+$/.test(String(home.score??''))&&/^\d+$/.test(String(away.score??''))&&Number.isSafeInteger(homeScore)&&Number.isSafeInteger(awayScore)&&homeScore>=0&&awayScore>=0;const westernDigits=value=>String(value??'').replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));const state=g.status==='in'?(league.stale?'<span class="match-status is-stale">⚠ تعذر التحقق من المباشر</span>':sloomIsHalftime(g)?'<span class="match-status is-halftime" data-sloom-minute-id="'+esc(g.id||'')+'">استراحة بين الشوطين</span>':'<span class="live" data-sloom-minute-id="'+esc(g.id||'')+'">● جارية الآن · الدقيقة '+esc(sloomMatchMinute(g))+'</span>'):g.status==='post'?'<span class="match-status">انتهت</span>':nearKickoff?'<span class="match-status">⏳ بعد قليل</span>':'<span class="match-status">لم تبدأ</span>';const score=g.status==='pre'?'— : —':validScore?westernDigits(home.score)+' : '+westernDigits(away.score):'— : —';const dt=g.date||g.time;let when='';if(dt){const d=new Date(dt);if(!Number.isNaN(d.getTime()))when=new Intl.DateTimeFormat('ar-OM-u-nu-arab',{timeZone:'Asia/Muscat',weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(d)+' · بتوقيت عُمان'}
+ const resultUnverified=g.status==='post'&&g.result_verified!==true;const homeScore=Number(home.score),awayScore=Number(away.score);const validScore=/^\d+$/.test(String(home.score??''))&&/^\d+$/.test(String(away.score??''))&&Number.isSafeInteger(homeScore)&&Number.isSafeInteger(awayScore)&&homeScore>=0&&awayScore>=0;const finishedWinner=g.status==='post'&&g.result_verified===true;const liveLeader=g.status==='in';const hasUnverifiedScore=resultUnverified&&validScore;const westernDigits=value=>String(value??'').replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));const state=g.status==='in'?(league.stale?'<span class="match-status is-stale">⚠ تعذر التحقق من المباشر</span>':sloomIsHalftime(g)?'<span class="match-status is-halftime" data-sloom-minute-id="'+esc(g.id||'')+'">استراحة بين الشوطين</span>':'<span class="live" data-sloom-minute-id="'+esc(g.id||'')+'">● جارية الآن · الدقيقة '+esc(sloomMatchMinute(g))+'</span>'):g.status==='post'?'<span class="match-status">انتهت</span>':nearKickoff?'<span class="match-status">⏳ بعد قليل</span>':'<span class="match-status">لم تبدأ</span>';const score=g.status==='pre'?'— : —':validScore?westernDigits(home.score)+' : '+westernDigits(away.score):'— : —';const dt=g.date||g.time;let when='';if(dt){const d=new Date(dt);if(!Number.isNaN(d.getTime()))when=new Intl.DateTimeFormat('ar-OM-u-nu-arab',{timeZone:'Asia/Muscat',weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(d)+' · بتوقيت عُمان'}
  const m=document.createElement('div');m.className='match sloom-match-card';
  const competitionName=sloomLeagueLabel(key,league);
  const competitionLogo=league.logo||g.league_logo||'';
  const countryFlags={'soccer/eng.1':'🇬🇧','soccer/esp.1':'🇪🇸','soccer/ita.1':'🇮🇹','soccer/ger.1':'🇩🇪','soccer/fra.1':'🇫🇷','soccer/ksa.1':'🇸🇦','soccer/uefa.champions':'🇪🇺','soccer/uefa.europa':'🇪🇺','soccer/uefa.europa.conf':'🇪🇺','soccer/esp.copa_del_rey':'🇪🇸','soccer/eng.fa':'🇬🇧','soccer/ita.coppa_italia':'🇮🇹','soccer/ger.dfb_pokal':'🇩🇪','soccer/fra.coupe_de_france':'🇫🇷'};
  const competitionFlag=countryFlags[key]||'⚽';
- const cardCenterValue=g.status==='pre'&&Number.isFinite(kickoff)?new Intl.DateTimeFormat('ar-OM-u-nu-arab',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(new Date(kickoff)):score;
+ const cardCenterValue=g.status==='pre'&&Number.isFinite(kickoff)?new Intl.DateTimeFormat('ar-OM-u-nu-arab',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit',hourCycle:'h12'}).format(new Date(kickoff)):score;const cardScore=resultUnverified?(hasUnverifiedScore?esc(home.score)+' : '+esc(away.score):'— : —'):cardCenterValue;
  const statusClass=g.status==='in'?'is-live':g.status==='post'?'is-finished':'is-upcoming';
- const statusText=g.status==='in'?(sloomIsHalftime(g)?'استراحة بين الشوطين':'مباشرة · '+sloomMatchMinute(g)+' دقيقة'):g.status==='post'?'انتهت المباراة':nearKickoff?'بعد قليل':'لم تبدأ';
+ const statusText=g.status==='in'?(sloomIsHalftime(g)?'استراحة بين الشوطين':'مباشرة · '+sloomMatchMinute(g)+' دقيقة'):g.status==='post'?(resultUnverified?(validScore?'انتهت · النتيجة غير مؤكدة':'انتهت · النتيجة قيد التحقق'):'انتهت المباراة'):nearKickoff?'بعد قليل':'لم تبدأ';const statusMarkup=resultUnverified?'<span class="match-status">انتهت · النتيجة قيد التحقق</span>':'<span class="sloom-match-status '+statusClass+'">'+statusText+'</span>';const homeLeads=validScore&&homeScore>awayScore,awayLeads=validScore&&awayScore>homeScore;const homeResultClass=finishedWinner&&homeLeads?' is-winner':liveLeader&&homeLeads?' is-leading':'';const awayResultClass=finishedWinner&&awayLeads?' is-winner':liveLeader&&awayLeads?' is-leading':'';
  m.__sloomMatchInfo={league:competitionName,leagueKey:key,match:g};
- m.innerHTML='<div class="sloom-match-competition"><span class="sloom-match-country">'+competitionFlag+'</span>'+(competitionLogo?'<img class="sloom-match-league-logo" loading="lazy" src="'+esc(competitionLogo)+'" alt="" onerror="this.hidden=true">':'')+'<strong>'+esc(competitionName)+'</strong><span class="sloom-match-kickoff">'+(when?esc(when):'موعد المباراة غير متاح')+'</span></div><div class="teams" dir="ltr"><div class="team home-team" data-side="home"><img loading="lazy" src="'+esc(home.logo||'')+'" alt="شعار '+esc(arTeam(home.name||'الفريق الأول'))+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="sloom-team-logo-fallback" hidden>⚽</span><span class="sloom-team-name">'+esc(arTeam(home.name||'الفريق الأول'))+'</span></div><div class="score" dir="ltr" aria-label="نتيجة صاحب الأرض ثم الضيف">'+cardCenterValue+'</div><div class="team away away-team" data-side="away"><img loading="lazy" src="'+esc(away.logo||'')+'" alt="شعار '+esc(arTeam(away.name||'الفريق الثاني'))+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="sloom-team-logo-fallback" hidden>⚽</span><span class="sloom-team-name">'+esc(arTeam(away.name||'الفريق الثاني'))+'</span></div></div><div class="sloom-match-footer"><span class="sloom-match-status '+statusClass+'">'+statusText+'</span><button type="button" class="sloom-match-details" aria-label="تفاصيل المباراة">تفاصيل المباراة <span aria-hidden="true">‹</span></button></div>';
+ m.innerHTML='<div class="sloom-match-competition"><span class="sloom-match-country">'+competitionFlag+'</span>'+(competitionLogo?'<img class="sloom-match-league-logo" loading="lazy" src="'+esc(competitionLogo)+'" alt="" onerror="this.hidden=true">':'')+'<strong>'+esc(competitionName)+'</strong><span class="sloom-match-kickoff">'+(when?esc(when):'موعد المباراة غير متاح')+'</span></div><div class="teams" dir="ltr"><div class="team home-team'+homeResultClass+'" data-side="home"><img loading="lazy" src="'+esc(home.logo||'')+'" alt="شعار '+esc(arTeam(home.name||'الفريق الأول'))+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="sloom-team-logo-fallback" hidden>⚽</span><span class="sloom-team-name">'+esc(arTeam(home.name||'الفريق الأول'))+'</span></div><div class="score" dir="ltr" aria-label="نتيجة صاحب الأرض ثم الضيف">'+cardScore+(resultUnverified?'<small class="sloom-score-source">'+esc(g.result_source||'المصدر الحالي')+' · بانتظار التأكيد</small>':'')+'</div><div class="team away away-team'+awayResultClass+'" data-side="away"><img loading="lazy" src="'+esc(away.logo||'')+'" alt="شعار '+esc(arTeam(away.name||'الفريق الثاني'))+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="sloom-team-logo-fallback" hidden>⚽</span><span class="sloom-team-name">'+esc(arTeam(away.name||'الفريق الثاني'))+'</span></div></div><div class="sloom-match-footer">'+statusMarkup+'<button type="button" class="sloom-match-details" aria-label="تفاصيل المباراة">تفاصيل المباراة <span aria-hidden="true">‹</span></button></div>';
  m.setAttribute('role','button');m.setAttribute('tabindex','0');m.setAttribute('aria-label',arTeam(home.name||'الفريق الأول')+' '+score+' '+arTeam(away.name||'الفريق الثاني')+'، اضغط لعرض التفاصيل');
  m.style.cursor='pointer';
  m.querySelector('.sloom-match-details')?.addEventListener('click',event=>{event.stopPropagation();openMatchModal({league:competitionName,leagueKey:key,match:g});});
@@ -4287,3 +4287,131 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 if(document.body&&'MutationObserver'in window)new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+
+
+<!-- SLOOM365SPORT final cascade repair: preserve existing sections and apply the approved black/gold home layout last. -->
+<style id="sloom365-black-gold-cascade-repair-v1">
+:root{
+ color-scheme:dark!important;
+ --bg:#050505!important;--surface:#101010!important;--surface2:#17130b!important;
+ --line:#806128!important;--text:#f7f1e3!important;--muted:#c8b98f!important;
+ --sloom-gold:#e6bd59!important;--sloom-gold-bright:#ffe69a!important;
+}
+html,body,#home{background:#050505!important;color:#f7f1e3!important}
+#home>.sloom-header-top{
+ display:grid!important;grid-template-columns:42px minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;align-items:center!important;gap:7px!important;
+ padding:9px 10px!important;border:1px solid #8b6a28!important;border-radius:15px!important;
+ background:radial-gradient(ellipse at 50% 0%,#251b09 0%,#080808 72%)!important;
+}
+#home>.sloom-header-top>.sloom-brand-stack{
+ grid-column:1/-1!important;grid-row:1!important;display:flex!important;
+ visibility:visible!important;justify-content:center!important;width:100%!important;
+}
+#home>.sloom-header-top>#sloomMenuToggle,
+#home>.sloom-header-top>.sloom-menu-toggle{
+ grid-column:1!important;grid-row:2!important;display:flex!important;
+ visibility:visible!important;opacity:1!important;min-width:40px!important;min-height:40px!important;
+ border:1px solid #8b6a28!important;border-radius:10px!important;
+ background:linear-gradient(145deg,#21190a,#090909)!important;color:#ffe69a!important;
+}
+#home>.sloom-header-top #sloom-header-actions{
+ grid-column:2!important;grid-row:2!important;display:flex!important;
+ visibility:visible!important;opacity:1!important;justify-content:flex-end!important;
+ align-items:center!important;gap:7px!important;width:100%!important;margin:0!important;
+}
+#home>.sloom-header-top #sloom-header-actions .sloom-language-control,
+#home>.sloom-header-top #sloom-header-actions #sloomLanguageToggle{display:none!important}
+#home #sloom-header-install,#home #sloom-header-notify{
+ display:inline-flex!important;visibility:visible!important;opacity:1!important;
+ min-height:40px!important;padding:7px 11px!important;border:1px solid #e6bd59!important;
+ border-radius:10px!important;background:linear-gradient(145deg,#f3d985,#bd9138 58%,#8d6722)!important;
+ color:#090806!important;font-size:11px!important;font-weight:900!important;white-space:nowrap!important;
+}
+#home #sloom-header-actions button{flex:0 1 auto!important}
+#home>#sloom-video-screen,#sloom-video-screen{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;max-width:960px!important;min-width:0!important;
+ margin:7px auto 9px!important;padding:7px!important;box-sizing:border-box!important;
+ aspect-ratio:16/9!important;min-height:0!important;
+ border:1px solid #c39a43!important;border-radius:14px!important;
+ background:linear-gradient(145deg,#17130b,#050505)!important;
+ box-shadow:inset 0 0 25px #d4af3710,0 8px 24px #0009!important;overflow:hidden!important;
+}
+#sloom-video-screen .sloom-summary-screen,
+#sloom-video-screen .sloom-archive-player,
+#sloom-video-screen iframe,#sloom-video-screen video{
+ display:block!important;width:100%!important;max-width:100%!important;
+ aspect-ratio:16/9!important;min-height:0!important;height:auto!important;
+ border:0!important;background:#020202!important;object-fit:contain!important;
+}
+#home>#newsTicker,#home #newsTicker{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;max-width:960px!important;min-height:42px!important;
+ margin:5px auto 9px!important;padding:7px 10px!important;box-sizing:border-box!important;
+ border:1px solid #98752e!important;border-radius:10px!important;
+ background:linear-gradient(100deg,#211807,#090806,#211807)!important;color:#ffe8a8!important;
+}
+#home #newsTicker .ticker-label{
+ background:linear-gradient(135deg,#ffe69a,#bd9138)!important;color:#090806!important;
+}
+#home #sloomFeaturedLeagues{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;max-width:960px!important;margin:5px auto 9px!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;
+}
+#home #sloomFeaturedLeagues .sloom-featured-leagues-track{
+ display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+ justify-content:flex-start!important;gap:14px!important;width:100%!important;
+ max-height:none!important;padding:6px 5px!important;overflow-x:auto!important;
+ overflow-y:hidden!important;scrollbar-width:none!important;
+}
+#home #sloomFeaturedLeagues .sloom-featured-league-card{
+ display:flex!important;flex:0 0 58px!important;min-width:58px!important;
+ min-height:54px!important;align-items:center!important;justify-content:center!important;
+ padding:2px!important;border:0!important;background:transparent!important;box-shadow:none!important;
+}
+#home #sloomFeaturedLeagues .sloom-featured-league-emblem{
+ display:flex!important;width:48px!important;height:48px!important;
+ align-items:center!important;justify-content:center!important;border:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#home #sloomFeaturedLeagues .sloom-featured-league-emblem img{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;opacity:1!important;visibility:visible!important;
+}
+#home>.sloom-main-match-area{margin-top:8px!important}
+#home .sloom-main-match-area .section-head h3{color:#f3d98e!important}
+#home #leagues .league{
+ border:1px solid #806128!important;border-radius:14px!important;
+ background:linear-gradient(145deg,#17130b,#070707)!important;
+ box-shadow:inset 0 1px #fff1,0 8px 20px #0008!important;
+}
+#home #leagues .league .match{
+ border:1px solid #806128!important;border-radius:12px!important;
+ background:radial-gradient(ellipse at 50% 50%,#17140d,#080808 68%,#030303)!important;
+ color:#f7f1e3!important;box-shadow:inset 0 0 18px #b58a2a12,0 6px 18px #0009!important;
+}
+#home #leagues .league .match:has(.live){
+ border-color:#e5c46f!important;box-shadow:inset 0 0 0 1px #f0d58a25,0 0 16px #c49a3a22!important;
+}
+#home #leagues .league .score{
+ border:1px solid #c39a43!important;border-radius:9px!important;
+ background:linear-gradient(145deg,#20190b,#050505)!important;color:#ffe69a!important;
+}
+#home .sloom-ai-fab,#home #sloomAIButton{display:none!important}
+@media(max-width:520px){
+ #home>.sloom-header-top{padding:8px!important;gap:6px!important}
+ #home #sloom-header-install,#home #sloom-header-notify{min-height:37px!important;padding:6px 8px!important;font-size:10px!important}
+ #home #sloom-video-screen{margin:6px auto 7px!important;padding:5px!important}
+ #home #sloomFeaturedLeagues .sloom-featured-league-card{flex-basis:52px!important;min-width:52px!important}
+ #home #sloomFeaturedLeagues .sloom-featured-league-emblem{width:44px!important;height:44px!important}
+}
+</style>
+
+<style id="sloom-score-certainty-states-v1">
+#home .sloom-match-card .team.is-winner .sloom-team-name{color:#ffe69a!important;font-weight:900!important;text-shadow:0 0 9px #e6bd5966!important}
+#home .sloom-match-card .team.is-leading .sloom-team-name{color:#f0d58a!important;font-weight:800!important}
+#home .sloom-match-card .sloom-score-source{display:block;margin-top:3px;color:#d9c38b;font-size:9px;line-height:1.25;white-space:normal;text-align:center}
+#home .sloom-match-card .match-status{color:#e8cf91;font-weight:800}
+</style>
