@@ -1,4 +1,4 @@
-name: Refresh SLOOM 365 football data
+name: Refresh SLOOM365 API-Football data
 
 on:
   workflow_dispatch:
@@ -38,15 +38,6 @@ jobs:
           else
             echo "API_FOOTBALL_KEY=MISSING"
           fi
-      - name: Check Highlightly secret availability (never print the key)
-        env:
-          HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
-        run: |
-          if [ -n "$HIGHLIGHTLY_API_KEY" ]; then
-            echo "HIGHLIGHTLY_API_KEY=CONFIGURED"
-          else
-            echo "HIGHLIGHTLY_API_KEY=MISSING"
-          fi
       - name: Check GNews secret availability (never print the key)
         env:
           GNEWS_API_KEY: ${{ secrets.GNEWS_API_KEY }}
@@ -64,11 +55,10 @@ jobs:
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           GNEWS_API_KEY: ${{ secrets.GNEWS_API_KEY }}
-          HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
         run: python scripts/refresh_data.py
-      - name: Publish Highlightly data without overwriting live scores
+      - name: Publish API-Football data without mixing providers
         run: |
-          cp data.json /tmp/sloom365-highlightly-refresh.json
+          cp data.json /tmp/sloom365-api-football-refresh.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3; do
@@ -78,7 +68,7 @@ jobs:
           import json
           from pathlib import Path
           latest_path = Path("data.json")
-          refreshed = json.loads(Path("/tmp/sloom365-highlightly-refresh.json").read_text(encoding="utf-8"))
+          refreshed = json.loads(Path("/tmp/sloom365-api-football-refresh.json").read_text(encoding="utf-8"))
           latest = json.loads(latest_path.read_text(encoding="utf-8"))
           from datetime import datetime, timezone, timedelta
           import sys
@@ -100,39 +90,21 @@ jobs:
               return (home, away, stamp.replace(second=0, microsecond=0).isoformat())
 
           def merge_matches(incoming_matches, current_matches):
-              # Incoming data wins for the same exact fixture. Keep unmatched
-              # current fixtures so partial provider coverage cannot erase them.
+              # Retain only fixtures whose IDs and source identify API-Football.
               merged = {}
               for match in current_matches or []:
-                  identity = fixture_identity(match)
-                  key = identity or ("id", str(match.get("id") or ""))
-                  if key != ("id", ""):
-                      merged[key] = match
-              for match in incoming_matches or []:
-                  identity = fixture_identity(match)
-                  key = identity or ("id", str(match.get("id") or ""))
-                  if key == ("id", ""):
+                  if not str(match.get("id") or "").startswith("api-football-") or match.get("result_source") != "API-Football":
                       continue
-                  previous = merged.get(key)
-                  if previous and previous.get("result_verified") is True and match.get("result_verified") is not True:
-                      previous_score = (
-                          (previous.get("home") or {}).get("score"),
-                          (previous.get("away") or {}).get("score"),
-                      )
-                      incoming_score = (
-                          (match.get("home") or {}).get("score"),
-                          (match.get("away") or {}).get("score"),
-                      )
-                      if previous.get("status") == "post" and match.get("status") == "post" and previous_score == incoming_score and all(value is not None for value in incoming_score):
-                          match = dict(match)
-                          match["result_verified"] = True
-                          match["result_verification"] = previous.get("result_verification") or "api_football_confirmed"
-                          if previous.get("result_source"):
-                              match["result_source"] = previous["result_source"]
+                  key = fixture_identity(match) or ("id", str(match.get("id") or ""))
+                  merged[key] = match
+              for match in incoming_matches or []:
+                  if not str(match.get("id") or "").startswith("api-football-") or match.get("result_source") != "API-Football":
+                      continue
+                  key = fixture_identity(match) or ("id", str(match.get("id") or ""))
                   merged[key] = match
               return sorted(merged.values(), key=lambda item: item.get("date") or item.get("time") or "")
 
-          # Publish refreshed fixtures without dropping unmatched ESPN coverage.
+          # Publish API-Football fixtures only; never carry fixtures from another provider.
           incoming_leagues = refreshed.get("leagues") or {}
           current_leagues = latest.get("leagues") or {}
           for league_key, incoming in incoming_leagues.items():
@@ -164,12 +136,6 @@ jobs:
               if key in refreshed:
                   latest[key] = refreshed[key]
           keys = (
-              "highlightly_matches",
-              "highlightly_matches_updated_at",
-              "highlightly_matches_provider",
-              "highlights",
-              "highlights_updated_at",
-              "highlights_provider",
               "news_sources",
               "news_sources_updated_at",
               "news_errors",
@@ -209,7 +175,7 @@ jobs:
           images = sum(1 for item in news if str(item.get("image") or "").startswith("https://"))
           print(f"Verified Arabic publisher stories: {len(news)}; publishers: {publishers}; HTTPS images: {images}")
           latest_path.write_text(json.dumps(latest, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-          print("Merged verified Arabic news and Highlightly matches into latest live data.json")
+          print("Merged API-Football fixtures and verified Arabic news into latest live data.json")
           PY
             git add data.json
             if git diff --cached --quiet; then
@@ -224,5 +190,5 @@ jobs:
             echo "Publish race on attempt $attempt; retrying against latest main."
             sleep $((attempt * 3))
           done
-          echo "Unable to publish Highlightly data after three attempts."
+          echo "Unable to publish API-Football data after three attempts."
           exit 1
