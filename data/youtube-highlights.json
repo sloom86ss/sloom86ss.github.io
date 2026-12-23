@@ -1,10 +1,58 @@
 {
-  "updated_at": "2026-12-23T01:09:01.476839+00:00",
+  "updated_at": "2026-12-23T07:11:08.404726+00:00",
   "provider": "Official YouTube channel Atom feeds",
   "source_count": 14,
-  "successful_new_or_seen": 47,
-  "failures": [],
+  "successful_new_or_seen": 20,
+  "failures": [
+    {
+      "channel": "Bundesliga",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Ligue 1",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Iraq Stars League",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Thai League Official",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "OmanFA",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Liga Profesional de Fútbol de la AFA",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Qatar Stars League",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "J.LEAGUE International",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "channel": "Confederação Brasileira de Futebol",
+      "error": "HTTP Error 503: Service Unavailable"
+    }
+  ],
   "response": [
+    {
+      "video_id": "4pS_giMvHoU",
+      "title": "The Highlight Hattrick of MD17 by Goalitos LALIGA!",
+      "competition": "الدوري الإسباني",
+      "date": "2026-12-23T03:00:23+00:00",
+      "source": "LALIGA",
+      "source_url": "https://www.youtube.com/watch?v=4pS_giMvHoU",
+      "embed_url": "https://www.youtube-nocookie.com/embed/4pS_giMvHoU",
+      "summary_text": "ملخص نصي: #GOALITOS #LALIGA Suscríbete al canal de LALIGA EA SPORTS: http://goo.gl/Cp0tC",
+      "country": "Spain"
+    },
     {
       "video_id": "k1UWnh_oU_E",
       "title": "La Lazio É Supercampione! | INTER-LAZIO | HIGHLIGHTS | EA SPORTS FC SUPERCUP 2026/27",
@@ -3842,17 +3890,6 @@
       "source_url": "https://www.youtube.com/watch?v=ZnDQE-UB5o4",
       "embed_url": "https://www.youtube-nocookie.com/embed/ZnDQE-UB5o4",
       "summary_text": "ملخص نصي: Enjoy the FULL MATCH between FC Schalke 04 and Borussia Dortmund from matchday 12 of the Bundesliga 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesliga drama. Don’",
-      "country": "Germany"
-    },
-    {
-      "video_id": "A3X4rLBLZZo",
-      "title": "SV Elversberg vs. VfB Stuttgart | Matchday 12 - Bundesliga 2026/27",
-      "competition": "الدوري الألماني",
-      "date": "2026-12-06T18:49:36+00:00",
-      "source": "Bundesliga",
-      "source_url": "https://www.youtube.com/watch?v=A3X4rLBLZZo",
-      "embed_url": "https://www.youtube-nocookie.com/embed/A3X4rLBLZZo",
-      "summary_text": "ملخص نصي: Enjoy the FULL MATCH between SV Elversberg and VfB Stuttgart from matchday 12 of the Bundesliga 2026/27 season. ► Sub now: https://redirect.bundesliga.com/_bwCS ► Watch Bundesliga in your country: https://redirect.bundesliga.com/All_Broadcaster ► Join the conversation in the Bundesliga Community Tab: https://www.youtube.com/bundesliga/community We’ve seen another Matchday full of unmissable Bundesliga drama. Don’t mi",
       "country": "Germany"
     }
   ]
