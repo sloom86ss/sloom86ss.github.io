@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_from": "bot.py FEEDS",
   "generated_at": "2026-11-29",
-  "total_competitions": 168,
+  "total_competitions": 169,
   "coverage_note": "Configured feeds are not proof of successful live coverage. Verify each source's returned events and freshness before marking active.",
   "competitions": [
     {
@@ -69,11 +69,11 @@
       "id": "soccer/ksa.kings.cup",
       "name_ar": "كأس خادم الحرمين الشريفين",
       "sport": "football",
-      "primary_source": "catalog_only",
-      "primary_feed": null,
+      "primary_source": "API-Football",
+      "primary_feed": 604,
       "backup_source": null,
       "backup_coverage": "not_configured",
-      "status": "catalog_only"
+      "status": "configured_unverified"
     },
     {
       "id": "soccer/afc.champions",
@@ -1684,6 +1684,16 @@
       "backup_source": null,
       "backup_coverage": "not_configured",
       "status": "catalog_only"
+    },
+    {
+      "id": "soccer/ksa.super_cup",
+      "name_ar": "كأس السوبر السعودي",
+      "sport": "football",
+      "primary_source": "API-Football",
+      "primary_feed": 536,
+      "backup_source": null,
+      "backup_coverage": "not_configured",
+      "status": "configured_unverified"
     }
   ]
 }
