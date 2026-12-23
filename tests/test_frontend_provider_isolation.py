@@ -23,6 +23,11 @@ class FrontendProviderIsolationTests(unittest.TestCase):
             with self.subTest(retired=retired):
                 self.assertNotIn(retired, script)
 
+    def test_news_ticker_excludes_video_summary_headlines(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("ملخصات(?:\\\\s|$)", html)
+        self.assertIn("tickerItems", html)
+
     def test_match_details_use_api_football_proxy_only(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("/api/match?event=", html)
