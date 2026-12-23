@@ -27,8 +27,8 @@ class FrontendProviderIsolationTests(unittest.TestCase):
         css = (ROOT / "assets/sloom-premium-match-cards.css").read_text(encoding="utf-8")
         self.assertIn('class="match sloom-match-card"', html)
         self.assertIn("#home .league .match.sloom-match-card", css)
-        self.assertIn(".sloom-match-competition", html)
-        self.assertIn(".sloom-match-footer", html)
+        self.assertIn('class="sloom-match-competition"', html)
+        self.assertIn('class="sloom-match-footer"', html)
 
 
 if __name__ == "__main__":
