@@ -27,7 +27,7 @@ DATE_KEYS = [(NOW.date()+dt.timedelta(days=offset)).strftime("%Y%m%d") for offse
 LEAGUES = {
     "soccer/eng.1": "eng.1", "soccer/esp.1": "esp.1", "soccer/ita.1": "ita.1",
     "soccer/ger.1": "ger.1", "soccer/fra.1": "fra.1", "soccer/ksa.1": "ksa.1",
-    "soccer/ksa.kings.cup": "ksa.kings.cup", "soccer/afc.champions": "afc.champions",
+    "soccer/ksa.kings.cup": "ksa.kings.cup", "soccer/ksa.super_cup": "ksa.super_cup", "soccer/afc.champions": "afc.champions",
     "soccer/afc.cup": "afc.cup", "soccer/caf.champions": "caf.champions",
     "soccer/caf.confed": "caf.confed", "soccer/caf.nations": "caf.nations",
     "soccer/por.1": "por.1", "soccer/ned.1": "ned.1", "soccer/uefa.champions": "uefa.champions",
@@ -207,6 +207,8 @@ LEAGUE_NAMES = {
     "uefa.euro.u19": "أمم أوروبا تحت 19 سنة",
     "uefa.nations": "دوري الأمم الأوروبية",
     "uefa.w.nations": "دوري الأمم الأوروبية للسيدات",
+    "ksa.kings.cup": "كأس خادم الحرمين الشريفين",
+    "ksa.super_cup": "كأس السوبر السعودي",
     "eng.2": "التشامبيونشيب الإنجليزي",
     "eng.3": "الدوري الإنجليزي الدرجة الأولى",
     "eng.4": "الدوري الإنجليزي الدرجة الثانية",
@@ -360,6 +362,8 @@ API_FOOTBALL_LEAGUES = {
     "soccer/ger.1": 78,       # Bundesliga
     "soccer/fra.1": 61,       # Ligue 1
     "soccer/ksa.1": 307,      # Saudi Pro League
+    "soccer/ksa.kings.cup": 604,  # King's Cup
+    "soccer/ksa.super_cup": 536,  # Saudi Super Cup
 }
 API_FOOTBALL_URL = "https://v3.football.api-sports.io/fixtures"
 
@@ -551,11 +555,12 @@ def main():
     successful = 0
     errors = []
 
-    # Fetch today's and tomorrow's fixtures in two API calls per run. This keeps
-    # Keep API request usage bounded; no fallback provider is queried.
+    # Fetch yesterday, today and tomorrow in three API calls per run. This keeps
+    # API request usage bounded; no fallback provider is queried.
     api_football_key = os.environ.get("API_FOOTBALL_KEY", "").strip()
     api_football_by_league = {}
     api_football_league_logos = {}
+    api_football_league_names = {}
     api_football_ok = False
     muscat_today = (NOW + dt.timedelta(hours=4)).date()
     muscat_day_key = muscat_today.isoformat()
@@ -575,13 +580,18 @@ def main():
                 league_id = league_info.get("id")
                 slug = next((k for k, value in API_FOOTBALL_LEAGUES.items()
                              if value == league_id), None)
+                if not slug and league_id is not None:
+                    # The date endpoint returns every competition covered by the account.
+                    # Keep unknown competitions instead of silently dropping their fixtures.
+                    slug = "soccer/api-" + str(league_id)
+                    api_football_league_names[slug] = clean(league_info.get("name")) or ("بطولة " + str(league_id))
                 if not slug:
                     continue
                 old_league = leagues.get(slug) or {}
                 league_logo = clean(league_info.get("logo"))
                 if league_logo.startswith("https://"):
                     api_football_league_logos[slug] = league_logo
-                arabic_league_name = old_league.get("name") or LEAGUE_NAMES.get(slug.split("/")[-1], slug)
+                arabic_league_name = old_league.get("name") or LEAGUE_NAMES.get(slug.split("/")[-1]) or api_football_league_names.get(slug) or slug
                 match = api_football_match(fixture_item, arabic_league_name)
                 if match:
                     api_football_by_league.setdefault(slug, []).append(match)
@@ -626,6 +636,25 @@ def main():
         else:
             previous.pop("score_source", None)
         leagues[key] = previous
+
+    # Keep every additional competition returned by the date endpoint. These are
+    # API-Football fixtures too; dynamic keys are accepted by the football UI.
+    for key, matches in api_football_by_league.items():
+        if key in LEAGUES:
+            continue
+        previous = dict(leagues.get(key) or {})
+        previous["name"] = previous.get("name") or api_football_league_names.get(key) or key
+        previous["category"] = "football"
+        previous["matches"] = sorted(matches, key=lambda item: item.get("date") or "")
+        previous["updated_at"] = NOW_ISO
+        previous["stale"] = False
+        previous["score_source"] = "API-Football"
+        badge_url = api_football_league_logos.get(key)
+        if badge_url and badge_url.startswith("https://"):
+            previous["logo"] = badge_url
+            previous["logo_source"] = "API-Football"
+        leagues[key] = previous
+        successful += 1
 
     # Publish verified league badges independently from the live-fixture API call.
     # A temporary fixtures endpoint failure must never suppress competition artwork.
