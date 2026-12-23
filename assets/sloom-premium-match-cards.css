@@ -135,23 +135,23 @@
 
 
 /* API-Football match detail tabs — same approved black / polished gold identity. */
-#home .match-events .match-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0;padding:6px;border:1px solid #725a2a;border-radius:13px;background:#090806}
-#home .match-events .match-tab{flex:1;min-width:88px;padding:9px 10px;border:1px solid #725a2a;border-radius:9px;background:#171208;color:#e9d49a;font:inherit;font-size:12px;font-weight:900}
-#home .match-events .match-tab.active{border-color:#f0d78b;background:linear-gradient(145deg,#f0d78b,#b8872e);color:#171006}
-#home .match-events .match-tab-panel{display:none;padding:8px 2px}
-#home .match-events .match-tab-panel.active{display:block}
-#home .match-events .match-tab-panel h4{margin:8px 0 12px;color:#f3d991;font-size:14px}
-#home .sloom-api-event{display:grid;grid-template-columns:44px 25px minmax(0,1fr);align-items:center;gap:9px;margin:7px 0;padding:10px;border:1px solid #59451f;border-radius:11px;background:linear-gradient(110deg,#151108,#080807);color:#f6e7bc}
-#home .sloom-api-minute{color:#f3d58a;font-variant-numeric:tabular-nums;text-align:center}
-#home .sloom-api-event strong,#home .sloom-api-lineup-team h5,#home .sloom-api-stats h5{color:#f5d98c}
-#home .sloom-api-event small{display:block;margin-top:3px;color:#c9bb97;line-height:1.6}
-#home .sloom-api-lineup-team,#home .sloom-api-stats{margin:9px 0;padding:11px;border:1px solid #5b4721;border-radius:12px;background:#0e0d09;color:#e9dfc7}
-#home .sloom-api-lineup-team h5,#home .sloom-api-stats h5{margin:0 0 8px;font-size:13px}
-#home .sloom-api-lineup-team p{color:#c7b88f;font-size:11px}
-#home .sloom-api-lineup-team ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding-inline-start:22px}
-#home .sloom-api-lineup-team li{padding:5px;border-radius:7px;background:#17140c;font-size:11px}
-#home .sloom-api-lineup-team li b{color:#f3d58a}
-#home .sloom-api-lineup-team li small{color:#bba978}
-#home .sloom-api-stats>div{display:flex;justify-content:space-between;gap:12px;padding:6px 2px;border-bottom:1px solid #3a2d17;font-size:11px}
-#home .sloom-api-stats>div b{color:#f1d58a;font-variant-numeric:tabular-nums}
-#home .sloom-api-note{margin:12px 0 2px;color:#bda978;font-size:10px;text-align:center}
+.match-events .match-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0;padding:6px;border:1px solid #725a2a;border-radius:13px;background:#090806}
+.match-events .match-tab{flex:1;min-width:88px;padding:9px 10px;border:1px solid #725a2a;border-radius:9px;background:#171208;color:#e9d49a;font:inherit;font-size:12px;font-weight:900}
+.match-events .match-tab.active{border-color:#f0d78b;background:linear-gradient(145deg,#f0d78b,#b8872e);color:#171006}
+.match-events .match-tab-panel{display:none;padding:8px 2px}
+.match-events .match-tab-panel.active{display:block}
+.match-events .match-tab-panel h4{margin:8px 0 12px;color:#f3d991;font-size:14px}
+.match-events .sloom-api-event{display:grid;grid-template-columns:44px 25px minmax(0,1fr);align-items:center;gap:9px;margin:7px 0;padding:10px;border:1px solid #59451f;border-radius:11px;background:linear-gradient(110deg,#151108,#080807);color:#f6e7bc}
+.match-events .sloom-api-minute{color:#f3d58a;font-variant-numeric:tabular-nums;text-align:center}
+.match-events .sloom-api-event strong,.match-events .sloom-api-lineup-team h5,.match-events .sloom-api-stats h5{color:#f5d98c}
+.match-events .sloom-api-event small{display:block;margin-top:3px;color:#c9bb97;line-height:1.6}
+.match-events .sloom-api-lineup-team,.match-events .sloom-api-stats{margin:9px 0;padding:11px;border:1px solid #5b4721;border-radius:12px;background:#0e0d09;color:#e9dfc7}
+.match-events .sloom-api-lineup-team h5,.match-events .sloom-api-stats h5{margin:0 0 8px;font-size:13px}
+.match-events .sloom-api-lineup-team p{color:#c7b88f;font-size:11px}
+.match-events .sloom-api-lineup-team ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding-inline-start:22px}
+.match-events .sloom-api-lineup-team li{padding:5px;border-radius:7px;background:#17140c;font-size:11px}
+.match-events .sloom-api-lineup-team li b{color:#f3d58a}
+.match-events .sloom-api-lineup-team li small{color:#bba978}
+.match-events .sloom-api-stats>div{display:flex;justify-content:space-between;gap:12px;padding:6px 2px;border-bottom:1px solid #3a2d17;font-size:11px}
+.match-events .sloom-api-stats>div b{color:#f1d58a;font-variant-numeric:tabular-nums}
+.match-events .sloom-api-note{margin:12px 0 2px;color:#bda978;font-size:10px;text-align:center}
