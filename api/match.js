@@ -1,5 +1,5 @@
 export default async function handler(req,res){
- res.setHeader("Cache-Control","public, s-maxage=45, stale-while-revalidate=90");
+ res.setHeader("Cache-Control","public, s-maxage=120, stale-while-revalidate=180");
  if(req.method!=="GET"){res.setHeader("Allow","GET");return res.status(405).json({error:"استخدم GET."});}
  const raw=String(req.query?.event||"").trim().replace(/^api-football-/,"");
  if(!/^[0-9]{1,15}$/.test(raw))return res.status(400).json({error:"معرّف المباراة غير صالح."});
