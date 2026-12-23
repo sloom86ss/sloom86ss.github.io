@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh SLOOM360 football data from public ESPN endpoints and trusted RSS feeds.
+"""Refresh SLOOM365 football data from API-Football and trusted Arabic news feeds.
 
 The updater never fabricates a result. A failed league request preserves its previous
 payload and marks that league stale so the website can hide it.
@@ -354,7 +354,7 @@ TRUSTED_NEWS_HOSTS = {
 HEADERS = {"User-Agent": "SLOOM360-Football-Data/1.0 (+https://sloom86ss.github.io/)"}
 
 # API-Football is used as a live-score source for competitions with verified IDs.
-# Other competitions continue using the ESPN fallback below.
+# No ESPN, OpenLigaDB, Highlightly, or other match-data fallback is used.
 API_FOOTBALL_LEAGUES = {
     "soccer/eng.1": 39,       # Premier League
     "soccer/esp.1": 140,      # La Liga
@@ -1382,145 +1382,33 @@ def main():
             diagnostic = f"{type(api_error).__name__}: {api_error}"
             if any(token in diagnostic.lower() for token in ("suspend", "account suspended", "http 401", "http 403")):
                 updated["api_football_suspended_until"] = muscat_day_key
-            errors.append("API-Football unavailable; ESPN fallback retained: " + diagnostic)
-            print("API-Football unavailable; retaining ESPN data. Diagnostic: " + diagnostic)
+            errors.append("API-Football unavailable; previous dataset retained: " + diagnostic)
+            print("API-Football unavailable; no fallback provider will be used. Diagnostic: " + diagnostic)
     else:
-        errors.append("API_FOOTBALL_KEY is not configured; ESPN fallback retained.")
-        print("API_FOOTBALL_KEY=MISSING; ESPN fallback retained.")
+        errors.append("API_FOOTBALL_KEY is not configured; previous dataset retained.")
+        print("API_FOOTBALL_KEY=MISSING; no fallback provider will be used.")
 
+    # API-Football is the only live fixture and score provider.
+    # Competitions outside its explicitly mapped coverage remain listed but have no stale fixtures.
     for key, slug in LEAGUES.items():
         previous = dict(leagues.get(key) or {})
         league_name = previous.get("name") or LEAGUE_NAMES.get(slug, key)
-        base_url = f"{BASE}/{urllib.parse.quote(slug, safe='.')}"
-        try:
-            # Query one calendar day at a time. ESPN rejects some multi-day
-            # date ranges for selected competitions (notably UEFA Conference League).
-            day_events = {}
-            successful_days = []
-            failed_days = []
-            date_fallback_used = False
-            for day in DATE_KEYS:
-                try:
-                    scoreboard = fetch_json(base_url + "/scoreboard?" + urllib.parse.urlencode({"dates": day, "limit": 100}))
-                except urllib.error.HTTPError as day_error:
-                    if day_error.code == 400 and not date_fallback_used:
-                        date_fallback_used = True
-                        try:
-                            # Retry once without the optional date filter for feeds that reject it.
-                            scoreboard = fetch_json(base_url + "/scoreboard?" + urllib.parse.urlencode({"limit": 100}))
-                            successful_days.append(day + " (provider default fallback)")
-                        except Exception as fallback_error:
-                            failed_days.append((day, "HTTP 400; default scoreboard fallback failed: " + str(fallback_error)))
-                            continue
-                    else:
-                        failed_days.append((day, str(day_error)))
-                        continue
-                except Exception as day_error:
-                    failed_days.append((day, str(day_error)))
-                    continue
-                else:
-                    successful_days.append(day)
-                # Competition artwork is metadata on the scoreboard response;
-                # capture it independently of whether any fixtures exist today.
-                # Discard ESPN's generic placeholder badge; it is not a competition crest.
-                if "default-team-logo" in clean(previous.get("logo")).lower():
-                    previous.pop("logo", None)
-                    previous.pop("logo_source", None)
-                for competition_meta in scoreboard.get("leagues") or []:
-                    logo_candidates = competition_meta.get("logos") or []
-                    logo_url = next((clean(item.get("href") or item.get("url"))
-                                     for item in logo_candidates
-                                     if isinstance(item, dict)
-                                     and clean(item.get("href") or item.get("url")).startswith("https://")
-                                     and "default-team-logo" not in clean(item.get("href") or item.get("url")).lower()), "")
-                    if logo_url:
-                        previous["logo"] = logo_url
-                        previous["logo_source"] = "ESPN"
-                        break
-                for event in scoreboard.get("events") or []:
-                    if isinstance(event, dict) and event.get("id"):
-                        day_events[str(event["id"])] = event
-            if not successful_days:
-                details = "; ".join(f"scoreboard[{day}]: {message}" for day, message in failed_days)
-                raise RuntimeError(f"all {len(DATE_KEYS)} date requests failed: {details}")
-            events = list(day_events.values())
-            matches = [m for m in (event_match(e, league_name) for e in events) if m]
-            if failed_days:
-                errors.append(f"{key} scoreboard partial: {len(successful_days)}/{len(DATE_KEYS)} date requests succeeded")
-            previous["matches"] = sorted(matches, key=lambda x: x.get("date") or "")
-            # Keep the site's Arabic competition label; ESPN's provider label is often English.
-            previous["name"] = league_name
-            previous["category"] = "football"
+        previous["name"] = league_name
+        previous["category"] = "football"
+        previous["matches"] = []
+        previous["standings"] = []
+        previous["stale"] = True
+        previous.pop("live_checked_at", None)
+        previous.pop("live_refresh_error", None)
+        if key in API_FOOTBALL_LEAGUES and api_football_ok:
+            previous["matches"] = sorted(api_football_by_league.get(key, []), key=lambda x: x.get("date") or "")
             previous["updated_at"] = NOW_ISO
             previous["stale"] = False
+            previous["score_source"] = "API-Football"
             successful += 1
-            try:
-                teams = parse_teams(fetch_json(base_url + "/teams?limit=100")) if previous.get("teams") else []
-                if teams:
-                    previous["teams"] = teams
-            except Exception as exc:
-                errors.append(f"{key} teams: {exc}")
-            try:
-                # ESPN soccer standings are served from /apis/v2/, not /apis/site/v2/ used by scoreboard/teams.
-                standings_url = f"https://site.api.espn.com/apis/v2/sports/soccer/{urllib.parse.quote(slug, safe='.')}/standings"
-                table = parse_standings(fetch_json(standings_url)) if previous.get("standings") else []
-                if table:
-                    previous["standings"] = table
-            except Exception as exc:
-                errors.append(f"{key} standings: {exc}")
-            leagues[key] = previous
-        except Exception as exc:
-            previous["stale"] = True
-            leagues[key] = previous
-            errors.append(f"{key} scoreboard: {exc}")
-        time.sleep(0.15)
-
-    # Prefer API-Football for the supported leagues on today/tomorrow, while
-    # retaining ESPN matches outside those dates and as a full fallback.
-    if api_football_ok:
-        api_window = {
-            ((NOW + dt.timedelta(hours=4)).date() - dt.timedelta(days=1)).isoformat(),
-            (NOW + dt.timedelta(hours=4)).date().isoformat(),
-            ((NOW + dt.timedelta(hours=4)).date() + dt.timedelta(days=1)).isoformat(),
-        }
-        for league_key, api_league_id in API_FOOTBALL_LEAGUES.items():
-            previous = dict(leagues.get(league_key) or {})
-            if not previous:
-                continue
-            # API-Sports publishes competition artwork by its stable league ID.
-            # Never substitute a club badge or another competition's crest.
-            verified_badge = api_football_league_logos.get(league_key) or (
-                f"https://media.api-sports.io/football/leagues/{api_league_id}.png"
-            )
-            if verified_badge.startswith("https://"):
-                previous["logo"] = verified_badge
-                previous["logo_source"] = "API-Football"
-            api_matches = api_football_by_league.get(league_key, [])
-            api_keys = {fixture_identity(match) for match in api_matches}
-            retained = []
-            for match in previous.get("matches") or []:
-                match_date = iso(match.get("date") or match.get("time"))
-                if not match_date:
-                    retained.append(match)
-                    continue
-                match_day = (dt.datetime.fromisoformat(match_date.replace("Z", "+00:00")) +
-                             dt.timedelta(hours=4)).date().isoformat()
-                # Keep ESPN fixtures outside the API window and any fixture in the
-                # window that API-Football did not return. Exact identity only.
-                if match_day not in api_window or fixture_identity(match) not in api_keys:
-                    retained.append(match)
-            merged = retained + api_matches
-            unique = {}
-            for match in merged:
-                identity = fixture_identity(match)
-                key = identity or ("id", str(match.get("id") or ""))
-                if key[0] == "id" and not key[1]:
-                    key = ("anonymous", str(len(unique)))
-                unique[key] = match
-            previous["matches"] = sorted(unique.values(), key=lambda x: x.get("date") or "")
-            previous["updated_at"] = NOW_ISO
-            previous["stale"] = False
-            leagues[league_key] = previous
+        else:
+            previous.pop("score_source", None)
+        leagues[key] = previous
 
     # Publish verified league badges independently from the live-fixture API call.
     # A temporary fixtures endpoint failure must never suppress competition artwork.
@@ -1535,49 +1423,6 @@ def main():
             league_record["logo"] = badge_url
             league_record["logo_source"] = "API-Football"
             leagues[league_key] = league_record
-
-    # Fill only missing club badges from TheSportsDB; scores and fixtures are untouched.
-    thesportsdb_logos_added = enrich_missing_team_logos(leagues)
-
-    # Highlightly: one matches request and one highlights request per hourly refresh.
-    # Both use the server-side secret; never publish the key in data.json or browser code.
-    highlightly_key = os.environ.get("HIGHLIGHTLY_API_KEY", "").strip()
-    if highlightly_key:
-        try:
-            fresh_highlightly_matches = fetch_highlightly_matches(highlightly_key)
-            highlightly_matches = retain_recent_highlightly_finals(
-                fresh_highlightly_matches,
-                old.get("highlightly_matches") or [],
-                old.get("highlightly_matches_updated_at"),
-                max_age_hours=36,
-            )
-            enrich_highlightly_match_logos(highlightly_matches, max_requests=18)
-            merge_highlightly_league_matches(leagues, highlightly_matches)
-            updated["highlightly_matches"] = highlightly_matches
-            updated["highlightly_matches_updated_at"] = NOW_ISO
-            updated["highlightly_matches_provider"] = "Highlightly"
-            verification = verify_espn_finals_with_highlightly(leagues, highlightly_matches)
-            print(
-                "Highlightly independent final-score check: "
-                f"{verification['confirmed']} confirmed, "
-                f"{verification['disagreements']} disagreements, "
-                f"{verification['ambiguous']} ambiguous."
-            )
-            print(f"Highlightly matches connected: {len(highlightly_matches)} fixtures received.")
-        except Exception as exc:
-            errors.append("Highlightly matches: " + str(exc))
-            print("Highlightly matches request failed; retaining previously published matches.")
-        try:
-            clips = fetch_highlightly_highlights(highlightly_key)
-            updated["highlights"] = clips
-            updated["highlights_updated_at"] = NOW_ISO
-            updated["highlights_provider"] = "Highlightly"
-            print(f"Highlightly connected: {len(clips)} clips received.")
-        except Exception as exc:
-            errors.append("Highlightly highlights: " + str(exc))
-            print("Highlightly highlights request failed; retaining previously published clips.")
-    else:
-        print("HIGHLIGHTLY_API_KEY=MISSING; Highlightly matches and highlights skipped.")
 
     news = []
     # GNews is called once per scheduled hourly refresh (10 results maximum).
@@ -1664,15 +1509,14 @@ def main():
     print(f"News image enrichment: {sum(1 for item in fresh_news[:24] if clean(item.get('image')).startswith('https://'))}/24 top stories have publisher/RSS images; {image_lookups} bounded page lookups.")
 
     if successful == 0:
-        raise SystemExit("All scoreboard sources failed; keeping the previous data.json unchanged.")
+        raise SystemExit("API-Football did not provide a usable refresh; keeping the previous data.json unchanged.")
     # League-level ESPN editorial headlines are English-language legacy content.
     # Keep the dedicated Arabic publisher feed as the only source for the Arabic news section.
     for league in leagues.values():
         league["news"] = []
 
-    score_provider = "API-Football (supported leagues) + ESPN fallback" if api_football_ok else "ESPN public API"
-    updated["provider"] = score_provider + " + Highlightly highlights + TheSportsDB artwork fallback + Arabic publisher RSS"
-    updated["artwork_provider"] = "TheSportsDB (missing club logos only; exact team-name match)" if thesportsdb_logos_added else "ESPN/API-Football logos; TheSportsDB fallback enabled"
+    updated["provider"] = "API-Football + Arabic publisher RSS"
+    updated["artwork_provider"] = "API-Football competition and club logos; existing static badges retained where available"
     updated["timezone"] = "Asia/Muscat"
     updated["generated_at"] = NOW_ISO
     updated["leagues"] = leagues
@@ -1680,7 +1524,7 @@ def main():
     updated["news_sources_updated_at"] = NOW_ISO if fresh_news else old.get("news_sources_updated_at")
     updated["news_errors"] = errors[:30]
     DATA_FILE.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Updated {successful}/{len(LEAGUES)} leagues; {len(fresh_news)} recent news items; {len(errors)} warnings.")
+    print(f"Updated {successful}/{len(API_FOOTBALL_LEAGUES)} API-Football mapped leagues; {len(fresh_news)} recent news items; {len(errors)} warnings.")
 
 if __name__ == "__main__":
     main()
