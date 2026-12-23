@@ -31,7 +31,7 @@ class FrontendProviderIsolationTests(unittest.TestCase):
     def test_approved_match_card_markup_and_styles_are_connected(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         css = (ROOT / "assets/sloom-premium-match-cards.css").read_text(encoding="utf-8")
-        self.assertIn('class="match sloom-match-card"', html)
+        self.assertIn("m.className='match sloom-match-card'", html)
         self.assertIn("#home .league .match.sloom-match-card", css)
         self.assertIn('class="sloom-match-competition"', html)
         self.assertIn('class="sloom-match-footer"', html)
