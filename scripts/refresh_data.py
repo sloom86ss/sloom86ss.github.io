@@ -528,6 +528,13 @@ def translate_news_to_arabic(value):
     except Exception:
         return value
 
+def api_football_competition_key(league_id):
+    """Return a stable UI key for known and newly returned API-Football competitions."""
+    if league_id is None or str(league_id).strip() == "":
+        return None
+    return next((key for key, value in API_FOOTBALL_LEAGUES.items() if value == league_id), None) or "soccer/api-" + str(league_id)
+
+
 def fetch_api_football_window(api_days, api_key):
     """Fetch each date independently; preserve successful days if another date fails."""
     fixtures = []
@@ -578,12 +585,10 @@ def main():
             for fixture_item in api_fixture_items:
                 league_info = fixture_item.get("league") or {}
                 league_id = league_info.get("id")
-                slug = next((k for k, value in API_FOOTBALL_LEAGUES.items()
-                             if value == league_id), None)
-                if not slug and league_id is not None:
+                slug = api_football_competition_key(league_id)
+                if slug and slug not in API_FOOTBALL_LEAGUES:
                     # The date endpoint returns every competition covered by the account.
                     # Keep unknown competitions instead of silently dropping their fixtures.
-                    slug = "soccer/api-" + str(league_id)
                     api_football_league_names[slug] = clean(league_info.get("name")) or ("بطولة " + str(league_id))
                 if not slug:
                     continue
