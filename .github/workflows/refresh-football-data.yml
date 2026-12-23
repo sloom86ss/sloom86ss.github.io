@@ -58,7 +58,7 @@ jobs:
         run: python scripts/refresh_data.py
       - name: Publish API-Football data without mixing providers
         run: |
-          cp data.json /tmp/sloom365-highlightly-refresh.json
+          cp data.json /tmp/sloom365-api-football-refresh.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3; do
@@ -68,7 +68,7 @@ jobs:
           import json
           from pathlib import Path
           latest_path = Path("data.json")
-          refreshed = json.loads(Path("/tmp/sloom365-highlightly-refresh.json").read_text(encoding="utf-8"))
+          refreshed = json.loads(Path("/tmp/sloom365-api-football-refresh.json").read_text(encoding="utf-8"))
           latest = json.loads(latest_path.read_text(encoding="utf-8"))
           from datetime import datetime, timezone, timedelta
           import sys
@@ -190,5 +190,5 @@ jobs:
             echo "Publish race on attempt $attempt; retrying against latest main."
             sleep $((attempt * 3))
           done
-          echo "Unable to publish Highlightly data after three attempts."
+          echo "Unable to publish API-Football data after three attempts."
           exit 1
