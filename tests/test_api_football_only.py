@@ -1,0 +1,68 @@
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import refresh_data
+
+
+def fixture(status="FT", home_score=2, away_score=1):
+    return {
+        "fixture": {
+            "id": 987654,
+            "date": "2026-12-19T18:00:00+00:00",
+            "status": {"short": status, "long": "Match Finished", "elapsed": 90},
+            "venue": {"name": "Test Stadium"},
+        },
+        "teams": {
+            "home": {"id": 1, "name": "Sevilla", "logo": "https://example.com/home.png"},
+            "away": {"id": 2, "name": "Real Madrid", "logo": "https://example.com/away.png"},
+        },
+        "goals": {"home": home_score, "away": away_score},
+        "league": {"id": 140},
+    }
+
+
+class ApiFootballOnlyTests(unittest.TestCase):
+    def test_final_score_comes_from_api_football(self):
+        match = refresh_data.api_football_match(fixture(), "الدوري الإسباني")
+        self.assertEqual(match["id"], "api-football-987654")
+        self.assertEqual(match["result_source"], "API-Football")
+        self.assertEqual(match["home"]["name"], "Sevilla")
+        self.assertEqual(match["away"]["name"], "Real Madrid")
+        self.assertEqual((match["home"]["score"], match["away"]["score"]), ("2", "1"))
+        self.assertIs(match["result_verified"], True)
+
+    def test_non_final_fixture_is_not_marked_as_verified(self):
+        match = refresh_data.api_football_match(fixture(status="1H"), "الدوري الإسباني")
+        self.assertEqual(match["status"], "in")
+        self.assertIsNone(match["result_verified"])
+        self.assertEqual(match["result_source"], "API-Football")
+
+    def test_invalid_final_score_is_not_verified(self):
+        match = refresh_data.api_football_match(fixture(home_score=None), "الدوري الإسباني")
+        self.assertIs(match["result_verified"], False)
+
+    def test_only_explicitly_mapped_competitions_receive_live_data(self):
+        self.assertEqual(
+            refresh_data.API_FOOTBALL_LEAGUES,
+            {
+                "soccer/eng.1": 39,
+                "soccer/esp.1": 140,
+                "soccer/ita.1": 135,
+                "soccer/ger.1": 78,
+                "soccer/fra.1": 61,
+                "soccer/ksa.1": 307,
+            },
+        )
+
+    def test_scorebat_archive_remains_enabled(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        archive = ROOT / "assets" / "scorebat-archive.js"
+        self.assertIn("scorebat-archive.js", home)
+        self.assertTrue(archive.is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()
