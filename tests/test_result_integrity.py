@@ -760,7 +760,7 @@ class ResultIntegrityTests(unittest.TestCase):
 
     def test_scorebat_archive_falls_back_to_available_matches_when_barcelona_is_absent(self):
         script = (ROOT / "assets" / "scorebat-archive.js").read_text(encoding="utf-8")
-        self.assertIn("option value=\\"all\\"", script)
+        self.assertIn('option value="all"', script)
         self.assertIn("const showAll=clubSelect.value==='all'||!hasBarcelonaMatches", script)
         self.assertIn("لا تتوفر ملخصات برشلونة في موجز ScoreBat الحالي", script)
         self.assertIn("لا توجد ملخصات متاحة حالياً", script)
