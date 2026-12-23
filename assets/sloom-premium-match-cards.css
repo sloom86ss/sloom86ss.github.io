@@ -75,7 +75,7 @@
  background:linear-gradient(90deg,#080806,#171106 50%,#080806)!important;
 }
 #home .sloom-match-status{display:inline-flex!important;align-items:center!important;gap:5px!important;padding:5px 10px!important;border:1px solid #9a762e!important;border-radius:999px!important;background:#0b0a06!important;color:#f3d47c!important;font-size:11px!important;font-weight:900!important}
-#home .sloom-match-status.is-live{border-color:#39b85c!important;background:#075c25!important;color:#fff!important;box-shadow:0 0 12px #20ad4a44!important}
+#home .sloom-match-status.is-live{border-color:#f0d98a!important;background:linear-gradient(135deg,#f0d98a,#b58a27)!important;color:#171006!important;box-shadow:0 0 12px #d4af3744!important}
 #home .sloom-match-status.is-upcoming{background:#211a09!important;color:#f4d77f!important}
 #home .sloom-match-status.is-finished{background:#111!important;color:#d9c28b!important}
 #home .sloom-match-details{
