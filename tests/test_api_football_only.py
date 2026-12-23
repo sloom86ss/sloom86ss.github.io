@@ -54,8 +54,15 @@ class ApiFootballOnlyTests(unittest.TestCase):
                 "soccer/ger.1": 78,
                 "soccer/fra.1": 61,
                 "soccer/ksa.1": 307,
+                "soccer/ksa.kings.cup": 604,
+                "soccer/ksa.super_cup": 536,
             },
         )
+
+    def test_unmapped_api_football_competitions_are_not_dropped(self):
+        self.assertEqual(refresh_data.api_football_competition_key(536), "soccer/ksa.super_cup")
+        self.assertEqual(refresh_data.api_football_competition_key(99999), "soccer/api-99999")
+        self.assertIsNone(refresh_data.api_football_competition_key(None))
 
     def test_scorebat_archive_remains_enabled(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
