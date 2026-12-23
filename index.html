@@ -2959,26 +2959,23 @@ window.showSloomGoalPopup=function(data){
  const clean=value=>String(value||'').replace(/[<>]/g,'');
  el.classList.toggle('is-derby-goal',data.isDerby===true);
  el.innerHTML='<span class="sgp-ball" aria-hidden="true">⚽</span><div class="sgp-content"><div class="sgp-title">هدف لصالح '+clean(data.team||'الفريق')+' <small>'+(minute?'الدقيقة '+clean(minute):'')+'</small></div><div class="sgp-score">'+clean(data.score)+'</div><div class="sgp-clubs">'+crest(data.homeLogo)+ '<span>'+clean(data.home||'الفريق الأول')+' × '+clean(data.away||'الفريق الثاني')+'</span>'+crest(data.awayLogo)+'</div><div class="sgp-scorer" aria-live="polite">'+(data.leagueKey?'جارٍ التحقق من مسجل الهدف…':'')+'</div><div class="sgp-meta">'+clean(data.league||'مباراة مباشرة')+' · اضغط لعرض التفاصيل</div></div><button class="sgp-close" type="button" aria-label="إغلاق">×</button><span class="sgp-progress"></span>';
- if(data.leagueKey&&data.eventId){(async()=>{try{const path=String(data.leagueKey).replace(/^soccer\//,'');const response=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+encodeURIComponent(path)+'/summary?event='+encodeURIComponent(data.eventId)+'&lang=ar',{cache:'no-store'});if(!response.ok)throw new Error('summary unavailable');const payload=await response.json();const expectedHome=String(data.match?.home?.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(fc|afc|cf|sc)\b/g,'').replace(/[^\p{L}\p{N}]/gu,'');
- const expectedAway=String(data.match?.away?.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(fc|afc|cf|sc)\b/g,'').replace(/[^\p{L}\p{N}]/gu,'');
- const competitors=payload.header?.competitions?.[0]?.competitors||[];
- const normalizeEventTeam=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(fc|afc|cf|sc)\b/g,'').replace(/[^\p{L}\p{N}]/gu,'');
- const actualHome=normalizeEventTeam(competitors.find(c=>c.homeAway==='home')?.team?.displayName||'');
- const actualAway=normalizeEventTeam(competitors.find(c=>c.homeAway==='away')?.team?.displayName||'');
- if(!expectedHome||!expectedAway||actualHome!==expectedHome||actualAway!==expectedAway)throw new Error('fixture identity mismatch');
- const list=[payload.keyEvents,payload.plays,payload.commentary].find(items=>Array.isArray(items)&&items.length)||[];
- const goals=list.map(event=>{
-  const eventTeam=event.team||event.competitor?.team||event.competitor||{};
-  const eventTeamId=String(eventTeam.id||event.teamId||'');
-  const eventTeamName=typeof eventTeam==='string'?eventTeam:(eventTeam.displayName||eventTeam.name||'');
-  const matching=competitors.find(c=>(eventTeamId&&eventTeamId===String(c.id||c.team?.id||''))||(eventTeamName&&normalizeEventTeam(c.team?.displayName||'')===normalizeEventTeam(eventTeamName)));
-  return matching?{...event,__sloomScoringTeam:matching.team?.displayName||eventTeamName}:null;
- }).filter(Boolean).filter(event=>/\bgoal\b|هدف|penalty scored|own goal/i.test(String(event.type?.text||event.type?.name||event.type||'')+' '+String(event.text||event.shortText||event.description||'')));
- const expectedScoringTeam=competitors.find(c=>c.homeAway===data.teamSide)?.team?.displayName||'';
- if(!expectedScoringTeam)throw new Error('scoring side unavailable');
- const scoringTeamKey=normalizeEventTeam(expectedScoringTeam);
- const verifiedGoals=goals.filter(event=>normalizeEventTeam(event.__sloomScoringTeam)===scoringTeamKey);
-if(!el.isConnected||!el.classList.contains('is-visible'))return;const wanted=Number(String(data.minute||'').match(/\d{1,3}/)?.[0]||0);const minuteOf=e=>Number(String(e.clock?.displayValue||e.time?.displayValue||e.minute||'').match(/\d{1,3}/)?.[0]||0);const ordered=verifiedGoals.slice().sort((a,b)=>wanted>0?Math.abs(minuteOf(a)-wanted)-Math.abs(minuteOf(b)-wanted):minuteOf(b)-minuteOf(a));const first=ordered[0],second=ordered[1];const event=first&&(!second||(wanted>0?Math.abs(minuteOf(first)-wanted)<Math.abs(minuteOf(second)-wanted):minuteOf(first)>minuteOf(second)))?first:null;const participants=event?.participants||event?.athletesInvolved||event?.players||[];const chosen=participants.find(p=>/scor|goal|مسجل|هداف/i.test(String(p.role||p.type?.text||p.type?.name||p.description||'')));const athlete=chosen?.athlete||chosen?.player||chosen||{};const player=athlete.displayNameArabic||athlete.localizedName||athlete.displayName||athlete.fullName||athlete.name||'';const assistEntry=participants.find(p=>/assist|assisted|صنع|مساعد/i.test(String(p.role||p.type?.text||p.type?.name||p.description||'')));const assistAthlete=assistEntry?.athlete||assistEntry?.player||assistEntry||{};const assister=assistAthlete.displayNameArabic||assistAthlete.localizedName||assistAthlete.displayName||assistAthlete.fullName||assistAthlete.name||'';const assistId=assistAthlete.id||assistEntry?.id||'',rawAssistPhoto=assistAthlete.headshot?.href||assistAthlete.headshot?.url||assistAthlete.headshot||assistAthlete.image?.href||assistAthlete.image||( /^\d+$/.test(String(assistId))?'https://a.espncdn.com/i/headshots/soccer/players/full/'+assistId+'.png':'');const assistPhoto=safeLogo(rawAssistPhoto);const playerId=athlete.id||chosen?.id||'',rawPhoto=athlete.headshot?.href||athlete.headshot?.url||athlete.headshot||athlete.image?.href||athlete.image||( /^\d+$/.test(String(playerId))?'https://a.espncdn.com/i/headshots/soccer/players/full/'+playerId+'.png':'');const photo=safeLogo(rawPhoto);const eventMinute=event?.clock?.displayValue||event?.time?.displayValue||event?.minute||data.minute||'';const host=el.querySelector('.sgp-scorer');if(host){host.innerHTML=(photo?'<img src="'+photo.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="" onerror="this.hidden=true">':'<span class="sgp-scorer-fallback">⚽</span>')+'<span><b>مسجل الهدف · '+clean(typeof arTeam==='function'?arTeam(event.__sloomScoringTeam):event.__sloomScoringTeam)+'</b><small>'+clean(player||'لم يذكر المصدر اسم مسجل الهدف')+' · '+(eventMinute?'الدقيقة '+clean(eventMinute):'')+'</small>'+(assister?'<em>صناعة: '+(assistPhoto?'<img class="sgp-assist-photo" src="'+assistPhoto.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="" onerror="this.hidden=true">':'')+clean(assister)+'</em>':'')+'</span>';const title=el.querySelector('.sgp-title small');if(title&&eventMinute)title.textContent='الدقيقة '+clean(eventMinute)}}catch(error){const host=el.querySelector('.sgp-scorer');if(host)host.textContent='تعذر التحقق من اسم مسجل الهدف من مزود البيانات. لن نعرض اسماً غير مؤكد.'}})();}
+ if(data.eventId){(async()=>{try{
+ const response=await fetch('/api/match?event='+encodeURIComponent(String(data.eventId).replace(/^api-football-/,'')),{cache:'no-store'});
+ const payload=await response.json();if(!response.ok)throw new Error(payload.error||'details unavailable');
+ const expectedHome=String(data.match?.home?.name||'').toLowerCase(),expectedAway=String(data.match?.away?.name||'').toLowerCase();
+ const actualHome=String(payload.home?.name||'').toLowerCase(),actualAway=String(payload.away?.name||'').toLowerCase();
+ if(!expectedHome||!expectedAway||!((actualHome===expectedHome&&actualAway===expectedAway)||(actualHome===expectedAway&&actualAway===expectedHome)))throw new Error('fixture identity mismatch');
+ const goals=(payload.events||[]).filter(event=>String(event.type||'').toLowerCase()==='goal');
+ const wanted=Number(String(data.minute||'').match(/[0-9]{1,3}/)?.[0]||0);
+ const chosen=goals.sort((a,b)=>Math.abs(Number(a.time?.elapsed||0)-wanted)-Math.abs(Number(b.time?.elapsed||0)-wanted))[0];
+ if(!chosen)throw new Error('goal event unavailable');
+ const player=chosen.player?.name||'لم يذكر المصدر اسم المسجل';
+ const assist=chosen.assist?.name||'';
+ const eventMinute=(chosen.time?.elapsed??'')+(chosen.time?.extra?'+'+chosen.time.extra:'');
+ const host=el.querySelector('.sgp-scorer');
+ if(host)host.innerHTML='<span class="sgp-scorer-fallback">⚽</span><span><b>مسجل الهدف</b><small>'+clean(player)+' · '+(eventMinute?'الدقيقة '+clean(eventMinute):'')+'</small>'+(assist?'<em>صناعة: '+clean(assist)+'</em>':'')+'</span>';
+ const title=el.querySelector('.sgp-title small');if(title&&eventMinute)title.textContent='الدقيقة '+clean(eventMinute);
+ }catch(error){const host=el.querySelector('.sgp-scorer');if(host)host.textContent='تعذر التحقق من مسجل الهدف من API-Football؛ لن نعرض اسماً غير مؤكد.'}})();}
  el.classList.remove('is-visible');void el.offsetWidth;el.classList.add('is-visible');
  clearTimeout(timer);timer=setTimeout(()=>el.classList.remove('is-visible'),10000);
  el.querySelector('.sgp-close').onclick=e=>{e.stopPropagation();clearTimeout(timer);el.classList.remove('is-visible')};
