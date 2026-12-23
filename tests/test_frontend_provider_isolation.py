@@ -17,6 +17,12 @@ class FrontendProviderIsolationTests(unittest.TestCase):
             with self.subTest(forbidden=forbidden):
                 self.assertNotIn(forbidden, html)
 
+    def test_refresh_script_has_no_retired_match_providers(self):
+        script = (ROOT / "scripts" / "refresh_data.py").read_text(encoding="utf-8").lower()
+        for retired in ("espn", "highlightly", "thesportsdb", "openligadb"):
+            with self.subTest(retired=retired):
+                self.assertNotIn(retired, script)
+
     def test_match_details_use_api_football_proxy_only(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("/api/match?event=", html)
