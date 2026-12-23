@@ -1,0 +1,35 @@
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class FrontendProviderIsolationTests(unittest.TestCase):
+    def test_match_center_does_not_call_secondary_score_providers(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for forbidden in (
+            "site.api.espn.com",
+            "fetchEspnJson",
+            "refreshLiveScores",
+            "highlightly_matches",
+            "highlightlyLive",
+        ):
+            with self.subTest(forbidden=forbidden):
+                self.assertNotIn(forbidden, html)
+
+    def test_match_details_use_api_football_proxy_only(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("/api/match?event=", html)
+        self.assertIn("API-Football", html)
+
+    def test_approved_match_card_markup_and_styles_are_connected(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        css = (ROOT / "assets/sloom-premium-match-cards.css").read_text(encoding="utf-8")
+        self.assertIn('class="match sloom-match-card"', html)
+        self.assertIn("#home .league .match.sloom-match-card", css)
+        self.assertIn(".sloom-match-competition", html)
+        self.assertIn(".sloom-match-footer", html)
+
+
+if __name__ == "__main__":
+    unittest.main()
