@@ -100,27 +100,20 @@ jobs:
           print(f"PASS: lineup page, {len(check.scripts)} inline script(s), local links")
           PY
           for script in /tmp/sloom-lineup-inline/*.js; do node --check "$script"; done
-      - name: Test player photo identity matching and API pacing
+      - name: Test manual lineup builder and provider isolation
         run: |
           node <<'JS'
           const fs = require('fs');
-          const vm = require('vm');
           const assert = require('assert');
           const page = fs.readFileSync('lineup-builder/index.html', 'utf8');
-          const start = page.indexOf('function normalizeIdentity');
-          const end = page.indexOf('function readPhotoCache', start);
-          if (start < 0 || end < 0) throw new Error('Photo identity functions not found');
-          const source = page.slice(start, end);
-          const context = {};
-          vm.runInNewContext(source + '\nthis.normalizeIdentity = normalizeIdentity; this.normalizeClub = normalizeClub;', context);
-          assert.strictEqual(context.normalizeIdentity('Kylian Mbappé'), 'kylian mbappe');
-          assert.strictEqual(context.normalizeIdentity('مُحَمَّد صلاح'), 'محمد صلاح');
-          assert.strictEqual(context.normalizeClub('Manchester City FC'), 'manchester city');
-          assert.strictEqual(context.normalizeClub('Real Madrid CF'), 'real madrid');
-          assert.ok(page.includes("p.name.replace(/\\s+/g,'_')"));
-          assert.match(page, /setTimeout\(resolve,2000\)/);
-          assert.match(page, /Date\.now\(\)\+5\*60\*1000/);
-          console.log('PASS: accented/Arabic names, club suffixes, query whitespace, 2s pacing, transient retry cache');
+          assert.ok(page.includes('id="manualPlayerName"'));
+          assert.ok(page.includes('id="manualPlayerPosition"'));
+          assert.ok(page.includes('function addManualPlayer()'));
+          assert.ok(page.includes('function renderPlayers()'));
+          assert.ok(page.includes('function addPlayer(p)'));
+          assert.ok(!page.includes('thesportsdb.com'));
+          assert.ok(!page.includes('site.api.espn.com'));
+          console.log('PASS: manual lineup creation and no secondary player/score providers');
           JS
       - name: Test Android-sized browser for 12 seconds
         run: |
