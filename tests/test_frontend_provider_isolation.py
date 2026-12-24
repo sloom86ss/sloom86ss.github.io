@@ -5,37 +5,44 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class FrontendProviderIsolationTests(unittest.TestCase):
-    def test_match_center_does_not_call_secondary_score_providers(self):
+    def test_espn_is_the_only_match_detail_provider(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        for forbidden in (
-            "site.api.espn.com",
-            "fetchEspnJson",
-            "refreshLiveScores",
-            "highlightly_matches",
-            "highlightlyLive",
-        ):
-            with self.subTest(forbidden=forbidden):
-                self.assertNotIn(forbidden, html)
+        self.assertIn("site.api.espn.com/apis/site/v2/sports/soccer/", html)
+        for retired in ("API-Football", "api-football", "/api/match?event="):
+            with self.subTest(retired=retired):
+                self.assertNotIn(retired, html)
 
     def test_refresh_script_has_no_retired_match_providers(self):
         script = (ROOT / "scripts" / "refresh_data.py").read_text(encoding="utf-8").lower()
-        for retired in ("espn", "highlightly", "thesportsdb", "openligadb"):
+        for retired in ("api_football", "api-sports", "highlightly", "thesportsdb"):
             with self.subTest(retired=retired):
                 self.assertNotIn(retired, script)
 
-    def test_news_ticker_excludes_video_summary_headlines(self):
-        html = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn("!/ملخصات/i.test(n.headline||'')", html)
-        self.assertIn("tickerItems", html)
+    def test_refresh_workflow_has_no_api_football_secret_or_provider(self):
+        workflow = (ROOT / ".github" / "workflows" / "refresh-football-data.yml").read_text(encoding="utf-8")
+        self.assertIn("ESPN", workflow)
+        self.assertNotIn("API_FOOTBALL_KEY", workflow)
+        self.assertNotIn("API-Football", workflow)
 
-    def test_match_details_use_api_football_proxy_only(self):
-        html = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn("/api/match?event=", html)
-        self.assertIn("API-Football", html)
+    def test_scorebat_archive_never_injects_video_links_into_news_ticker(self):
+        archive = (ROOT / "assets" / "scorebat-archive.js").read_text(encoding="utf-8")
+        self.assertIn("News ticker is reserved for editorial football news", archive)
+        self.assertIn("node.remove()", archive)
+        self.assertNotIn("track.appendChild", archive)
+        self.assertNotIn("track.innerHTML", archive)
+
+    def test_retired_match_proxy_and_registry_are_removed(self):
+        self.assertFalse((ROOT / "api" / "match.js").exists())
+        registry = (ROOT / "data" / "competitions-registry.json").read_text(encoding="utf-8")
+        self.assertNotIn("API-Football", registry)
+        self.assertIn('"primary_source": "ESPN"', registry)
+        for path in ("ai.html", "stadium.html", "leagues/laliga/index.html", "eye-of-pitch-365/index.html"):
+            with self.subTest(path=path):
+                self.assertNotIn("API-Football", (ROOT / path).read_text(encoding="utf-8"))
 
     def test_approved_match_card_markup_and_styles_are_connected(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        css = (ROOT / "assets/sloom-premium-match-cards.css").read_text(encoding="utf-8")
+        css = (ROOT / "assets" / "sloom-premium-match-cards.css").read_text(encoding="utf-8")
         self.assertIn("m.className='match sloom-match-card'", html)
         self.assertIn("#home #leagues .league .match.sloom-match-card", css)
         self.assertIn('class="sloom-match-competition"', html)
