@@ -124,7 +124,7 @@ async function chooseClub(club){
  try{
   roster=[];
   rosterBox.innerHTML='<div class="empty">قائمة اللاعبين غير متاحة من مصدر المباريات الحالي. يمكنك إضافة الأسماء يدوياً دون عرض بيانات من مصدر خارجي.</div>';
-  rosterStatus.textContent='لا توجد قائمة لاعبين مؤكدة من API-Football في البيانات الحالية.';
+  rosterStatus.textContent='لا توجد قائمة لاعبين مؤكدة من ESPN في البيانات الحالية.';
  }catch(e){
   if(request!==teamRequest)return;roster=[];
   rosterBox.innerHTML='<div class="empty">تعذر تحميل قائمة النادي من المصدر حالياً. يمكنك إضافة أسماء اللاعبين يدوياً.</div>';
