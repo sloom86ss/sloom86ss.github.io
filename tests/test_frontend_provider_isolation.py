@@ -31,6 +31,15 @@ class FrontendProviderIsolationTests(unittest.TestCase):
         self.assertNotIn("track.appendChild", archive)
         self.assertNotIn("track.innerHTML", archive)
 
+    def test_retired_match_proxy_and_registry_are_removed(self):
+        self.assertFalse((ROOT / "api" / "match.js").exists())
+        registry = (ROOT / "data" / "competitions-registry.json").read_text(encoding="utf-8")
+        self.assertNotIn("API-Football", registry)
+        self.assertIn('"primary_source": "ESPN"', registry)
+        for path in ("ai.html", "stadium.html", "leagues/laliga/index.html", "eye-of-pitch-365/index.html"):
+            with self.subTest(path=path):
+                self.assertNotIn("API-Football", (ROOT / path).read_text(encoding="utf-8"))
+
     def test_approved_match_card_markup_and_styles_are_connected(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         css = (ROOT / "assets" / "sloom-premium-match-cards.css").read_text(encoding="utf-8")
