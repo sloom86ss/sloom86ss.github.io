@@ -54,7 +54,7 @@ function renderLive(data){
  const host=document.getElementById("liveMatches"); if(!host)return;
  const list=Array.isArray(data.response)?data.response:[];
  const stamp=data.fetched_at_utc?new Date(data.fetched_at_utc).toLocaleString("ar-OM"):"غير معروف";
- let out='<div class="live-meta"><span>المصدر: API-Football</span><span>آخر تحديث: '+stamp+'</span></div>';
+ let out='<div class="live-meta"><span>المصدر: غير مربوط حالياً</span><span>آخر تحديث: '+stamp+'</span></div>';
  if(!list.length){
   out+='<div class="empty"><div class="symbol">⚽</div><div><b>لا توجد مباريات مباشرة في آخر فحص</b><p>هذه النتيجة تخص المباريات التي أعادها المصدر وقت التحديث.</p></div></div>';
  }else{
@@ -66,7 +66,7 @@ function renderLive(data){
   });
   out+='</div>';
  }
- out+='<p class="notice">التحديث الآلي مجدول كل 30 دقيقة وفق حدود الخطة المجانية؛ لذلك قد تتأخر النتيجة بين عمليات الجلب.</p>';
+ out+='<p class="notice">هذه الواجهة نموذج أولي مستقل؛ لا تعرض نتائج موثوقة حتى يتم ربطها ببيانات ESPN والتحقق منها.</p>';
  host.innerHTML=out;
 }
 async function loadLive(){
