@@ -3889,7 +3889,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  let queued=false;
  const place=()=>{
   const header=home.querySelector(':scope > .sloom-header-top');
-  const nodes=['sloom-video-screen','newsTicker','sloomFeaturedLeagues'];
+  const nodes=['sloom-video-screen','newsTicker','sloomFeaturedLeagues','sloom-ready-match-widget'];
   const matches=home.querySelector(':scope > .sloom-main-match-area');
   if(!header)return;
   let anchor=header;
@@ -4145,5 +4145,5 @@ body{padding-bottom:76px!important}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
 </style>
 <script id="sloom-exact-reference-order-v1">
-(()=>{const arrange=()=>{const header=document.querySelector('.sloom-header-top'),video=document.getElementById('sloom-video-screen'),ticker=document.getElementById('newsTicker'),leagueStrip=document.querySelector('.sloom-featured-leagues,.sloom-league-logos,.sloom-featured-leagues-strip'),matches=document.querySelector('.sloom-main-match-area'),nav=document.querySelector('.sloom-gold-bottom-nav');if(header&&video)header.insertAdjacentElement('afterend',video);if(video&&ticker)video.insertAdjacentElement('afterend',ticker);if(ticker&&leagueStrip) ticker.insertAdjacentElement('afterend',leagueStrip);if(leagueStrip&&matches)leagueStrip.insertAdjacentElement('afterend',matches);if(nav){const lineup=nav.querySelector('[data-sloom-lineup-nav]');if(lineup)lineup.style.display='flex';}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});else arrange();})();
+(()=>{const arrange=()=>{const header=document.querySelector('.sloom-header-top'),video=document.getElementById('sloom-video-screen'),ticker=document.getElementById('newsTicker'),leagueStrip=document.querySelector('.sloom-featured-leagues,.sloom-league-logos,.sloom-featured-leagues-strip'),widget=document.getElementById('sloom-ready-match-widget'),matches=document.querySelector('.sloom-main-match-area'),nav=document.querySelector('.sloom-gold-bottom-nav');if(header&&video)header.insertAdjacentElement('afterend',video);if(video&&ticker)video.insertAdjacentElement('afterend',ticker);if(ticker&&leagueStrip)ticker.insertAdjacentElement('afterend',leagueStrip);if(leagueStrip&&widget)leagueStrip.insertAdjacentElement('afterend',widget);if(widget&&matches)widget.insertAdjacentElement('afterend',matches);else if(leagueStrip&&matches)leagueStrip.insertAdjacentElement('afterend',matches);if(nav){const lineup=nav.querySelector('[data-sloom-lineup-nav]');if(lineup)lineup.style.display='flex';}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});else arrange();})();
 </script>
