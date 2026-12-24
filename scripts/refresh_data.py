@@ -553,6 +553,15 @@ def fetch_api_football_window(api_days, api_key):
     return fixtures, successful_days, failed_days
 
 
+def mark_league_stale(previous, reason=""):
+    """Mark a cached league stale without deleting its last known data."""
+    league = dict(previous or {})
+    league["stale"] = True
+    if reason:
+        league["live_refresh_error"] = clean(reason)
+    return league
+
+
 def main():
     if not DATA_FILE.exists():
         raise SystemExit("data.json is missing; refusing to create an incomplete dataset.")
@@ -627,19 +636,25 @@ def main():
         league_name = previous.get("name") or LEAGUE_NAMES.get(slug, key)
         previous["name"] = league_name
         previous["category"] = "football"
-        previous["matches"] = []
-        previous["standings"] = []
-        previous["stale"] = True
-        previous.pop("live_checked_at", None)
-        previous.pop("live_refresh_error", None)
-        if key in API_FOOTBALL_LEAGUES and api_football_ok:
-            previous["matches"] = sorted(api_football_by_league.get(key, []), key=lambda x: x.get("date") or "")
-            previous["updated_at"] = NOW_ISO
-            previous["stale"] = False
-            previous["score_source"] = "API-Football"
-            successful += 1
+        if api_football_ok:
+            # Replace fixture snapshots only after at least one successful API response.
+            # Never erase the last known dataset merely because the provider is unavailable.
+            previous["matches"] = []
+            previous["standings"] = []
+            previous["stale"] = True
+            previous.pop("live_checked_at", None)
+            previous.pop("live_refresh_error", None)
+            if key in API_FOOTBALL_LEAGUES:
+                previous["matches"] = sorted(api_football_by_league.get(key, []), key=lambda x: x.get("date") or "")
+                previous["updated_at"] = NOW_ISO
+                previous["stale"] = False
+                previous["score_source"] = "API-Football"
+                successful += 1
+            else:
+                previous.pop("score_source", None)
         else:
-            previous.pop("score_source", None)
+            # Provider outage: retain matches, standings, source and their original timestamp.
+            previous = mark_league_stale(previous, errors[-1] if errors else "API-Football refresh unavailable")
         leagues[key] = previous
 
     # Keep every additional competition returned by the date endpoint. These are
@@ -711,8 +726,9 @@ def main():
                 accepted += 1
             print(f"GNews: {len(gnews_items)} Arabic sports candidates; {accepted} trusted Arabic football stories accepted.")
         except Exception as exc:
-            errors.append("GNews Arabic sports: " + str(exc))
-            print("GNews request failed; continuing with publisher RSS feeds.")
+            # Avoid printing request URLs or query parameters that may contain credentials.
+            errors.append("GNews Arabic sports request failed: " + type(exc).__name__)
+            print("GNews request failed (" + type(exc).__name__ + "); continuing with publisher RSS feeds.")
     else:
         print("GNEWS_API_KEY=MISSING; continuing with publisher RSS feeds.")
 
@@ -759,8 +775,8 @@ def main():
             break
     print(f"News image enrichment: {sum(1 for item in fresh_news[:24] if clean(item.get('image')).startswith('https://'))}/24 top stories have publisher/RSS images; {image_lookups} bounded page lookups.")
 
-    if successful == 0:
-        raise SystemExit("API-Football did not provide a usable refresh; keeping the previous data.json unchanged.")
+    # News is an independent feed: publish a successful editorial refresh even when
+    # API-Football is suspended or unavailable. Fixture snapshots remain marked stale.
     # Keep the dedicated Arabic publisher feed as the only source for the news section.
     for league in leagues.values():
         league["news"] = []
