@@ -3,7 +3,7 @@
   'use strict';
   const root=document.querySelector('#sloom-video-screen .sloom-summary-screen');
   if(!root)return;
-  root.innerHTML='<div class="sloom-archive-ui" dir="rtl"><div class="sloom-archive-controls"><label>ملخصات النادي<select id="sloomArchiveClub"><option value="barcelona">برشلونة فقط</option><option value="all">كل الملخصات المتاحة</option></select></label><label>المباراة الحالية<select id="sloomArchiveMatch"><option>جارٍ تحميل الأرشيف…</option></select></label><label>الملخص<select id="sloomArchiveVideo" disabled><option>جارٍ التحميل</option></select></label></div><p class="sloom-archive-match-note" aria-live="polite"></p><div class="sloom-archive-player" id="sloomArchivePlayer"><span>جارٍ تحميل فيديوهات الملخصات…</span></div></div>';
+  root.innerHTML='<div class="sloom-archive-ui" dir="rtl"><div class="sloom-archive-controls"><label>فيديوهات النادي<select id="sloomArchiveClub"><option value="barcelona">برشلونة فقط</option><option value="all">كل الملخصات المتاحة</option></select></label><label>المباراة الحالية<select id="sloomArchiveMatch"><option>جارٍ تحميل الأرشيف…</option></select></label><label>الفيديو<select id="sloomArchiveVideo" disabled><option>جارٍ التحميل</option></select></label></div><p class="sloom-archive-match-note" aria-live="polite"></p><div class="sloom-archive-player" id="sloomArchivePlayer"><span>جارٍ تحميل فيديوهات الملخصات…</span></div></div>';
   const clubSelect=root.querySelector('#sloomArchiveClub');
   const matchSelect=root.querySelector('#sloomArchiveMatch');
   const videoSelect=root.querySelector('#sloomArchiveVideo');
@@ -61,7 +61,7 @@
     }else{
       const option=document.createElement('option');
       option.value='';
-      option.textContent='لا توجد ملخصات متاحة في موجز ScoreBat الحالي';
+      option.textContent='لا توجد فيديوهات متاحة في موجز ScoreBat الحالي';
       matchSelect.appendChild(option);
     }
     return matchSelect.value!=='';
@@ -74,10 +74,10 @@
       videoSelect.disabled=true;
       player.replaceChildren();
       player.classList.add('is-empty');
-      player.textContent='لا توجد ملخصات لهذا الاختيار في الأرشيف الحالي.';
+      player.textContent='لا توجد فيديوهات لهذا الاختيار في الأرشيف الحالي.';
     }
     const note=root.querySelector('.sloom-archive-match-note');
-    if(note)note.textContent=clubSelect.value==='all'||!matches.some(isBarcelonaMatch)?'عرض أحدث الملخصات المتاحة من ScoreBat.':'ملخصات برشلونة فقط من ScoreBat، مرتبة من الأحدث إلى الأقدم.';
+    if(note)note.textContent=clubSelect.value==='all'||!matches.some(isBarcelonaMatch)?'عرض أحدث الملخصات المتاحة من ScoreBat.':'فيديوهات برشلونة من ScoreBat، مرتبة من الأحدث إلى الأقدم.';
   });
   function findOfficialHighlight(match){
     const home=[match?.home?.name,match?.home?.short_name].filter(Boolean).map(normalizeTeam);
@@ -106,7 +106,7 @@
     lastAutoHighlightKey=key;
     card.innerHTML='';
     const heading=document.createElement('b');
-    heading.textContent='🎬 ملخص المباراة الأخيرة';
+    heading.textContent='🎬 فيديو المباراة الأخيرة';
     const teams=document.createElement('strong');
     teams.textContent=home+'  '+String(match.home?.score??'—')+' : '+String(match.away?.score??'—')+'  '+away;
     const source=document.createElement('small');
@@ -155,33 +155,13 @@
   }else{archiveVisible=true;}
 
   function renderHighlightsTicker(){
+    // News ticker is reserved for editorial football news, never video links.
     const track=document.getElementById('tickerTrack');
-    if(!track||!matches.length)return;
-    track.querySelectorAll('.sloom-highlight-ticker-item').forEach(node=>node.remove());
-    const grouped=new Map();
-    matches.forEach((match,index)=>{
-      if(!isBarcelonaMatch(match))return;
-      const league=String(match.competition||'دوريات عالمية').trim();
-      if(!grouped.has(league))grouped.set(league,[]);
-      if(grouped.get(league).length<2)grouped.get(league).push({match,index});
+    if(!track)return;
+    track.querySelectorAll('.sloom-highlight-ticker-item,.sloom-highlight-ticker-link').forEach(node=>{
+      const item=node.closest('.sloom-highlight-ticker-item');
+      if(item)item.remove();else node.remove();
     });
-    const picks=[...grouped.values()].flat().sort((a,b)=>new Date(b.match.date||0)-new Date(a.match.date||0)).slice(0,30);
-    const created=[];
-    picks.forEach(({match,index})=>{
-      const item=document.createElement('span');
-      item.className='sloom-highlight-ticker-item';
-      const link=document.createElement('a');
-      link.className='sloom-highlight-ticker-link';
-      link.href='#sloom-video-screen';
-      link.dataset.matchIndex=String(index);
-      link.textContent='🎬 '+(match.summary_text||('ملخص: '+(match.title||'مباراة')))+' — '+(match.competition||'دوري عالمي');
-      link.setAttribute('aria-label','افتح ملخص المباراة '+(match.title||''));
-      item.appendChild(link);
-      track.appendChild(item);
-      created.push(item);
-    });
-    created.forEach(node=>track.appendChild(node.cloneNode(true)));
-    track.classList.add('ticker-loop-ready');
   }
 
   function observeHighlightsTicker(){
@@ -409,10 +389,10 @@
     const clubAll=clubSelect.querySelector('option[value="all"]');
     if(clubAll)clubAll.textContent=hasBarcelonaMatches?'كل الملخصات المتاحة':'كل الملخصات المتاحة — لا توجد برشلونة حالياً';
     const archiveNote=root.querySelector('.sloom-archive-match-note');
-    if(archiveNote)archiveNote.textContent=hasBarcelonaMatches?'ملخصات برشلونة من ScoreBat، مرتبة من الأحدث إلى الأقدم.':'لا تتوفر ملخصات برشلونة في موجز ScoreBat الحالي؛ نعرض الملخصات المتاحة بدلاً من ترك الشاشة فارغة.';
+    if(archiveNote)archiveNote.textContent=hasBarcelonaMatches?'فيديوهات برشلونة من ScoreBat، مرتبة من الأحدث إلى الأقدم.':'لا تتوفر ملخصات برشلونة في موجز ScoreBat الحالي؛ نعرض الملخصات المتاحة بدلاً من ترك الشاشة فارغة.';
     renderMatchOptions();
     if(matches.length&&matchSelect.value!==''){fillVideos();observeHighlightsTicker();if(pendingMatchRequest)window.sloomOpenHighlightsForMatch(pendingMatchRequest.homeName,pendingMatchRequest.awayName);}
-    else {player.classList.add('is-empty');player.textContent='لا توجد ملخصات متاحة حالياً.';}
+    else {player.classList.add('is-empty');player.textContent='لا توجد فيديوهات متاحة حالياً.';}
     latestArchiveKey=matches[0]?getMatchKey(matches[0]):'';
   }).catch(()=>{
     matchSelect.innerHTML='<option>الأرشيف غير متاح حالياً</option>';
@@ -445,7 +425,7 @@
         renderMatchOptions(selected&&selected!==''?Number(selected):undefined);
         if(matchSelect.value!=='')fillVideos();
         const note=root.querySelector('.sloom-archive-match-note');
-        if(note)note.textContent='وصل ملخص جديد — اختر الفيديو يدوياً للمشاهدة.';
+        if(note)note.textContent='وصل فيديو جديد — اختره يدوياً للمشاهدة.';
       }
     }catch(_){}
     finally{refreshInFlight=false;}
