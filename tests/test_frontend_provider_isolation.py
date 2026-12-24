@@ -24,10 +24,12 @@ class FrontendProviderIsolationTests(unittest.TestCase):
         self.assertNotIn("API_FOOTBALL_KEY", workflow)
         self.assertNotIn("API-Football", workflow)
 
-    def test_scorebat_is_not_injected_into_the_news_ticker(self):
+    def test_scorebat_archive_never_injects_video_links_into_news_ticker(self):
         archive = (ROOT / "assets" / "scorebat-archive.js").read_text(encoding="utf-8")
-        self.assertNotIn("tickerTrack", archive)
-        self.assertIn("scorebat", archive.lower())
+        self.assertIn("News ticker is reserved for editorial football news", archive)
+        self.assertIn("node.remove()", archive)
+        self.assertNotIn("track.appendChild", archive)
+        self.assertNotIn("track.innerHTML", archive)
 
     def test_approved_match_card_markup_and_styles_are_connected(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
