@@ -641,7 +641,7 @@ html[lang=en] .sloom-header-nav a{text-align:left}
 #sloomChatSend{background:linear-gradient(135deg,#f1d78c,#a87b2c)!important;color:#171208!important;border-color:#e0bd68!important}
 #clubModal .match-tab[data-tab="lineup"],#clubModal .match-tab-panel[data-panel="lineup"]{display:revert!important;visibility:visible!important}
 
-#home[data-sloom-view="matches"] #sloom-video-screen,#home[data-sloom-view="matches"] #newsTicker,#home[data-sloom-view="matches"] #sloomFeaturedLeagues,#home[data-sloom-view="matches"] #sloom-ready-match-widget{display:block!important;visibility:visible!important;opacity:1!important}
+#home[data-sloom-view="matches"] #sloom-video-screen,#home[data-sloom-view="matches"] #newsTicker,#home[data-sloom-view="matches"] #sloomFeaturedLeagues{display:block!important;visibility:visible!important;opacity:1!important}
 #home[data-sloom-view="matches"] #newsTicker{display:flex!important}
 </style>
 
@@ -716,18 +716,7 @@ html[lang=en] .sloom-header-nav a{text-align:left}
 
 
 <div id="sloomSiteError" class="site-error-alert" role="alert" aria-live="assertive"></div>
-<!-- GetSportWidgets free daily fixtures/results widget; provider branding and ads remain visible. -->
-<section id="sloom-ready-match-widget" aria-label="جدول المباريات العالمي" dir="ltr">
-  <div class="sloom-ready-match-widget-frame">
-    <script async src="https://getsportwidgets.com/widgets/v1/w_NwE7BjchD9B7bHii.js"></script>
-  </div>
-</section>
-<style id="sloom-ready-match-widget-style">
-#sloom-ready-match-widget{display:block;width:100%;max-width:1180px;margin:10px auto;padding:8px;box-sizing:border-box;border:1px solid #9b762e;border-radius:14px;background:linear-gradient(145deg,#151109,#050505);color:#f7e6b1;overflow:hidden}
-#sloom-ready-match-widget .sloom-ready-match-widget-frame{width:100%;min-width:0;min-height:180px;overflow-x:auto;overscroll-behavior-x:contain}
-#sloom-ready-match-widget iframe{max-width:100%}
-@media(max-width:600px){#sloom-ready-match-widget{margin:8px auto;padding:5px;border-radius:10px}#sloom-ready-match-widget .sloom-ready-match-widget-frame{min-height:160px}}
-</style>
+<!-- Removed the unstable third-party fixtures widget; native SLOOM match area remains. -->
 
 <section class="sloom-main-match-area" aria-label="مباريات كرة القدم ونتائجها">
  <div class="section-head" id="matches"><h3>⚽ المباريات والنتائج</h3><small id="dayLabel">كرة القدم العالمية</small></div>
@@ -2625,7 +2614,7 @@ const observer=new MutationObserver(()=>{if(shade.classList.contains('is-open'))
 #sloom-video-screen .sloom-summary-screen{width:100%!important;min-height:210px!important;aspect-ratio:16/9!important;max-height:480px!important}
 #newsTicker{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important;min-height:48px!important;height:auto!important;overflow:hidden!important;pointer-events:auto!important}
 #newsTicker .ticker-window{display:block!important;visibility:visible!important;opacity:1!important;min-width:0!important;flex:1 1 auto!important;overflow:hidden!important}
-#newsTicker .ticker-track{display:flex!important;visibility:visible!important;opacity:1!important;width:max-content!important;min-width:100%!important;white-space:nowrap!important;animation:sloomGoldTicker 100s linear infinite!important}
+#newsTicker .ticker-track{display:flex!important;visibility:visible!important;opacity:1!important;width:max-content!important;min-width:100%!important;white-space:nowrap!important;animation:sloomTickerSeamless 180s linear infinite!important}
 #sloomBottomDock{z-index:11000!important;pointer-events:auto!important}
 #sloomBottomDock a{pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
 #sloomNewsFeed .news-card{display:grid!important;grid-template-columns:minmax(110px,34%) minmax(0,1fr)!important;gap:12px!important;align-items:stretch!important;min-height:132px!important;overflow:hidden!important}
@@ -2654,7 +2643,7 @@ function init(){
   dock.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const target=document.querySelector(a.getAttribute('href'));if(!target)return;e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'));});
  }
  const ticker=document.getElementById('newsTicker'),track=document.getElementById('tickerTrack');
- if(ticker&&track){ticker.style.display='flex';ticker.style.visibility='visible';track.style.animation='sloomGoldTicker 100s linear infinite';}
+ if(ticker&&track){ticker.style.display='flex';ticker.style.visibility='visible';}
  const screen=document.getElementById('sloom-video-screen');if(screen){screen.hidden=false;screen.style.display='block';screen.style.visibility='visible';}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
@@ -2686,7 +2675,7 @@ html,body,#home{background:#050505!important;background-image:none!important;col
 .sloom-gold-bottom-nav{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:fixed!important;z-index:2147483000!important;left:0!important;right:0!important;bottom:0!important;background:#050505!important;background-image:none!important;border-top:1px solid #b28b35!important;box-shadow:0 -5px 18px #000!important}
 .sloom-gold-bottom-nav a{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:relative!important;z-index:2147483001!important;touch-action:manipulation!important;cursor:pointer!important;color:#e6d5a8!important}
 .sloom-gold-bottom-nav a.is-active{background:linear-gradient(135deg,#f0d98a,#ad8128)!important;color:#171208!important}
-#home[data-sloom-view="matches"]> :not(.sloom-header-top):not(#sloom-video-screen):not(#newsTicker):not(#sloomFeaturedLeagues):not(#sloom-ready-match-widget):not(.sloom-main-match-area){display:none!important}
+#home[data-sloom-view="matches"]> :not(.sloom-header-top):not(#sloom-video-screen):not(#newsTicker):not(#sloomFeaturedLeagues):not(.sloom-main-match-area){display:none!important}
 #home[data-sloom-view="news"]> :not(.sloom-header-top):not(#news):not(.sloom-editorial-layout){display:none!important}
 #home[data-sloom-view="archive"]> :not(.sloom-header-top):not(#sloom-video-screen){display:none!important}
 #home[data-sloom-view="standings"]> :not(.sloom-header-top):not(.sloom-standings-section){display:none!important}
@@ -2919,6 +2908,21 @@ html,body{background:#050505!important;background-image:none!important;color:#f5
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensureLineup,{once:true});else ensureLineup();
 })();
 </script>
+
+<style id="sloom-ticker-continuous-fix-v1">
+#newsTicker{overflow:hidden!important}
+#newsTicker .ticker-window{min-width:0!important;overflow:hidden!important}
+#newsTicker .ticker-track{
+ display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+ width:max-content!important;min-width:max-content!important;max-width:none!important;
+ white-space:nowrap!important;will-change:transform!important;
+ animation:sloomTickerSeamless 180s linear infinite!important;
+ animation-play-state:running!important;
+}
+#newsTicker .ticker-track:hover{animation-play-state:paused!important}
+@keyframes sloomTickerSeamless{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){#newsTicker .ticker-track{animation:none!important;transform:none!important;flex-wrap:wrap!important;white-space:normal!important}}
+</style>
 </body>
 
 <style id="sloom-match-detail-modal-reliability-v1">
@@ -3072,8 +3076,8 @@ main.wrap,.wrap{width:calc(100% - 12px)!important;max-width:1240px!important;mar
 #newsTicker{background:#17130a!important;color:#fff4d4!important;border:1px solid #b58a32!important}
 #newsTicker .ticker-label{background:#d5ad4e!important;color:#17130a!important}
 #newsTicker .ticker-track,#newsTicker .ticker-track span,#newsTicker .ticker-story-link{color:#fff4d4!important}
-#newsTicker .ticker-track{animation:sloomGoldTicker 100s linear infinite!important;animation-duration:100s!important}
-@keyframes sloomGoldTicker{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+#newsTicker .ticker-track{animation:sloomTickerSeamless 180s linear infinite!important;animation-duration:180s!important}
+@keyframes sloomTickerSeamless{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 #sloomLivePriority{width:100%!important;max-width:none!important;margin:8px 0 12px!important;padding:14px!important;border:1px solid #b58a32!important;border-radius:16px!important;background:linear-gradient(145deg,#15120b,#090909)!important}
 .sloom-live-priority-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important;gap:12px!important}
 .sloom-live-priority-card{min-height:150px!important;padding:15px!important;border:1px solid #715a2b!important;border-radius:15px!important;background:#151515!important}
@@ -3108,7 +3112,7 @@ body{padding-bottom:88px!important}
  #dayFilters .filter{min-height:44px!important;font-size:12px!important;padding:7px 3px!important}
  #sloomBottomDock a{min-height:48px!important;font-size:13px!important}
 }
-@media(prefers-reduced-motion:reduce){#newsTicker .ticker-track{animation-duration:100s!important}}
+@media(prefers-reduced-motion:reduce){#newsTicker .ticker-track{animation-duration:180s!important}}
 </style>
 <script id="sloom-gold-live-order-v1">
 (()=>{'use strict';
@@ -3889,7 +3893,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  let queued=false;
  const place=()=>{
   const header=home.querySelector(':scope > .sloom-header-top');
-  const nodes=['sloom-video-screen','newsTicker','sloomFeaturedLeagues','sloom-ready-match-widget'];
+  const nodes=['sloom-video-screen','newsTicker','sloomFeaturedLeagues'];
   const matches=home.querySelector(':scope > .sloom-main-match-area');
   if(!header)return;
   let anchor=header;
@@ -4145,5 +4149,5 @@ body{padding-bottom:76px!important}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
 </style>
 <script id="sloom-exact-reference-order-v1">
-(()=>{const arrange=()=>{const header=document.querySelector('.sloom-header-top'),video=document.getElementById('sloom-video-screen'),ticker=document.getElementById('newsTicker'),leagueStrip=document.querySelector('.sloom-featured-leagues,.sloom-league-logos,.sloom-featured-leagues-strip'),widget=document.getElementById('sloom-ready-match-widget'),matches=document.querySelector('.sloom-main-match-area'),nav=document.querySelector('.sloom-gold-bottom-nav');if(header&&video)header.insertAdjacentElement('afterend',video);if(video&&ticker)video.insertAdjacentElement('afterend',ticker);if(ticker&&leagueStrip)ticker.insertAdjacentElement('afterend',leagueStrip);if(leagueStrip&&widget)leagueStrip.insertAdjacentElement('afterend',widget);if(widget&&matches)widget.insertAdjacentElement('afterend',matches);else if(leagueStrip&&matches)leagueStrip.insertAdjacentElement('afterend',matches);if(nav){const lineup=nav.querySelector('[data-sloom-lineup-nav]');if(lineup)lineup.style.display='flex';}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});else arrange();})();
+(()=>{const arrange=()=>{const header=document.querySelector('.sloom-header-top'),video=document.getElementById('sloom-video-screen'),ticker=document.getElementById('newsTicker'),leagueStrip=document.querySelector('.sloom-featured-leagues,.sloom-league-logos,.sloom-featured-leagues-strip'),matches=document.querySelector('.sloom-main-match-area'),nav=document.querySelector('.sloom-gold-bottom-nav');if(header&&video)header.insertAdjacentElement('afterend',video);if(video&&ticker)video.insertAdjacentElement('afterend',ticker);if(ticker&&leagueStrip) ticker.insertAdjacentElement('afterend',leagueStrip);if(leagueStrip&&matches)leagueStrip.insertAdjacentElement('afterend',matches);if(nav){const lineup=nav.querySelector('[data-sloom-lineup-nav]');if(lineup)lineup.style.display='flex';}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});else arrange();})();
 </script>
