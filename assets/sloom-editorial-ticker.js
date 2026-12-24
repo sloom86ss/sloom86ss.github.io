@@ -36,8 +36,7 @@ function render(items){
  track.style.setProperty('top','auto','important');
  track.style.setProperty('inset-inline-start','auto','important');
  track.style.setProperty('width','max-content','important');
- track.style.setProperty('min-width','100%','important');
- track.style.setProperty('animation','sloomGoldTicker 240s linear infinite','important');
+ track.style.setProperty('min-width','max-content','important');
  track.dataset.sloomNewsReady='true';
 }
 async function refresh(){
