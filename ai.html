@@ -150,7 +150,7 @@ header a{border:1px solid #704298;border-radius:20px;padding:7px 12px;background
 </section>
 <div class="chat" id="chat"><div class="m b">أهلاً بك! أنا محلل سلوم AI 🤖 أستطيع فهم أسئلتك بالعربية وشرح بيانات المباريات والنتائج والترتيب والأخبار المتاحة. سأوضح لك عندما لا تتوفر المعلومة بدلاً من تخمينها.</div></div>
 <div class="input"><input id="question" maxlength="1000" placeholder="اسأل عن مباراة أو فريق أو بطولة…" autocomplete="off"><button id="send" aria-label="إرسال">➤</button></div>
-<div class="hint">المساعد يحاول استخدام Gemini عبر خادم آمن عند توفره؛ وإذا لم تتوفر الخدمة يعمل بالبيانات المحلية. بيانات المباريات: API-Football للبطولات المدعومة فقط. الحصة المجانية محدودة وقد تتغير.</div>
+<div class="hint">المساعد يحاول استخدام Gemini عبر خادم آمن عند توفره؛ وإذا لم تتوفر الخدمة يعمل بالبيانات المحلية. بيانات المباريات: ESPN للبطولات التي يغطيها المصدر. الحصة المجانية محدودة وقد تتغير.</div>
 
 <section class="ai-screen" aria-label="الشاشة الرياضية الشاملة لسلوم AI">
  <div class="screen-head"><div><h2>🌐 الشاشة الرياضية الشاملة</h2><small>مركز العرض والتحليل الرياضي</small></div><button class="screen-full" id="screenFull" type="button">⛶ تكبير الشاشة</button></div>
@@ -199,7 +199,7 @@ function reply(q){
  if(isTable){
   const rows=ls.flatMap(x=>(x.l.standings||[]).map((r,i)=>({league:x.name,...r,rank:r.rank||i+1})));
   if(!rows.length)return 'لا تتوفر بيانات ترتيب مؤكدة لهذه البطولة حالياً في ملف SLOOM 365.';
-  return 'ترتيب '+ls.map(x=>x.name).join('، ')+' حسب آخر بيانات متاحة:\n'+rows.slice(0,20).map(r=>r.rank+'. '+r.name+' — '+(r.points||'—')+' نقطة | لعب '+(r.played||'—')+' | فوز '+(r.wins||'—')+' | تعادل '+(r.draws||'—')+' | خسارة '+(r.losses||'—')).join('\n')+'\n\nالمصدر: API-Football. راجع وقت التحديث في صفحة البطولة؛ قد لا تكون البيانات مباشرة.';
+  return 'ترتيب '+ls.map(x=>x.name).join('، ')+' حسب آخر بيانات متاحة:\n'+rows.slice(0,20).map(r=>r.rank+'. '+r.name+' — '+(r.points||'—')+' نقطة | لعب '+(r.played||'—')+' | فوز '+(r.wins||'—')+' | تعادل '+(r.draws||'—')+' | خسارة '+(r.losses||'—')).join('\n')+'\n\nالمصدر: ESPN. راجع وقت التحديث في صفحة البطولة؛ قد لا تكون البيانات مباشرة.';
  }
  if(isNews){
   const nonSoccerNews=/(كرة\\s+القدم\\s+(?:الأمريكية|الامريكية)|كرة\\s+قدم\\s+أمريكية|الكرة\\s+الأمريكية|american\\s+football|flag\\s+football|\\bNFL\\b|rugby)/i;
@@ -214,7 +214,7 @@ function reply(q){
  }
  if(isMatch||terms.length){
   const found=matches.filter(m=>!terms.length||teamQueryMatch(m.home?.name||'',terms)||teamQueryMatch(m.away?.name||'',terms)).slice(0,15);
-  if(!found.length)return 'لم أجد مباريات مطابقة في البيانات الحالية. قد لا تكون البطولة ضمن تغطية API-Football الحالية، أو أن اسم الفريق/البطولة غير موجود. جرّب اسم النادي أو البطولة.';
+  if(!found.length)return 'لم أجد مباريات مطابقة في البيانات الحالية. قد لا تكون البطولة ضمن تغطية ESPN الحالية، أو أن اسم الفريق/البطولة غير موجود. جرّب اسم النادي أو البطولة.';
   return 'المباريات المتاحة في بيانات SLOOM 365:\n'+found.map(m=>{const state=norm(m.status)==='in'?'مباشرة':norm(m.status)==='post'?'انتهت':'قادمة';return '• '+m.league+': '+teamName(m.home?.name||'غير معروف')+' '+(m.home?.score??'—')+' - '+(m.away?.score??'—')+' '+teamName(m.away?.name||'غير معروف')+'\n  '+state+' | '+clean(m.detail||'')+' | '+fmtDate(m.date)+(m.stale?' | بيانات قديمة':'')}).join('\n');
  }
  return 'أنا محلل سلوم AI في سلوم كورة 365. أستطيع البحث داخل بيانات المباريات والنتائج والترتيب والأندية والأخبار التي يجمعها الموقع.\n\nجرّب مثلاً:\n• ترتيب الدوري الإنجليزي\n• مباريات ريال مدريد\n• نتائج دوري روشن السعودي\n• أخبار دوري أبطال أوروبا\n• الأندية في الدوري الإيطالي\n\nهذا الإصدار لا يعتمد على خدمة ذكاء اصطناعي مدفوعة؛ لذلك يعرض المعلومات الموجودة في مصدر البيانات فقط ولا يقدّم محادثة توليدية عامة.';
@@ -223,7 +223,7 @@ function makeContext(data){
  const leagues=Object.entries(data?.leagues||{}).map(([id,l])=>({id,name:l.name,stale:!!l.stale,updated_at:l.updated_at||null,matches:(l.matches||[]).slice(0,18).map(m=>({date:m.date,status:m.status,detail:m.detail,home:{name:m.home?.name,score:m.home?.score},away:{name:m.away?.name,score:m.away?.score}})),standings:(l.standings||[]).slice(0,18),teams:(l.teams||[]).map(t=>t.name),news:(l.news||[]).slice(0,6).map(n=>({headline:n.headline,description:n.description,published:n.published,link:n.link}))}));
  const soccerNewsPattern=/(كرة القدم|الدوري|دوري|كأس|كاس|نادي|الهلال|النصر|الاتحاد|الأهلي|الاهلي|ريال مدريد|برشلونة|ليفربول|مانشستر|رونالدو|ميسي|صلاح|انتقال|صفقة|مدرب|لاعب|football|soccer|champions league|premier league|transfer)/i;
  const news_sources=(data?.news_sources||[]).filter(n=>n&&typeof n.headline==="string"&&typeof n.link==="string"&&n.link.startsWith("https://")&&n.source&&(/^(BBC Sport|Sky Sports|The Guardian)$/i.test(n.source)||soccerNewsPattern.test(n.headline+" "+(n.description||"")))&&fresh(n.published,168)).slice(0,60).map(n=>({headline:n.headline,description:n.description||"",published:n.published,source:n.source,link:n.link}));
- return {provider:data?.provider||"API-Football",generated_at:data?.generated_at||null,timezone:data?.timezone||"Asia/Muscat",news_sources,leagues};
+ return {provider:data?.provider||"ESPN public API",generated_at:data?.generated_at||null,timezone:data?.timezone||"Asia/Muscat",news_sources,leagues};
 }
 async function go(){
  const q=field.value.trim();if(!q||send.disabled)return;field.value='';bubble(q,'u');
