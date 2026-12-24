@@ -134,7 +134,7 @@
 }
 
 
-/* API-Football match detail tabs — same approved black / polished gold identity. */
+/* ESPN match detail tabs — same approved black / polished gold identity. */
 .match-events .match-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0;padding:6px;border:1px solid #725a2a;border-radius:13px;background:#090806}
 .match-events .match-tab{flex:1;min-width:88px;padding:9px 10px;border:1px solid #725a2a;border-radius:9px;background:#171208;color:#e9d49a;font:inherit;font-size:12px;font-weight:900}
 .match-events .match-tab.active{border-color:#f0d78b;background:linear-gradient(145deg,#f0d78b,#b8872e);color:#171006}
