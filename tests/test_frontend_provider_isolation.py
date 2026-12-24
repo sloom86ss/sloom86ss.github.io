@@ -40,6 +40,15 @@ class FrontendProviderIsolationTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertNotIn("API-Football", (ROOT / path).read_text(encoding="utf-8"))
 
+    def test_empty_match_state_explains_the_selected_day_and_espn_source(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for day in ("live", "soon", "today", "yesterday", "tomorrow"):
+            with self.subTest(day=day):
+                self.assertIn(f"{day}:", html)
+        self.assertIn("لم يعرض ESPN مباريات للأمس", html)
+        self.assertIn("لم يعرض ESPN مباريات للغد", html)
+        self.assertIn('class="empty sloom-day-empty" role="status"', html)
+
     def test_approved_match_card_markup_and_styles_are_connected(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         css = (ROOT / "assets" / "sloom-premium-match-cards.css").read_text(encoding="utf-8")
