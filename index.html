@@ -1339,7 +1339,7 @@ function render(){
  m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const info={league:league.name||key,leagueKey:key,match:g};openMatchModal(info);}});
  card.appendChild(m)});
 root.appendChild(card)});
- if(!shown)root.innerHTML='<div class="empty">لا توجد مباريات متاحة في هذا التصنيف حالياً.</div>';
+ if(!shown){const emptyDayMessages={live:'لا توجد مباريات مباشرة مؤكدة الآن ضمن البطولات المعروضة.',soon:'لا توجد مباريات تبدأ خلال 30 دقيقة ضمن البطولات المعروضة.',today:'لم يعرض ESPN مباريات لهذا اليوم ضمن البطولات المعروضة بعد آخر تحديث.',yesterday:'لم يعرض ESPN مباريات للأمس ضمن البطولات المعروضة بعد آخر تحديث.',tomorrow:'لم يعرض ESPN مباريات للغد ضمن البطولات المعروضة بعد آخر تحديث.'};root.innerHTML='<div class="empty sloom-day-empty" role="status">'+esc(emptyDayMessages[activeDay]||'لا توجد مباريات متاحة في هذا التصنيف حالياً.')+'</div>';}
  document.getElementById('matchCount').textContent=total;document.getElementById('liveCount').textContent=live;
  const stamps=Object.entries(sportsData).filter(([key])=>isSloomAllowedLeague(key)).map(([,x])=>x.updated_at).filter(Boolean).sort();const stamp=stamps[stamps.length-1];document.getElementById('updated').textContent=stamp?new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(new Date(stamp)):'—';
  renderLeaderboard();
