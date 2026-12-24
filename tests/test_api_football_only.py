@@ -64,6 +64,22 @@ class ApiFootballOnlyTests(unittest.TestCase):
         self.assertEqual(refresh_data.api_football_competition_key(99999), "soccer/api-99999")
         self.assertIsNone(refresh_data.api_football_competition_key(None))
 
+    def test_provider_outage_marks_cached_league_stale_without_erasing_it(self):
+        cached = {
+            "matches": [{"id": "api-football-123", "home": {"score": "3"}, "away": {"score": "2"}}],
+            "standings": [{"name": "Cached Club", "points": "41"}],
+            "score_source": "API-Football",
+            "updated_at": "2026-12-23T10:00:00Z",
+            "stale": False,
+        }
+        result = refresh_data.mark_league_stale(cached, "API-Football account suspended")
+        self.assertEqual(result["matches"], cached["matches"])
+        self.assertEqual(result["standings"], cached["standings"])
+        self.assertEqual(result["score_source"], "API-Football")
+        self.assertEqual(result["updated_at"], cached["updated_at"])
+        self.assertIs(result["stale"], True)
+        self.assertIn("suspended", result["live_refresh_error"])
+
     def test_scorebat_archive_remains_enabled(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         archive = ROOT / "assets" / "scorebat-archive.js"
