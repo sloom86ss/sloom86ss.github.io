@@ -1353,58 +1353,55 @@ root.appendChild(card)});
  
 }
 
-// Match details are fetched only from the server-side API-Football proxy.
+// Match details use ESPN's public event summary, matching the fixture's league and teams.
 async function loadMatchEvents(details,leagueKey,eventId,expectedMatch){
  const body=details.querySelector('.match-detail-body');if(!body)return;
  const panel=document.createElement('section');panel.className='match-events';
- panel.innerHTML='<h4>تفاصيل المباراة</h4><div class="event-muted">جارٍ تحميل الأحداث والتشكيلات والإحصائيات من API-Football…</div>';
- body.appendChild(panel);
- const rawId=String(eventId||'').replace(/^api-football-/,'');
- if(!/^[0-9]{1,15}$/.test(rawId)){
-  panel.innerHTML='<h4>تفاصيل المباراة</h4><div class="event-muted">معرّف المباراة غير صالح لدى API-Football؛ لن نستخدم مصدراً بديلاً.</div>';return;
+ panel.innerHTML='<h4>تفاصيل المباراة</h4><div class="event-muted">جارٍ تحميل تفاصيل المباراة من ESPN…</div>';body.appendChild(panel);
+ const slug=String(leagueKey||'').replace(/^soccer\//,'');
+ const id=String(eventId||'');
+ if(!/^[a-z0-9._-]+$/i.test(slug)||!/^\d{1,18}$/.test(id)){
+  panel.innerHTML='<h4>تفاصيل المباراة</h4><div class="event-muted">معرّف المباراة أو البطولة غير صالح لدى ESPN.</div>';return;
  }
  try{
-  const response=await fetch('/api/match?event='+encodeURIComponent(rawId),{headers:{Accept:'application/json'},cache:'no-store'});
-  const data=await response.json();
-  if(!details.isConnected)return;
-  if(!response.ok)throw new Error(data.error||'تعذر تحميل تفاصيل المباراة.');
-  const norm=value=>String(value||'').trim().toLocaleLowerCase();
-  const eh=norm(expectedMatch?.home?.name),ea=norm(expectedMatch?.away?.name),rh=norm(data.home?.name),ra=norm(data.away?.name);
-  const matched=eh&&ea&&((rh===eh&&ra===ea)||(rh===ea&&ra===eh));
-  if(!matched){panel.innerHTML='<h4>تفاصيل المباراة</h4><div class="event-muted">أسماء الفريقين لا تطابق سجل المباراة؛ أوقفنا عرض التفاصيل لمنع خلط البيانات.</div>';return;}
-  const events=Array.isArray(data.events)?data.events:[];
-  const lineups=Array.isArray(data.lineups)?data.lineups:[];
-  const statistics=Array.isArray(data.statistics)?data.statistics:[];
-  const eventTitle=e=>{
-   const type=String(e.type||'').toLowerCase(),detail=String(e.detail||'').toLowerCase();
-   if(type==='goal')return /own goal/.test(detail)?'هدف عكسي':/penalty/.test(detail)?'هدف من ركلة جزاء':'هدف';
-   if(type==='card')return /red/.test(detail)?'بطاقة حمراء':/yellow/.test(detail)?'بطاقة صفراء':'بطاقة';
-   if(type==='subst')return 'تبديل';if(type==='var')return 'حكم الفيديو';return e.detail||e.type||'حدث';
-  };
+  const url='https://site.api.espn.com/apis/site/v2/sports/soccer/'+encodeURIComponent(slug)+'/summary?event='+encodeURIComponent(id);
+  const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
+  const data=await response.json();if(!details.isConnected)return;
+  if(!response.ok)throw new Error('تعذر تحميل ملخص ESPN ('+response.status+').');
+  const comp=data.header?.competitions?.[0]||data.competitions?.[0]||{};
+  const competitors=Array.isArray(comp.competitors)?comp.competitors:[];
+  const names=competitors.map(x=>String(x.team?.displayName||x.team?.name||'').trim().toLocaleLowerCase());
+  const eh=String(expectedMatch?.home?.name||'').trim().toLocaleLowerCase(),ea=String(expectedMatch?.away?.name||'').trim().toLocaleLowerCase();
+  if(!eh||!ea||!(names.includes(eh)&&names.includes(ea))){
+   panel.innerHTML='<h4>تفاصيل المباراة</h4><div class="event-muted">لم تتطابق هوية الفريقين مع سجل المباراة؛ أوقفنا عرض التفاصيل لمنع خلط البيانات.</div>';return;
+  }
+  const plays=Array.isArray(data.plays)?data.plays:(Array.isArray(data.commentary)?data.commentary:[]);
+  const events=plays.map(p=>{
+   const type=String(p.type?.text||p.type?.name||p.text||'حدث');
+   const participants=Array.isArray(p.participants)?p.participants:[];
+   const player=participants.map(x=>x.athlete?.displayName||x.athlete?.fullName||x.name).filter(Boolean).join('، ');
+   return {type,detail:p.text||type,minute:p.clock?.displayValue||p.time?.displayValue||'',team:p.team?.displayName||p.team?.name||'',player};
+  }).filter(x=>/goal|هدف|card|بطاق|substitut|تبديل|penalt|جزاء|red|yellow/i.test(x.type+' '+x.detail));
   const eventHtml=events.length?events.map(e=>{
-   const minute=(e.time?.elapsed??'')+(e.time?.extra?'+'+e.time.extra:'');
-   const type=String(e.type||'').toLowerCase(),detail=String(e.detail||'').toLowerCase();
-   const icon=type==='goal'?'⚽':type==='card'?(/red/.test(detail)?'🟥':'🟨'):type==='subst'?'🔁':'•';
-   const people=[e.player?.name,e.assist?.name?'صناعة: '+e.assist.name:''].filter(Boolean).join(' · ');
-   return '<article class="sloom-api-event"><b class="sloom-api-minute">'+esc(minute?minute+'′':'—')+'</b><span>'+icon+'</span><div><strong>'+esc(eventTitle(e))+'</strong><small>'+esc(e.team?.name||'')+(people?' · '+esc(people):'')+'</small></div></article>';
-  }).join(''):'<div class="event-muted">لا توجد أحداث أعادها API-Football لهذه المباراة.</div>';
-  const lineupHtml=lineups.length?lineups.map(team=>{
-   const list=(items)=>items.map(x=>{const p=x.player||x;return '<li><b>'+esc(p.number??'—')+'</b> '+esc(p.name||'لاعب')+(p.pos?' <small>'+esc(p.pos)+'</small>':'')+'</li>';}).join('');
-   return '<article class="sloom-api-lineup-team"><h5>'+esc(team.team?.name||'الفريق')+'</h5><p>الخطة: '+esc(team.formation||'غير متاحة')+' · المدرب: '+esc(team.coach?.name||'غير متاح')+'</p><h6>الأساسيون</h6><ol>'+list(team.startXI||[])+'</ol><h6>الاحتياط</h6><ol>'+list(team.substitutes||[])+'</ol></article>';
-  }).join(''):'<div class="event-muted">التشكيلات غير متاحة لهذه المباراة في API-Football.</div>';
-  const statsHtml=statistics.length?statistics.map(team=>'<article class="sloom-api-stats"><h5>'+esc(team.team?.name||'الفريق')+'</h5>'+((team.statistics||[]).map(stat=>'<div><span>'+esc(stat.type||'إحصائية')+'</span><b>'+esc(stat.value==null?'—':String(stat.value))+'</b></div>').join('')||'<small>لا توجد إحصائيات.</small>')+'</article>').join(''):'<div class="event-muted">الإحصائيات غير متاحة لهذه المباراة.</div>';
+   const goal=/goal|هدف|penalt/i.test(e.type+' '+e.detail),card=/card|بطاق|red|yellow/i.test(e.type+' '+e.detail);
+   return '<article class="sloom-api-event"><b class="sloom-api-minute">'+esc(e.minute||'—')+'</b><span>'+(goal?'⚽':card?'🟨':'•')+'</span><div><strong>'+esc(e.type)+'</strong><small>'+esc(e.team)+(e.player?' · '+esc(e.player):'')+'</small></div></article>';
+  }).join(''):'<div class="event-muted">لا توجد أحداث تفصيلية متاحة من ESPN لهذه المباراة.</div>';
+  const roster=Array.isArray(data.rosters)?data.rosters:[];
+  const lineupHtml=roster.length?roster.map(team=>'<article class="sloom-api-lineup-team"><h5>'+esc(team.team?.displayName||team.team?.name||'الفريق')+'</h5><ol>'+((team.roster||team.players||[]).map(p=>'<li>'+esc(p.athlete?.displayName||p.athlete?.fullName||p.name||'لاعب')+'</li>').join(''))+'</ol></article>').join(''):'<div class="event-muted">التشكيلات غير متاحة من ESPN لهذه المباراة حالياً.</div>';
+  const statTeams=data.boxscore?.teams||[];
+  const statsHtml=statTeams.length?statTeams.map(team=>'<article class="sloom-api-stats"><h5>'+esc(team.team?.displayName||team.team?.name||'الفريق')+'</h5>'+((team.statistics||[]).map(x=>'<div><span>'+esc(x.label||x.name||'إحصائية')+'</span><b>'+esc(x.displayValue??x.value??'—')+'</b></div>').join(''))+'</article>').join(''):'<div class="event-muted">الإحصائيات غير متاحة من ESPN لهذه المباراة حالياً.</div>';
   panel.innerHTML='<nav class="match-tabs" aria-label="تفاصيل المباراة"><button class="match-tab active" data-tab="events">الأحداث</button><button class="match-tab" data-tab="lineup">التشكيلات</button><button class="match-tab" data-tab="stats">الإحصائيات</button></nav>'+
    '<section class="match-tab-panel active" data-panel="events"><h4>الأهداف والبطاقات والتبديلات</h4>'+eventHtml+'</section>'+
    '<section class="match-tab-panel" data-panel="lineup"><h4>التشكيلات</h4>'+lineupHtml+'</section>'+
    '<section class="match-tab-panel" data-panel="stats"><h4>إحصائيات المباراة</h4>'+statsHtml+'</section>'+
-   '<p class="sloom-api-note">المصدر الوحيد لتفاصيل المباراة: API-Football. لا نخمن البيانات الناقصة.</p>';
+   '<p class="sloom-api-note">مصدر تفاصيل المباراة: ESPN. لن نعرض بيانات غير مؤكدة.</p>';
   panel.querySelectorAll('.match-tab').forEach(btn=>btn.addEventListener('click',()=>{
    panel.querySelectorAll('.match-tab').forEach(x=>x.classList.toggle('active',x===btn));
    panel.querySelectorAll('.match-tab-panel').forEach(x=>x.classList.toggle('active',x.dataset.panel===btn.dataset.tab));
   }));
  }catch(error){
   if(details.isConnected)panel.innerHTML='<h4>تفاصيل المباراة</h4><div class="event-muted">'+esc(error.message||'تعذر تحميل التفاصيل حالياً.')+'</div>';
-  console.warn('[SLOOM API-Football details]',rawId,error);
+  console.warn('[SLOOM ESPN details]',id,error);
  }
 }
 function renderSloomMatchTicker(){
@@ -1584,7 +1581,7 @@ Object.values(nextSportsData).forEach(league=>(league.matches||[]).forEach(match
 notifySloomScoreChanges(sportsData,nextSportsData);dataGeneratedAt=d.generated_at||d.news_sources_updated_at||null;leaderData=d.leaders||{};sportsData=nextSportsData;sportsData.news_sources=d.news_sources||[];sportsData.news_sources_updated_at=d.news_sources_updated_at||null;render();tickSloomClocks()}catch(e){showSiteError('تعذر تحميل بيانات المباريات والأخبار. '+(e.message||'تحقق من اتصال الموقع بمصدر البيانات')+' — سنعيد المحاولة تلقائياً.');document.getElementById('leagues').innerHTML='<div class="empty">تعذر تحميل البيانات حالياً. حاول تحديث الصفحة بعد قليل.</div>';console.error(e)}}
 
 // The scheduled data workflow refreshes scores; the browser does not poll a secondary provider.\n\ndocument.getElementById('year').textContent=new Date().getFullYear();load();setInterval(load,60000);
-// Avoid direct browser polling; preserve the free API-Football request quota.
+// Live match clocks are derived from the last verified ESPN update.
 setInterval(updateSloomMinuteDisplays,1000);
 
 function clockAngles(date,zone){
@@ -2994,23 +2991,7 @@ window.showSloomGoalPopup=function(data){
  const clean=value=>String(value||'').replace(/[<>]/g,'');
  el.classList.toggle('is-derby-goal',data.isDerby===true);
  el.innerHTML='<span class="sgp-ball" aria-hidden="true">⚽</span><div class="sgp-content"><div class="sgp-title">هدف لصالح '+clean(data.team||'الفريق')+' <small>'+(minute?'الدقيقة '+clean(minute):'')+'</small></div><div class="sgp-score">'+clean(data.score)+'</div><div class="sgp-clubs">'+crest(data.homeLogo)+ '<span>'+clean(data.home||'الفريق الأول')+' × '+clean(data.away||'الفريق الثاني')+'</span>'+crest(data.awayLogo)+'</div><div class="sgp-scorer" aria-live="polite">'+(data.leagueKey?'جارٍ التحقق من مسجل الهدف…':'')+'</div><div class="sgp-meta">'+clean(data.league||'مباراة مباشرة')+' · اضغط لعرض التفاصيل</div></div><button class="sgp-close" type="button" aria-label="إغلاق">×</button><span class="sgp-progress"></span>';
- if(data.eventId){(async()=>{try{
- const response=await fetch('/api/match?event='+encodeURIComponent(String(data.eventId).replace(/^api-football-/,'')),{cache:'no-store'});
- const payload=await response.json();if(!response.ok)throw new Error(payload.error||'details unavailable');
- const expectedHome=String(data.match?.home?.name||'').toLowerCase(),expectedAway=String(data.match?.away?.name||'').toLowerCase();
- const actualHome=String(payload.home?.name||'').toLowerCase(),actualAway=String(payload.away?.name||'').toLowerCase();
- if(!expectedHome||!expectedAway||!((actualHome===expectedHome&&actualAway===expectedAway)||(actualHome===expectedAway&&actualAway===expectedHome)))throw new Error('fixture identity mismatch');
- const goals=(payload.events||[]).filter(event=>String(event.type||'').toLowerCase()==='goal');
- const wanted=Number(String(data.minute||'').match(/[0-9]{1,3}/)?.[0]||0);
- const chosen=goals.sort((a,b)=>Math.abs(Number(a.time?.elapsed||0)-wanted)-Math.abs(Number(b.time?.elapsed||0)-wanted))[0];
- if(!chosen)throw new Error('goal event unavailable');
- const player=chosen.player?.name||'لم يذكر المصدر اسم المسجل';
- const assist=chosen.assist?.name||'';
- const eventMinute=(chosen.time?.elapsed??'')+(chosen.time?.extra?'+'+chosen.time.extra:'');
- const host=el.querySelector('.sgp-scorer');
- if(host)host.innerHTML='<span class="sgp-scorer-fallback">⚽</span><span><b>مسجل الهدف</b><small>'+clean(player)+' · '+(eventMinute?'الدقيقة '+clean(eventMinute):'')+'</small>'+(assist?'<em>صناعة: '+clean(assist)+'</em>':'')+'</span>';
- const title=el.querySelector('.sgp-title small');if(title&&eventMinute)title.textContent='الدقيقة '+clean(eventMinute);
- }catch(error){const host=el.querySelector('.sgp-scorer');if(host)host.textContent='تعذر التحقق من مسجل الهدف من API-Football؛ لن نعرض اسماً غير مؤكد.'}})();}
+ // Do not guess scorer or assist details when ESPN has not supplied a verified event.
  el.classList.remove('is-visible');void el.offsetWidth;el.classList.add('is-visible');
  clearTimeout(timer);timer=setTimeout(()=>el.classList.remove('is-visible'),10000);
  el.querySelector('.sgp-close').onclick=e=>{e.stopPropagation();clearTimeout(timer);el.classList.remove('is-visible')};
