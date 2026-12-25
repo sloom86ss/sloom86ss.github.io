@@ -1,67 +1,76 @@
 {
-  "updated_at": "2026-12-25T05:51:36.349913+00:00",
+  "updated_at": "2026-12-25T12:54:27.975165+00:00",
   "provider": "Official YouTube channel Atom feeds",
   "source_count": 14,
-  "successful_new_or_seen": 0,
-  "failures": [
-    {
-      "channel": "Premier League",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "LALIGA",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "UEFA",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Bundesliga",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Serie A",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Ligue 1",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Saudi Pro League",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Iraq Stars League",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Thai League Official",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "OmanFA",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Liga Profesional de Fútbol de la AFA",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Qatar Stars League",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "J.LEAGUE International",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "channel": "Confederação Brasileira de Futebol",
-      "error": "HTTP Error 503: Service Unavailable"
-    }
-  ],
+  "successful_new_or_seen": 44,
+  "failures": [],
   "response": [
+    {
+      "video_id": "TMxGboJx34I",
+      "title": "توقعات جماهير فريقي الزوراء والكرمة قبل انطلاق المباراة#دوري_نجوم_العراق",
+      "competition": "دوري نجوم العراق",
+      "date": "2026-12-25T12:48:45+00:00",
+      "source": "Iraq Stars League",
+      "source_url": "https://www.youtube.com/watch?v=TMxGboJx34I",
+      "embed_url": "https://www.youtube-nocookie.com/embed/TMxGboJx34I",
+      "summary_text": "ملخص نصي: توقعات جماهير فريقي الزوراء والكرمة قبل انطلاق المباراة#دوري_نجوم_العراق",
+      "country": "Iraq"
+    },
+    {
+      "video_id": "7Gh1rVizAE4",
+      "title": "توقعات جماهير فريقي الشرطة والقوة الجوية قبل انطلاق المباراة#دوري_نجوم_العراق",
+      "competition": "دوري نجوم العراق",
+      "date": "2026-12-25T10:05:10+00:00",
+      "source": "Iraq Stars League",
+      "source_url": "https://www.youtube.com/watch?v=7Gh1rVizAE4",
+      "embed_url": "https://www.youtube-nocookie.com/embed/7Gh1rVizAE4",
+      "summary_text": "ملخص نصي: توقعات جماهير فريقي الشرطة والقوة الجوية قبل انطلاق المباراة#دوري_نجوم_العراق",
+      "country": "Iraq"
+    },
+    {
+      "video_id": "Yh0Kc-qTtOw",
+      "title": "Assist of the Week nominees - RSL Matchweek 9",
+      "competition": "دوري روشن السعودي",
+      "date": "2026-12-25T09:45:27+00:00",
+      "source": "Saudi Pro League",
+      "source_url": "https://www.youtube.com/watch?v=Yh0Kc-qTtOw",
+      "embed_url": "https://www.youtube-nocookie.com/embed/Yh0Kc-qTtOw",
+      "summary_text": "ملخص نصي: للاشتراك في قناة الدوري السعودي للمحترفين: https://bit.ly/SPLYTube تابعنا على منصات أخرى: 👇 الموقع: https://bit.ly/SPL_Web_AR انستقرام: https://bit.ly/IG_SPL_AR إكس (تويتر): https://bit.ly/SPL_X_AR تيكتوك: https://bit.ly/SPL_TikTok فيسبوك: https://bit.ly/SPL_FB",
+      "country": "Saudi Arabia"
+    },
+    {
+      "video_id": "1R9cMOt-4EU",
+      "title": "أربيل يحسم موقعة الطلبة بهدف دون رد#دوري_نجوم_العراق",
+      "competition": "دوري نجوم العراق",
+      "date": "2026-12-25T07:30:37+00:00",
+      "source": "Iraq Stars League",
+      "source_url": "https://www.youtube.com/watch?v=1R9cMOt-4EU",
+      "embed_url": "https://www.youtube-nocookie.com/embed/1R9cMOt-4EU",
+      "summary_text": "ملخص نصي: أربيل يحسم موقعة الطلبة بهدف دون رد#دوري_نجوم_العراق",
+      "country": "Iraq"
+    },
+    {
+      "video_id": "CA2v3d6KIVA",
+      "title": "𝗦𝗮𝘃𝗲𝘀 𝗼𝗳 𝘁𝗵𝗲 𝘄𝗲𝗲𝗸 𝟮𝟬𝟮𝟔/𝟐𝟕 : BYD Sealion 6 League 1 Match Week 13",
+      "competition": "الدوري التايلندي",
+      "date": "2026-12-25T05:03:53+00:00",
+      "source": "Thai League Official",
+      "source_url": "https://www.youtube.com/watch?v=CA2v3d6KIVA",
+      "embed_url": "https://www.youtube-nocookie.com/embed/CA2v3d6KIVA",
+      "summary_text": "ملخص نصي: มาแล้วกับลูกเซฟสุดสวย บีวายดี ซีไลออน ซิกส์ ลีกหนึ่ง 2026/27 ประจำแมตช์วีค 13 ลีลาของนายด่านคนไหนประทับใจแฟน ๆ มากที่สุดไปรับชมกันได้เลย GABRIEL BERNARD : ราษีไศล ยูไนเต็ด กิตติพันธ์ แสนสุข : สุโขทัย เอฟซี STEVEN VAN DIJK : ศรีสะเกษ ยูไนเต็ด โสภณวิชญ์ รักญาติ : พีที ประจวบ เอฟซี DAMYAN DAMYANOV : ราชบุรี เอฟซี 📺 ถ่ายทอดสดทาง AIS PLAY และ Monomax ​ #ส่งท้ายปีไม่มีถอย #BYDSealion6League1 #Theedgeofgreatness #ทะยานไปข้า",
+      "country": "Thailand"
+    },
+    {
+      "video_id": "6VmSrVEl5PE",
+      "title": "الكهرباء يحسم مواجهته أمام الموصل بهدف دون رد#دوري_نجوم_العراق",
+      "competition": "دوري نجوم العراق",
+      "date": "2026-12-25T00:08:54+00:00",
+      "source": "Iraq Stars League",
+      "source_url": "https://www.youtube.com/watch?v=6VmSrVEl5PE",
+      "embed_url": "https://www.youtube-nocookie.com/embed/6VmSrVEl5PE",
+      "summary_text": "ملخص نصي: الكهرباء يحسم مواجهته أمام الموصل بهدف دون رد#دوري_نجوم_العراق",
+      "country": "Iraq"
+    },
     {
       "video_id": "1mbMnWNN2b0",
       "title": "غيث أحمد – لاعب الموصل :بذلنا مجهودا كبيرا خلال المباراة، لكن هذه هي كرة القدم، ولم يحالفنا التوفيق.",
@@ -3845,72 +3854,6 @@
       "embed_url": "https://www.youtube-nocookie.com/embed/suMm_0p4NLo",
       "summary_text": "ملخص نصي: من لحظة الوصول حتى صافرة النهاية.. عيشوا تفاصيل وكواليس رحلة مباراة النصر والقادسية في الجولة الماضية من #دوري_روشن_السعودي للاشتراك في قناة الدوري السعودي للمحترفين: https://bit.ly/SPLYTube تابعنا على منصات أخرى: 👇 الموقع: https://bit.ly/SPL_Web_AR انستقرام: https://bit.ly/IG_SPL_AR إكس (تويتر): https://bit.ly/SPL_X_AR تيكتوك: https://bit.ly/SPL_TikTok فيسبوك: https://bit.ly/SPL_FB",
       "country": "Saudi Arabia"
-    },
-    {
-      "video_id": "Y1vskpjs-0g",
-      "title": "TIGHT MATCHES ALL AROUND! 👌 | Every Goal In U21 J.League - Match Week 9",
-      "competition": "الدوري الياباني",
-      "date": "2026-12-07T14:00:03+00:00",
-      "source": "J.LEAGUE International",
-      "source_url": "https://www.youtube.com/watch?v=Y1vskpjs-0g",
-      "embed_url": "https://www.youtube-nocookie.com/embed/Y1vskpjs-0g",
-      "summary_text": "ملخص نصي: 🔗 Find out more about J.LEAGUE at: https://www.jleague.jp/en/ 🎫 Tickets are available here: https://www.jleague.jp/en/special/clubtickets-lp/?utm_source=owned&utm_medium=yt&utm_campaign=2026-27clubticket&utm_content=dm01 X: https://x.com/J_League_En Instagram: https://instagram.com/jleagueintl TikTok: https://www.tiktok.com/@jleague_intl Facebook: https://www.facebook.com/jleagueofficial.English #JLEAGUE",
-      "country": "Japan"
-    },
-    {
-      "video_id": "TUSTTEtVo68",
-      "title": "A special goal against Galatasaray!",
-      "competition": "بطولات الاتحاد الأوروبي",
-      "date": "2026-12-07T12:00:15+00:00",
-      "source": "UEFA",
-      "source_url": "https://www.youtube.com/watch?v=TUSTTEtVo68",
-      "embed_url": "https://www.youtube-nocookie.com/embed/TUSTTEtVo68",
-      "summary_text": "ملخص نصي: #ChampionsLeague #UEFA #Soccer 🔔 Subscribe to the official UEFA YouTube channel now for the best content from across Europe's elite competitions! Follow us on Social Media: UEFA Champions League: https://twitter.com/ChampionsLeague https://www.instagram.com/championsleague https://www.tiktok.com/@championsleague https://www.facebook.com/ChampionsLeague/ UEFA Europa League: https://twitter.com/EuropaLeague https://www",
-      "country": "Europe"
-    },
-    {
-      "video_id": "KG44u8lILuc",
-      "title": "LAST-MINUTE GOALKEEPER GOAL! 🤩 | Weekly Highlights Show - Matchweek 18 | J.League 2026/27",
-      "competition": "الدوري الياباني",
-      "date": "2026-12-07T09:44:53+00:00",
-      "source": "J.LEAGUE International",
-      "source_url": "https://www.youtube.com/watch?v=KG44u8lILuc",
-      "embed_url": "https://www.youtube-nocookie.com/embed/KG44u8lILuc",
-      "summary_text": "ملخص نصي: Watch all the best bits from Matchweek 18 of J1 in this week's highlights show! 🔗 Find out more about J.LEAGUE at: https://www.jleague.jp/en/ 🎫 Tickets are available here: https://www.jleague.jp/en/special/clubtickets-lp/?utm_source=owned&utm_medium=yt&utm_campaign=2026-27clubticket&utm_content=dm01 X: https://x.com/J_League_En Instagram: https://instagram.com/jleagueintl TikTok: https://www.tiktok.com/@jleague_intl ",
-      "country": "Japan"
-    },
-    {
-      "video_id": "oRQMYNbrwgI",
-      "title": "Jashari Infiamma San Siro! | MILAN-PARMA | HIGHLIGHTS | SERIE A ENILIVE 2026/27",
-      "competition": "الدوري الإيطالي",
-      "date": "2026-12-07T01:44:07+00:00",
-      "source": "Serie A",
-      "source_url": "https://www.youtube.com/watch?v=oRQMYNbrwgI",
-      "embed_url": "https://www.youtube-nocookie.com/embed/oRQMYNbrwgI",
-      "summary_text": "ملخص نصي: Jashari 83’ Lo svizzero sigla la seconda rete stagionale e stende il Parma, blindando la quinta vittoria consecutiva per il Diavolo di Amorim | Serie A ENILIVE 2026/27 #Highlights #MilanParma #SerieAEnilive Alla fine degli highlights seguiranno 60 secondi senza commento con le migliori azioni della partita. If you enjoyed this video please leave a like & subscribe for more! https://bit.ly/SERIEA_YT Instagram: instagr",
-      "country": "Italy"
-    },
-    {
-      "video_id": "uQsrbrlVJA0",
-      "title": "☄️ ESTEBAN LEPAUL  #football #ligue1 #sports #footballshorts #soccer #foot #goals #skills #shorts",
-      "competition": "الدوري الفرنسي",
-      "date": "2026-12-06T23:10:34+00:00",
-      "source": "Ligue 1",
-      "source_url": "https://www.youtube.com/watch?v=uQsrbrlVJA0",
-      "embed_url": "https://www.youtube-nocookie.com/embed/uQsrbrlVJA0",
-      "summary_text": "ملخص نصي: Bienvenue sur la chaîne YouTube officielle de la Ligue 1 McDonald's. Ne manquez rien des derniers contenus de la Ligue 1 McDonald's avec tous les résumés, tous les buts après chaque journée et des contenus exclusifs ! #Ligue1 #football #sports #foot Abonnez-vous à Ligue 1+ :https://plus.ligue1.com/home?utm_medium=OWNED&utm_source=YOUTUBE&utm_campaign=DESCRIPTION&esrefid=8f80d081-cfd4-4a37-a972-27dcb2c1417a&esclkid=es",
-      "country": "France"
-    },
-    {
-      "video_id": "MumcWIRg4sk",
-      "title": "Own Goal Sparks Comeback!! | EINTRACHT FRANKFURT - WERDER BREMEN | Highlights | MD 12 – Bundesliga",
-      "competition": "الدوري الألماني",
-      "date": "2026-12-06T23:00:39+00:00",
-      "source": "Bundesliga",
-      "source_url": "https://www.youtube.com/watch?v=MumcWIRg4sk",
-      "embed_url": "https://www.youtube-nocookie.com/embed/MumcWIRg4sk",
-      "summary_text": "ملخص نصي: Eintracht Frankfurt vs. SV Werder Bremen – Highlights from Matchday 12! ► Sub now: https://redirect.bundesliga.com/_bwCS Watch the Bundesliga highlights of Eintracht Frankfurt vs. SV Werder Bremen from Matchday 12 of the 2026/27 season! Goals: 0-1 Schmetgens (20'), 1-1 Friedl (29', Own Goal), 2-1 Chaïbi (64') ► Watch Bundesliga in your country: https://redirect.bundesliga.com/Bundesliga_O_O ► Join the conversation in",
-      "country": "Germany"
     }
   ]
 }
