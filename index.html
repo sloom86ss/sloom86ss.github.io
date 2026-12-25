@@ -143,9 +143,49 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
     const licenseUrl=licenseHref ? licenseHref[1] : ( /^https:\\/\\//i.test(String(meta.LicenseUrl && meta.LicenseUrl.value || '').trim()) ? String(meta.LicenseUrl.value).trim() : info.descriptionurl );
     const author=htmlText(meta.Artist && meta.Artist.value);
     const copyright=htmlText(meta.Copyrighted && meta.Copyrighted.value);
-    if(!allowedLicenses.has(license) || !author || !/^https:\\/\\//i.test(licenseUrl) || copyright.toLowerCase()==='true') return null;
+    if(!allowedLicenses.has(license) || !author || !/^https:\\/\\//i.test(licenseUrl)) return null;
     return {verified:true,url:info.thumburl,filePage:info.descriptionurl,author,license,licenseUrl,
       identitySourceUrl:request.identitySourceUrl,playerName:request.playerName.trim()};
+  }
+  function isHttps(value){try{return new URL(String(value||'')).protocol==='https:';}catch(e){return false;}}
+  function isAllowedCommonsLicense(meta){
+    const license=htmlText(meta && meta.LicenseShortName && meta.LicenseShortName.value);
+    const raw=String(meta && meta.LicenseUrl && meta.LicenseUrl.value || '');
+    const href=raw.match(/href=["'](https:\/\/[^"']+)["']/i);
+    const licenseUrl=href?href[1]:(isHttps(raw)?raw:'');
+    const author=htmlText(meta && meta.Artist && meta.Artist.value);
+    return allowedLicenses.has(license) && !!author && isHttps(licenseUrl)
+      ? {license,licenseUrl,author} : null;
+  }
+  async function loadCommonsPlayerPhotos(request){
+    if(!request || !/^Q[1-9][0-9]*$/.test(String(request.playerQid||'')) ||
+       typeof request.playerName!=='string' || !request.playerName.trim()) return [];
+    const qid=String(request.playerQid);
+    const search=new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',
+      generator:'search',gsrsearch:'haswbstatement:P180='+qid,gsrnamespace:'6',gsrlimit:'30',
+      prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'420'});
+    const response=await fetch(commonsApi+'?'+search.toString(),{headers:{'Accept':'application/json'}});
+    if(!response.ok) return [];
+    const data=await response.json();
+    const pages=data && data.query && Array.isArray(data.query.pages)?data.query.pages:[];
+    const photos=[];
+    for(const page of pages){
+      const info=page.imageinfo && page.imageinfo[0];
+      if(!info || !isHttps(info.thumburl) || !isHttps(info.descriptionurl)) continue;
+      const rights=isAllowedCommonsLicense(info.extmetadata||{});
+      if(!rights) continue;
+      const mime=String(info.mime||'').toLowerCase();
+      if(mime && !mime.startsWith('image/')) continue;
+      photos.push({verified:true,url:info.thumburl,filePage:info.descriptionurl,
+        author:rights.author,license:rights.license,licenseUrl:rights.licenseUrl,
+        playerName:request.playerName.trim(),playerQid:qid,depictsQid:qid,
+        width:Number(info.width||0),height:Number(info.height||0)});
+    }
+    return photos;
+  }
+  async function loadCommonsPlayerPhoto(request){
+    const photos=await loadCommonsPlayerPhotos(request);
+    return photos[0]||null;
   }
   function licensedPhoto(photo){
     return !!photo && photo.verified===true && typeof photo.url==='string' && /^https:\/\//i.test(photo.url) &&
