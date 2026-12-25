@@ -54,6 +54,14 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
 .news-live-item strong{display:block;font-size:14px;line-height:1.6;color:#f5d36c}
 .news-live-item small{display:block;margin-top:5px;color:#b8ad92;font-size:11px}
 .news-live-empty{padding:14px;border:1px dashed #765914;border-radius:12px;color:#c8b98e;font-size:13px}
+.stadium{margin:22px 0 28px;border:1px solid var(--gold);border-radius:17px;padding:14px;background:linear-gradient(145deg,#17130a,#070707)}
+.stadium-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:#f6d36a;font-weight:bold}.stadium-state{font-size:11px;color:#c8b98e;font-weight:normal}
+.pitch{position:relative;min-height:390px;max-width:720px;margin:auto;border:2px solid #d9c58a;border-radius:12px;overflow:hidden;background:repeating-linear-gradient(90deg,#174b2a 0,#174b2a 10%,#1b5630 10%,#1b5630 20%)}
+.pitch:before{content:"";position:absolute;inset:0 50%;border-inline-start:2px solid #d9c58a}.pitch:after{content:"";position:absolute;width:110px;height:110px;border:2px solid #d9c58a;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.pitch-mark{position:absolute;inset:8px;border:1px solid #d9c58a;pointer-events:none}.pitch-box{position:absolute;top:50%;width:18%;height:42%;border:2px solid #d9c58a;transform:translateY(-50%)}.pitch-box.left{left:0;border-left:0}.pitch-box.right{right:0;border-right:0}
+.pitch-empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:#fff;z-index:1;text-shadow:0 2px 5px #000}.pitch-empty strong{font-size:18px;color:#ffe18a;margin-bottom:8px}.pitch-empty span{font-size:13px;line-height:1.7;color:#f4f0df}
+.pitch-player{position:absolute;z-index:2;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:3px;width:74px;text-align:center;color:#fff;font-size:10px;text-shadow:0 1px 4px #000}.pitch-player img,.pitch-avatar{width:42px;height:42px;border-radius:50%;border:2px solid #f4c94e;object-fit:cover;background:#111;display:grid;place-items:center}.pitch-player b{max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#07150a99;padding:2px 4px;border-radius:4px}
+@media(max-width:600px){.pitch{min-height:340px}.pitch-player{width:58px;font-size:9px}.pitch-player img,.pitch-avatar{width:34px;height:34px}}
 </style>
 </head>
 <body>
@@ -90,6 +98,10 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
 <article class="match"><div class="match-top"><span>بطاقة المباراة</span><span class="status">بانتظار البيانات</span></div><div class="teams"><div class="club"><div class="crest">⚽</div><span>الفريق الأول</span></div><div class="score">— : —</div><div class="club"><div class="crest">⚽</div><span>الفريق الثاني</span></div></div><div class="competition">النتيجة والإحصائيات من مصدر موثوق</div><div class="scorer"><div class="player">👤</div><div class="scorer-info">صورة اللاعب المسجل<small>لا نعرض اسماً أو هدفاً غير مؤكد</small></div></div></article>
 <article class="match"><div class="match-top"><span>بطاقة المباراة</span><span class="status">بانتظار البيانات</span></div><div class="teams"><div class="club"><div class="crest">⚽</div><span>الفريق الأول</span></div><div class="score">— : —</div><div class="club"><div class="crest">⚽</div><span>الفريق الثاني</span></div></div><div class="competition">تُضاف الصور الحقيقية عند توفر حقوق ومصدر الصور</div><div class="scorer"><div class="player">👤</div><div class="scorer-info">صورة اللاعب المسجل<small>بطاقة اللاعب معتمدة على بيانات المصدر</small></div></div></article>
 </section>
+<section class="stadium" id="sloom-stadium" aria-label="ملعب SLOOM">
+<div class="stadium-head"><span>ملعب SLOOM</span><span class="stadium-state" id="lineupState">بانتظار التشكيلة الرسمية</span></div>
+<div class="pitch" id="sloomPitch"><div class="pitch-mark"></div><div class="pitch-box left"></div><div class="pitch-box right"></div>
+<div class="pitch-empty" id="pitchEmpty"><strong>التشكيلة غير متاحة حالياً</strong><span>لن نضع أسماء أو صوراً أو مراكز تخمينية.<br>ستظهر هنا التشكيلة الرسمية بعد التحقق منها.</span></div></div></section>
 <p class="note">هذه معاينة هيكل المرحلة الأولى فقط؛ لا توجد نتائج أو أسماء لاعبين تجريبية معروضة كحقائق.</p>
 </main>
 
@@ -99,7 +111,7 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
   <img class="goal-photo" id="goalPhoto" alt="صورة اللاعب" hidden>
 </div>
 \n<nav class="bottom" aria-label="القائمة السفلية"><div class="nav">
-<button><span>⚙</span>الإعدادات</button><button><span>▣</span>ملعب SLOOM</button><button><span>♟</span>التشكيلات</button><button class="current"><span>⌂</span>الرئيسية</button><button><span>🏆</span>المباريات</button><button><span>▥</span>الترتيب</button><button><span>⚽</span>الدوريات</button>
+<button><span>⚙</span>الإعدادات</button><button onclick="document.getElementById('sloom-stadium').scrollIntoView({behavior:'smooth'})"><span>▣</span>ملعب SLOOM</button><button><span>♟</span>التشكيلات</button><button class="current"><span>⌂</span>الرئيسية</button><button><span>🏆</span>المباريات</button><button><span>▥</span>الترتيب</button><button><span>⚽</span>الدوريات</button>
 </div></nav>
 
 <script>
@@ -132,6 +144,22 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
   });
   window.SLOOM365SPORT=window.SLOOM365SPORT||{};
   window.SLOOM365SPORT.showConfirmedGoal=showGoal;
+  window.SLOOM365SPORT.renderVerifiedLineup=function(payload){
+    const pitch=document.getElementById('sloomPitch'), empty=document.getElementById('pitchEmpty'), state=document.getElementById('lineupState');
+    if(!payload || payload.verified!==true || !Array.isArray(payload.players) || !payload.players.length){
+      state.textContent='بانتظار التشكيلة الرسمية';empty.hidden=false;pitch.querySelectorAll('.pitch-player').forEach(n=>n.remove());return false;
+    }
+    const valid=payload.players.filter(p=>p && p.verified===true && p.name && Number.isFinite(Number(p.x)) && Number.isFinite(Number(p.y)) && Number(p.x)>=3 && Number(p.x)<=97 && Number(p.y)>=5 && Number(p.y)<=95);
+    if(valid.length!==11){state.textContent='لم يكتمل التحقق من التشكيلة';empty.hidden=false;pitch.querySelectorAll('.pitch-player').forEach(n=>n.remove());return false;}
+    pitch.querySelectorAll('.pitch-player').forEach(n=>n.remove());
+    valid.forEach(p=>{
+      const item=document.createElement('div');item.className='pitch-player';item.style.left=Number(p.x)+'%';item.style.top=Number(p.y)+'%';
+      if(typeof p.photo==='string' && /^https:\/\//i.test(p.photo)){const img=document.createElement('img');img.src=p.photo;img.alt='';img.loading='lazy';item.appendChild(img);}
+      else{const avatar=document.createElement('span');avatar.className='pitch-avatar';avatar.textContent='⚽';item.appendChild(avatar);}
+      const name=document.createElement('b');name.textContent=p.name;item.appendChild(name);pitch.appendChild(item);
+    });
+    empty.hidden=true;state.textContent='تشكيلة مؤكدة · '+(payload.teamName||'الفريق');return true;
+  };
   window.SLOOM365SPORT.markDerby=function(card){
     if(!card || card.querySelector('.derby-label')) return;
     card.setAttribute('data-derby','true');
