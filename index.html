@@ -4182,6 +4182,38 @@ body{padding-bottom:76px!important}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
 </style>
+
+<style id="sloom-highlights-layout-fix-v1">
+/* Keep the 16:9 ratio on the player only. The screen must grow to contain its cards. */
+#home #sloom-video-screen,
+#sloom-video-screen{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+ aspect-ratio:auto!important;overflow:visible!important;box-sizing:border-box!important;
+}
+#home #sloom-video-screen .sloom-summary-screen,
+#sloom-video-screen .sloom-summary-screen{
+ display:block!important;width:100%!important;height:auto!important;
+ min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+ overflow:visible!important;box-sizing:border-box!important;
+}
+#sloom-video-screen .sloom-hw-screen{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ width:100%!important;min-width:0!important;height:auto!important;gap:10px!important;
+}
+#sloom-video-screen .sloom-hw-player{
+ position:relative!important;display:grid!important;width:100%!important;
+ aspect-ratio:16/9!important;height:auto!important;min-height:150px!important;
+ max-height:none!important;overflow:hidden!important;
+}
+#sloom-video-screen .sloom-hw-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ width:100%!important;height:auto!important;overflow:visible!important;
+}
+@media(max-width:430px){
+ #sloom-video-screen .sloom-hw-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
 <script id="sloom-exact-reference-order-v1">
 (()=>{const arrange=()=>{const header=document.querySelector('.sloom-header-top'),video=document.getElementById('sloom-video-screen'),ticker=document.getElementById('newsTicker'),leagueStrip=document.querySelector('.sloom-featured-leagues,.sloom-league-logos,.sloom-featured-leagues-strip'),matches=document.querySelector('.sloom-main-match-area'),nav=document.querySelector('.sloom-gold-bottom-nav');if(header&&video)header.insertAdjacentElement('afterend',video);if(video&&ticker)video.insertAdjacentElement('afterend',ticker);if(ticker&&leagueStrip) ticker.insertAdjacentElement('afterend',leagueStrip);if(leagueStrip&&matches)leagueStrip.insertAdjacentElement('afterend',matches);if(nav){const lineup=nav.querySelector('[data-sloom-lineup-nav]');if(lineup)lineup.style.display='flex';}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});else arrange();})();
 </script>
