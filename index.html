@@ -716,13 +716,35 @@ html[lang=en] .sloom-header-nav a{text-align:left}
 
 
 <div id="sloomSiteError" class="site-error-alert" role="alert" aria-live="assertive"></div>
-<!-- Removed the unstable third-party fixtures widget; native SLOOM match area remains. -->
+<!-- Arabic free live-scores fallback: Rotascore. Keep native SLOOM cards as primary. -->
 
 <section class="sloom-main-match-area" aria-label="مباريات كرة القدم ونتائجها">
  <div class="section-head" id="matches"><h3>⚽ المباريات والنتائج</h3><small id="dayLabel">كرة القدم العالمية</small></div>
  <div class="filters day-switcher sloom-filter-pills" id="dayFilters" role="group" aria-label="اختيار يوم المباريات"><button class="filter active" data-day="today" aria-pressed="true">مباريات اليوم</button><button class="filter" data-day="yesterday" aria-pressed="false">مباريات الأمس</button><button class="filter" data-day="tomorrow" aria-pressed="false">مباريات الغد</button></div>
  <div class="leagues" id="leagues"><div class="empty">جارٍ تحميل النتائج الرياضية…</div></div>
 </section>
+
+<section id="sloomRotascoreWidget" class="sloom-rotascore-widget" aria-label="مباريات ونتائج مباشرة من روتاسكور">
+ <div class="sloom-rotascore-head">
+  <h3>⚽ المباريات والنتائج المباشرة</h3>
+  <span>مصدر احتياطي عربي</span>
+ </div>
+ <div class="rotascore-widget" data-type="matches" data-leagues="j1l4rjnh66nm7vx,56ypq3nh01nmd7o,z8yomo4h7wq0j6l" data-locale="ar" data-theme="dark">
+  <noscript><a href="https://www.rotascore.com/ar">تابع المباريات والنتائج على Rotascore</a></noscript>
+ </div>
+ <p class="rotascore-credit"><a href="https://www.rotascore.com/ar">Rotascore</a></p>
+</section>
+<style id="sloom-rotascore-widget-v1">
+#sloomRotascoreWidget{display:block;width:100%;max-width:960px;margin:12px auto;padding:10px;box-sizing:border-box;border:1px solid #a98235;border-radius:14px;background:linear-gradient(145deg,#17130b,#050505);box-shadow:inset 0 0 18px #d7ad4b18,0 8px 22px #0008;color:#f7e6b1}
+#sloomRotascoreWidget .sloom-rotascore-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px;padding:0 2px 8px;border-bottom:1px solid #806128}
+#sloomRotascoreWidget h3{margin:0;color:#f3d98e;font-size:16px;font-weight:900}
+#sloomRotascoreWidget .sloom-rotascore-head span{color:#cbb477;font-size:11px}
+#sloomRotascoreWidget .rotascore-widget{width:100%;min-height:260px;overflow:hidden;border-radius:10px}
+#sloomRotascoreWidget .rotascore-credit{margin:5px 2px 0;text-align:right;font-size:11px;line-height:1.4}
+#sloomRotascoreWidget .rotascore-credit a{color:#cdb16d;text-decoration:none}
+@media(max-width:520px){#sloomRotascoreWidget{margin:9px auto;padding:7px}#sloomRotascoreWidget h3{font-size:14px}}
+</style>
+<script async src="https://www.rotascore.com/embed/v1.js"></script>
 
 <section id="newsTicker" class="ticker" aria-label="شريط أخبار كرة القدم">
  <span class="ticker-label">🚨 عاجل | ⚽ أخبار رياضية</span>
