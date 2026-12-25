@@ -29,3 +29,13 @@
 .sloom-hw-player.is-empty{display:flex;flex-direction:column;gap:10px;padding:18px;color:#d8c89d;font-size:12px;text-align:center}
 .sloom-hw-player.is-empty a{color:#f2d98b}
 @media(max-width:430px){.sloom-hw-grid{grid-template-columns:1fr}.sloom-hw-card img{flex-basis:88px;width:88px;height:54px}}
+
+/* Keep the display container tall enough for the video and its selectable cards. */
+#home>#sloom-video-screen.sloom-video-editorial{
+ height:auto!important;min-height:0!important;max-height:none!important;
+ aspect-ratio:auto!important;overflow:visible!important;
+}
+#home>#sloom-video-screen.sloom-video-editorial .sloom-summary-screen{
+ height:auto!important;min-height:0!important;max-height:none!important;
+ aspect-ratio:auto!important;overflow:visible!important;
+}
