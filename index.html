@@ -157,25 +157,8 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
     return loadCommonsPlayerPhotos({...resolved});
   }
   async function loadCommonsPlayerPhoto(request){
-    if(!request || request.identityVerified!==true || !/^https:\\/\\//i.test(request.identitySourceUrl||'') ||
-       typeof request.playerName!=='string' || !request.playerName.trim() ||
-       typeof request.fileTitle!=='string' || !/^File:/i.test(request.fileTitle)) return null;
-    const params=new URLSearchParams({action:'query',format:'json',origin:'*',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'180',titles:request.fileTitle});
-    const response=await fetch(commonsApi+'?'+params.toString(),{headers:{'Accept':'application/json'}});
-    if(!response.ok) return null;
-    const data=await response.json();
-    const pages=data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
-    const info=pages[0] && pages[0].imageinfo && pages[0].imageinfo[0];
-    if(!info || !info.thumburl || !info.descriptionurl || !/^https:\\/\\//i.test(info.thumburl) || !/^https:\\/\\//i.test(info.descriptionurl)) return null;
-    const meta=info.extmetadata||{};
-    const license=htmlText(meta.LicenseShortName && meta.LicenseShortName.value);
-    const licenseHref=String(meta.LicenseUrl && meta.LicenseUrl.value || '').match(/href=[\"'](https:\\/\\/[^\"']+)[\"']/i);
-    const licenseUrl=licenseHref ? licenseHref[1] : ( /^https:\\/\\//i.test(String(meta.LicenseUrl && meta.LicenseUrl.value || '').trim()) ? String(meta.LicenseUrl.value).trim() : info.descriptionurl );
-    const author=htmlText(meta.Artist && meta.Artist.value);
-    const copyright=htmlText(meta.Copyrighted && meta.Copyrighted.value);
-    if(!allowedLicenses.has(license) || !author || !/^https:\\/\\//i.test(licenseUrl)) return null;
-    return {verified:true,url:info.thumburl,filePage:info.descriptionurl,author,license,licenseUrl,
-      identitySourceUrl:request.identitySourceUrl,playerName:request.playerName.trim()};
+    const photos=await loadCommonsPlayerPhotos(request);
+    return photos[0]||null;
   }
   function isHttps(value){try{return new URL(String(value||'')).protocol==='https:';}catch(e){return false;}}
   function isAllowedCommonsLicense(meta){
