@@ -155,6 +155,24 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
     if(candidates.length!==1) return null;
     return {playerQid:candidates[0].id,playerName:name};
   }
+  async function verifyWikidataFootballer(request){
+    if(!request || !/^Q[1-9][0-9]*$/.test(String(request.playerQid||'')) ||
+       typeof request.playerName!=='string' || !request.playerName.trim()) return null;
+    const qid=String(request.playerQid), name=request.playerName.trim().toLocaleLowerCase();
+    const url=new URL('https://www.wikidata.org/w/api.php');
+    url.search=new URLSearchParams({action:'wbgetentities',ids:qid,props:'labels|claims',languages:'en|ar',format:'json'}).toString();
+    const response=await fetch(url.toString(),{headers:{'Accept':'application/json'}});
+    if(!response.ok) return null;
+    const data=await response.json();
+    const entity=data.entities && data.entities[qid];
+    if(!entity || entity.missing!==undefined) return null;
+    const labels=Object.values(entity.labels||{}).map(item=>String(item.value||'').trim().toLocaleLowerCase());
+    if(!labels.includes(name)) return null;
+    const occupations=entity.claims && entity.claims.P106 || [];
+    const isFootballer=occupations.some(claim=>claim.mainsnak && claim.mainsnak.datavalue &&
+      claim.mainsnak.datavalue.value && claim.mainsnak.datavalue.value.id==='Q937857');
+    return isFootballer?{playerQid:qid,playerName:request.playerName.trim()}:null;
+  }
   async function loadPlayerPhotosForName(request){
     const resolved=await resolveWikidataFootballer(request);
     if(!resolved) return [];
@@ -218,9 +236,10 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
     if(!name && !qid) return [];
     if(playerPhotoCache.has(key)) return playerPhotoCache.get(key);
     const task=(async()=>{
-      if(/^Q[1-9][0-9]*$/.test(qid)){
-        const label=name||qid;
-        return loadCommonsPlayerPhotos({playerQid:qid,playerName:label});
+      if(/^Q[1-9][0-9]*$/.test(qid) && name){
+        const verified=await verifyWikidataFootballer({playerQid:qid,playerName:name});
+        if(!verified) return [];
+        return loadCommonsPlayerPhotos(verified);
       }
       if(name) return loadPlayerPhotosForName({playerName:name});
       return [];
@@ -298,6 +317,7 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
   window.SLOOM365SPORT.loadCommonsPlayerPhoto=loadCommonsPlayerPhoto;
   window.SLOOM365SPORT.loadCommonsPlayerPhotos=loadCommonsPlayerPhotos;
   window.SLOOM365SPORT.resolveWikidataFootballer=resolveWikidataFootballer;
+  window.SLOOM365SPORT.verifyWikidataFootballer=verifyWikidataFootballer;
   window.SLOOM365SPORT.loadPlayerPhotosForName=loadPlayerPhotosForName;
   window.SLOOM365SPORT.getPlayerPhotoSet=getPlayerPhotoSet;
   window.SLOOM365SPORT.renderPlayerPhoto=renderPlayerPhoto;
