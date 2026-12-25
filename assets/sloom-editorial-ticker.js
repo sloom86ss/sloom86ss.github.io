@@ -2,8 +2,8 @@
 (()=>{'use strict';
 const allowed=['kooora.com','youm7.com','hesport.com','aawsat.com','filgoal.com','btolat.com','alwatan.com.sa','alyaum.com','skynewsarabia.com','aljazeera.net'];
 const trusted=value=>{try{const u=new URL(value);return u.protocol==='https:'&&allowed.some(host=>u.hostname===host||u.hostname.endsWith('.'+host))?u.href:''}catch(_){return ''}};
-const clean=value=>String(value||'').replace(/\\s+/g,' ').trim();
-const arabic=value=>/[\\u0600-\\u06FF]/.test(String(value||''));
+const clean=value=>String(value||'').replace(/\s+/g,' ').trim();
+const arabic=value=>/[\u0600-\u06FF]/.test(String(value||''));
 const timeLabel=value=>{const t=Date.parse(value||'');return Number.isFinite(t)?new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(new Date(t))+' · عُمان':''};
 function render(items){
  const section=document.getElementById('newsTicker'),track=document.getElementById('tickerTrack');
