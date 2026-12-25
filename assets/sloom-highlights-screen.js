@@ -22,7 +22,7 @@ function init(){
  const root=document.createElement('div');root.className='sloom-hw-screen';root.dir='rtl';
  const header=document.createElement('div');header.className='sloom-hw-toolbar';
  const select=document.createElement('select');select.className='sloom-hw-filter';select.setAttribute('aria-label','تصفية الملخصات');
- select.innerHTML='<option value="barcelona">برشلونة فقط</option><option value="all">كل الفرق</option>';
+ select.innerHTML='<option value="barcelona">برشلونة فقط</option>';
  header.append(select);
  const player=document.createElement('div');player.className='sloom-hw-player';player.setAttribute('aria-live','polite');
  const grid=document.createElement('div');grid.className='sloom-hw-grid';
@@ -43,11 +43,10 @@ function init(){
  }
  function render(){
   grid.replaceChildren();
-  const barca=videos.filter(isBarca);
-  const list=select.value==='barcelona'&&barca.length?barca:videos;
+  const list=videos.filter(isBarca);
   if(!list.length){
    player.classList.add('is-empty');player.replaceChildren();
-   const link=document.createElement('a');link.href='https://highlights.watch/widgets';link.target='_blank';link.rel='noopener noreferrer';link.textContent='فتح مكتبة الملخصات الرسمية';player.appendChild(link);return;
+   const link=document.createElement('a');link.href='https://highlights.watch/widgets';link.target='_blank';link.rel='noopener noreferrer';link.textContent='لا توجد حالياً ملخصات رسمية متاحة لبرشلونة. افتح مكتبة المصدر للتحقق من الجديد.';player.appendChild(link);return;
   }
   const featured=list[0],poster=safeHttps(featured.thumbnail);
   if(!player.querySelector('iframe')){
