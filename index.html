@@ -39,7 +39,15 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
 .derby-label{display:inline-flex;align-items:center;gap:4px;color:#ff8290;font-size:11px;font-weight:bold;margin-inline-start:6px}
 @keyframes heartPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
 @media(max-width:760px){.goal-toast{bottom:82px}.goal-toast strong{font-size:16px}.goal-toast p{font-size:12px}}
-\n</style>
+\n
+.hero{background:#000;box-shadow:inset 0 0 45px #000,0 0 15px #b17b16}
+.news-section{margin:18px 0 24px}.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.news-card{display:block;text-decoration:none;color:#fff;border:1px solid var(--gold2);border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#191919,#080808);box-shadow:0 5px 15px #000}
+.news-image{height:142px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#513a11,#111 62%,#050505);font-size:48px;color:#f4bd28}
+.news-body{padding:12px}.news-source{font-size:11px;color:#d6b65d;margin-bottom:7px}.news-title{font-size:15px;line-height:1.55;font-weight:bold}.news-summary{font-size:12px;line-height:1.65;color:#c9c0ad;margin-top:7px}
+.ticker a{color:#f3e8c9;text-decoration:none}
+@media(max-width:760px){.news-grid{grid-template-columns:1fr}.news-image{height:165px}}
+</style>
 </head>
 <body>
 <header><div class="wrap top">
@@ -48,12 +56,27 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
 <div class="actions end"><button class="small-btn bell" aria-label="الإشعارات">🔔<i class="count">0</i></button><button class="small-btn" aria-label="القائمة">☰</button></div>
 </div></header>
 <main class="wrap">
-<section class="hero" aria-label="مساحة العرض"><div class="hero-inner"><div class="hero-ball">⚽</div></div></section>
-<section class="ticker" aria-label="شريط الأخبار"><strong>أخبار عاجلة　◀</strong><p>ستظهر الأخبار الموثقة هنا بعد ربط مصدر إخباري موثوق.</p></section>
+<section class="hero" aria-label="شاشة العرض"></section>
+<section class="ticker" aria-label="شريط الأخبار"><strong>أخبار عاجلة　◀</strong><p><a href="https://www.fcbarcelona.com/en/noticies/" target="_blank" rel="noopener">برشلونة: آخر أخبار النادي الرسمية والتحديثات المنشورة — افتح المصدر</a></p></section>
 <section class="leagues" aria-label="الدوريات">
 <div class="league"><b>✦</b>أوروبا</div><div class="league"><b>♛</b>إنجلترا</div><div class="league"><b>◉</b>إسبانيا</div><div class="league"><b>◆</b>إيطاليا</div><div class="league"><b>✧</b>ألمانيا</div><div class="league"><b>◈</b>فرنسا</div><div class="league"><b>🏆</b>الكؤوس</div>
 </section>
-<div class="section-head"><span>المباريات</span><span>◈</span></div>
+
+<section class="news-section">
+ <div class="section-head"><span>آخر الأخبار</span><span>✦</span></div>
+ <div class="news-grid">
+  <a class="news-card" href="https://www.fcbarcelona.com/en/noticies/" target="_blank" rel="noopener">
+   <div class="news-image">🔵🔴</div><div class="news-body"><div class="news-source">المصدر الرسمي · FC Barcelona</div><div class="news-title">آخر أخبار برشلونة</div><div class="news-summary">الأخبار والتقارير والصور المنشورة عبر القناة الرسمية للنادي. افتح المصدر لقراءة الخبر كاملاً.</div></div>
+  </a>
+  <a class="news-card" href="https://feeds.bbci.co.uk/sport/football/rss.xml" target="_blank" rel="noopener">
+   <div class="news-image">⚽</div><div class="news-body"><div class="news-source">BBC Sport · كرة القدم</div><div class="news-title">موجز أخبار كرة القدم</div><div class="news-summary">رابط موجز الأخبار الأصلي؛ ستُعرض العناوين والصور تلقائياً بعد تجهيز جلب RSS والتحقق من حقوق الصور.</div></div>
+  </a>
+  <a class="news-card" href="https://www.bbc.com/arabic" target="_blank" rel="noopener">
+   <div class="news-image">📰</div><div class="news-body"><div class="news-source">BBC News عربي</div><div class="news-title">الأخبار باللغة العربية</div><div class="news-summary">مصدر عربي للأخبار العامة والرياضية؛ افتح الموقع لمتابعة آخر المنشورات.</div></div>
+  </a>
+ </div>
+</section>
+\n<div class="section-head"><span>المباريات</span><span>◈</span></div>
 <div class="tabs" role="tablist"><button type="button">أمس</button><button type="button" class="selected">اليوم</button><button type="button">غداً</button></div>
 <section class="cards" aria-label="قوالب بطاقات المباريات">
 <article class="match"><div class="match-top"><span>بطاقة المباراة</span><span class="status">بانتظار البيانات</span></div><div class="teams"><div class="club"><div class="crest">⚽</div><span>الفريق الأول</span></div><div class="score">— : —</div><div class="club"><div class="crest">⚽</div><span>الفريق الثاني</span></div></div><div class="competition">لن تظهر نتيجة قبل التحقق من المصدر</div><div class="scorer"><div class="player">👤</div><div class="scorer-info">صورة اللاعب المسجل<small>الاسم والهدف والدقيقة بعد التحقق</small></div></div></article>
