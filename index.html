@@ -729,7 +729,7 @@ html[lang=en] .sloom-header-nav a{text-align:left}
   <h3>⚽ المباريات والنتائج المباشرة</h3>
   <span>مصدر احتياطي عربي</span>
  </div>
- <div class="rotascore-widget" data-type="matches" data-leagues="j1l4rjnh66nm7vx,56ypq3nh01nmd7o,z8yomo4h7wq0j6l" data-locale="ar" data-theme="dark">
+ <div class="rotascore-widget" data-type="matches" data-leagues="jednm9whz0ryox8,z8yomo4h7wq0j6l,56ypq3nh0xmd7oj" data-locale="ar" data-theme="dark">
   <noscript><a href="https://www.rotascore.com/ar">تابع المباريات والنتائج على Rotascore</a></noscript>
  </div>
  <p class="rotascore-credit"><a href="https://www.rotascore.com/ar">Rotascore</a></p>
@@ -744,7 +744,7 @@ html[lang=en] .sloom-header-nav a{text-align:left}
 #sloomRotascoreWidget .rotascore-credit a{color:#cdb16d;text-decoration:none}
 @media(max-width:520px){#sloomRotascoreWidget{margin:9px auto;padding:7px}#sloomRotascoreWidget h3{font-size:14px}}
 </style>
-<script async src="https://www.rotascore.com/embed/v1.js"></script>
+<script defer src="https://www.rotascore.com/embed/v1.js"></script>
 
 <section id="newsTicker" class="ticker" aria-label="شريط أخبار كرة القدم">
  <span class="ticker-label">🚨 عاجل | ⚽ أخبار رياضية</span>
@@ -2482,7 +2482,7 @@ body{padding-bottom:0!important}
 <link rel="stylesheet" href="./assets/sloom-reference-video.css?v=3">
 <link rel="stylesheet" href="./assets/sloom-footbleu-final.css?v=3">
 <link rel="stylesheet" href="./assets/sloom-highlights-watch-match-cards.css?v=1">
-<script src="./assets/scorebat-archive.js?v=10" defer></script>
+<!-- Replaced expired ScoreBat embed tokens with the free keyless highlights.watch screen. -->
 <script src="./assets/sloom-highlights-watch-match-cards.js?v=1" defer></script>
 
 <style id="sloom-news-detail-modal-v1">
@@ -2946,6 +2946,15 @@ html,body{background:#050505!important;background-image:none!important;color:#f5
 #newsTicker .ticker-track:hover{animation-play-state:paused!important}
 @keyframes sloomTickerSeamless{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){#newsTicker .ticker-track{animation:none!important;transform:none!important;flex-wrap:wrap!important;white-space:normal!important}}
+</style>
+
+<link rel="stylesheet" href="./assets/sloom-highlights-screen.css?v=1">
+<script src="./assets/sloom-highlights-screen.js?v=1" defer></script>
+<style id="sloom365-news-ticker-speed-repair-v1">
+/* Show the complete multi-story ticker at a readable pace, not one headline every 20 minutes. */
+#home #newsTicker .ticker-track{animation:sloomUnifiedTicker 65s linear infinite!important;animation-duration:65s!important}
+#home #newsTicker .ticker-track:hover{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){#home #newsTicker .ticker-track{animation:none!important;overflow-x:auto!important}}
 </style>
 </body>
 
