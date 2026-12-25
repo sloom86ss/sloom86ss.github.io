@@ -57,6 +57,7 @@ jobs:
         run: |
           node --check assets/sloom-live-player.js
           node --check assets/scorebat-archive.js
+          node --check assets/sloom-highlights-screen.js
           node --check assets/sloom-hero-redesign.js
           node --check assets/sloom-mobile-navigation.js
       - name: Validate lineup builder page and inline JavaScript
