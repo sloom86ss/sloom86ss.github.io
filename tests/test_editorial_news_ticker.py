@@ -27,6 +27,12 @@ class EditorialNewsTickerTests(unittest.TestCase):
         self.assertIn(r"/[\u0600-\u06FF]/", script)
         self.assertNotIn(r"/[\\u0600-\\u06FF]/", script)
 
+    def test_scorebat_highlights_require_valid_matching_dates(self):
+        script = (ROOT / "assets" / "sloom-scorebat-match-cards.js").read_text(encoding="utf-8")
+        self.assertIn("Number.isFinite(target)&&Number.isFinite(d)", script)
+        self.assertIn("Math.abs(target-d)<36*60*60*1000", script)
+        self.assertIn("Never attach an old or undated highlight", script)
+
 
 if __name__ == "__main__":
     unittest.main()
