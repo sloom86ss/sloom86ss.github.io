@@ -123,7 +123,29 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
 <script>
 (function(){
   let goalTimer;
-  const allowedLicenses=new Set(['CC0','Public domain','CC BY 4.0','CC BY-SA 4.0','CC BY 3.0','CC BY-SA 3.0']);
+  const allowedLicenses=new Set(['CC0','CC0 1.0','Public domain','CC BY 4.0','CC BY-SA 4.0','CC BY 3.0','CC BY-SA 3.0']);
+  const commonsApi='https://commons.wikimedia.org/w/api.php';
+  const htmlText=value=>{const node=document.createElement('div');node.innerHTML=String(value||'');return (node.textContent||'').replace(/\\s+/g,' ').trim();};
+  async function loadCommonsPlayerPhoto(request){
+    if(!request || request.identityVerified!==true || !/^https:\\/\\//i.test(request.identitySourceUrl||'') ||
+       typeof request.playerName!=='string' || !request.playerName.trim() ||
+       typeof request.fileTitle!=='string' || !/^File:/i.test(request.fileTitle)) return null;
+    const params=new URLSearchParams({action:'query',format:'json',origin:'*',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'180',titles:request.fileTitle});
+    const response=await fetch(commonsApi+'?'+params.toString(),{headers:{'Accept':'application/json'}});
+    if(!response.ok) return null;
+    const data=await response.json();
+    const pages=data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
+    const info=pages[0] && pages[0].imageinfo && pages[0].imageinfo[0];
+    if(!info || !info.thumburl || !info.descriptionurl || !/^https:\\/\\//i.test(info.thumburl) || !/^https:\\/\\//i.test(info.descriptionurl)) return null;
+    const meta=info.extmetadata||{};
+    const license=htmlText(meta.LicenseShortName && meta.LicenseShortName.value);
+    const licenseUrl=htmlText(meta.LicenseUrl && meta.LicenseUrl.value) || info.descriptionurl;
+    const author=htmlText(meta.Artist && meta.Artist.value);
+    const copyright=htmlText(meta.Copyrighted && meta.Copyrighted.value);
+    if(!allowedLicenses.has(license) || !author || !/^https:\\/\\//i.test(licenseUrl) || copyright.toLowerCase()==='true') return null;
+    return {verified:true,url:info.thumburl,filePage:info.descriptionurl,author,license,licenseUrl,
+      identitySourceUrl:request.identitySourceUrl,playerName:request.playerName.trim()};
+  }
   function licensedPhoto(photo){
     return !!photo && photo.verified===true && typeof photo.url==='string' && /^https:\/\//i.test(photo.url) &&
       typeof photo.filePage==='string' && /^https:\/\//i.test(photo.filePage) &&
@@ -162,6 +184,7 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
   });
   window.SLOOM365SPORT=window.SLOOM365SPORT||{};
   window.SLOOM365SPORT.showConfirmedGoal=showGoal;
+  window.SLOOM365SPORT.loadCommonsPlayerPhoto=loadCommonsPlayerPhoto;
   window.SLOOM365SPORT.renderVerifiedLineup=function(payload){
     const pitch=document.getElementById('sloomPitch'), empty=document.getElementById('pitchEmpty'), state=document.getElementById('lineupState');
     if(!payload || payload.verified!==true || !Array.isArray(payload.players) || !payload.players.length){
