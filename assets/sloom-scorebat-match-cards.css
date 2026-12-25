@@ -1,0 +1,14 @@
+/* SLOOM match cards: optional ScoreBat highlight action and responsive player modal. */
+#home .sloom-match-footer{flex-wrap:wrap!important}
+#home .sloom-scorebat-watch{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:29px!important;padding:5px 11px!important;border:1px solid #e7c66c!important;border-radius:999px!important;background:linear-gradient(180deg,#f7df9a,#bd8d30)!important;color:#171006!important;font:900 11px Cairo,Arial,sans-serif!important;cursor:pointer!important;box-shadow:0 2px 8px #0009!important}
+#home .sloom-scorebat-watch:focus-visible{outline:2px solid #ffe7a0!important;outline-offset:3px!important}
+.sloom-scorebat-modal{position:fixed;inset:0;z-index:100250;display:flex;align-items:center;justify-content:center;padding:14px;background:#000e;backdrop-filter:blur(7px)}
+.sloom-scorebat-modal[hidden]{display:none!important}
+.sloom-scorebat-panel{width:min(820px,100%);padding:10px;border:1px solid #d8ad4c;border-radius:16px;background:linear-gradient(145deg,#17130a,#050505);box-shadow:0 16px 50px #000d}
+.sloom-scorebat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;color:#f5d986;font:900 14px Cairo,Arial,sans-serif}
+.sloom-scorebat-close{width:36px;height:36px;border:1px solid #bd913c;border-radius:50%;background:#100d07;color:#ffe6a0;font-size:24px;cursor:pointer}
+.sloom-scorebat-video{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid #70551f;border-radius:10px;background:#000}
+.sloom-scorebat-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sloom-scorebat-source{display:inline-flex;margin-top:9px;padding:7px 11px;border:1px solid #9e792f;border-radius:9px;color:#f3d98d;text-decoration:none;font:800 11px Cairo,Arial,sans-serif}
+@media(max-width:520px){#home .sloom-scorebat-watch{min-height:27px;padding:4px 8px;font-size:10px!important}.sloom-scorebat-panel{padding:8px;border-radius:12px}}
+@media(prefers-reduced-motion:reduce){.sloom-scorebat-modal *{transition:none!important;animation:none!important}}
