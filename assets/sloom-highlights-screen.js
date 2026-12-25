@@ -2,7 +2,7 @@
 (()=>{'use strict';
 const API='https://highlights.watch/api/v1/videos?sport=soccer&kind=highlights&limit=100&days=4&embed=true';
 const clean=v=>String(v||'').replace(/\\s+/g,' ').trim();
-const isBarca=v=>/\\bbarcelona\\b|\\bbarça\\b|\\bbarca\\b/i.test(clean(v?.title)+' '+clean(v?.league?.name));
+const isBarca=v=>/\\bbarcelona\\b|\\bbarça\\b|\\bbarca\\b|برشلونة|برشلونه/i.test(clean(v?.title)+' '+clean(v?.league?.name));
 const safeHttps=value=>{try{const u=new URL(String(value||''));return u.protocol==='https:'?u.href:'';}catch(_){return '';}};
 const dateLabel=value=>{const d=new Date(value);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(d):'';};
 function init(){
