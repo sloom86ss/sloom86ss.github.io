@@ -396,11 +396,18 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
 
   window.SLOOM365SPORT.renderVerifiedLineup=function(payload){
     const pitch=document.getElementById('sloomPitch'), empty=document.getElementById('pitchEmpty'), state=document.getElementById('lineupState');
-    if(!payload || payload.verified!==true || !Array.isArray(payload.players) || !payload.players.length){
+    const source=String(payload&&payload.source||'').toLowerCase();
+    if(!payload || payload.verified!==true || !['api-football','sofascore'].includes(source) ||
+       !String(payload.matchId||'').trim() || !String(payload.teamId||'').trim() ||
+       !Array.isArray(payload.players) || !payload.players.length){
       state.textContent='بانتظار التشكيلة الرسمية';empty.hidden=false;pitch.querySelectorAll('.pitch-player').forEach(n=>n.remove());return false;
     }
-    const valid=payload.players.filter(p=>p && p.verified===true && p.name && Number.isFinite(Number(p.x)) && Number.isFinite(Number(p.y)) && Number(p.x)>=3 && Number(p.x)<=97 && Number(p.y)>=5 && Number(p.y)<=95);
-    if(valid.length!==11){state.textContent='لم يكتمل التحقق من التشكيلة';empty.hidden=false;pitch.querySelectorAll('.pitch-player').forEach(n=>n.remove());return false;}
+    const valid=payload.players.filter(p=>p && p.verified===true && p.name &&
+      /^Q[1-9][0-9]*$/.test(String(p.playerQid||'')) &&
+      Number.isFinite(Number(p.x)) && Number.isFinite(Number(p.y)) &&
+      Number(p.x)>=3 && Number(p.x)<=97 && Number(p.y)>=5 && Number(p.y)<=95);
+    const ids=valid.map(p=>String(p.playerQid));
+    if(valid.length!==11 || new Set(ids).size!==11){state.textContent='لم يكتمل التحقق من التشكيلة';empty.hidden=false;pitch.querySelectorAll('.pitch-player').forEach(n=>n.remove());return false;}
     pitch.querySelectorAll('.pitch-player').forEach(n=>n.remove());
     valid.forEach(p=>{
       const item=document.createElement('div');item.className='pitch-player';item.style.left=Number(p.x)+'%';item.style.top=Number(p.y)+'%';
