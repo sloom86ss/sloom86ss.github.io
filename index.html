@@ -39,6 +39,7 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
 .derby-label{display:inline-flex;align-items:center;gap:4px;color:#ff8290;font-size:11px;font-weight:bold;margin-inline-start:6px}
 @keyframes heartPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
 @media(max-width:760px){.goal-toast{bottom:82px}.goal-toast strong{font-size:16px}.goal-toast p{font-size:12px}}
+.sloom-player-roster{display:flex;gap:10px;overflow-x:auto;padding:10px 2px;scrollbar-width:thin}.sloom-player-card{flex:0 0 86px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:0}.sloom-player-photo-wrap{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:#17130a;border:1px solid var(--gold2)}.sloom-player-photo{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid var(--gold);background:#111}.sloom-player-name{font-size:12px;max-width:86px;overflow-wrap:anywhere}.sloom-player-card small{font-size:10px;color:var(--muted)}
 .sloom-player-photo{display:block;width:100%;height:100%;max-height:100%;object-fit:cover;border-radius:50%;border:2px solid var(--gold);background:#111}.sloom-player-photo-wrap{display:grid;justify-items:center;gap:3px;min-width:48px;min-height:48px}
 .player-credit{display:block;max-width:82px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px;color:#ffe08a;text-decoration:underline;margin-top:2px}
 
@@ -297,6 +298,40 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
   window.SLOOM365SPORT.getPlayerPhotoSet=getPlayerPhotoSet;
   window.SLOOM365SPORT.renderPlayerPhoto=renderPlayerPhoto;
   window.SLOOM365SPORT.hydratePlayerPhotos=hydratePlayerPhotos;
+  window.SLOOM365SPORT.renderPlayerRoster=renderPlayerRoster;
+  window.SLOOM365SPORT.attachPlayerRoster=attachPlayerRoster;
+  async function renderPlayerRoster(container,players){
+    if(!container || typeof container.replaceChildren!=='function' || !Array.isArray(players)) return {total:0,photos:0};
+    const valid=players.filter(p=>p && typeof p==='object' &&
+      (String(p.playerQid||p.qid||'').trim() || String(p.playerName||p.name||'').trim())).slice(0,30);
+    const fragment=document.createDocumentFragment();
+    let photos=0;
+    for(const player of valid){
+      const card=document.createElement('div');
+      card.className='sloom-player-card';
+      card.dataset.playerCard='true';
+      const photo=document.createElement('div');
+      photo.className='sloom-player-photo-wrap';
+      photo.dataset.playerName=String(player.playerName||player.name||'');
+      photo.dataset.playerQid=String(player.playerQid||player.qid||'');
+      const name=document.createElement('strong');
+      name.className='sloom-player-name';
+      name.textContent=String(player.playerName||player.name||'لاعب');
+      const role=document.createElement('small');
+      role.textContent=String(player.position||'');
+      card.append(photo,name,role);
+      fragment.appendChild(card);
+      if(await renderPlayerPhoto(photo,player)) photos++;
+    }
+    container.replaceChildren(fragment);
+    return {total:valid.length,photos};
+  }
+  function attachPlayerRoster(matchCard,players){
+    if(!matchCard || typeof matchCard.querySelector!=='function') return Promise.resolve({total:0,photos:0});
+    let roster=matchCard.querySelector('[data-player-roster]');
+    if(!roster){roster=document.createElement('div');roster.className='sloom-player-roster';roster.dataset.playerRoster='true';matchCard.appendChild(roster);}
+    return renderPlayerRoster(roster,players);
+  }
   const playerPhotoObserver=new MutationObserver(records=>{
     for(const record of records){
       record.addedNodes.forEach(node=>{
