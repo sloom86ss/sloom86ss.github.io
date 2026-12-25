@@ -41,7 +41,7 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
 @media(max-width:760px){.goal-toast{bottom:82px}.goal-toast strong{font-size:16px}.goal-toast p{font-size:12px}}
 .sloom-player-roster{display:flex;gap:10px;overflow-x:auto;padding:10px 2px;scrollbar-width:thin}.sloom-player-card{flex:0 0 86px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;min-width:0}.sloom-player-photo-wrap{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:#17130a;border:1px solid var(--gold2)}.sloom-player-photo{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid var(--gold);background:#111}.sloom-player-name{font-size:12px;max-width:86px;overflow-wrap:anywhere}.sloom-player-card small{font-size:10px;color:var(--muted)}
 .sloom-player-photo{display:block;width:100%;height:100%;max-height:100%;object-fit:cover;border-radius:50%;border:2px solid var(--gold);background:#111}.sloom-player-photo-wrap{display:grid;justify-items:center;gap:3px;min-width:48px;min-height:48px}
-.player-credit{display:block;max-width:82px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px;color:#ffe08a;text-decoration:underline;margin-top:2px}
+.player-credit{display:block;max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px;color:#ffe08a;text-decoration:underline;margin-top:2px;line-height:1.3}.sloom-player-photo-wrap{overflow:hidden;position:relative}.sloom-player-photo-wrap .sloom-player-photo{width:100%;height:100%;object-fit:cover}.sloom-player-card .player-credit{max-width:86px;text-align:center}
 
 
 .hero{background:#000;box-shadow:inset 0 0 45px #000,0 0 15px #b17b16}
@@ -261,14 +261,17 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
       image.alt='صورة '+(player.playerName||player.name||selected.playerName);
       image.loading='lazy';
       image.referrerPolicy='no-referrer';
-      const credit=document.createElement('a');
-      credit.className='player-credit';
-      credit.href=selected.filePage;
-      credit.target='_blank';
-      credit.rel='noopener noreferrer';
-      credit.textContent=selected.author+' · '+selected.license;
-      credit.title='مصدر الصورة والترخيص';
-      target.replaceChildren(image,credit);
+      target.replaceChildren(image);
+      const owner=target.closest('[data-player-card]');
+      if(owner){
+        let credit=owner.querySelector('.player-credit');
+        if(!credit){credit=document.createElement('a');credit.className='player-credit';owner.appendChild(credit);}
+        credit.href=selected.filePage;
+        credit.target='_blank';
+        credit.rel='noopener noreferrer';
+        credit.textContent=selected.author+' · '+selected.license;
+        credit.title='مصدر الصورة والترخيص';
+      }
       target.dataset.photoLoaded='true';
       return true;
     }catch(error){
@@ -339,7 +342,7 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
       (!p.playerQid && !p.qid || /^Q[1-9][0-9]*$/.test(String(p.playerQid||p.qid).trim())) &&
       (!p.position || typeof p.position==='string')).slice(0,30);
     const fragment=document.createDocumentFragment();
-    let photos=0;
+    const jobs=[];
     for(const player of valid){
       const card=document.createElement('div');
       card.className='sloom-player-card';
@@ -360,9 +363,17 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
       role.textContent=String(player.position||'');
       card.append(photo,name,role);
       fragment.appendChild(card);
-      if(await renderPlayerPhoto(photo,player)) photos++;
+      jobs.push({photo,player});
     }
     container.replaceChildren(fragment);
+    let next=0,photos=0;
+    const workers=Array.from({length:Math.min(4,jobs.length)},async()=>{
+      while(next<jobs.length){
+        const index=next++;
+        if(await renderPlayerPhoto(jobs[index].photo,jobs[index].player)) photos++;
+      }
+    });
+    await Promise.all(workers);
     return {total:valid.length,photos};
   }
   function renderVerifiedMatchPlayers(matchCard,payload){
