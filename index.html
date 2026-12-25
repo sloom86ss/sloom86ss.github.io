@@ -253,9 +253,13 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
   }
   async function hydratePlayerPhotos(root){
     const scope=root && typeof root.querySelectorAll==='function'?root:document;
-    const nodes=scope.querySelectorAll('[data-player-name], [data-player-qid]');
-    const outcomes=await Promise.all(Array.from(nodes).map(async node=>{
-      const player={playerName:node.dataset.playerName||'',playerQid:node.dataset.playerQid||''};
+    const nodes=[];
+    if(scope.matches && scope.matches('[data-player-photo]')) nodes.push(scope);
+    nodes.push(...scope.querySelectorAll('[data-player-photo]'));
+    const outcomes=await Promise.all(nodes.filter(node=>node.dataset.photoLoaded!=='true').map(async node=>{
+      const owner=node.closest('[data-player-card]');
+      const player={playerName:node.dataset.playerName||(owner&&owner.dataset.playerName)||'',
+        playerQid:node.dataset.playerQid||(owner&&owner.dataset.playerQid)||''};
       return renderPlayerPhoto(node,player);
     }));
     return {checked:nodes.length,loaded:outcomes.filter(Boolean).length};
@@ -300,6 +304,7 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
   window.SLOOM365SPORT.hydratePlayerPhotos=hydratePlayerPhotos;
   window.SLOOM365SPORT.renderPlayerRoster=renderPlayerRoster;
   window.SLOOM365SPORT.attachPlayerRoster=attachPlayerRoster;
+  window.SLOOM365SPORT.renderVerifiedMatchPlayers=renderVerifiedMatchPlayers;
   async function renderPlayerRoster(container,players){
     if(!container || typeof container.replaceChildren!=='function' || !Array.isArray(players)) return {total:0,photos:0};
     const valid=players.filter(p=>p && typeof p==='object' &&
@@ -310,8 +315,11 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
       const card=document.createElement('div');
       card.className='sloom-player-card';
       card.dataset.playerCard='true';
+      card.dataset.playerName=String(player.playerName||player.name||'');
+      card.dataset.playerQid=String(player.playerQid||player.qid||'');
       const photo=document.createElement('div');
       photo.className='sloom-player-photo-wrap';
+      photo.dataset.playerPhoto='true';
       photo.dataset.playerName=String(player.playerName||player.name||'');
       photo.dataset.playerQid=String(player.playerQid||player.qid||'');
       const name=document.createElement('strong');
@@ -326,6 +334,13 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
     container.replaceChildren(fragment);
     return {total:valid.length,photos};
   }
+  function renderVerifiedMatchPlayers(matchCard,payload){
+    if(!payload || payload.verified!==true || !payload.matchId || !Array.isArray(payload.players)) return Promise.resolve({total:0,photos:0,rejected:true});
+    const players=payload.players.filter(player=>player && player.verified===true &&
+      (String(player.playerQid||player.qid||'').trim() || String(player.playerName||player.name||'').trim()));
+    if(!players.length) return Promise.resolve({total:0,photos:0,rejected:true});
+    return attachPlayerRoster(matchCard,players);
+  }
   function attachPlayerRoster(matchCard,players){
     if(!matchCard || typeof matchCard.querySelector!=='function') return Promise.resolve({total:0,photos:0});
     let roster=matchCard.querySelector('[data-player-roster]');
@@ -336,7 +351,7 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
     for(const record of records){
       record.addedNodes.forEach(node=>{
         if(node.nodeType!==1) return;
-        if(node.matches && (node.matches('[data-player-name], [data-player-qid]') || node.querySelector('[data-player-name], [data-player-qid]'))){
+        if(node.matches && (node.matches('[data-player-photo]') || node.querySelector('[data-player-photo]'))){
           hydratePlayerPhotos(node);
         }
       });
