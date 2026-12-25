@@ -5,7 +5,8 @@ on:
     paths:
       - ".github/workflows/scorebat-archive.yml"
   schedule:
-    - cron: "*/10 * * * *"
+    # The free feed changes slowly; refresh once daily instead of every 10 minutes.
+    - cron: "23 4 * * *"
 permissions:
   contents: write
 concurrency:
