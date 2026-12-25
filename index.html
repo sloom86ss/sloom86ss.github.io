@@ -248,27 +248,34 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
     try{return await task;}catch(error){playerPhotoCache.delete(key);return [];}
   }
   async function renderPlayerPhoto(target,player){
-    if(!target || typeof target.replaceChildren!=='function') return false;
-    const photos=await getPlayerPhotoSet(player);
-    const expectedQid=String(player.playerQid||player.qid||'').trim() || (photos[0]&&photos[0].playerQid);
-    const selected=photos.find(item=>licensedPhoto(item,expectedQid) && item.depictsQid===item.playerQid);
-    if(!selected) return false;
-    const image=document.createElement('img');
-    image.className='sloom-player-photo';
-    image.src=selected.url;
-    image.alt='صورة '+(player.playerName||player.name||selected.playerName);
-    image.loading='lazy';
-    image.referrerPolicy='no-referrer';
-    const credit=document.createElement('a');
-    credit.className='player-credit';
-    credit.href=selected.filePage;
-    credit.target='_blank';
-    credit.rel='noopener noreferrer';
-    credit.textContent=selected.author+' · '+selected.license;
-    credit.title='مصدر الصورة والترخيص';
-    target.replaceChildren(image,credit);
-    target.dataset.photoLoaded='true';
-    return true;
+    if(!target || typeof target.replaceChildren!=='function' || target.dataset.photoLoaded==='true' || target.dataset.photoLoading==='true') return false;
+    target.dataset.photoLoading='true';
+    try{
+      const photos=await getPlayerPhotoSet(player);
+      const expectedQid=String(player.playerQid||player.qid||'').trim() || (photos[0]&&photos[0].playerQid);
+      const selected=photos.find(item=>licensedPhoto(item,expectedQid) && item.depictsQid===item.playerQid);
+      if(!selected) return false;
+      const image=document.createElement('img');
+      image.className='sloom-player-photo';
+      image.src=selected.url;
+      image.alt='صورة '+(player.playerName||player.name||selected.playerName);
+      image.loading='lazy';
+      image.referrerPolicy='no-referrer';
+      const credit=document.createElement('a');
+      credit.className='player-credit';
+      credit.href=selected.filePage;
+      credit.target='_blank';
+      credit.rel='noopener noreferrer';
+      credit.textContent=selected.author+' · '+selected.license;
+      credit.title='مصدر الصورة والترخيص';
+      target.replaceChildren(image,credit);
+      target.dataset.photoLoaded='true';
+      return true;
+    }catch(error){
+      return false;
+    }finally{
+      delete target.dataset.photoLoading;
+    }
   }
   async function hydratePlayerPhotos(root){
     const scope=root && typeof root.querySelectorAll==='function'?root:document;
@@ -342,6 +349,8 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
       photo.dataset.playerPhoto='true';
       photo.dataset.playerName=String(player.playerName||player.name||'');
       photo.dataset.playerQid=String(player.playerQid||player.qid||'');
+      photo.textContent='⚽';
+      photo.setAttribute('aria-label','الصورة غير متاحة بترخيص موثّق');
       const name=document.createElement('strong');
       name.className='sloom-player-name';
       name.textContent=String(player.playerName||player.name||'لاعب');
