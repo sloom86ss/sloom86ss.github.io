@@ -206,7 +206,7 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
       typeof photo.license==='string' && allowedLicenses.has(photo.license) &&
       typeof photo.licenseUrl==='string' && /^https:\/\//i.test(photo.licenseUrl) &&
       /^Q[1-9][0-9]*$/.test(String(photo.depictsQid||'')) &&
-      (!expectedQid || photo.depictsQid===expectedQid);
+      /^Q[1-9][0-9]*$/.test(String(expectedQid||'')) && photo.depictsQid===expectedQid;
   }
   const playerPhotoCache=new Map();
   async function getPlayerPhotoSet(player){
