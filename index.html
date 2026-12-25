@@ -139,7 +139,8 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
     if(!info || !info.thumburl || !info.descriptionurl || !/^https:\\/\\//i.test(info.thumburl) || !/^https:\\/\\//i.test(info.descriptionurl)) return null;
     const meta=info.extmetadata||{};
     const license=htmlText(meta.LicenseShortName && meta.LicenseShortName.value);
-    const licenseUrl=htmlText(meta.LicenseUrl && meta.LicenseUrl.value) || info.descriptionurl;
+    const licenseHref=String(meta.LicenseUrl && meta.LicenseUrl.value || '').match(/href=[\"'](https:\\/\\/[^\"']+)[\"']/i);
+    const licenseUrl=licenseHref ? licenseHref[1] : ( /^https:\\/\\//i.test(String(meta.LicenseUrl && meta.LicenseUrl.value || '').trim()) ? String(meta.LicenseUrl.value).trim() : info.descriptionurl );
     const author=htmlText(meta.Artist && meta.Artist.value);
     const copyright=htmlText(meta.Copyrighted && meta.Copyrighted.value);
     if(!allowedLicenses.has(license) || !author || !/^https:\\/\\//i.test(licenseUrl) || copyright.toLowerCase()==='true') return null;
