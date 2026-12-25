@@ -21,5 +21,12 @@ class EditorialNewsTickerTests(unittest.TestCase):
         self.assertNotIn("weather", script.lower())
 
 
+    def test_ticker_uses_real_whitespace_and_arabic_unicode_regexes(self):
+        script = (ROOT / "assets" / "sloom-editorial-ticker.js").read_text(encoding="utf-8")
+        self.assertIn(r"replace(/\s+/g", script)
+        self.assertIn(r"/[\u0600-\u06FF]/", script)
+        self.assertNotIn(r"/[\\u0600-\\u06FF]/", script)
+
+
 if __name__ == "__main__":
     unittest.main()
