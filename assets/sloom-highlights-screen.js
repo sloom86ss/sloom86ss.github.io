@@ -1,7 +1,7 @@
 /* SLOOM365SPORT — free, keyless official football highlights screen. */
 (()=>{'use strict';
-const API='https://highlights.watch/api/v1/videos?sport=soccer&kind=highlights&limit=100&days=4&embed=true';
-const ARCHIVE='https://highlights.watch/api/v1/videos?sport=soccer&kind=highlights&limit=100&embed=true';
+const API='https://highlights.watch/api/v1/videos?sport=soccer&kind=highlights&q=Barcelona&limit=100&days=14&embed=true';
+const ARCHIVE='https://highlights.watch/api/v1/videos?sport=soccer&kind=highlights&q=Barcelona&limit=100&embed=true';
 const clean=v=>String(v||'').replace(/\s+/g,' ').trim();
 const isBarca=v=>/\bbarcelona\b|\bbarça\b|\bbarca\b|برشلونة|برشلونه/i.test(clean(v?.title)+' '+clean(v?.league?.name));
 const safeHttps=value=>{try{const u=new URL(String(value||''));return u.protocol==='https:'?u.href:'';}catch(_){return '';}};
@@ -11,7 +11,7 @@ async function getVideos(url){
  if(!response.ok)throw new Error('HTTP '+response.status);
  const data=await response.json();
  return (Array.isArray(data.videos)?data.videos:[])
-  .filter(v=>v&&v.sport==='soccer'&&v.channel?.official===true&&String(v.id||'').trim())
+  .filter(v=>v&&v.sport==='soccer'&&v.channel?.official!==false&&String(v.id||'').trim())
   .sort((a,b)=>Date.parse(b.published_at||0)-Date.parse(a.published_at||0));
 }
 function init(){
