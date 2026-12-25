@@ -29,7 +29,17 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
 .nav{width:min(1180px,100%);display:grid;grid-template-columns:repeat(7,1fr)}.nav button{min-height:72px;background:transparent;border:0;border-left:1px solid #3b2c0c;color:#e8d8a7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;cursor:pointer}.nav button span{font-size:24px;color:#f4c333}.nav button.current{background:linear-gradient(#342707,#120e04);color:#ffdc67;box-shadow:inset 0 3px #ffd34b}.nav button.current span{font-size:29px}
 @media(max-width:760px){.wrap{padding:0 9px}.top{grid-template-columns:auto 1fr auto;min-height:90px;gap:5px}.brand{gap:5px}.brand-mark{font-size:34px}.actions{gap:4px}.small-btn{padding:7px 8px;font-size:11px}.hero{aspect-ratio:16/8;min-height:170px}.hero-inner{min-height:170px}.cards{grid-template-columns:1fr}.match{min-height:0}.match .teams{padding:12px 8px 8px}.crest{width:42px;height:42px}.nav button{min-height:66px;font-size:10px}.nav button span{font-size:21px}.nav button.current span{font-size:24px}.nav{grid-template-columns:repeat(7,minmax(0,1fr))}.section-head{font-size:17px}}
 @media(max-width:390px){.brand p{font-size:10px}.brand h1{font-size:18px}.brand-mark{font-size:29px}.small-btn{padding:6px}.nav button{font-size:9px}}
-</style>
+
+.goal-toast{position:fixed;z-index:20;bottom:104px;left:50%;transform:translate(-50%,24px);width:min(520px,calc(100% - 24px));display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:13px 15px;border:1px solid #f4bd28;border-radius:16px;background:linear-gradient(135deg,#211805,#080808 65%);box-shadow:0 12px 38px #000,0 0 22px #a87818;opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+.goal-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.goal-toast .goal-ball{font-size:29px;filter:drop-shadow(0 0 7px #f4bd28)}
+.goal-toast .goal-copy{min-width:0}.goal-toast strong{display:block;color:#ffdb68;font-size:18px;margin-bottom:4px}.goal-toast p{margin:0;font-size:13px;line-height:1.55;color:#fff}.goal-toast small{display:block;color:#d5b65e;margin-top:3px}
+.goal-toast .goal-photo{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #e9b92e;background:#19140a}
+.derby-heart{display:inline-block;color:#ff354b;font-size:17px;margin:0 3px;filter:drop-shadow(0 0 5px #f13);animation:heartPulse 1.1s ease-in-out infinite;vertical-align:middle}
+.derby-label{display:inline-flex;align-items:center;gap:4px;color:#ff8290;font-size:11px;font-weight:bold;margin-inline-start:6px}
+@keyframes heartPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@media(max-width:760px){.goal-toast{bottom:82px}.goal-toast strong{font-size:16px}.goal-toast p{font-size:12px}}
+\n</style>
 </head>
 <body>
 <header><div class="wrap top">
@@ -52,7 +62,52 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
 </section>
 <p class="note">هذه معاينة هيكل المرحلة الأولى فقط؛ لا توجد نتائج أو أسماء لاعبين تجريبية معروضة كحقائق.</p>
 </main>
-<nav class="bottom" aria-label="القائمة السفلية"><div class="nav">
+
+<div class="goal-toast" id="goalToast" role="status" aria-live="polite">
+  <div class="goal-ball">⚽</div>
+  <div class="goal-copy"><strong>هدف! ⚽</strong><p id="goalText">تم تسجيل هدف</p><small id="goalMeta"></small></div>
+  <img class="goal-photo" id="goalPhoto" alt="صورة اللاعب" hidden>
+</div>
+\n<nav class="bottom" aria-label="القائمة السفلية"><div class="nav">
 <button><span>⚙</span>الإعدادات</button><button><span>▣</span>ملعب SLOOM</button><button><span>♟</span>التشكيلات</button><button class="current"><span>⌂</span>الرئيسية</button><button><span>🏆</span>المباريات</button><button><span>▥</span>الترتيب</button><button><span>⚽</span>الدوريات</button>
 </div></nav>
-</body></html>
+
+<script>
+(function(){
+  let goalTimer;
+  const toast=document.getElementById('goalToast');
+  const text=document.getElementById('goalText');
+  const meta=document.getElementById('goalMeta');
+  const photo=document.getElementById('goalPhoto');
+  function showGoal(detail){
+    if(!detail || !detail.confirmed) return;
+    const player=detail.playerName || 'اللاعب المسجل';
+    const team=detail.teamName || 'الفريق';
+    const minute=detail.minute ? String(detail.minute).replace(/[^0-9+']/g,'') : '';
+    const score=detail.score || '';
+    text.textContent=team+' — '+player;
+    meta.textContent=[minute ? minute+' دقيقة' : '',score ? 'النتيجة '+score : ''].filter(Boolean).join(' • ');
+    if(detail.playerPhoto && /^https:\/\//i.test(detail.playerPhoto)){
+      photo.src=detail.playerPhoto;photo.hidden=false;
+    }else{photo.removeAttribute('src');photo.hidden=true;}
+    toast.classList.add('show');
+    clearTimeout(goalTimer);
+    goalTimer=setTimeout(()=>toast.classList.remove('show'),10000);
+  }
+  document.addEventListener('sloom:goal',event=>showGoal(event.detail));
+  document.querySelectorAll('[data-derby="true"]').forEach(card=>{
+    if(card.querySelector('.derby-label')) return;
+    const target=card.querySelector('.match-top');
+    if(target){const tag=document.createElement('span');tag.className='derby-label';tag.innerHTML='<span class="derby-heart">♥</span> ديربي <span class="derby-heart">♥</span>';target.appendChild(tag);}
+  });
+  window.SLOOM365SPORT=window.SLOOM365SPORT||{};
+  window.SLOOM365SPORT.showConfirmedGoal=showGoal;
+  window.SLOOM365SPORT.markDerby=function(card){
+    if(!card || card.querySelector('.derby-label')) return;
+    card.setAttribute('data-derby','true');
+    const target=card.querySelector('.match-top');
+    if(target){const tag=document.createElement('span');tag.className='derby-label';tag.innerHTML='<span class="derby-heart">♥</span> ديربي <span class="derby-heart">♥</span>';target.appendChild(tag);}
+  };
+})();
+</script>
+\n</body></html>
