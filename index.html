@@ -39,6 +39,7 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
 .derby-label{display:inline-flex;align-items:center;gap:4px;color:#ff8290;font-size:11px;font-weight:bold;margin-inline-start:6px}
 @keyframes heartPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
 @media(max-width:760px){.goal-toast{bottom:82px}.goal-toast strong{font-size:16px}.goal-toast p{font-size:12px}}
+.sloom-player-photo{display:block;width:100%;height:100%;max-height:100%;object-fit:cover;border-radius:50%;border:2px solid var(--gold);background:#111}.sloom-player-photo-wrap{display:grid;justify-items:center;gap:3px;min-width:48px;min-height:48px}
 .player-credit{display:block;max-width:82px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px;color:#ffe08a;text-decoration:underline;margin-top:2px}
 
 
@@ -203,6 +204,56 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
       typeof photo.license==='string' && allowedLicenses.has(photo.license) &&
       typeof photo.licenseUrl==='string' && /^https:\/\//i.test(photo.licenseUrl);
   }
+  const playerPhotoCache=new Map();
+  async function getPlayerPhotoSet(player){
+    if(!player || typeof player!=='object') return [];
+    const qid=String(player.playerQid||player.qid||'').trim();
+    const name=String(player.playerName||player.name||'').trim();
+    const key=qid?'qid:'+qid:'name:'+name.toLocaleLowerCase();
+    if(!name && !qid) return [];
+    if(playerPhotoCache.has(key)) return playerPhotoCache.get(key);
+    const task=(async()=>{
+      if(/^Q[1-9][0-9]*$/.test(qid)){
+        const label=name||qid;
+        return loadCommonsPlayerPhotos({playerQid:qid,playerName:label});
+      }
+      if(name) return loadPlayerPhotosForName({playerName:name});
+      return [];
+    })();
+    playerPhotoCache.set(key,task);
+    try{return await task;}catch(error){playerPhotoCache.delete(key);return [];}
+  }
+  async function renderPlayerPhoto(target,player){
+    if(!target || typeof target.replaceChildren!=='function') return false;
+    const photos=await getPlayerPhotoSet(player);
+    const selected=photos.find(item=>licensedPhoto(item) && item.depictsQid===item.playerQid);
+    if(!selected) return false;
+    const image=document.createElement('img');
+    image.className='sloom-player-photo';
+    image.src=selected.url;
+    image.alt='صورة '+(player.playerName||player.name||selected.playerName);
+    image.loading='lazy';
+    image.referrerPolicy='no-referrer';
+    const credit=document.createElement('a');
+    credit.className='player-credit';
+    credit.href=selected.filePage;
+    credit.target='_blank';
+    credit.rel='noopener noreferrer';
+    credit.textContent=selected.author+' · '+selected.license;
+    credit.title='مصدر الصورة والترخيص';
+    target.replaceChildren(image,credit);
+    target.dataset.photoLoaded='true';
+    return true;
+  }
+  async function hydratePlayerPhotos(root){
+    const scope=root && typeof root.querySelectorAll==='function'?root:document;
+    const nodes=scope.querySelectorAll('[data-player-name], [data-player-qid]');
+    const outcomes=await Promise.all(Array.from(nodes).map(async node=>{
+      const player={playerName:node.dataset.playerName||'',playerQid:node.dataset.playerQid||''};
+      return renderPlayerPhoto(node,player);
+    }));
+    return {checked:nodes.length,loaded:outcomes.filter(Boolean).length};
+  }
   function addPhotoCredit(parent,photo){
     const link=document.createElement('a');link.className='player-credit';link.href=photo.filePage;link.target='_blank';link.rel='noopener noreferrer';
     link.textContent=photo.author+' · '+photo.license;link.title='مصدر الصورة والترخيص';parent.appendChild(link);
@@ -238,6 +289,9 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
   window.SLOOM365SPORT.loadCommonsPlayerPhotos=loadCommonsPlayerPhotos;
   window.SLOOM365SPORT.resolveWikidataFootballer=resolveWikidataFootballer;
   window.SLOOM365SPORT.loadPlayerPhotosForName=loadPlayerPhotosForName;
+  window.SLOOM365SPORT.getPlayerPhotoSet=getPlayerPhotoSet;
+  window.SLOOM365SPORT.renderPlayerPhoto=renderPlayerPhoto;
+  window.SLOOM365SPORT.hydratePlayerPhotos=hydratePlayerPhotos;
   window.SLOOM365SPORT.renderVerifiedLineup=function(payload){
     const pitch=document.getElementById('sloomPitch'), empty=document.getElementById('pitchEmpty'), state=document.getElementById('lineupState');
     if(!payload || payload.verified!==true || !Array.isArray(payload.players) || !payload.players.length){
