@@ -39,7 +39,9 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
 .derby-label{display:inline-flex;align-items:center;gap:4px;color:#ff8290;font-size:11px;font-weight:bold;margin-inline-start:6px}
 @keyframes heartPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
 @media(max-width:760px){.goal-toast{bottom:82px}.goal-toast strong{font-size:16px}.goal-toast p{font-size:12px}}
-\n
+.player-credit{display:block;max-width:82px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px;color:#ffe08a;text-decoration:underline;margin-top:2px}
+
+
 .hero{background:#000;box-shadow:inset 0 0 45px #000,0 0 15px #b17b16}
 .news-section{margin:18px 0 24px}.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .news-card{display:block;text-decoration:none;color:#fff;border:1px solid var(--gold2);border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#191919,#080808);box-shadow:0 5px 15px #000}
@@ -79,7 +81,9 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
 
 <section class="news-section">
  <div class="section-head"><span>آخر الأخبار</span><span>✦</span></div>
- <div class="news-live-status" id="newsLiveStatus">جارٍ محاولة جلب أحدث العناوين من الموجزات العامة…</div>\n <div class="news-live-list" id="newsLiveList"><div class="news-live-empty">سيتم عرض العناوين بعد نجاح الاتصال بالمصدر.</div></div>\n <div class="news-grid">
+ <div class="news-live-status" id="newsLiveStatus">جارٍ محاولة جلب أحدث العناوين من الموجزات العامة…</div>
+ <div class="news-live-list" id="newsLiveList"><div class="news-live-empty">سيتم عرض العناوين بعد نجاح الاتصال بالمصدر.</div></div>
+ <div class="news-grid">
   <a class="news-card" href="https://www.fcbarcelona.com/en/noticies/" target="_blank" rel="noopener">
    <div class="news-image">🔵🔴</div><div class="news-body"><div class="news-source">المصدر الرسمي · FC Barcelona</div><div class="news-title">آخر أخبار برشلونة</div><div class="news-summary">الأخبار والتقارير والصور المنشورة عبر القناة الرسمية للنادي. افتح المصدر لقراءة الخبر كاملاً.</div></div>
   </a>
@@ -91,7 +95,8 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
   </a>
  </div>
 </section>
-\n<div class="section-head"><span>المباريات</span><span>◈</span></div>
+
+<div class="section-head"><span>المباريات</span><span>◈</span></div>
 <div class="tabs" role="tablist"><button type="button">أمس</button><button type="button" class="selected">اليوم</button><button type="button">غداً</button></div>
 <section class="cards" aria-label="قوالب بطاقات المباريات">
 <article class="match"><div class="match-top"><span>بطاقة المباراة</span><span class="status">بانتظار البيانات</span></div><div class="teams"><div class="club"><div class="crest">⚽</div><span>الفريق الأول</span></div><div class="score">— : —</div><div class="club"><div class="crest">⚽</div><span>الفريق الثاني</span></div></div><div class="competition">لن تظهر نتيجة قبل التحقق من المصدر</div><div class="scorer"><div class="player">👤</div><div class="scorer-info">صورة اللاعب المسجل<small>الاسم والهدف والدقيقة بعد التحقق</small></div></div></article>
@@ -110,13 +115,26 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
   <div class="goal-copy"><strong>هدف! ⚽</strong><p id="goalText">تم تسجيل هدف</p><small id="goalMeta"></small></div>
   <img class="goal-photo" id="goalPhoto" alt="صورة اللاعب" hidden>
 </div>
-\n<nav class="bottom" aria-label="القائمة السفلية"><div class="nav">
+
+<nav class="bottom" aria-label="القائمة السفلية"><div class="nav">
 <button><span>⚙</span>الإعدادات</button><button onclick="document.getElementById('sloom-stadium').scrollIntoView({behavior:'smooth'})"><span>▣</span>ملعب SLOOM</button><button><span>♟</span>التشكيلات</button><button class="current"><span>⌂</span>الرئيسية</button><button><span>🏆</span>المباريات</button><button><span>▥</span>الترتيب</button><button><span>⚽</span>الدوريات</button>
 </div></nav>
 
 <script>
 (function(){
   let goalTimer;
+  const allowedLicenses=new Set(['CC0','Public domain','CC BY 4.0','CC BY-SA 4.0','CC BY 3.0','CC BY-SA 3.0']);
+  function licensedPhoto(photo){
+    return !!photo && photo.verified===true && typeof photo.url==='string' && /^https:\/\//i.test(photo.url) &&
+      typeof photo.filePage==='string' && /^https:\/\//i.test(photo.filePage) &&
+      typeof photo.author==='string' && photo.author.trim().length>0 &&
+      typeof photo.license==='string' && allowedLicenses.has(photo.license) &&
+      typeof photo.licenseUrl==='string' && /^https:\/\//i.test(photo.licenseUrl);
+  }
+  function addPhotoCredit(parent,photo){
+    const link=document.createElement('a');link.className='player-credit';link.href=photo.filePage;link.target='_blank';link.rel='noopener noreferrer';
+    link.textContent=photo.author+' · '+photo.license;link.title='مصدر الصورة والترخيص';parent.appendChild(link);
+  }
   const toast=document.getElementById('goalToast');
   const text=document.getElementById('goalText');
   const meta=document.getElementById('goalMeta');
@@ -129,9 +147,9 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
     const score=detail.score || '';
     text.textContent=team+' — '+player;
     meta.textContent=[minute ? minute+' دقيقة' : '',score ? 'النتيجة '+score : ''].filter(Boolean).join(' • ');
-    if(detail.playerPhoto && /^https:\/\//i.test(detail.playerPhoto)){
-      photo.src=detail.playerPhoto;photo.hidden=false;
-    }else{photo.removeAttribute('src');photo.hidden=true;}
+    const goalImage=licensedPhoto(detail.playerPhoto)?detail.playerPhoto:null;
+    if(goalImage){photo.src=goalImage.url;photo.hidden=false;photo.alt='صورة '+player;}
+    else{photo.removeAttribute('src');photo.hidden=true;}
     toast.classList.add('show');
     clearTimeout(goalTimer);
     goalTimer=setTimeout(()=>toast.classList.remove('show'),10000);
@@ -154,9 +172,12 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
     pitch.querySelectorAll('.pitch-player').forEach(n=>n.remove());
     valid.forEach(p=>{
       const item=document.createElement('div');item.className='pitch-player';item.style.left=Number(p.x)+'%';item.style.top=Number(p.y)+'%';
-      if(typeof p.photo==='string' && /^https:\/\//i.test(p.photo)){const img=document.createElement('img');img.src=p.photo;img.alt='';img.loading='lazy';item.appendChild(img);}
+      const photo=licensedPhoto(p.photo);
+      if(photo){const img=document.createElement('img');img.src=photo.url;img.alt='';img.loading='lazy';item.appendChild(img);}
       else{const avatar=document.createElement('span');avatar.className='pitch-avatar';avatar.textContent='⚽';item.appendChild(avatar);}
-      const name=document.createElement('b');name.textContent=p.name;item.appendChild(name);pitch.appendChild(item);
+      const name=document.createElement('b');name.textContent=p.name;item.appendChild(name);
+      if(photo)addPhotoCredit(item,photo);
+      pitch.appendChild(item);
     });
     empty.hidden=true;state.textContent='تشكيلة مؤكدة · '+(payload.teamName||'الفريق');return true;
   };
@@ -168,7 +189,8 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
   };
 })();
 </script>
-\n
+
+
 <script>
 (function(){
  const feeds=[
