@@ -204,7 +204,9 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
       typeof photo.filePage==='string' && /^https:\/\//i.test(photo.filePage) &&
       typeof photo.author==='string' && photo.author.trim().length>0 &&
       typeof photo.license==='string' && allowedLicenses.has(photo.license) &&
-      typeof photo.licenseUrl==='string' && /^https:\/\//i.test(photo.licenseUrl);
+      typeof photo.licenseUrl==='string' && /^https:\/\//i.test(photo.licenseUrl) &&
+      /^Q[1-9][0-9]*$/.test(String(photo.depictsQid||'')) &&
+      (!expectedQid || photo.depictsQid===expectedQid);
   }
   const playerPhotoCache=new Map();
   async function getPlayerPhotoSet(player){
@@ -228,7 +230,8 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
   async function renderPlayerPhoto(target,player){
     if(!target || typeof target.replaceChildren!=='function') return false;
     const photos=await getPlayerPhotoSet(player);
-    const expectedQid=String(player.playerQid||player.qid||'').trim() || (photos[0]&&photos[0].playerQid);\n    const selected=photos.find(item=>licensedPhoto(item,expectedQid) && item.depictsQid===item.playerQid);
+    const expectedQid=String(player.playerQid||player.qid||'').trim() || (photos[0]&&photos[0].playerQid);
+    const selected=photos.find(item=>licensedPhoto(item,expectedQid) && item.depictsQid===item.playerQid);
     if(!selected) return false;
     const image=document.createElement('img');
     image.className='sloom-player-photo';
