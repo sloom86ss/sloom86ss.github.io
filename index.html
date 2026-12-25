@@ -130,17 +130,19 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
   async function resolveWikidataFootballer(request){
     if(!request || typeof request.playerName!=='string' || !request.playerName.trim()) return null;
     const name=request.playerName.trim();
-    const searchUrl=new URL('https://www.wikidata.org/w/api.php');
-    searchUrl.search=new URLSearchParams({action:'wbsearchentities',search:name,language:'en',uselang:'en',format:'json',limit:'10'}).toString();
-    const searchResponse=await fetch(searchUrl.toString(),{headers:{'Accept':'application/json'}});
-    if(!searchResponse.ok) return null;
-    const searchData=await searchResponse.json();
-    const exact=(searchData.search||[]).filter(item=>String(item.label||'').trim().toLocaleLowerCase()===name.toLocaleLowerCase());
-    if(!exact.length) return null;
-    const ids=exact.map(item=>item.id).filter(id=>/^Q[1-9][0-9]*$/.test(id));
-    if(!ids.length) return null;
+    const ids=new Set();
+    for(const language of ['en','ar']){
+      const searchUrl=new URL('https://www.wikidata.org/w/api.php');
+      searchUrl.search=new URLSearchParams({action:'wbsearchentities',search:name,language,uselang:language,format:'json',limit:'10'}).toString();
+      const searchResponse=await fetch(searchUrl.toString(),{headers:{'Accept':'application/json'}});
+      if(!searchResponse.ok) continue;
+      const searchData=await searchResponse.json();
+      (searchData.search||[]).filter(item=>String(item.label||'').trim().toLocaleLowerCase()===name.toLocaleLowerCase())
+        .forEach(item=>{if(/^Q[1-9][0-9]*$/.test(item.id||''))ids.add(item.id);});
+    }
+    if(!ids.size) return null;
     const entityUrl=new URL('https://www.wikidata.org/w/api.php');
-    entityUrl.search=new URLSearchParams({action:'wbgetentities',ids:ids.join('|'),props:'labels|claims',languages:'en',format:'json'}).toString();
+    entityUrl.search=new URLSearchParams({action:'wbgetentities',ids:Array.from(ids).join('|'),props:'labels|claims',languages:'en|ar',format:'json'}).toString();
     const entityResponse=await fetch(entityUrl.toString(),{headers:{'Accept':'application/json'}});
     if(!entityResponse.ok) return null;
     const entityData=await entityResponse.json();
@@ -197,7 +199,7 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
     }
     return photos;
   }
-  function licensedPhoto(photo){
+  function licensedPhoto(photo,expectedQid){
     return !!photo && photo.verified===true && typeof photo.url==='string' && /^https:\/\//i.test(photo.url) &&
       typeof photo.filePage==='string' && /^https:\/\//i.test(photo.filePage) &&
       typeof photo.author==='string' && photo.author.trim().length>0 &&
@@ -226,7 +228,7 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
   async function renderPlayerPhoto(target,player){
     if(!target || typeof target.replaceChildren!=='function') return false;
     const photos=await getPlayerPhotoSet(player);
-    const selected=photos.find(item=>licensedPhoto(item) && item.depictsQid===item.playerQid);
+    const expectedQid=String(player.playerQid||player.qid||'').trim() || (photos[0]&&photos[0].playerQid);\n    const selected=photos.find(item=>licensedPhoto(item,expectedQid) && item.depictsQid===item.playerQid);
     if(!selected) return false;
     const image=document.createElement('img');
     image.className='sloom-player-photo';
@@ -270,7 +272,7 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
     const score=detail.score || '';
     text.textContent=team+' — '+player;
     meta.textContent=[minute ? minute+' دقيقة' : '',score ? 'النتيجة '+score : ''].filter(Boolean).join(' • ');
-    const goalImage=licensedPhoto(detail.playerPhoto)?detail.playerPhoto:null;
+    const goalImage=licensedPhoto(detail.playerPhoto,detail.playerQid)?detail.playerPhoto:null;
     if(goalImage){photo.src=goalImage.url;photo.hidden=false;photo.alt='صورة '+player;}
     else{photo.removeAttribute('src');photo.hidden=true;}
     toast.classList.add('show');
@@ -292,6 +294,19 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
   window.SLOOM365SPORT.getPlayerPhotoSet=getPlayerPhotoSet;
   window.SLOOM365SPORT.renderPlayerPhoto=renderPlayerPhoto;
   window.SLOOM365SPORT.hydratePlayerPhotos=hydratePlayerPhotos;
+  const playerPhotoObserver=new MutationObserver(records=>{
+    for(const record of records){
+      record.addedNodes.forEach(node=>{
+        if(node.nodeType!==1) return;
+        if(node.matches && (node.matches('[data-player-name], [data-player-qid]') || node.querySelector('[data-player-name], [data-player-qid]'))){
+          hydratePlayerPhotos(node);
+        }
+      });
+    }
+  });
+  playerPhotoObserver.observe(document.body,{childList:true,subtree:true});
+  hydratePlayerPhotos(document);
+
   window.SLOOM365SPORT.renderVerifiedLineup=function(payload){
     const pitch=document.getElementById('sloomPitch'), empty=document.getElementById('pitchEmpty'), state=document.getElementById('lineupState');
     if(!payload || payload.verified!==true || !Array.isArray(payload.players) || !payload.players.length){
@@ -302,7 +317,7 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
     pitch.querySelectorAll('.pitch-player').forEach(n=>n.remove());
     valid.forEach(p=>{
       const item=document.createElement('div');item.className='pitch-player';item.style.left=Number(p.x)+'%';item.style.top=Number(p.y)+'%';
-      const photo=licensedPhoto(p.photo);
+      const photo=licensedPhoto(p.photo,p.playerQid);
       if(photo){const img=document.createElement('img');img.src=photo.url;img.alt='';img.loading='lazy';item.appendChild(img);}
       else{const avatar=document.createElement('span');avatar.className='pitch-avatar';avatar.textContent='⚽';item.appendChild(avatar);}
       const name=document.createElement('b');name.textContent=p.name;item.appendChild(name);
