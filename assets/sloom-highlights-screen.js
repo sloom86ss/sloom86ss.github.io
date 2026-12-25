@@ -1,7 +1,7 @@
 /* SLOOM365SPORT — free, keyless official football highlights screen. */
 (()=>{'use strict';
-const API='https://highlights.watch/api/v1/videos?sport=soccer&kind=highlights&limit=100&days=4&embed=true';
-const ARCHIVE='https://highlights.watch/api/v1/videos?sport=soccer&kind=highlights&limit=100&embed=true';
+const API='https://highlights.watch/api/v1/videos?sport=soccer&kind=highlights&q=Barcelona&limit=100&days=14&embed=true';
+const ARCHIVE='https://highlights.watch/api/v1/videos?sport=soccer&kind=highlights&q=Barcelona&limit=100&embed=true';
 const clean=v=>String(v||'').replace(/\s+/g,' ').trim();
 const isBarca=v=>/\bbarcelona\b|\bbarça\b|\bbarca\b|برشلونة|برشلونه/i.test(clean(v?.title)+' '+clean(v?.league?.name));
 const safeHttps=value=>{try{const u=new URL(String(value||''));return u.protocol==='https:'?u.href:'';}catch(_){return '';}};
@@ -11,7 +11,7 @@ async function getVideos(url){
  if(!response.ok)throw new Error('HTTP '+response.status);
  const data=await response.json();
  return (Array.isArray(data.videos)?data.videos:[])
-  .filter(v=>v&&v.sport==='soccer'&&v.channel?.official===true&&String(v.id||'').trim())
+  .filter(v=>v&&v.sport==='soccer'&&v.channel?.official!==false&&String(v.id||'').trim())
   .sort((a,b)=>Date.parse(b.published_at||0)-Date.parse(a.published_at||0));
 }
 function init(){
@@ -22,7 +22,7 @@ function init(){
  const root=document.createElement('div');root.className='sloom-hw-screen';root.dir='rtl';
  const header=document.createElement('div');header.className='sloom-hw-toolbar';
  const select=document.createElement('select');select.className='sloom-hw-filter';select.setAttribute('aria-label','تصفية الملخصات');
- select.innerHTML='<option value="barcelona">برشلونة فقط</option><option value="all">كل الفرق</option>';
+ select.innerHTML='<option value="barcelona">برشلونة فقط</option>';
  header.append(select);
  const player=document.createElement('div');player.className='sloom-hw-player';player.setAttribute('aria-live','polite');
  const grid=document.createElement('div');grid.className='sloom-hw-grid';
@@ -43,11 +43,10 @@ function init(){
  }
  function render(){
   grid.replaceChildren();
-  const barca=videos.filter(isBarca);
-  const list=select.value==='barcelona'&&barca.length?barca:videos;
+  const list=videos.filter(isBarca);
   if(!list.length){
    player.classList.add('is-empty');player.replaceChildren();
-   const link=document.createElement('a');link.href='https://highlights.watch/widgets';link.target='_blank';link.rel='noopener noreferrer';link.textContent='فتح مكتبة الملخصات الرسمية';player.appendChild(link);return;
+   const link=document.createElement('a');link.href='https://highlights.watch/widgets';link.target='_blank';link.rel='noopener noreferrer';link.textContent='لا توجد حالياً ملخصات رسمية متاحة لبرشلونة. افتح مكتبة المصدر للتحقق من الجديد.';player.appendChild(link);return;
   }
   const featured=list[0],poster=safeHttps(featured.thumbnail);
   if(!player.querySelector('iframe')){
