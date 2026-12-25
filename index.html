@@ -126,6 +126,36 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
   const allowedLicenses=new Set(['CC0','CC0 1.0','Public domain','CC BY 4.0','CC BY-SA 4.0','CC BY 3.0','CC BY-SA 3.0']);
   const commonsApi='https://commons.wikimedia.org/w/api.php';
   const htmlText=value=>{const node=document.createElement('div');node.innerHTML=String(value||'');return (node.textContent||'').replace(/\s+/g,' ').trim();};
+  async function resolveWikidataFootballer(request){
+    if(!request || typeof request.playerName!=='string' || !request.playerName.trim()) return null;
+    const name=request.playerName.trim();
+    const searchUrl=new URL('https://www.wikidata.org/w/api.php');
+    searchUrl.search=new URLSearchParams({action:'wbsearchentities',search:name,language:'en',uselang:'en',format:'json',limit:'10'}).toString();
+    const searchResponse=await fetch(searchUrl.toString(),{headers:{'Accept':'application/json'}});
+    if(!searchResponse.ok) return null;
+    const searchData=await searchResponse.json();
+    const exact=(searchData.search||[]).filter(item=>String(item.label||'').trim().toLocaleLowerCase()===name.toLocaleLowerCase());
+    if(!exact.length) return null;
+    const ids=exact.map(item=>item.id).filter(id=>/^Q[1-9][0-9]*$/.test(id));
+    if(!ids.length) return null;
+    const entityUrl=new URL('https://www.wikidata.org/w/api.php');
+    entityUrl.search=new URLSearchParams({action:'wbgetentities',ids:ids.join('|'),props:'labels|claims',languages:'en',format:'json'}).toString();
+    const entityResponse=await fetch(entityUrl.toString(),{headers:{'Accept':'application/json'}});
+    if(!entityResponse.ok) return null;
+    const entityData=await entityResponse.json();
+    const candidates=Object.values(entityData.entities||{}).filter(entity=>{
+      const occupations=entity.claims && entity.claims.P106 || [];
+      return occupations.some(claim=>claim.mainsnak && claim.mainsnak.datavalue &&
+        claim.mainsnak.datavalue.value && claim.mainsnak.datavalue.value.id==='Q937857');
+    });
+    if(candidates.length!==1) return null;
+    return {playerQid:candidates[0].id,playerName:name};
+  }
+  async function loadPlayerPhotosForName(request){
+    const resolved=await resolveWikidataFootballer(request);
+    if(!resolved) return [];
+    return loadCommonsPlayerPhotos({...resolved});
+  }
   async function loadCommonsPlayerPhoto(request){
     if(!request || request.identityVerified!==true || !/^https:\\/\\//i.test(request.identitySourceUrl||'') ||
        typeof request.playerName!=='string' || !request.playerName.trim() ||
@@ -226,6 +256,9 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
   window.SLOOM365SPORT=window.SLOOM365SPORT||{};
   window.SLOOM365SPORT.showConfirmedGoal=showGoal;
   window.SLOOM365SPORT.loadCommonsPlayerPhoto=loadCommonsPlayerPhoto;
+  window.SLOOM365SPORT.loadCommonsPlayerPhotos=loadCommonsPlayerPhotos;
+  window.SLOOM365SPORT.resolveWikidataFootballer=resolveWikidataFootballer;
+  window.SLOOM365SPORT.loadPlayerPhotosForName=loadPlayerPhotosForName;
   window.SLOOM365SPORT.renderVerifiedLineup=function(payload){
     const pitch=document.getElementById('sloomPitch'), empty=document.getElementById('pitchEmpty'), state=document.getElementById('lineupState');
     if(!payload || payload.verified!==true || !Array.isArray(payload.players) || !payload.players.length){
