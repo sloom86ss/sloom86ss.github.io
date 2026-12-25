@@ -1,12 +1,58 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080808">
-  <title>SLOOM365SPORT | سلوم سبورت</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>SLOOM365SPORT | سلوم سبورت</title>
+<style>
+:root{--gold:#f4bd28;--gold2:#9d6c08;--black:#070707;--panel:#101010;--line:#8b6412;--muted:#b8b1a0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#382809 0,#100d07 28%,#050505 68%);color:#fff;font-family:Tahoma,Arial,sans-serif;padding-bottom:92px}
+button{font:inherit;color:inherit}.wrap{width:min(1180px,100%);margin:auto;padding:0 14px}
+header{position:relative;border-bottom:1px solid var(--gold2);background:linear-gradient(180deg,#050505,#171106 75%,#050505);box-shadow:0 5px 24px #000;overflow:hidden}
+header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),#fff0a8,var(--gold),transparent)}
+.top{min-height:112px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center}.brand-mark{font-size:48px;filter:drop-shadow(0 0 10px #e5ad22)}.brand h1{font-size:clamp(22px,4vw,38px);margin:0;color:#ffcf43;text-shadow:0 2px 12px #9d6c08}.brand p{margin:2px 0 0;color:#f7d77a;font-size:clamp(12px,2vw,19px);font-weight:bold;letter-spacing:1px}
+.actions{display:flex;align-items:center;gap:10px}.actions.end{justify-content:flex-end}.small-btn{background:linear-gradient(#1b1609,#080808);border:1px solid var(--gold2);border-radius:22px;padding:9px 13px;cursor:pointer}.small-btn.active{background:linear-gradient(#ffe27a,#d99c12);color:#080808;font-weight:bold}.bell{font-size:25px;position:relative}.count{position:absolute;top:-7px;left:-5px;background:#e21b22;color:#fff;border-radius:50%;font-size:11px;padding:2px 6px}
+.hero{margin:14px auto 12px;border:1px solid var(--gold);border-radius:16px;overflow:hidden;min-height:210px;aspect-ratio:16/5;background:radial-gradient(ellipse at 50% 100%,#6a4a13 0,#17120b 35%,#030303 75%);box-shadow:inset 0 0 50px #000,0 0 15px #b17b16;display:flex;align-items:center;justify-content:center}
+.hero-inner{width:100%;height:100%;min-height:210px;display:grid;place-items:center;background:linear-gradient(110deg,#0008,#0002,#0008)}
+.hero-ball{font-size:clamp(60px,12vw,120px);filter:drop-shadow(0 0 18px #e4ad28);opacity:.82}
+.ticker{display:flex;align-items:stretch;border:1px solid var(--gold);border-radius:14px;overflow:hidden;background:#0b0b0b;margin:12px 0 16px;min-height:48px}
+.ticker strong{background:linear-gradient(110deg,#ffe67e,#d49a10);color:#090909;padding:12px 16px;white-space:nowrap}
+.ticker p{margin:0;padding:12px 15px;color:#f3e8c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leagues{display:flex;justify-content:space-around;align-items:center;gap:12px;overflow-x:auto;padding:12px 4px 18px;border-bottom:2px solid var(--gold2)}
+.league{min-width:64px;text-align:center;color:#e8c45e;font-size:12px}.league b{display:block;font-size:27px;filter:drop-shadow(0 0 5px #a87917);margin-bottom:4px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 12px;color:#f6cf58;font-size:20px;font-weight:bold}.tabs{display:flex;border:1px solid var(--gold2);border-radius:13px;overflow:hidden;background:#0b0b0b}.tabs button{flex:1;padding:12px 8px;background:transparent;border:0;border-left:1px solid #60480f;color:#e8dfc7;cursor:pointer}.tabs button.selected{background:linear-gradient(#ffdc65,#c88b08);color:#080808;font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.match{border:1px solid var(--gold2);border-radius:15px;background:linear-gradient(145deg,#191919,#070707);min-height:208px;overflow:hidden;box-shadow:0 5px 16px #000}.match-top{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid #49370f;color:#d9bd6a;font-size:12px}.status{background:#a80e12;color:white;padding:4px 9px;border-radius:5px;font-weight:bold}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px;padding:18px 8px 10px}.club{display:grid;justify-items:center;gap:8px;font-weight:bold}.crest{width:48px;height:48px;border:1px solid #88610d;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#282016,#070707);font-size:22px;color:#eac44f}.score{font-size:25px;font-weight:bold;color:#fff;white-space:nowrap}.competition{text-align:center;color:#d4b65d;font-size:12px;padding:5px 8px 12px}.scorer{display:flex;align-items:center;gap:9px;border-top:1px solid #49370f;padding:10px 12px;background:#0b0b0b}.player{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:linear-gradient(145deg,#453315,#111);display:grid;place-items:center;font-size:19px}.scorer-info{font-size:12px;color:#eee;line-height:1.6}.scorer-info small{display:block;color:#c5a64d}
+.note{color:#b8ad92;font-size:12px;text-align:center;margin:12px 0 18px}
+.bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;background:linear-gradient(#1b160a,#050505);border-top:2px solid var(--gold);box-shadow:0 -8px 24px #000;display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+.nav{width:min(1180px,100%);display:grid;grid-template-columns:repeat(7,1fr)}.nav button{min-height:72px;background:transparent;border:0;border-left:1px solid #3b2c0c;color:#e8d8a7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;cursor:pointer}.nav button span{font-size:24px;color:#f4c333}.nav button.current{background:linear-gradient(#342707,#120e04);color:#ffdc67;box-shadow:inset 0 3px #ffd34b}.nav button.current span{font-size:29px}
+@media(max-width:760px){.wrap{padding:0 9px}.top{grid-template-columns:auto 1fr auto;min-height:90px;gap:5px}.brand{gap:5px}.brand-mark{font-size:34px}.actions{gap:4px}.small-btn{padding:7px 8px;font-size:11px}.hero{aspect-ratio:16/8;min-height:170px}.hero-inner{min-height:170px}.cards{grid-template-columns:1fr}.match{min-height:0}.match .teams{padding:12px 8px 8px}.crest{width:42px;height:42px}.nav button{min-height:66px;font-size:10px}.nav button span{font-size:21px}.nav button.current span{font-size:24px}.nav{grid-template-columns:repeat(7,minmax(0,1fr))}.section-head{font-size:17px}}
+@media(max-width:390px){.brand p{font-size:10px}.brand h1{font-size:18px}.brand-mark{font-size:29px}.small-btn{padding:6px}.nav button{font-size:9px}}
+</style>
 </head>
 <body>
-  <!-- Clean foundation. The new SLOOM365SPORT screens will be rebuilt here. -->
-</body>
-</html>
+<header><div class="wrap top">
+<div class="actions"><button class="small-btn">🌐 English</button><button class="small-btn active">العربية</button></div>
+<div class="brand"><div class="brand-mark">👑⚽</div><div><h1>سلوم سبورت</h1><p>SLOOM365SPORT</p></div></div>
+<div class="actions end"><button class="small-btn bell" aria-label="الإشعارات">🔔<i class="count">0</i></button><button class="small-btn" aria-label="القائمة">☰</button></div>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-label="مساحة العرض"><div class="hero-inner"><div class="hero-ball">⚽</div></div></section>
+<section class="ticker" aria-label="شريط الأخبار"><strong>أخبار عاجلة　◀</strong><p>ستظهر الأخبار الموثقة هنا بعد ربط مصدر إخباري موثوق.</p></section>
+<section class="leagues" aria-label="الدوريات">
+<div class="league"><b>✦</b>أوروبا</div><div class="league"><b>♛</b>إنجلترا</div><div class="league"><b>◉</b>إسبانيا</div><div class="league"><b>◆</b>إيطاليا</div><div class="league"><b>✧</b>ألمانيا</div><div class="league"><b>◈</b>فرنسا</div><div class="league"><b>🏆</b>الكؤوس</div>
+</section>
+<div class="section-head"><span>المباريات</span><span>◈</span></div>
+<div class="tabs" role="tablist"><button type="button">أمس</button><button type="button" class="selected">اليوم</button><button type="button">غداً</button></div>
+<section class="cards" aria-label="قوالب بطاقات المباريات">
+<article class="match"><div class="match-top"><span>بطاقة المباراة</span><span class="status">بانتظار البيانات</span></div><div class="teams"><div class="club"><div class="crest">⚽</div><span>الفريق الأول</span></div><div class="score">— : —</div><div class="club"><div class="crest">⚽</div><span>الفريق الثاني</span></div></div><div class="competition">لن تظهر نتيجة قبل التحقق من المصدر</div><div class="scorer"><div class="player">👤</div><div class="scorer-info">صورة اللاعب المسجل<small>الاسم والهدف والدقيقة بعد التحقق</small></div></div></article>
+<article class="match"><div class="match-top"><span>بطاقة المباراة</span><span class="status">بانتظار البيانات</span></div><div class="teams"><div class="club"><div class="crest">⚽</div><span>الفريق الأول</span></div><div class="score">— : —</div><div class="club"><div class="crest">⚽</div><span>الفريق الثاني</span></div></div><div class="competition">النتيجة والإحصائيات من مصدر موثوق</div><div class="scorer"><div class="player">👤</div><div class="scorer-info">صورة اللاعب المسجل<small>لا نعرض اسماً أو هدفاً غير مؤكد</small></div></div></article>
+<article class="match"><div class="match-top"><span>بطاقة المباراة</span><span class="status">بانتظار البيانات</span></div><div class="teams"><div class="club"><div class="crest">⚽</div><span>الفريق الأول</span></div><div class="score">— : —</div><div class="club"><div class="crest">⚽</div><span>الفريق الثاني</span></div></div><div class="competition">تُضاف الصور الحقيقية عند توفر حقوق ومصدر الصور</div><div class="scorer"><div class="player">👤</div><div class="scorer-info">صورة اللاعب المسجل<small>بطاقة اللاعب معتمدة على بيانات المصدر</small></div></div></article>
+</section>
+<p class="note">هذه معاينة هيكل المرحلة الأولى فقط؛ لا توجد نتائج أو أسماء لاعبين تجريبية معروضة كحقائق.</p>
+</main>
+<nav class="bottom" aria-label="القائمة السفلية"><div class="nav">
+<button><span>⚙</span>الإعدادات</button><button><span>▣</span>ملعب SLOOM</button><button><span>♟</span>التشكيلات</button><button class="current"><span>⌂</span>الرئيسية</button><button><span>🏆</span>المباريات</button><button><span>▥</span>الترتيب</button><button><span>⚽</span>الدوريات</button>
+</div></nav>
+</body></html>
