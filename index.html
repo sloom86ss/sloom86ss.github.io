@@ -334,8 +334,10 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
   window.SLOOM365SPORT.renderVerifiedMatchPlayers=renderVerifiedMatchPlayers;
   async function renderPlayerRoster(container,players){
     if(!container || typeof container.replaceChildren!=='function' || !Array.isArray(players)) return {total:0,photos:0};
-    const valid=players.filter(p=>p && typeof p==='object' &&
-      (String(p.playerQid||p.qid||'').trim() || String(p.playerName||p.name||'').trim())).slice(0,30);
+    const valid=players.filter(p=>p && typeof p==='object' && p.verified===true &&
+      (String(p.playerQid||p.qid||'').trim() || String(p.playerName||p.name||'').trim()) &&
+      (!p.playerQid && !p.qid || /^Q[1-9][0-9]*$/.test(String(p.playerQid||p.qid).trim())) &&
+      (!p.position || typeof p.position==='string')).slice(0,30);
     const fragment=document.createDocumentFragment();
     let photos=0;
     for(const player of valid){
@@ -364,7 +366,10 @@ header:after{content:"";position:absolute;inset:auto -5% 0;height:3px;background
     return {total:valid.length,photos};
   }
   function renderVerifiedMatchPlayers(matchCard,payload){
-    if(!payload || payload.verified!==true || !payload.matchId || !Array.isArray(payload.players)) return Promise.resolve({total:0,photos:0,rejected:true});
+    if(!matchCard || !payload || payload.verified!==true ||
+       !['api-football','sofascore'].includes(String(payload.source||'').toLowerCase()) ||
+       !String(payload.matchId||'').trim() || !Array.isArray(payload.players) ||
+       !payload.players.length) return Promise.resolve({total:0,photos:0,rejected:true});
     const players=payload.players.filter(player=>player && player.verified===true &&
       (String(player.playerQid||player.qid||'').trim() || String(player.playerName||player.name||'').trim()));
     if(!players.length) return Promise.resolve({total:0,photos:0,rejected:true});
