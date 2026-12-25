@@ -14,7 +14,8 @@ function findHighlight(match){
   if(teams.length<2)return false;
   if(!((teamMatch(home,teams[0])&&teamMatch(away,teams[1]))||(teamMatch(home,teams[1])&&teamMatch(away,teams[0]))))return false;
   const d=Date.parse(item.date||'');
-  return !Number.isFinite(target)||!Number.isFinite(d)||Math.abs(target-d)<36*60*60*1000;
+  // Never attach an old or undated highlight to a current fixture.
+  return Number.isFinite(target)&&Number.isFinite(d)&&Math.abs(target-d)<36*60*60*1000;
  });
  return candidates.sort((a,b)=>Math.abs((Date.parse(a.date)||0)-(target||0))-Math.abs((Date.parse(b.date)||0)-(target||0)))[0]||null;
 }
