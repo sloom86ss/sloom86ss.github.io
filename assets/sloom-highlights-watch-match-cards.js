@@ -1,17 +1,31 @@
 /* SLOOM365SPORT — handmade match-card highlights powered by highlights.watch (free JSON API, no key). */
 (()=>{'use strict';
  const API='https://highlights.watch/api/v1/videos?sport=soccer&kind=highlights&limit=100&days=4&embed=true';
- const SOURCE='https://highlights.watch/widgets';
  let videos=[],ready=false,observer=null;
  const clean=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
    .replace(/&amp;/g,'and').replace(/\b(fc|cf|sc|afc|club|football|the)\b/g,' ')
    .replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').replace(/\s+/g,' ').trim();
  const teamMatch=(a,b)=>{a=clean(a);b=clean(b);return !!a&&!!b&&(a===b||(Math.min(a.length,b.length)>3&&(a.includes(b)||b.includes(a))));};
  const safeUrl=value=>{try{const u=new URL(String(value||''));return u.protocol==='https:'?u.href:'';}catch(_){return '';}};
- function videoTeams(video){
-  const title=String(video.title||'').replace(/\b(highlights?|goals?|full match|extended highlights)\b/ig,' ').trim();
-  const parts=title.split(/\s+(?:[-–—]|vs\.?|v)\s+/i).map(s=>s.trim()).filter(Boolean);
-  return parts.length>=2?parts.slice(0,2):[];
+ const TEAM_ALIASES={
+  'manchester united':['man utd','manchester utd'],
+  'manchester city':['man city'],
+  'tottenham hotspur':['tottenham','spurs'],
+  'newcastle united':['newcastle'],
+  'west ham united':['west ham'],
+  'wolverhampton wanderers':['wolves','wolverhampton'],
+  'brighton and hove albion':['brighton'],
+  'leeds united':['leeds'],
+  'paris saint germain':['psg','paris sg'],
+  'atletico madrid':['atletico','atletico de madrid'],
+  'internazionale':['inter','inter milan'],
+  'al ahli':['al-ahli','al ahly']
+ };
+ function titleHasTeam(title,name){
+  const key=clean(name);
+  if(!key)return false;
+  const aliases=Object.entries(TEAM_ALIASES).find(([canonical])=>teamMatch(canonical,key))?.[1]||[];
+  return [key,...aliases.map(clean)].some(alias=>alias.length>=3&&(' '+title+' ').includes(' '+alias+' '));
  }
  function findVideo(match){
   const home=match?.home?.name||match?.homeTeam?.name||match?.home_name||'';
@@ -20,11 +34,9 @@
   if(!home||!away||!Number.isFinite(kickoff))return null;
   const candidates=videos.filter(video=>{
    if(video?.channel?.official!==true)return false;
-   const teams=videoTeams(video);
-   if(teams.length!==2)return false;
-   const direct=teamMatch(home,teams[0])&&teamMatch(away,teams[1]);
-   const reverse=teamMatch(home,teams[1])&&teamMatch(away,teams[0]);
-   if(!direct&&!reverse)return false;
+   // Match both clubs in the actual title, including score titles like "Arsenal 3-2 Man Utd".
+   const title=clean(video.title||'');
+   if(!titleHasTeam(title,home)||!titleHasTeam(title,away))return false;
    const published=Date.parse(video.published_at||'');
    return Number.isFinite(published)&&Math.abs(published-kickoff)<=48*60*60*1000;
   });
@@ -56,6 +68,9 @@
   frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
   frame.allowFullscreen=true;frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';
   modal.querySelector('.sloom-hw-frame').replaceChildren(frame);
+  const source=modal.querySelector('.sloom-hw-source');
+  source.href=safeUrl(video.url)||'https://highlights.watch/';
+  source.textContent='مصدر الفيديو: highlights.watch';
   modal.hidden=false;
  }
  function decorate(root=document){
