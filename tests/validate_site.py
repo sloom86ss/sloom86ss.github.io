@@ -1,6 +1,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+import json
 import shutil
 import subprocess
 import tempfile
@@ -100,6 +101,7 @@ assert 'provider_unreachable' in worker, "Provider network errors must be handle
 
 assert "CLIENT_LIMITER" in worker and "PROVIDER_LIMITER" in worker, "Server-side rate-limit bindings are required"
 assert "DAILY_PROVIDER_BUDGET = 60" in worker and "class DailyBudget" in worker, "A global daily provider budget is required"
+assert "api-football-global-daily-budget" in worker, "Daily budget must use one global coordination object"
 assert "daily_provider_budget_exhausted" in worker, "Daily provider budget must fail closed"
 assert worker.index("budget.reserve") < worker.index("await fetch(upstream"), "Daily budget reservation must happen before provider fetch"
 assert "DAILY_BUDGET" in worker, "Durable Object daily budget binding is required"
@@ -108,6 +110,11 @@ assert worker.index("caches.default.match") < worker.index("PROVIDER_LIMITER.lim
 assert worker.index("PROVIDER_LIMITER.limit") < worker.index("await fetch(upstream"), "Rate limiting must happen before provider fetch"
 
 config = Path("workers/sport-api/wrangler.jsonc").read_text(encoding="utf-8")
+config_data = json.loads(config)
+assert config_data["name"] == "sloom365-sport-api", "Worker deployment config targets the wrong Worker"
+assert config_data["compatibility_date"] == "2026-12-27", "Unexpected Worker compatibility date"
+assert config_data["durable_objects"]["bindings"][0]["class_name"] == "DailyBudget", "Daily budget binding mismatch"
+assert config_data["migrations"][0]["new_sqlite_classes"] == ["DailyBudget"], "Daily budget migration mismatch"
 assert '"name": "CLIENT_LIMITER"' in config and '"name": "PROVIDER_LIMITER"' in config, "Rate-limit bindings must be configured"
 assert '"name": "DAILY_BUDGET", "class_name": "DailyBudget"' in config, "Daily budget Durable Object binding missing"
 assert '"new_sqlite_classes": ["DailyBudget"]' in config, "Daily budget SQLite migration missing"
