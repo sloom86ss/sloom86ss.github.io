@@ -1,4 +1,5 @@
 name: Validate SLOOM365SPORT
+# Validates frontend, Worker syntax, rate guards, and daily Durable Object budget configuration.
 on:
   push:
     branches: [rebuild/sloom365-full-batch-20261226]
