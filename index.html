@@ -93,7 +93,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;text-align:center;co
 <section id="matchesView"><div class="section-title"><h3>جدول المباريات</h3><span id="matchCount">بانتظار المصدر</span></div><div class="cards" id="matchCards"><div class="empty">لا توجد بيانات مباريات موثقة حالياً.<br>عند اكتمال الربط ستظهر المباريات المباشرة أولاً، ثم القريبة، ثم القادمة.</div></div></section>
 <section id="standingsView" hidden><div class="empty">جدول الترتيب سيظهر بعد ربط مصدر بيانات موثوق للبطولات.</div></section>
 <section id="scorersView" hidden><div class="section-title"><h3>صور اللاعبين الحقيقية</h3><span>API-Football · صور المصدر فقط</span></div><p style="color:#b7ad98;font-size:12px;line-height:1.8">ابحث باسم اللاعب لعرض صورته الرسمية عندما يوفرها مصدر البيانات. لن نستخدم صوراً مولّدة أو صور لاعبين آخرين.</p><form id="playerSearchForm" class="player-search"><input id="playerSearchInput" type="search" minlength="2" maxlength="60" placeholder="اكتب اسم اللاعب…" required autocomplete="off"><button type="submit" id="playerSearchButton">بحث</button></form><div id="playerResults" class="player-grid"><div class="empty">ابحث عن لاعب لعرض صورته الموثقة إن كانت متوفرة.</div></div></section>
-<section id="highlightsView" hidden><div class="section-title"><h3 id="highlightsHeading">ملخصات الدوري الإسباني</h3><span>ScoreBat · La Liga</span></div><p id="highlightsNote" style="color:#b7ad98;font-size:11px;line-height:1.8;margin:0 0 12px">ملخصات رسمية متاحة عبر الخلاصة المجانية؛ قد لا تتوفر كل المباريات أو الملخصات الحديثة.</p><div id="videos" class="video-grid"><div class="empty">جارٍ تحميل ملخصات الدوري الإسباني…</div></div></section>
+<section id="highlightsView" hidden><div class="section-title"><h3 id="highlightsHeading">ملخصات الدوريات المتاحة</h3><span>ScoreBat · Free Feed</span></div><p id="highlightsNote" style="color:#b7ad98;font-size:11px;line-height:1.8;margin:0 0 12px">السعودي والدوريات الأوروبية الكبرى، إضافة إلى أي بطولة تتوفر لها فيديوهات في الخلاصة المجانية.</p><div id="highlightFilters" class="tabs" aria-label="تصفية الملخصات"></div><div id="videos" class="video-grid"><div class="empty">جارٍ تحميل الملخصات المتاحة…</div></div></section>
 <section class="panel"><h3>مصادر البيانات والتحقق</h3><p style="color:#b7ad98;font-size:12px;line-height:1.9;margin:0">سيتم فصل مسؤولية كل مصدر: نتائج المباريات والإحصائيات من موصل خادمي موثوق، والملخصات من ScoreBat. لا يتم وضع مفاتيح API في المتصفح. لا تُستبدل النتيجة الموثقة بنتيجة متعارضة، ولا تُعرض أسماء الهدافين أو التمريرات الحاسمة إلا عند توفر حدث مؤكد.</p></section>
 </main>
 <footer><div class="wrap">SLOOM365SPORT · سلوم سبورت<br>منصة مستقلة لمتابعة كرة القدم</div></footer>
@@ -137,8 +137,8 @@ const translations={
 'جدول الترتيب سيظهر بعد ربط مصدر بيانات موثوق للبطولات.':'Standings will appear after a trusted competition data source is connected.',
 'صور اللاعبين الحقيقية':'Real Player Photos','API-Football · صور المصدر فقط':'API-Football · Provider photos only','اكتب اسم اللاعب…':'Enter player name…','بحث':'Search','لا توجد صورة موثقة':'No verified photo','الصورة غير متاحة':'Photo unavailable',
 'قائمة الهدافين ستظهر بعد توافر إحصائيات موثقة.':'Top scorers will appear when verified statistics are available.',
-'ملخصات الدوري الإسباني':'Spanish League Highlights','ملخصات رسمية متاحة عبر الخلاصة المجانية؛ قد لا تتوفر كل المباريات أو الملخصات الحديثة.':'Official highlights available through the free feed; not every match or recent highlight is guaranteed.',
-'جارٍ تحميل ملخصات الدوري الإسباني…':'Loading Spanish league highlights…','لا توجد ملخصات متاحة للدوري الإسباني حالياً في الخلاصة المجانية.':'No Spanish league highlights are currently available in the free feed.',
+'ملخصات الدوريات المتاحة':'Available League Highlights','السعودي والدوريات الأوروبية الكبرى، إضافة إلى أي بطولة تتوفر لها فيديوهات في الخلاصة المجانية.':'Saudi Pro League, the five major European leagues, and any other competitions available in the free feed.',
+'جارٍ تحميل الملخصات المتاحة…':'Loading available highlights…','لا توجد ملخصات متاحة حالياً في الخلاصة المجانية.':'No highlights are currently available in the free feed.',
 'مصادر البيانات والتحقق':'Data sources and verification',
 'سيتم فصل مسؤولية كل مصدر: نتائج المباريات والإحصائيات من موصل خادمي موثوق، والملخصات من ScoreBat. لا يتم وضع مفاتيح API في المتصفح. لا تُستبدل النتيجة الموثقة بنتيجة متعارضة، ولا تُعرض أسماء الهدافين أو التمريرات الحاسمة إلا عند توفر حدث مؤكد.':'Each source has a separate role: match results and statistics come from a trusted server-side provider, while highlights come from ScoreBat. API keys never go in the browser. Verified results are not overwritten by conflicting data, and scorers or assists appear only when confirmed.',
 'منصة مستقلة لمتابعة كرة القدم':'An independent football coverage platform','SLOOM365SPORT · سلوم سبورت':'SLOOM365SPORT · SLOOM SPORT'
@@ -346,23 +346,61 @@ $('#refreshBtn').addEventListener('click',()=>loadFixtures());
 loadFixtures();setInterval(loadFixtures,60000);
 
 
-const HIGHLIGHTS_API='https://sloom365-sport-api.sloom86ss.workers.dev/highlights?league=spain-la-liga';
+const HIGHLIGHTS_API='https://sloom365-sport-api.sloom86ss.workers.dev/highlights';
 let highlightItems=[];
 let highlightsRequested=false;
+let activeHighlightFilter='all';
+const HIGHLIGHT_FILTERS=[
+ {id:'all',ar:'الكل',en:'All'},
+ {id:'saudi',ar:'الدوري السعودي',en:'Saudi Pro League'},
+ {id:'england',ar:'الإنجليزي',en:'Premier League'},
+ {id:'spain',ar:'الإسباني',en:'La Liga'},
+ {id:'italy',ar:'الإيطالي',en:'Serie A'},
+ {id:'germany',ar:'الألماني',en:'Bundesliga'},
+ {id:'france',ar:'الفرنسي',en:'Ligue 1'},
+ {id:'other',ar:'دوريات أخرى',en:'Other leagues'}
+];
+function highlightCategory(competition){
+ const value=String(competition||'').toLowerCase();
+ if(/saudi|saudi arabia|\bksa\b|roshn|\bpro league\b/.test(value))return 'saudi';
+ if(/england|\bpremier league\b/.test(value))return 'england';
+ if(/spain|\bla liga\b|laliga|primera division/.test(value))return 'spain';
+ if(/italy|\bserie a\b/.test(value))return 'italy';
+ if(/germany|\bbundesliga\b/.test(value))return 'germany';
+ if(/france|\bligue 1\b/.test(value))return 'france';
+ return 'other';
+}
+function renderHighlightFilters(english=document.documentElement.lang==='en'){
+ const host=$('#highlightFilters');if(!host)return;host.replaceChildren();
+ const available=new Set(highlightItems.map(match=>highlightCategory(match.competition)));
+ HIGHLIGHT_FILTERS.filter(filter=>filter.id==='all'||available.has(filter.id)).forEach(filter=>{
+  const button=document.createElement('button');button.type='button';button.className='tab'+(activeHighlightFilter===filter.id?' active':'');
+  button.textContent=english?filter.en:filter.ar;button.setAttribute('aria-pressed',String(activeHighlightFilter===filter.id));
+  button.addEventListener('click',()=>{activeHighlightFilter=filter.id;renderHighlightFilters();renderHighlights(highlightItems);});
+  host.append(button);
+ });
+ if(!HIGHLIGHT_FILTERS.some(filter=>filter.id===activeHighlightFilter&& (filter.id==='all'||available.has(filter.id))))activeHighlightFilter='all';
+}
 function renderHighlights(items,english=document.documentElement.lang==='en'){
  const host=$('#videos');if(!host)return;host.replaceChildren();
- if(!Array.isArray(items)||!items.length){
+ const available=(Array.isArray(items)?items:[]).filter(match=>activeHighlightFilter==='all'||highlightCategory(match.competition)===activeHighlightFilter);
+ if(!available.length){
   const empty=document.createElement('div');empty.className='empty';
-  empty.textContent=english?'No Spanish league highlights are currently available in the free feed.':'لا توجد ملخصات متاحة للدوري الإسباني حالياً في الخلاصة المجانية.';
+  empty.textContent=english?'No highlights are currently available for this league in ScoreBat Free Feed.':'لا توجد ملخصات متاحة حالياً لهذا الدوري في خلاصة ScoreBat المجانية.';
   host.append(empty);return;
  }
- items.forEach(match=>{
-  (match.videos||[]).forEach(video=>{
-   const button=document.createElement('button');button.type='button';button.className='video-card';
-   const title=document.createElement('strong');title.textContent=match.title||'La Liga';
-   const meta=document.createElement('small');const date=match.date?new Intl.DateTimeFormat(english?'en-GB':'ar-OM',{timeZone:'Asia/Muscat',dateStyle:'medium'}).format(new Date(match.date)):'';meta.textContent=[english?'La Liga highlights':'ملخص الدوري الإسباني',date,video.title].filter(Boolean).join(' · ');
-   button.append(title,meta);button.addEventListener('click',()=>playScoreBat(video.url,match.title||video.title));
-   host.append(button);
+ const groups=new Map();
+ available.forEach(match=>{const key=match.competition||'Other competitions';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(match);});
+ groups.forEach((matches,competition)=>{
+  const heading=document.createElement('h4');heading.className='highlight-league-title';heading.textContent=competition;host.append(heading);
+  matches.forEach(match=>{
+   (match.videos||[]).forEach(video=>{
+    const button=document.createElement('button');button.type='button';button.className='video-card';
+    const title=document.createElement('strong');title.textContent=match.title||competition;
+    const meta=document.createElement('small');const date=match.date?new Intl.DateTimeFormat(english?'en-GB':'ar-OM',{timeZone:'Asia/Muscat',dateStyle:'medium'}).format(new Date(match.date)):'';meta.textContent=[competition,date,video.title].filter(Boolean).join(' · ');
+    button.append(title,meta);button.addEventListener('click',()=>playScoreBat(video.url,match.title||video.title));
+    host.append(button);
+   });
   });
  });
 }
@@ -383,12 +421,12 @@ async function loadHighlights(){
   const response=await fetch(HIGHLIGHTS_API,{headers:{'accept':'application/json'}});
   const data=await response.json();if(!response.ok)throw new Error(data.error||'scorebat_unavailable');
   highlightItems=Array.isArray(data.items)?data.items:[];
-  renderHighlights(highlightItems);
+  renderHighlightFilters();renderHighlights(highlightItems);
  }catch(error){
   highlightItems=[];
   const english=document.documentElement.lang==='en';
   host.replaceChildren();const empty=document.createElement('div');empty.className='empty';
-  empty.textContent=error.message==='scorebat_token_not_configured'?(english?'ScoreBat free API token has not been connected to the secure server yet.':'لم يُربط رمز ScoreBat المجاني بالخادم الآمن بعد.'):(english?'Spanish league highlights are temporarily unavailable.':'ملخصات الدوري الإسباني غير متاحة مؤقتاً.');
+  empty.textContent=error.message==='scorebat_token_not_configured'?(english?'ScoreBat free API token has not been connected to the secure server yet.':'لم يُربط رمز ScoreBat المجاني بالخادم الآمن بعد.'):(english?'Available football highlights are temporarily unavailable.':'ملخصات كرة القدم المتاحة غير متوفرة مؤقتاً.');
   host.append(empty);
  }
 }
