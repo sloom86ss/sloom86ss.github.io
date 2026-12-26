@@ -12,6 +12,7 @@ function json(data, status = 200, extraHeaders = {}) {
       "access-control-allow-headers": "content-type, x-sport-access-token",
       "cache-control": "no-store",
       "vary": "Origin",
+      "x-content-type-options": "nosniff",
       ...extraHeaders
     }
   });
@@ -78,22 +79,37 @@ export default {
     upstream.searchParams.set("date", date);
     upstream.searchParams.set("timezone", "Asia/Muscat");
 
-    const upstreamResponse = await fetch(upstream, {
-      headers: { "x-apisports-key": env.API_FOOTBALL_KEY },
-      cf: { cacheTtl: 0, cacheEverything: false }
-    });
+    let upstreamResponse;
+    try {
+      upstreamResponse = await fetch(upstream, {
+        headers: { "x-apisports-key": env.API_FOOTBALL_KEY },
+        cf: { cacheTtl: 0, cacheEverything: false }
+      });
+    } catch {
+      return json({ error: "provider_unreachable" }, 502);
+    }
     if (!upstreamResponse.ok) {
       return json({ error: "provider_error", provider_status: upstreamResponse.status }, 502);
     }
 
-    const payload = await upstreamResponse.json();
+    let payload;
+    try {
+      payload = await upstreamResponse.json();
+    } catch {
+      return json({ error: "invalid_provider_response" }, 502);
+    }
+    if (!payload || !Array.isArray(payload.response)) {
+      return json({ error: "unexpected_provider_payload" }, 502);
+    }
+
     const headers = new Headers({
       "content-type": "application/json; charset=utf-8",
       "access-control-allow-origin": ORIGIN,
       "access-control-allow-methods": "GET, OPTIONS",
       "access-control-allow-headers": "content-type, x-sport-access-token",
       "cache-control": `public, max-age=${CACHE_SECONDS}, s-maxage=${CACHE_SECONDS}`,
-      "vary": "Origin"
+      "vary": "Origin",
+      "x-content-type-options": "nosniff"
     });
     const response = new Response(JSON.stringify(payload), { status: 200, headers });
     ctx.waitUntil(caches.default.put(cacheKey, response.clone()));
