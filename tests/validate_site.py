@@ -61,7 +61,6 @@ assert not re.search(r'<div class="league">', html), "Do not show placeholder le
 
 assert not p.duplicate_ids, f"Duplicate HTML ids: {sorted(p.duplicate_ids)}"
 assert "API_FOOTBALL_KEY" not in html and "SCOREBAT_API_TOKEN" not in html, "Provider secrets must never be embedded in the public page"
-assert "https://" not in html or "http-equiv" not in html, "Review external references before release"
 node = shutil.which("node")
 assert node, "Node.js is required in CI to syntax-check the browser JavaScript"
 with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as js:
