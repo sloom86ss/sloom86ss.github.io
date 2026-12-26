@@ -11,7 +11,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#30230d 0,transparent 42%),var(--bg);color:#f7f3e8;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}button,a{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,100% - 28px);margin:auto}
 header{padding:16px 0 10px;border-bottom:1px solid var(--line);background:#080808eF;position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px}.crest{width:48px;height:48px;border:1px solid var(--gold);border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#2b210d,#080808);box-shadow:0 0 24px #d6b45c25;color:var(--gold2);font-size:25px}.brand h1{font-size:18px;line-height:1.2;margin:0;color:var(--gold2);letter-spacing:.7px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.actions{display:flex;gap:8px}.ghost{border:1px solid var(--line);color:var(--gold2);background:#111;border-radius:10px;padding:8px 11px;font-size:12px}
 .hero{padding:28px 0 18px;text-align:center}.hero .crown{font-size:25px;color:var(--gold2)}.hero h2{font-size:clamp(24px,5vw,40px);margin:5px 0;color:var(--gold2);letter-spacing:1px}.hero p{margin:0;color:var(--muted);font-size:13px}
-.display{border:1px solid #806a31;border-radius:20px;overflow:hidden;background:linear-gradient(140deg,#1a160d,#0b0b0b 55%,#17120a);box-shadow:0 12px 45px #0008,inset 0 0 35px #d6b45c0c}.display-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #594923;color:var(--gold2);font-size:12px}.screen{min-height:190px;display:grid;place-items:center;text-align:center;padding:26px 14px}.screen .ball{font-size:38px;filter:drop-shadow(0 0 15px #d6b45c55)}.screen h3{margin:8px 0 5px;font-size:19px;color:var(--gold2)}.screen p{margin:0;color:var(--muted);font-size:12px;max-width:560px;line-height:1.8}.ticker{display:flex;gap:14px;align-items:center;padding:10px 13px;border-top:1px solid #594923;background:#0b0b0b;font-size:12px}.ticker b{white-space:nowrap;color:var(--gold2)}#newsText{color:#d6d0c1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.display{border:1px solid #806a31;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 12px 45px #0008,inset 0 0 35px #d6b45c0c}.screen-player{display:block;width:100%;aspect-ratio:16/9;min-height:180px;background:#000;overflow:hidden}.screen-player iframe{display:block;width:100%;height:100%;aspect-ratio:16/9;border:0;background:#000}.ticker-wrap{margin-top:9px;border:1px solid #594923;border-radius:12px;overflow:hidden;background:#0b0b0b}.ticker{display:flex;gap:14px;align-items:center;padding:10px 13px;font-size:12px}.ticker b{white-space:nowrap;color:var(--gold2)}#newsText{color:#d6d0c1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.video-card{width:100%;text-align:start;border:1px solid #5c4b27;border-radius:12px;padding:13px;background:#15120b;color:#e9dfc7;cursor:pointer}.video-card strong{display:block;color:var(--gold2);font-size:13px;line-height:1.7}.video-card small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.video-card:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 .leagues{padding:19px 0 8px}.section-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}.section-title h3{font-size:15px;color:var(--gold2);margin:0}.section-title span{font-size:11px;color:var(--muted)}.league-row{display:flex;gap:10px;overflow:auto;padding:4px 1px 10px;scrollbar-width:thin}.league{flex:0 0 auto;min-width:86px;display:grid;justify-items:center;gap:6px;padding:10px;border:1px solid var(--line);border-radius:13px;background:#101010;color:#e7dfca;font-size:11px}.league img{width:29px;height:29px;object-fit:contain}.league .fallback{font-size:23px;color:var(--gold)}
 .controls{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:16px 0 10px;flex-wrap:wrap}.tabs,.days{display:flex;gap:6px;overflow:auto}.tab,.day{border:1px solid var(--line);border-radius:10px;background:#101010;color:#c9c0ac;padding:9px 13px;font-size:12px;white-space:nowrap}.tab[aria-selected=true],.day[aria-pressed=true]{background:linear-gradient(135deg,#d6b45c,#8d6b25);color:#171207;border-color:#e4c976;font-weight:800}
 .status{border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:12px 0;background:#101010;color:#d7cfbc;font-size:12px;line-height:1.8}.status strong{color:var(--gold2)}.status.error{border-color:#70452c}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.match{background:linear-gradient(145deg,#151515,#0d0d0d);border:1px solid #3b321f;border-radius:15px;padding:14px;min-width:0}.match-top{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-bottom:13px}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}.team{display:grid;justify-items:center;gap:7px;font-size:12px;font-weight:700}.team img{width:38px;height:38px;object-fit:contain}.team .badge{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--gold);font-size:18px}.score{font-size:20px;font-weight:900;color:var(--gold2);direction:ltr}.match-foot{border-top:1px solid #302918;margin-top:13px;padding-top:10px;display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.empty{grid-column:1/-1;text-align:center;padding:35px 15px;border:1px dashed #554728;border-radius:15px;color:var(--muted);font-size:13px;line-height:2}
@@ -84,7 +84,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;text-align:center;co
 <header><div class="wrap top"><div class="brand"><div class="crest" aria-hidden="true">♛</div><div><h1>SLOOM365SPORT</h1><small>سلوم سبورت · كرة القدم كما تحبها</small></div></div><div class="actions"><button class="ghost" id="langBtn" type="button">EN</button><button class="ghost" id="refreshBtn" type="button">تحديث ↻</button></div></div></header>
 <main class="wrap">
 <section class="hero"><div class="crown">♛</div><h2>سلوم سبورت</h2><p>عالم كرة القدم بين يديك</p></section>
-<section class="display" aria-label="شاشة سلوم"><div class="display-head"><span>شاشة SLOOM</span><span id="clock">توقيت عُمان</span></div><div class="screen"><div><div class="ball">⚽</div><h3>عِش أجواء المباراة</h3><p id="screenMessage">نجهّز لك المباريات والنتائج من مصادر موثوقة. لن نعرض نتيجة أو حدثاً غير متحقق منه.</p></div></div><div class="ticker"><b>آخر الأخبار</b><span id="newsText">سيظهر الشريط الإخباري عند توافر موجز موثوق.</span></div></section>
+<section class="display" aria-label="مشغل الفيديو"><div id="mainPlayer" class="screen-player" aria-label="مشغل ScoreBat"></div></section><section class="ticker-wrap" aria-label="الشريط الإخباري"><div class="ticker"><b>آخر الأخبار</b><span id="newsText">سيظهر الشريط الإخباري عند توافر موجز موثوق.</span></div></section>
 <section class="panel" id="newsSection"><div class="section-title"><h3 id="newsHeading">أخبار كرة القدم</h3><div class="news-tools"><a href="https://www.kooora.com/news" target="_blank" rel="noopener noreferrer" id="koooraLink">أخبار كووورة ↗</a><span id="newsSourceLabel">المصدر: صحيفة عاجل</span></div></div><div id="newsCards" class="news-grid"><div class="empty">جارٍ تحميل الأخبار المسموح بعرضها…</div></div></section>
 <section class="leagues"><div class="section-title"><h3>البطولات</h3><span>الشعارات الرسمية عند توفرها</span></div><div class="league-row" id="leagues"><p id="leagueEmpty" class="empty" style="width:100%;padding:18px;margin:0">ستظهر هنا شعارات البطولات الرسمية عند ربط مصدر موثوق لها.</p></div></section>
 <div class="controls"><div class="tabs" role="tablist" aria-label="الأقسام"><button class="tab" role="tab" aria-selected="true" data-view="matches">المباريات</button><button class="tab" role="tab" aria-selected="false" data-view="standings">الترتيب</button><button class="tab" role="tab" aria-selected="false" data-view="scorers">الهدافون</button><button class="tab" role="tab" aria-selected="false" data-view="highlights">الملخصات</button></div><div class="days" id="dayControls"><button class="day" aria-pressed="true" data-day="0">اليوم</button><button class="day" aria-pressed="false" data-day="-1">الأمس</button><button class="day" aria-pressed="false" data-day="1">الغد</button></div></div>
@@ -93,7 +93,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;text-align:center;co
 <section id="matchesView"><div class="section-title"><h3>جدول المباريات</h3><span id="matchCount">بانتظار المصدر</span></div><div class="cards" id="matchCards"><div class="empty">لا توجد بيانات مباريات موثقة حالياً.<br>عند اكتمال الربط ستظهر المباريات المباشرة أولاً، ثم القريبة، ثم القادمة.</div></div></section>
 <section id="standingsView" hidden><div class="empty">جدول الترتيب سيظهر بعد ربط مصدر بيانات موثوق للبطولات.</div></section>
 <section id="scorersView" hidden><div class="section-title"><h3>صور اللاعبين الحقيقية</h3><span>API-Football · صور المصدر فقط</span></div><p style="color:#b7ad98;font-size:12px;line-height:1.8">ابحث باسم اللاعب لعرض صورته الرسمية عندما يوفرها مصدر البيانات. لن نستخدم صوراً مولّدة أو صور لاعبين آخرين.</p><form id="playerSearchForm" class="player-search"><input id="playerSearchInput" type="search" minlength="2" maxlength="60" placeholder="اكتب اسم اللاعب…" required autocomplete="off"><button type="submit" id="playerSearchButton">بحث</button></form><div id="playerResults" class="player-grid"><div class="empty">ابحث عن لاعب لعرض صورته الموثقة إن كانت متوفرة.</div></div></section>
-<section id="highlightsView" hidden><div class="section-title"><h3>أحدث الملخصات</h3><span>ScoreBat</span></div><div id="videos" class="video-grid"><div class="empty">جارٍ انتظار تفعيل مصدر الملخصات.</div></div></section>
+<section id="highlightsView" hidden><div class="section-title"><h3 id="highlightsHeading">ملخصات الدوري الإسباني</h3><span>ScoreBat · La Liga</span></div><p id="highlightsNote" style="color:#b7ad98;font-size:11px;line-height:1.8;margin:0 0 12px">ملخصات رسمية متاحة عبر الخلاصة المجانية؛ قد لا تتوفر كل المباريات أو الملخصات الحديثة.</p><div id="videos" class="video-grid"><div class="empty">جارٍ تحميل ملخصات الدوري الإسباني…</div></div></section>
 <section class="panel"><h3>مصادر البيانات والتحقق</h3><p style="color:#b7ad98;font-size:12px;line-height:1.9;margin:0">سيتم فصل مسؤولية كل مصدر: نتائج المباريات والإحصائيات من موصل خادمي موثوق، والملخصات من ScoreBat. لا يتم وضع مفاتيح API في المتصفح. لا تُستبدل النتيجة الموثقة بنتيجة متعارضة، ولا تُعرض أسماء الهدافين أو التمريرات الحاسمة إلا عند توفر حدث مؤكد.</p></section>
 </main>
 <footer><div class="wrap">SLOOM365SPORT · سلوم سبورت<br>منصة مستقلة لمتابعة كرة القدم</div></footer>
@@ -103,7 +103,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;text-align:center;co
 const $=s=>document.querySelector(s);
 const viewNames=['matches','standings','scorers','highlights'];
 function showView(name){viewNames.forEach(v=>$('#'+v+'View').hidden=v!==name);document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===name;if(b.classList.contains('tab'))b.setAttribute('aria-selected',String(active));if(b.closest('.bottom'))b.classList.toggle('active',active)});$('#dayControls').hidden=name!=='matches'}
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.view);if(b.dataset.view==='highlights')loadHighlights();}));
 let currentStatus='initial',selectedDay=0;
 const statusText={
  initial:['الواجهة جاهزة؛ ننتظر تحميل بيانات المباريات.','The interface is ready; waiting for match data.'],
@@ -123,8 +123,7 @@ renderStatus();
 const translations={
 'سلوم سبورت · كرة القدم كما تحبها':'SLOOM SPORT · Football the way you love it',
 'تحديث ↻':'Refresh ↻','سلوم سبورت':'SLOOM SPORT','عالم كرة القدم بين يديك':'Football, the way you love it',
-'شاشة SLOOM':'SLOOM DISPLAY','توقيت عُمان':'Oman time','عِش أجواء المباراة':'Live the match experience',
-'نجهّز لك المباريات والنتائج من مصادر موثوقة. لن نعرض نتيجة أو حدثاً غير متحقق منه.':'We are preparing fixtures and results from trusted sources. Unverified scores and events will never be shown.',
+'آخر الأخبار':'Latest news',
 'أخبار كرة القدم':'Football News','أخبار كووورة ↗':'Kooora News ↗','المصدر: صحيفة عاجل':'Source: Ajel News',
 'آخر الأخبار':'Latest news','سيظهر الشريط الإخباري عند توافر موجز موثوق.':'News will appear when a trusted feed is available.',
 'البطولات':'Competitions','الشعارات الرسمية عند توفرها':'Official logos when available','ستظهر هنا شعارات البطولات الرسمية عند ربط مصدر موثوق لها.':'Official competition logos will appear here once a trusted source is connected.',
@@ -138,7 +137,8 @@ const translations={
 'جدول الترتيب سيظهر بعد ربط مصدر بيانات موثوق للبطولات.':'Standings will appear after a trusted competition data source is connected.',
 'صور اللاعبين الحقيقية':'Real Player Photos','API-Football · صور المصدر فقط':'API-Football · Provider photos only','اكتب اسم اللاعب…':'Enter player name…','بحث':'Search','لا توجد صورة موثقة':'No verified photo','الصورة غير متاحة':'Photo unavailable',
 'قائمة الهدافين ستظهر بعد توافر إحصائيات موثقة.':'Top scorers will appear when verified statistics are available.',
-'أحدث الملخصات':'Latest highlights','جارٍ انتظار تفعيل مصدر الملخصات.':'Waiting for a highlights provider to be enabled.',
+'ملخصات الدوري الإسباني':'Spanish League Highlights','ملخصات رسمية متاحة عبر الخلاصة المجانية؛ قد لا تتوفر كل المباريات أو الملخصات الحديثة.':'Official highlights available through the free feed; not every match or recent highlight is guaranteed.',
+'جارٍ تحميل ملخصات الدوري الإسباني…':'Loading Spanish league highlights…','لا توجد ملخصات متاحة للدوري الإسباني حالياً في الخلاصة المجانية.':'No Spanish league highlights are currently available in the free feed.',
 'مصادر البيانات والتحقق':'Data sources and verification',
 'سيتم فصل مسؤولية كل مصدر: نتائج المباريات والإحصائيات من موصل خادمي موثوق، والملخصات من ScoreBat. لا يتم وضع مفاتيح API في المتصفح. لا تُستبدل النتيجة الموثقة بنتيجة متعارضة، ولا تُعرض أسماء الهدافين أو التمريرات الحاسمة إلا عند توفر حدث مؤكد.':'Each source has a separate role: match results and statistics come from a trusted server-side provider, while highlights come from ScoreBat. API keys never go in the browser. Verified results are not overwritten by conflicting data, and scorers or assists appear only when confirmed.',
 'منصة مستقلة لمتابعة كرة القدم':'An independent football coverage platform','SLOOM365SPORT · سلوم سبورت':'SLOOM365SPORT · SLOOM SPORT'
@@ -156,7 +156,7 @@ const setLanguage=(english)=>{
  $('#langBtn').textContent=english?'عربي':'EN';
  document.querySelector('.hero h2').textContent=english?'SLOOM SPORT':'سلوم سبورت';
  document.querySelector('.hero p').textContent=english?'Football, the way you love it':'عالم كرة القدم بين يديك';
- $('#clock').textContent=new Intl.DateTimeFormat(english?'en-GB':'ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(new Date())+(english?' · Oman':' · عُمان');
+ renderHighlights(highlightItems,english);
  renderStatus();
  loadNews();
 };
@@ -345,6 +345,54 @@ originalDayHandler.forEach(b=>b.addEventListener('click',()=>loadFixtures()));
 $('#refreshBtn').addEventListener('click',()=>loadFixtures());
 loadFixtures();setInterval(loadFixtures,60000);
 
+
+const HIGHLIGHTS_API='https://sloom365-sport-api.sloom86ss.workers.dev/highlights?league=spain-la-liga';
+let highlightItems=[];
+let highlightsRequested=false;
+function renderHighlights(items,english=document.documentElement.lang==='en'){
+ const host=$('#videos');if(!host)return;host.replaceChildren();
+ if(!Array.isArray(items)||!items.length){
+  const empty=document.createElement('div');empty.className='empty';
+  empty.textContent=english?'No Spanish league highlights are currently available in the free feed.':'لا توجد ملخصات متاحة للدوري الإسباني حالياً في الخلاصة المجانية.';
+  host.append(empty);return;
+ }
+ items.forEach(match=>{
+  (match.videos||[]).forEach(video=>{
+   const button=document.createElement('button');button.type='button';button.className='video-card';
+   const title=document.createElement('strong');title.textContent=match.title||'La Liga';
+   const meta=document.createElement('small');const date=match.date?new Intl.DateTimeFormat(english?'en-GB':'ar-OM',{timeZone:'Asia/Muscat',dateStyle:'medium'}).format(new Date(match.date)):'';meta.textContent=[english?'La Liga highlights':'ملخص الدوري الإسباني',date,video.title].filter(Boolean).join(' · ');
+   button.append(title,meta);button.addEventListener('click',()=>playScoreBat(video.url,match.title||video.title));
+   host.append(button);
+  });
+ });
+}
+function playScoreBat(value,title){
+ try{
+  const playerUrl=new URL(value);
+  if(playerUrl.protocol!=='https:'||playerUrl.hostname!=='www.scorebat.com'||!/^\\/embed\\/v\\/[^/]+\\/?$/.test(playerUrl.pathname))throw new Error('invalid_player_url');
+  const frame=document.createElement('iframe');frame.src=playerUrl.href;frame.title='ScoreBat football highlights';frame.allow='autoplay; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
+  $('#mainPlayer').replaceChildren(frame);
+  $('#mainPlayer').setAttribute('aria-label','ScoreBat video player');
+  $('#mainPlayer').scrollIntoView({behavior:'smooth',block:'center'});
+ }catch{const host=$('#videos');const err=document.createElement('div');err.className='empty';err.textContent=document.documentElement.lang==='en'?'This ScoreBat video link is unavailable.':'رابط فيديو ScoreBat غير متاح.';host.prepend(err);}
+}
+async function loadHighlights(){
+ if(highlightsRequested)return;highlightsRequested=true;
+ const host=$('#videos');if(!host)return;
+ try{
+  const response=await fetch(HIGHLIGHTS_API,{headers:{'accept':'application/json'}});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'scorebat_unavailable');
+  highlightItems=Array.isArray(data.items)?data.items:[];
+  renderHighlights(highlightItems);
+ }catch(error){
+  highlightItems=[];
+  const english=document.documentElement.lang==='en';
+  host.replaceChildren();const empty=document.createElement('div');empty.className='empty';
+  empty.textContent=error.message==='scorebat_token_not_configured'?(english?'ScoreBat free API token has not been connected to the secure server yet.':'لم يُربط رمز ScoreBat المجاني بالخادم الآمن بعد.'):(english?'Spanish league highlights are temporarily unavailable.':'ملخصات الدوري الإسباني غير متاحة مؤقتاً.');
+  host.append(empty);
+ }
+}
+
 const PLAYERS_API='https://sloom365-sport-api.sloom86ss.workers.dev/players';
 $('#playerSearchForm').addEventListener('submit',async event=>{
  event.preventDefault();
@@ -402,7 +450,7 @@ async function loadNews(){
   $('#newsText').textContent=english?'News feed temporarily unavailable.':'موجز الأخبار غير متاح مؤقتاً.';
  }
 }
-loadNews();setInterval(loadNews,600000);
+loadNews();setInterval(loadNews,600000);loadHighlights();
 
 const tick=()=>{const d=new Date();$('#clock').textContent=new Intl.DateTimeFormat(document.documentElement.lang==='en'?'en-GB':'ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(d)+(document.documentElement.lang==='en'?' · Oman':' · عُمان')};tick();setInterval(tick,30000);
 showView('matches');
