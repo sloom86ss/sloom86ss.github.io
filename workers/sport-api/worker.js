@@ -49,7 +49,7 @@ const AJEL_FEEDS = { ar: "https://ajel.sa/rss.xml", en: "https://english.ajel.sa
 function decodeXml(value) {
   return String(value || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
     .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
 }
 function xmlTag(block, names) {
   for (const name of names) {
@@ -61,7 +61,7 @@ function xmlTag(block, names) {
 }
 function cleanNewsText(value) {
   return decodeXml(value).replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "")
-    .replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim().slice(0, 360);
+    .replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 360);
 }
 function safeHttps(value) {
   try { const u = new URL(value); return u.protocol === "https:" ? u.href : ""; } catch { return ""; }
@@ -129,6 +129,56 @@ export default {
       const headers = new Headers({ "content-type":"application/json; charset=utf-8", "access-control-allow-origin":ORIGIN, "access-control-allow-methods":"GET, OPTIONS", "access-control-allow-headers":"content-type", "cache-control":"public, max-age=600, s-maxage=600", "vary":"Origin", "x-content-type-options":"nosniff" });
       const response = new Response(JSON.stringify({ source:"Ajel News", attribution:"Ajel News", items:parseNews(xml,lang) }), { status:200, headers });
       ctx.waitUntil(caches.default.put(key,response.clone()));
+      return response;
+    }
+
+    if (url.pathname === "/players") {
+      const search = (url.searchParams.get("search") || "").trim();
+      if (search.length < 2 || search.length > 60 || /[<>]/.test(search)) {
+        return json({ error: "invalid_player_search", expected: "2-60 characters" }, 400);
+      }
+      if (!env.API_FOOTBALL_KEY || !env.PROVIDER_LIMITER || !env.CLIENT_LIMITER || !env.DAILY_BUDGET) {
+        return json({ error: "service_not_configured" }, 503);
+      }
+      const cacheKey = new Request(new URL("/players?search=" + encodeURIComponent(search.toLowerCase()), url.origin), { method: "GET" });
+      const cached = await caches.default.match(cacheKey);
+      if (cached) return new Response(cached.body, { status: cached.status, headers: cached.headers });
+      const clientKey = request.headers.get("CF-Connecting-IP") || "unknown-client";
+      const [clientLimit, providerLimit] = await Promise.all([
+        env.CLIENT_LIMITER.limit({ key: clientKey }),
+        env.PROVIDER_LIMITER.limit({ key: "api-football-player-search" })
+      ]);
+      if (!clientLimit.success || !providerLimit.success) {
+        return json({ error: "rate_limited", retry_after_seconds: 60 }, 429, { "retry-after": "60" });
+      }
+      const budget = env.DAILY_BUDGET.get(env.DAILY_BUDGET.idFromName("api-football-global-daily-budget"));
+      const reservation = await budget.reserve(muscatDate(), DAILY_PROVIDER_BUDGET);
+      if (!reservation.allowed) {
+        return json({ error: "daily_provider_budget_exhausted", daily_limit: DAILY_PROVIDER_BUDGET, used: reservation.used, resets_on: reservation.date }, 429, { "retry-after": "3600" });
+      }
+      const upstream = new URL(API_BASE + "/players");
+      upstream.searchParams.set("search", search);
+      upstream.searchParams.set("season", String(new Date().getUTCFullYear()));
+      let upstreamResponse;
+      try {
+        upstreamResponse = await fetch(upstream, { headers: { "x-apisports-key": env.API_FOOTBALL_KEY } });
+      } catch { return json({ error: "provider_unreachable" }, 502); }
+      if (!upstreamResponse.ok) return json({ error: "provider_error", provider_status: upstreamResponse.status }, 502);
+      let payload;
+      try { payload = await upstreamResponse.json(); } catch { return json({ error: "invalid_provider_response" }, 502); }
+      if (!payload || !Array.isArray(payload.response)) return json({ error: "unexpected_provider_payload" }, 502);
+      const players = payload.response.slice(0, 20).map(entry => {
+        const p = entry.player || {};
+        let photo = "";
+        try {
+          const u = new URL(p.photo || "");
+          if (u.protocol === "https:" && u.hostname === "media.api-sports.io" && /^\/football\/players\/[0-9]+\.png$/.test(u.pathname)) photo = u.href;
+        } catch {}
+        return { id: Number.isInteger(p.id) ? p.id : null, name: String(p.name || "").slice(0, 100), photo, age: Number.isInteger(p.age) ? p.age : null, nationality: String(p.nationality || "").slice(0, 60), team: String(entry.statistics?.[0]?.team?.name || "").slice(0, 100), position: String(entry.statistics?.[0]?.games?.position || "").slice(0, 40) };
+      }).filter(p => p.id && p.name);
+      const headers = new Headers({ "content-type":"application/json; charset=utf-8", "access-control-allow-origin":ORIGIN, "access-control-allow-methods":"GET, OPTIONS", "access-control-allow-headers":"content-type", "cache-control":"public, max-age=3600, s-maxage=3600", "vary":"Origin", "x-content-type-options":"nosniff" });
+      const response = new Response(JSON.stringify({ source:"API-Football", photo_policy:"verified_provider_photo_only", players }), { status:200, headers });
+      ctx.waitUntil(caches.default.put(cacheKey, response.clone()));
       return response;
     }
 
