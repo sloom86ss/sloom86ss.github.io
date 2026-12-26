@@ -99,12 +99,18 @@ assert 'unexpected_provider_payload' in worker, "Malformed provider payloads mus
 assert 'provider_unreachable' in worker, "Provider network errors must be handled safely"
 
 assert "CLIENT_LIMITER" in worker and "PROVIDER_LIMITER" in worker, "Server-side rate-limit bindings are required"
+assert "DAILY_PROVIDER_BUDGET = 60" in worker and "class DailyBudget" in worker, "A global daily provider budget is required"
+assert "daily_provider_budget_exhausted" in worker, "Daily provider budget must fail closed"
+assert worker.index("budget.reserve") < worker.index("await fetch(upstream"), "Daily budget reservation must happen before provider fetch"
+assert "DAILY_BUDGET" in worker, "Durable Object daily budget binding is required"
 assert "date_out_of_range" in worker and "withinFixtureWindow" in worker, "Fixture dates must be bounded"
 assert worker.index("caches.default.match") < worker.index("PROVIDER_LIMITER.limit"), "Cache hits must not consume provider rate-limit allowance"
 assert worker.index("PROVIDER_LIMITER.limit") < worker.index("await fetch(upstream"), "Rate limiting must happen before provider fetch"
 
 config = Path("workers/sport-api/wrangler.jsonc").read_text(encoding="utf-8")
 assert '"name": "CLIENT_LIMITER"' in config and '"name": "PROVIDER_LIMITER"' in config, "Rate-limit bindings must be configured"
+assert '"name": "DAILY_BUDGET", "class_name": "DailyBudget"' in config, "Daily budget Durable Object binding missing"
+assert '"new_sqlite_classes": ["DailyBudget"]' in config, "Daily budget SQLite migration missing"
 assert '"limit": 2, "period": 60' in config and '"limit": 6, "period": 60' in config, "Expected conservative per-location limits"
 
 print("SLOOM365SPORT site and sports Worker checks passed.")
