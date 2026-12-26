@@ -59,3 +59,12 @@ Keep PR #99 in draft and do not merge or publish until the deployed source and r
 - The match card UI sorts live matches first, then matches starting within 30 minutes, then other scheduled and completed matches. Cards open a detail overlay with goal scorers, assists, yellow/red cards, substitutions, lineups, and substitutes when the provider has published them.
 - Goal alerts appear for a score increase observed after the page's initial baseline. The alert stays visible for about 10 seconds and shows the scorer/assist if the provider's event feed contains them.
 - Derby labels are based on a curated set of well-known rivalries, not an algorithmic guess based on club location. The list must be reviewed and extended against the actual supported competition list before claiming complete derby coverage.
+
+## ScoreBat player and Spanish league highlights
+- The main display is a clean, responsive 16:9 ScoreBat player surface only. It has no clock, match title, score, news ticker, or other text over the video.
+- The news ticker is a separate strip immediately below the player.
+- The Highlights section requests `GET /highlights?league=spain-la-liga`. Selecting a returned La Liga video loads its complete ScoreBat player URL in the main display. Player URLs are passed through unchanged and accepted only from the HTTPS `www.scorebat.com/embed/v/...` path.
+- The Worker uses only ScoreBat's documented `free-feed/` endpoint and filters the returned competition label to Spain / La Liga. It never calls paid `competition/`, `league/`, or `featured-feed/` endpoints.
+- Configure the free ScoreBat API token as the Cloudflare Worker secret `SCOREBAT_API_TOKEN`; never put it in GitHub Pages or browser JavaScript. Until this secret is configured, the endpoint returns `scorebat_token_not_configured`.
+- ScoreBat documents the Free Feed as up to 50 selected matches at least seven days old, and not a complete archive. The filter therefore shows only La Liga matches actually present in that feed; it cannot guarantee every La Liga fixture or current/recent highlights. Do not substitute paid endpoints.
+- The endpoint caches the filtered archive for six hours and does not consume API-Football's daily budget. No ScoreBat live request has been made as part of static validation.
