@@ -45,3 +45,10 @@ PR #99 remains draft. The CI run for commit `0b901be` passed, including the site
 - Player searches consume the same shared 60-request daily API budget and rate-limit bindings as fixture requests; successful lookups are cached for one hour.
 - This is a verified-source policy, not a guarantee that API-Football has a photo for every player. Full team lineup cards still require a separate lineup integration and QA.
 - No live player query has been issued during implementation.
+
+## Match cards, derbies and goal alerts
+- Match cards use live-first ordering, then matches starting within 30 minutes, then other fixtures. Selecting a card requests the server-side `/match?id=...` route and opens the event/lineup detail view.
+- The detail view displays goal scorers, assists, yellow and red cards, substitutions, starting XIs, and substitutes when the upstream feed supplies them.
+- A score increase detected after the initial page load triggers a temporary goal alert. Scorer and assist details are shown only when confirmed by the API-Football event feed.
+- Derby hearts currently use an explicit curated rivalry-pair list. Coverage is not claimed to include every derby until the list is reconciled with all competitions actually displayed by the site.
+- A detail request reserves three provider calls atomically (fixture, events, lineups) from the same daily budget and uses a 30-second cache. It is not safe to poll match details continuously.
