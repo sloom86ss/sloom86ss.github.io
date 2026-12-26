@@ -369,7 +369,7 @@ function renderHighlights(items,english=document.documentElement.lang==='en'){
 function playScoreBat(value,title){
  try{
   const playerUrl=new URL(value);
-  if(playerUrl.protocol!=='https:'||playerUrl.hostname!=='www.scorebat.com'||!/^\\/embed\\/v\\/[^/]+\\/?$/.test(playerUrl.pathname))throw new Error('invalid_player_url');
+  if(playerUrl.protocol!=='https:'||playerUrl.hostname!=='www.scorebat.com'||!/^\/embed\/v\/[^/]+\/?$/.test(playerUrl.pathname))throw new Error('invalid_player_url');
   const frame=document.createElement('iframe');frame.src=playerUrl.href;frame.title='ScoreBat football highlights';frame.allow='autoplay; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
   $('#mainPlayer').replaceChildren(frame);
   $('#mainPlayer').setAttribute('aria-label','ScoreBat video player');
