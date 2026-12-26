@@ -97,4 +97,5 @@ assert '[0-9]{4}-[0-9]{2}-[0-9]{2}' in worker, "Fixture date validation must mat
 assert worker.index('suppliedToken !== env.SPORT_API_ACCESS_TOKEN') < worker.index('await fetch(upstream'), "Provider requests must occur only after access-token validation"
 assert 'unexpected_provider_payload' in worker, "Malformed provider payloads must fail closed"
 assert 'provider_unreachable' in worker, "Provider network errors must be handled safely"
-\nprint("SLOOM365SPORT site and sports Worker checks passed.")
+
+print("SLOOM365SPORT site and sports Worker checks passed.")
