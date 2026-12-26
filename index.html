@@ -245,7 +245,7 @@ function showGoalToast(fixture,events){
 async function openMatchDetails(id){
  const overlay=$('#matchDetailOverlay'),body=$('#matchDetailBody');
  overlay.hidden=false;body.replaceChildren();
- const loading=document.createElement('div');loading.className='empty';loading.textContent='جارٍ تحميل تفاصيل المباراة والأحداث والتشكيلات…';body.append(loading);
+ const loading=document.createElement('div');loading.className='empty';loading.textContent=document.documentElement.lang==='en'?'Loading match details, events and lineups…':'جارٍ تحميل تفاصيل المباراة والأحداث والتشكيلات…';body.append(loading);
  try{
   const response=await fetch(SPORT_API+'/match?id='+encodeURIComponent(id),{headers:{'accept':'application/json'}});
   const data=await response.json();if(!response.ok)throw new Error(data.error||'match_details_failed');
@@ -261,24 +261,26 @@ async function openMatchDetails(id){
   (data.events||[]).forEach(ev=>{
    const row=document.createElement('div');row.className='event-row';const minute=document.createElement('span');minute.className='event-minute';minute.textContent=(ev.time?.elapsed??'')+"'"+(ev.time?.extra?(' +'+ev.time.extra):'');
    const label=document.createElement('span');label.className='event-kind';
-   const kind=ev.type==='Goal'?'⚽ '+(ev.detail||'هدف'):ev.type==='Card'?'🟨 '+(ev.detail||'بطاقة'):ev.type==='subst'?'🔄 تبديل':(ev.detail||ev.type||'حدث');
-   label.textContent=(ev.team?.name||'')+' · '+kind+' · '+(ev.player?.name||'')+(ev.assist?.name?' · '+(document.documentElement.lang==='en'?'Assist: ':'صناعة: ')+ev.assist.name:'');
+   const kind=ev.type==='Goal'?'⚽ '+(ev.detail||'هدف'):ev.type==='Card'?((/red/i.test(ev.detail||'')?'🟥 ':'🟨 ')+(ev.detail||'بطاقة')):ev.type==='subst'?'🔄 تبديل':(ev.detail||ev.type||'حدث');
+   const english=document.documentElement.lang==='en';
+   const eventKind=english?kind.replace('هدف','Goal').replace('بطاقة صفراء','Yellow Card').replace('بطاقة حمراء','Red Card').replace('تبديل','Substitution'):kind;
+   label.textContent=(ev.team?.name||'')+' · '+eventKind+' · '+(ev.player?.name||'')+(ev.assist?.name?' · '+(english?'Assist: ':'صناعة: ')+ev.assist.name:'');
    row.append(minute,label);events.append(row);
   });
   if(!events.children.length){const p=document.createElement('div');p.className='empty';p.textContent='لا توجد أحداث مسجلة حتى الآن.';events.append(p);}
-  addSection('الأهداف والإنذارات والتبديلات',events);
+  addSection(document.documentElement.lang==='en'?'Goals, Cards & Substitutions':'الأهداف والإنذارات والتبديلات',events);
   const lineups=document.createElement('div');lineups.className='lineup-grid';
   (data.lineups||[]).forEach(lineup=>{
    const panel=document.createElement('div');panel.className='lineup-team';const title=document.createElement('h5');title.textContent=(lineup.team?.name||'')+(lineup.formation?' · '+lineup.formation:'');panel.append(title);
    const players=[...(lineup.startXI||[]),...(lineup.substitutes||[])];
    players.forEach(entry=>{const p=entry.player||{};const line=document.createElement('div');line.className='lineup-player';line.textContent=(p.number??'')+' · '+(p.name||'')+(p.pos?' · '+p.pos:'');panel.append(line);});
-   if(!players.length){const p=document.createElement('div');p.className='lineup-player';p.textContent='التشكيلة غير متاحة';panel.append(p);}
+   if(!players.length){const p=document.createElement('div');p.className='lineup-player';p.textContent=document.documentElement.lang==='en'?'Lineup unavailable':'التشكيلة غير متاحة';panel.append(p);}
    lineups.append(panel);
   });
-  if(!lineups.children.length){const p=document.createElement('div');p.className='empty';p.textContent='لم يعلن المصدر التشكيلات لهذه المباراة بعد.';lineups.append(p);}
-  addSection('التشكيلات والبدلاء',lineups);
+  if(!lineups.children.length){const p=document.createElement('div');p.className='empty';p.textContent=document.documentElement.lang==='en'?'The provider has not published lineups for this match yet.':'لم يعلن المصدر التشكيلات لهذه المباراة بعد.';lineups.append(p);}
+  addSection(document.documentElement.lang==='en'?'Lineups & Substitutes':'التشكيلات والبدلاء',lineups);
  }catch{
-  body.replaceChildren();const empty=document.createElement('div');empty.className='empty';empty.textContent='تعذر تحميل تفاصيل المباراة الآن. قد تكون حصة البيانات اليومية قد انتهت أو لم تتوفر تفاصيل من المصدر.';body.append(empty);
+  body.replaceChildren();const empty=document.createElement('div');empty.className='empty';empty.textContent=document.documentElement.lang==='en'?'Match details are temporarily unavailable. The daily data budget may be exhausted or the provider may not have published details.':'تعذر تحميل تفاصيل المباراة الآن. قد تكون حصة البيانات اليومية قد انتهت أو لم تتوفر تفاصيل من المصدر.';body.append(empty);
  }
 }
 $('#closeMatchDetail').addEventListener('click',()=>{$('#matchDetailOverlay').hidden=true;});
