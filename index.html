@@ -452,7 +452,7 @@ async function loadNews(){
 }
 loadNews();setInterval(loadNews,600000);loadHighlights();
 
-const tick=()=>{const d=new Date();$('#clock').textContent=new Intl.DateTimeFormat(document.documentElement.lang==='en'?'en-GB':'ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(d)+(document.documentElement.lang==='en'?' · Oman':' · عُمان')};tick();setInterval(tick,30000);
+
 showView('matches');
 })();
 </script>
