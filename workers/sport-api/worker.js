@@ -43,6 +43,19 @@ function withinFixtureWindow(value) {
 }
 
 
+function safeScorebatPlayerUrl(value) {
+  try {
+    const u = new URL(value || "");
+    return u.protocol === "https:" && u.hostname === "www.scorebat.com" && /^\\/embed\\/v\\/[^/]+\\/?$/.test(u.pathname) ? u.href : "";
+  } catch { return ""; }
+}
+function safeScorebatThumbnail(value) {
+  try {
+    const u = new URL(value || "");
+    return u.protocol === "https:" && ["www.scorebat.com", "scorebat.com", "d37kf7rs4g1hyv.cloudfront.net"].includes(u.hostname) ? u.href : "";
+  } catch { return ""; }
+}
+
 const NEWS_CACHE_SECONDS = 600;
 const NEWS_MAX_AGE_MS = 12 * 60 * 60 * 1000;
 const AJEL_FEEDS = { ar: "https://ajel.sa/rss.xml", en: "https://english.ajel.sa/rss.xml" };
@@ -112,6 +125,43 @@ export default {
         provider_configured: Boolean(env.API_FOOTBALL_KEY),
         daily_budget_configured: Boolean(env.DAILY_BUDGET)
       });
+    }
+
+    if (url.pathname === "/highlights") {
+      if (!env.SCOREBAT_API_TOKEN) return json({ error: "scorebat_token_not_configured", source: "ScoreBat" }, 503);
+      if (!env.CLIENT_LIMITER) return json({ error: "rate_limiter_not_configured" }, 503);
+      const cacheKey = new Request(new URL("/highlights?league=spain-la-liga", url.origin), { method: "GET" });
+      const cachedHighlights = await caches.default.match(cacheKey);
+      if (cachedHighlights) return new Response(cachedHighlights.body, { status: cachedHighlights.status, headers: cachedHighlights.headers });
+      const clientKey = request.headers.get("CF-Connecting-IP") || "unknown-client";
+      const clientLimit = await env.CLIENT_LIMITER.limit({ key: "scorebat:" + clientKey });
+      if (!clientLimit.success) return json({ error: "rate_limited", retry_after_seconds: 60 }, 429, { "retry-after": "60" });
+      const feedUrl = new URL("https://www.scorebat.com/football-api/v1/video/free-feed/");
+      feedUrl.searchParams.set("token", env.SCOREBAT_API_TOKEN);
+      let upstream;
+      try { upstream = await fetch(feedUrl, { headers: { "accept": "application/json" } }); }
+      catch { return json({ error: "scorebat_unreachable", source: "ScoreBat" }, 502); }
+      if (!upstream.ok) return json({ error: "scorebat_feed_error", source: "ScoreBat", provider_status: upstream.status }, 502);
+      let payload;
+      try { payload = await upstream.json(); }
+      catch { return json({ error: "invalid_scorebat_json", source: "ScoreBat" }, 502); }
+      if (!payload || !Array.isArray(payload.response)) return json({ error: "unexpected_scorebat_payload", source: "ScoreBat" }, 502);
+      const laLigaPattern = /(?:\\bSPAIN\\b.*\\b(?:LA LIGA|LALIGA|PRIMERA DIVISION)\\b|\\b(?:LA LIGA|LALIGA|PRIMERA DIVISION)\\b.*\\bSPAIN\\b)/i;
+      const matches = payload.response.filter(match => typeof match?.competition === "string" && laLigaPattern.test(match.competition))
+        .map(match => ({
+          title: String(match.title || [match.homeTeam?.name, match.awayTeam?.name].filter(Boolean).join(" - ")).slice(0, 180),
+          competition: String(match.competition || "SPAIN: La Liga").slice(0, 100),
+          date: typeof match.date === "string" ? match.date : null,
+          thumbnail: safeScorebatThumbnail(match.thumbnail),
+          videos: (Array.isArray(match.videos) ? match.videos : []).map(video => ({
+            title: String(video?.title || "Highlights").slice(0, 100),
+            url: safeScorebatPlayerUrl(video?.url)
+          })).filter(video => video.url)
+        })).filter(match => match.title && match.videos.length).slice(0, 30);
+      const headers = new Headers({ "content-type":"application/json; charset=utf-8", "access-control-allow-origin":ORIGIN, "access-control-allow-methods":"GET, OPTIONS", "access-control-allow-headers":"content-type", "cache-control":"public, max-age=21600, s-maxage=21600", "vary":"Origin", "x-content-type-options":"nosniff" });
+      const response = new Response(JSON.stringify({ source:"ScoreBat", competition:"Spain: La Liga", feed:"free-feed", freshness:"selected_archive_at_least_7_days_old", items:matches }), { status:200, headers });
+      ctx.waitUntil(caches.default.put(cacheKey, response.clone()));
+      return response;
     }
 
     if (url.pathname === "/news") {
