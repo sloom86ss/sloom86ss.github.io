@@ -38,3 +38,8 @@ assert {"matches", "standings", "scorers", "highlights"} <= p.views, "Missing na
 assert "Asia/Muscat" in html, "Oman timezone configuration missing"
 assert not re.search(r"\b(?:3\s*[-:]\s*2|2\s*[-:]\s*1)\b", html), "Hard-coded sample score detected"
 print("SLOOM365SPORT static checks passed.")
+
+assert "function renderStatus()" in html, "Dynamic status must follow the selected language"
+assert "statusText" in html, "Dynamic status translations missing"
+assert "leagueEmpty" in html, "Official league-logo empty state missing"
+assert not re.search(r'<div class="league">', html), "Do not show placeholder league tiles as official logos"
