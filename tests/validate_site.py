@@ -73,4 +73,22 @@ with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as js:
     result = subprocess.run([node, "--check", js.name], capture_output=True, text=True)
     assert result.returncode == 0, f"Browser JavaScript syntax error: {result.stderr}"
 
-print("SLOOM365SPORT HTML structure and browser JavaScript checks passed.")
+
+worker = Path("workers/sport-api/worker.js").read_text(encoding="utf-8")
+assert 'env.API_FOOTBALL_KEY' in worker, "Worker must read provider key from a server-side secret"
+assert 'env.SPORT_API_ACCESS_TOKEN' in worker, "Fixtures route must require the server-side access secret"
+assert 'X-Sport-Access-Token' in worker, "Fixtures route must check the access-token header"
+assert 'url.pathname !== "/fixtures"' in worker, "Worker must reject unsupported routes"
+assert 'Asia/Muscat' in worker, "Worker must request Oman-local fixture times"
+assert 'CACHE_SECONDS = 60' in worker, "Fixture response cache must remain enabled"
+assert "v3.football.api-sports.io" in worker, "Unexpected upstream provider"
+assert "SPORT_API_ACCESS_TOKEN =" not in worker, "Access secret must never be hard-coded"
+assert "API_FOOTBALL_KEY =" not in worker, "Provider secret must never be hard-coded"
+
+with tempfile.NamedTemporaryFile("w", suffix=".mjs", encoding="utf-8") as worker_js:
+    worker_js.write(worker)
+    worker_js.flush()
+    worker_result = subprocess.run([node, "--check", worker_js.name], capture_output=True, text=True)
+    assert worker_result.returncode == 0, f"Sports Worker JavaScript syntax error: {worker_result.stderr}"
+
+print("SLOOM365SPORT site and sports Worker checks passed.")
