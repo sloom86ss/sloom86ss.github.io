@@ -71,7 +71,8 @@ const setLanguage=(english)=>{
  let node;
  while((node=walker.nextNode())){
   const key=node.nodeValue.trim();
-  if(translations[key]) node.nodeValue=node.nodeValue.replace(key,english?translations[key]:Object.keys(translations).find(k=>translations[k]===key)||key);
+  const translated=english?translations[key]:Object.keys(translations).find(k=>translations[k]===key);
+  if(translated) node.nodeValue=node.nodeValue.replace(key,translated);
  }
  document.documentElement.lang=english?'en':'ar';
  document.documentElement.dir=english?'ltr':'rtl';
