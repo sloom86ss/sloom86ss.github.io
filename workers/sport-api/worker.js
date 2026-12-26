@@ -14,7 +14,7 @@ function json(data, status = 200, extraHeaders = {}) {
       "content-type": "application/json; charset=utf-8",
       "access-control-allow-origin": ORIGIN,
       "access-control-allow-methods": "GET, OPTIONS",
-      "access-control-allow-headers": "content-type, x-sport-access-token",
+      "access-control-allow-headers": "content-type",
       "cache-control": "no-store",
       "vary": "Origin",
       "x-content-type-options": "nosniff",
@@ -54,7 +54,7 @@ export default {
         headers: {
           "access-control-allow-origin": ORIGIN,
           "access-control-allow-methods": "GET, OPTIONS",
-          "access-control-allow-headers": "content-type, x-sport-access-token",
+          "access-control-allow-headers": "content-type",
           "access-control-max-age": "86400",
           "vary": "Origin"
         }
@@ -67,19 +67,13 @@ export default {
         service: "sloom365-sport-api",
         status: "ok",
         provider_configured: Boolean(env.API_FOOTBALL_KEY),
-        access_guard_configured: Boolean(env.SPORT_API_ACCESS_TOKEN),
         daily_budget_configured: Boolean(env.DAILY_BUDGET)
       });
     }
 
     if (url.pathname !== "/fixtures") return json({ error: "not_found" }, 404);
-    if (!env.API_FOOTBALL_KEY || !env.SPORT_API_ACCESS_TOKEN || !env.PROVIDER_LIMITER || !env.CLIENT_LIMITER || !env.DAILY_BUDGET) {
+    if (!env.API_FOOTBALL_KEY || !env.PROVIDER_LIMITER || !env.CLIENT_LIMITER || !env.DAILY_BUDGET) {
       return json({ error: "service_not_configured" }, 503);
-    }
-
-    const suppliedToken = request.headers.get("X-Sport-Access-Token") || "";
-    if (suppliedToken !== env.SPORT_API_ACCESS_TOKEN) {
-      return json({ error: "unauthorized" }, 401);
     }
 
     const date = url.searchParams.get("date") || "";
@@ -147,7 +141,7 @@ export default {
       "content-type": "application/json; charset=utf-8",
       "access-control-allow-origin": ORIGIN,
       "access-control-allow-methods": "GET, OPTIONS",
-      "access-control-allow-headers": "content-type, x-sport-access-token",
+      "access-control-allow-headers": "content-type",
       "cache-control": `public, max-age=${CACHE_SECONDS}, s-maxage=${CACHE_SECONDS}`,
       "vary": "Origin",
       "x-content-type-options": "nosniff"
