@@ -61,7 +61,7 @@ assert {"matches", "standings", "scorers", "highlights"} <= parser.views, "Missi
 assert "Asia/Muscat" in html, "Oman timezone configuration missing"
 assert "sloom365-sport-api.sloom86ss.workers.dev/news" in html, "News feed endpoint must be connected"
 assert "https://www.kooora.com/news" in html, "Kooora news link must be present"
-assert "Ajel News" in html and "loadNews()" in html, "Licensed news feed UI must be connected"
+assert "صحيفة عاجل" in html and "loadNews()" in html, "Licensed news feed UI must be connected"
 assert not re.search(r"\b(?:3\s*[-:]\s*2|2\s*[-:]\s*1)\b", html), "Hard-coded sample score detected"
 assert not parser.duplicate_ids, f"Duplicate HTML ids: {sorted(parser.duplicate_ids)}"
 assert "API_FOOTBALL_KEY" not in html and "SCOREBAT_API_TOKEN" not in html, "Provider secrets must never be embedded in the public page"
