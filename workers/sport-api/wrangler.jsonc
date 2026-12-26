@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sloom365-sport-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-27",
+  "workers_dev": true,
+  "durable_objects": {
+    "bindings": [{ "name": "DAILY_BUDGET", "class_name": "DailyBudget" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DailyBudget"] }],
+  "ratelimits": [
+    {
+      "name": "CLIENT_LIMITER",
+      "namespace_id": "2026122701",
+      "simple": { "limit": 2, "period": 60 }
+    },
+    {
+      "name": "PROVIDER_LIMITER",
+      "namespace_id": "2026122702",
+      "simple": { "limit": 6, "period": 60 }
+    }
+  ]
+}
