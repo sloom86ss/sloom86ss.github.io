@@ -130,7 +130,7 @@ export default {
     if (url.pathname === "/highlights") {
       if (!env.SCOREBAT_API_TOKEN) return json({ error: "scorebat_token_not_configured", source: "ScoreBat" }, 503);
       if (!env.CLIENT_LIMITER) return json({ error: "rate_limiter_not_configured" }, 503);
-      const cacheKey = new Request(new URL("/highlights?league=spain-la-liga", url.origin), { method: "GET" });
+      const cacheKey = new Request(new URL("/highlights?scope=all-free-feed", url.origin), { method: "GET" });
       const cachedHighlights = await caches.default.match(cacheKey);
       if (cachedHighlights) return new Response(cachedHighlights.body, { status: cachedHighlights.status, headers: cachedHighlights.headers });
       const clientKey = request.headers.get("CF-Connecting-IP") || "unknown-client";
@@ -146,20 +146,20 @@ export default {
       try { payload = await upstream.json(); }
       catch { return json({ error: "invalid_scorebat_json", source: "ScoreBat" }, 502); }
       if (!payload || !Array.isArray(payload.response)) return json({ error: "unexpected_scorebat_payload", source: "ScoreBat" }, 502);
-      const laLigaPattern = /(?:\bSPAIN\b.*\b(?:LA LIGA|LALIGA|PRIMERA DIVISION)\b|\b(?:LA LIGA|LALIGA|PRIMERA DIVISION)\b.*\bSPAIN\b)/i;
-      const matches = payload.response.filter(match => typeof match?.competition === "string" && laLigaPattern.test(match.competition))
+      const matches = payload.response.filter(match => typeof match?.competition === "string")
         .map(match => ({
           title: String(match.title || [match.homeTeam?.name, match.awayTeam?.name].filter(Boolean).join(" - ")).slice(0, 180),
-          competition: String(match.competition || "SPAIN: La Liga").slice(0, 100),
+          competition: String(match.competition || "").slice(0, 100),
           date: typeof match.date === "string" ? match.date : null,
           thumbnail: safeScorebatThumbnail(match.thumbnail),
           videos: (Array.isArray(match.videos) ? match.videos : []).map(video => ({
             title: String(video?.title || "Highlights").slice(0, 100),
             url: safeScorebatPlayerUrl(video?.url)
           })).filter(video => video.url)
-        })).filter(match => match.title && match.videos.length).slice(0, 30);
+        })).filter(match => match.title && match.competition && match.videos.length).slice(0, 50);
+      const competitions = [...new Set(matches.map(match => match.competition))].sort((a,b) => a.localeCompare(b));
       const headers = new Headers({ "content-type":"application/json; charset=utf-8", "access-control-allow-origin":ORIGIN, "access-control-allow-methods":"GET, OPTIONS", "access-control-allow-headers":"content-type", "cache-control":"public, max-age=21600, s-maxage=21600", "vary":"Origin", "x-content-type-options":"nosniff" });
-      const response = new Response(JSON.stringify({ source:"ScoreBat", competition:"Spain: La Liga", feed:"free-feed", freshness:"selected_archive_at_least_7_days_old", items:matches }), { status:200, headers });
+      const response = new Response(JSON.stringify({ source:"ScoreBat", feed:"free-feed", freshness:"selected_archive_at_least_7_days_old", coverage:"only_competitions_and_matches_returned_by_free_feed", items:matches, competitions }), { status:200, headers });
       ctx.waitUntil(caches.default.put(cacheKey, response.clone()));
       return response;
     }
