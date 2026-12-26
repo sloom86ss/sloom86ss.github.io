@@ -1,29 +1,32 @@
 # SLOOM365SPORT — data integration status
 
-This repository branch is a rebuild foundation, not a live-data release.
+This branch is a rebuild foundation, not a live-data release.
 
-## Verified in the connected Cloudflare account
+## Dedicated sports Worker — verified state
 
-- The existing `sloom365-live` Worker has secrets named `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, and `TELEGRAM_BOT_TOKEN`.
-- It does **not** have an `API_FOOTBALL_KEY` or `SCOREBAT_API_TOKEN` secret.
-- The other inspected Workers do not expose either sports-provider secret.
-- Secret values were not read or printed.
-- Do not repurpose the AI/chat Worker as the football data service.
+- A separate Cloudflare Worker named `sloom365-sport-api` has been created and deployed.
+- Its workers.dev URL is https://sloom365-sport-api.sloom86ss.workers.dev
+- The workers.dev subdomain is enabled.
+- Cloudflare secret metadata confirms both `API_FOOTBALL_KEY` and `SPORT_API_ACCESS_TOKEN` are configured on this dedicated Worker. Secret values were not read or printed.
+- The older `sloom365-live` Worker is separate and must not be repurposed as the sports backend.
+- The `/health` route is designed to return configuration booleans only. An external HTTP health response has not yet been independently verified.
+- No `/fixtures` call has been made during setup, so the API-Football request quota has not been consumed.
 
 ## Source constraints
 
-- API-Football advertises a free tier of 100 requests/day and a 10 requests/minute limit. This is suitable only for a carefully cached, low-volume pilot; it is not a guarantee of full live coverage at scale.
-- ScoreBat's free API access is limited to its free-feed endpoint, which intentionally contains selected older matches. Fresh featured/team/competition feeds require paid credits. The free feed is useful for testing the video player, not as a current-match highlights source.
-- Sofascore states that it does not provide its data endpoints for general API use. Its terms restrict scraping and reuse of database content without permission. Do not build an unofficial scraper or present it as an approved data source.
+- API-Football free access has a limited daily request allowance. Treat the quota as a hard budget, not as unlimited live coverage; confirm the account's current plan limits before production use.
+- ScoreBat free access is a selected archive feed, not guaranteed current-match highlights. Use only the permitted free feed and label it accurately.
+- Do not scrape SofaScore or imply that an unofficial endpoint is an approved data source.
 
 ## Safe integration order
 
-1. Obtain/verify the user's existing API-Football key and store it only as a secret on a dedicated sports Worker.
-2. Implement server-side caching and a strict request budget before connecting the public website.
-3. Integrate ScoreBat free-feed only after a token is deliberately provisioned; label it as an archive feed.
-4. Do not show invented scores, scorers, assists, lineups, or standings when a provider returns no data.
-5. Keep the production Pages deployment unchanged until source connectivity, browser checks, mobile layout, and data accuracy tests pass.
+1. Keep provider credentials only as Cloudflare Worker secrets.
+2. Implement real server-side rate limiting and a strict daily request budget before any public browser integration. A frontend-held static token is not safe.
+3. Keep caching and validate dates and provider responses.
+4. Integrate ScoreBat's free archive feed only if its current terms and token access permit it.
+5. Never show invented scores, scorers, assists, lineups, or standings when a provider returns no data.
+6. Keep GitHub Pages production unchanged until source connectivity, endpoint tests, browser checks, mobile layout, and data accuracy pass.
 
 ## Current release gate
 
-No provider key is configured in the inspected Cloudflare Workers. Consequently, no live scores, current highlights, or match events are claimed by this branch. PR #99 must remain draft until this gate is resolved and the complete integration is tested.
+The dedicated Worker and both secret names are configured, but the service has not yet passed external health verification or live fixture testing. Rate limiting and daily budget controls are not yet implemented, and the public website is not connected. PR #99 must remain draft until all gates pass.
