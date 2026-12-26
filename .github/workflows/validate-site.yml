@@ -1,5 +1,7 @@
 name: Validate SLOOM365SPORT
 on:
+  push:
+    branches: [rebuild/sloom365-full-batch-20261226]
   pull_request:
     branches: [main]
   workflow_dispatch:
