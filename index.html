@@ -18,6 +18,18 @@ header{padding:16px 0 10px;border-bottom:1px solid var(--line);background:#08080
 .panel{margin:22px 0;border:1px solid var(--line);border-radius:16px;padding:15px;background:#0e0e0e}.panel h3{color:var(--gold2);font-size:15px;margin:0 0 10px}.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.video{border:1px solid var(--line);border-radius:12px;padding:12px;background:#151515}.video a{color:var(--gold2);text-decoration:none;font-size:13px}.video p{font-size:11px;color:var(--muted);line-height:1.7}
 footer{border-top:1px solid var(--line);padding:22px 0 90px;text-align:center;color:var(--muted);font-size:11px}.bottom{position:fixed;bottom:0;inset-inline:0;z-index:15;background:#090909f2;border-top:1px solid var(--line);backdrop-filter:blur(14px);display:flex;justify-content:center;gap:4px;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))}.bottom button{flex:1;max-width:170px;background:none;border:0;color:#a99f89;padding:7px 3px;font-size:10px}.bottom button span{display:block;font-size:18px;margin-bottom:3px}.bottom button.active{color:var(--gold2)}
 
+
+.player-search{display:flex;gap:8px;margin:10px 0 14px}
+.player-search input{flex:1;min-width:0;background:#111;border:1px solid #65532b;border-radius:10px;color:#f1e4bf;padding:11px;font:inherit}
+.player-search button{background:linear-gradient(135deg,#d6b45c,#8d6b25);border:0;border-radius:10px;padding:0 16px;color:#171207;font-weight:800}
+.player-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.player-card{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:13px;background:#141414;padding:10px;min-width:0}
+.player-card img{width:66px;height:76px;object-fit:cover;object-position:top;border-radius:9px;background:#080808}
+.player-card .no-photo{width:66px;height:76px;display:grid;place-items:center;border:1px dashed #514326;border-radius:9px;color:#a99b79;font-size:10px;text-align:center}
+.player-card strong{display:block;color:var(--gold2);font-size:12px;line-height:1.5}
+.player-card small{display:block;color:var(--muted);font-size:10px;line-height:1.7}
+@media(max-width:650px){.player-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.player-card{align-items:flex-start;gap:7px;padding:8px}.player-card img,.player-card .no-photo{width:54px;height:66px;flex:0 0 54px}}
+
 .news-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .news-tools a{display:inline-block;border:1px solid #806a31;border-radius:10px;padding:8px 12px;color:var(--gold2);text-decoration:none;font-size:11px;background:#15120b}
 .news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
@@ -46,7 +58,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;text-align:center;co
 <div id="sourceStatus" class="status"><strong>حالة البيانات:</strong> الواجهة جاهزة؛ لم يتم بعد ربط مصدر نتائج آمن على الخادم. لن نعرض مباريات تجريبية على أنها حقيقية.</div>
 <section id="matchesView"><div class="section-title"><h3>جدول المباريات</h3><span id="matchCount">بانتظار المصدر</span></div><div class="cards" id="matchCards"><div class="empty">لا توجد بيانات مباريات موثقة حالياً.<br>عند اكتمال الربط ستظهر المباريات المباشرة أولاً، ثم القريبة، ثم القادمة.</div></div></section>
 <section id="standingsView" hidden><div class="empty">جدول الترتيب سيظهر بعد ربط مصدر بيانات موثوق للبطولات.</div></section>
-<section id="scorersView" hidden><div class="empty">قائمة الهدافين ستظهر بعد توافر إحصائيات موثقة.</div></section>
+<section id="scorersView" hidden><div class="section-title"><h3>صور اللاعبين الحقيقية</h3><span>API-Football · صور المصدر فقط</span></div><p style="color:#b7ad98;font-size:12px;line-height:1.8">ابحث باسم اللاعب لعرض صورته الرسمية عندما يوفرها مصدر البيانات. لن نستخدم صوراً مولّدة أو صور لاعبين آخرين.</p><form id="playerSearchForm" class="player-search"><input id="playerSearchInput" type="search" minlength="2" maxlength="60" placeholder="اكتب اسم اللاعب…" required autocomplete="off"><button type="submit" id="playerSearchButton">بحث</button></form><div id="playerResults" class="player-grid"><div class="empty">ابحث عن لاعب لعرض صورته الموثقة إن كانت متوفرة.</div></div></section>
 <section id="highlightsView" hidden><div class="section-title"><h3>أحدث الملخصات</h3><span>ScoreBat</span></div><div id="videos" class="video-grid"><div class="empty">جارٍ انتظار تفعيل مصدر الملخصات.</div></div></section>
 <section class="panel"><h3>مصادر البيانات والتحقق</h3><p style="color:#b7ad98;font-size:12px;line-height:1.9;margin:0">سيتم فصل مسؤولية كل مصدر: نتائج المباريات والإحصائيات من موصل خادمي موثوق، والملخصات من ScoreBat. لا يتم وضع مفاتيح API في المتصفح. لا تُستبدل النتيجة الموثقة بنتيجة متعارضة، ولا تُعرض أسماء الهدافين أو التمريرات الحاسمة إلا عند توفر حدث مؤكد.</p></section>
 </main>
@@ -113,6 +125,36 @@ const setLanguage=(english)=>{
  loadNews();
 };
 $('#langBtn').addEventListener('click',()=>setLanguage(document.documentElement.lang==='ar'));
+
+
+const PLAYERS_API='https://sloom365-sport-api.sloom86ss.workers.dev/players';
+$('#playerSearchForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const query=$('#playerSearchInput').value.trim();
+ const host=$('#playerResults');host.replaceChildren();
+ const loading=document.createElement('div');loading.className='empty';loading.textContent=document.documentElement.lang==='en'?'Searching verified player records…':'جارٍ البحث في سجلات اللاعبين الموثوقة…';host.append(loading);
+ $('#playerSearchButton').disabled=true;
+ try{
+  const response=await fetch(PLAYERS_API+'?search='+encodeURIComponent(query),{headers:{'accept':'application/json'}});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'player_search_failed');
+  host.replaceChildren();
+  if(!Array.isArray(data.players)||!data.players.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='لم يعثر المصدر على لاعب مطابق بهذا الاسم.';host.append(empty);return;}
+  data.players.forEach(player=>{
+   const card=document.createElement('article');card.className='player-card';
+   let photoValid=false;
+   try{const u=new URL(player.photo);photoValid=u.protocol==='https:'&&u.hostname==='media.api-sports.io'&&/^\/football\/players\/\d+\.png$/.test(u.pathname);}catch{}
+   if(photoValid){const img=document.createElement('img');img.src=player.photo;img.alt=player.name;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{const fallback=document.createElement('div');fallback.className='no-photo';fallback.textContent='الصورة غير متاحة';img.replaceWith(fallback);};card.append(img);}
+   else{const fallback=document.createElement('div');fallback.className='no-photo';fallback.textContent='لا توجد صورة موثقة';card.append(fallback);}
+   const info=document.createElement('div');const name=document.createElement('strong');name.textContent=player.name;
+   const team=document.createElement('small');team.textContent=player.team||'';
+   const meta=document.createElement('small');meta.textContent=[player.position,player.nationality].filter(Boolean).join(' · ');
+   info.append(name,team,meta);card.append(info);host.append(card);
+  });
+ }catch(error){
+  host.replaceChildren();const empty=document.createElement('div');empty.className='empty';empty.textContent=error.message==='daily_provider_budget_exhausted'?'انتهت حصة البحث اليومية المجانية؛ حاول غداً.':'تعذر البحث حالياً. يرجى المحاولة لاحقاً.';host.append(empty);
+ }finally{$('#playerSearchButton').disabled=false;}
+});
 
 const NEWS_API='https://sloom365-sport-api.sloom86ss.workers.dev/news';
 function renderNews(items,english){
