@@ -37,3 +37,10 @@ The fixtures route is intentionally public and read-only; it does not require a 
 
 ## Release gate
 Keep PR #99 in draft and do not merge or publish until the deployed source and repository source are reconciled, rate limiting and a strict daily budget are implemented, health and fixture tests pass, and the full interface is checked on mobile and desktop.
+
+## News integration
+- `GET /news?lang=ar|en` proxies Ajel News' published RSS feeds, filters football-related headlines, and returns headline, short description, source link, publication time, and an image URL only when the RSS item provides one.
+- News results older than 12 hours are excluded. Responses are cached for 10 minutes. The route does not consume API-Football's daily fixture budget.
+- Attribution is shown as Ajel News with a direct link to each original article. Ajel's published syndication policy permits republishing subject to clear attribution and a direct backlink; review the current policy before any commercial use.
+- Kooora is linked as an external news destination only. Its terms prohibit scraping, copying, framing, and republication without prior written consent; SLOOM365SPORT does not fetch or mirror Kooora articles or images.
+- Images are conditional: the UI displays a photo only if the licensed RSS item actually supplies an HTTPS image. It does not manufacture or hotlink Kooora images.
