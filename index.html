@@ -45,8 +45,43 @@ function showView(name){viewNames.forEach(v=>$('#'+v+'View').hidden=v!==name);do
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 document.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-day]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#sourceStatus').innerHTML='<strong>حالة البيانات:</strong> تم اختيار '+b.textContent+'؛ ننتظر موصل المباريات الموثوق.'}));
 $('#refreshBtn').addEventListener('click',()=>{$('#sourceStatus').innerHTML='<strong>حالة البيانات:</strong> لا يوجد موصل نتائج خادمي مضبوط في هذا الإصدار.'});
-$('#langBtn').addEventListener('click',()=>{const en=document.documentElement.lang==='ar';document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';$('#langBtn').textContent=en?'عربي':'EN';document.querySelector('.hero h2').textContent=en?'SLOOM SPORT':'سلوم سبورت';document.querySelector('.hero p').textContent=en?'Football, the way you love it':'عالم كرة القدم بين يديك'});
-const tick=()=>{const d=new Date();$('#clock').textContent=new Intl.DateTimeFormat('ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(d)+' · عُمان'};tick();setInterval(tick,30000);
+const translations={
+'سلوم سبورت · كرة القدم كما تحبها':'SLOOM SPORT · Football the way you love it',
+'تحديث ↻':'Refresh ↻','سلوم سبورت':'SLOOM SPORT','عالم كرة القدم بين يديك':'Football, the way you love it',
+'شاشة SLOOM':'SLOOM DISPLAY','توقيت عُمان':'Oman time','عِش أجواء المباراة':'Live the match experience',
+'نجهّز لك المباريات والنتائج من مصادر موثوقة. لن نعرض نتيجة أو حدثاً غير متحقق منه.':'We are preparing fixtures and results from trusted sources. Unverified scores and events will never be shown.',
+'آخر الأخبار':'Latest news','سيظهر الشريط الإخباري عند توافر موجز موثوق.':'News will appear when a trusted feed is available.',
+'البطولات':'Competitions','الشعارات الرسمية عند توفرها':'Official logos when available',
+'الدوريات':'Leagues','عالمية':'International','أوروبية':'European','آسيوية':'Asian',
+'المباريات':'Matches','الترتيب':'Standings','الهدافون':'Top scorers','الملخصات':'Highlights',
+'اليوم':'Today','الأمس':'Yesterday','الغد':'Tomorrow',
+'حالة البيانات:':'Data status:','الواجهة جاهزة؛ لم يتم بعد ربط مصدر نتائج آمن على الخادم. لن نعرض مباريات تجريبية على أنها حقيقية.':'The interface is ready; no secure server-side results source is connected yet. Demo fixtures will not be presented as real.',
+'جدول المباريات':'Fixtures','بانتظار المصدر':'Awaiting data source',
+'لا توجد بيانات مباريات موثقة حالياً.':'No verified match data is available yet.',
+'عند اكتمال الربط ستظهر المباريات المباشرة أولاً، ثم القريبة، ثم القادمة.':'Once connected, live matches will appear first, followed by imminent and upcoming fixtures.',
+'جدول الترتيب سيظهر بعد ربط مصدر بيانات موثوق للبطولات.':'Standings will appear after a trusted competition data source is connected.',
+'قائمة الهدافين ستظهر بعد توافر إحصائيات موثقة.':'Top scorers will appear when verified statistics are available.',
+'أحدث الملخصات':'Latest highlights','جارٍ انتظار تفعيل مصدر الملخصات.':'Waiting for a highlights provider to be enabled.',
+'مصادر البيانات والتحقق':'Data sources and verification',
+'سيتم فصل مسؤولية كل مصدر: نتائج المباريات والإحصائيات من موصل خادمي موثوق، والملخصات من ScoreBat. لا يتم وضع مفاتيح API في المتصفح. لا تُستبدل النتيجة الموثقة بنتيجة متعارضة، ولا تُعرض أسماء الهدافين أو التمريرات الحاسمة إلا عند توفر حدث مؤكد.':'Each source has a separate role: match results and statistics come from a trusted server-side provider, while highlights come from ScoreBat. API keys never go in the browser. Verified results are not overwritten by conflicting data, and scorers or assists appear only when confirmed.',
+'منصة مستقلة لمتابعة كرة القدم':'An independent football coverage platform'
+};
+const setLanguage=(english)=>{
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node;
+ while((node=walker.nextNode())){
+  const key=node.nodeValue.trim();
+  if(translations[key]) node.nodeValue=node.nodeValue.replace(key,english?translations[key]:Object.keys(translations).find(k=>translations[k]===key)||key);
+ }
+ document.documentElement.lang=english?'en':'ar';
+ document.documentElement.dir=english?'ltr':'rtl';
+ $('#langBtn').textContent=english?'عربي':'EN';
+ document.querySelector('.hero h2').textContent=english?'SLOOM SPORT':'سلوم سبورت';
+ document.querySelector('.hero p').textContent=english?'Football, the way you love it':'عالم كرة القدم بين يديك';
+ $('#clock').textContent=new Intl.DateTimeFormat(english?'en-GB':'ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(new Date())+(english?' · Oman':' · عُمان');
+};
+$('#langBtn').addEventListener('click',()=>setLanguage(document.documentElement.lang==='ar'));
+const tick=()=>{const d=new Date();$('#clock').textContent=new Intl.DateTimeFormat(document.documentElement.lang==='en'?'en-GB':'ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(d)+(document.documentElement.lang==='en'?' · Oman':' · عُمان')};tick();setInterval(tick,30000);
 showView('matches');
 })();
 </script>
