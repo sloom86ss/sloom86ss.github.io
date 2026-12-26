@@ -46,7 +46,7 @@ function withinFixtureWindow(value) {
 function safeScorebatPlayerUrl(value) {
   try {
     const u = new URL(value || "");
-    return u.protocol === "https:" && u.hostname === "www.scorebat.com" && /^\\/embed\\/v\\/[^/]+\\/?$/.test(u.pathname) ? u.href : "";
+    return u.protocol === "https:" && u.hostname === "www.scorebat.com" && /^\/embed\/v\/[^/]+\/?$/.test(u.pathname) ? u.href : "";
   } catch { return ""; }
 }
 function safeScorebatThumbnail(value) {
@@ -146,7 +146,7 @@ export default {
       try { payload = await upstream.json(); }
       catch { return json({ error: "invalid_scorebat_json", source: "ScoreBat" }, 502); }
       if (!payload || !Array.isArray(payload.response)) return json({ error: "unexpected_scorebat_payload", source: "ScoreBat" }, 502);
-      const laLigaPattern = /(?:\\bSPAIN\\b.*\\b(?:LA LIGA|LALIGA|PRIMERA DIVISION)\\b|\\b(?:LA LIGA|LALIGA|PRIMERA DIVISION)\\b.*\\bSPAIN\\b)/i;
+      const laLigaPattern = /(?:\bSPAIN\b.*\b(?:LA LIGA|LALIGA|PRIMERA DIVISION)\b|\b(?:LA LIGA|LALIGA|PRIMERA DIVISION)\b.*\bSPAIN\b)/i;
       const matches = payload.response.filter(match => typeof match?.competition === "string" && laLigaPattern.test(match.competition))
         .map(match => ({
           title: String(match.title || [match.homeTeam?.name, match.awayTeam?.name].filter(Boolean).join(" - ")).slice(0, 180),
