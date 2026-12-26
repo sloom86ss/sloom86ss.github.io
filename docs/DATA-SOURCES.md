@@ -52,3 +52,12 @@ PR #99 remains draft. The CI run for commit `0b901be` passed, including the site
 - A score increase detected after the initial page load triggers a temporary goal alert. Scorer and assist details are shown only when confirmed by the API-Football event feed.
 - Derby hearts currently use an explicit curated rivalry-pair list. Coverage is not claimed to include every derby until the list is reconciled with all competitions actually displayed by the site.
 - A detail request reserves three provider calls atomically (fixture, events, lineups) from the same daily budget and uses a 30-second cache. It is not safe to poll match details continuously.
+
+## Main video display and Spanish league highlights
+- The main SLOOM365SPORT display is reserved for the already-approved ScoreBat player. The screen is an empty black 16:9 player surface until a highlight is selected; it contains no match details, title, clock, score, or ticker overlay.
+- The news ticker is separate immediately below the player.
+- The Highlights view is titled "ملخصات الدوري الإسباني" and fetches `/highlights?league=spain-la-liga`. Selecting a highlight loads its complete returned ScoreBat player URL in the main screen. Only HTTPS player URLs on `www.scorebat.com/embed/v/...` are accepted.
+- The Worker uses only the official ScoreBat `free-feed/` endpoint and filters competition labels to Spain / La Liga. It requires the server-side Cloudflare secret `SCOREBAT_API_TOKEN`; the token must never appear in browser code or repository files.
+- The integration is free-feed only. ScoreBat documents this feed as up to 50 selected matches at least seven days old, not a complete archive. Thus La Liga coverage depends on whether the selected free feed contains a match; recent/current match highlights and guaranteed full coverage are not available from this free endpoint. Paid competition/league/featured feeds are expressly excluded.
+- The filtered result is cached for six hours and does not spend API-Football quota.
+- Static implementation is not proof of live playback: do not claim ScoreBat is connected until the secret is configured, the Worker is deployed, and the feed/player are externally tested.
