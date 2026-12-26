@@ -98,4 +98,13 @@ assert worker.index('suppliedToken !== env.SPORT_API_ACCESS_TOKEN') < worker.ind
 assert 'unexpected_provider_payload' in worker, "Malformed provider payloads must fail closed"
 assert 'provider_unreachable' in worker, "Provider network errors must be handled safely"
 
+assert "CLIENT_LIMITER" in worker and "PROVIDER_LIMITER" in worker, "Server-side rate-limit bindings are required"
+assert "date_out_of_range" in worker and "withinFixtureWindow" in worker, "Fixture dates must be bounded"
+assert worker.index("caches.default.match") < worker.index("PROVIDER_LIMITER.limit"), "Cache hits must not consume provider rate-limit allowance"
+assert worker.index("PROVIDER_LIMITER.limit") < worker.index("await fetch(upstream"), "Rate limiting must happen before provider fetch"
+
+config = Path("workers/sport-api/wrangler.jsonc").read_text(encoding="utf-8")
+assert '"name": "CLIENT_LIMITER"' in config and '"name": "PROVIDER_LIMITER"' in config, "Rate-limit bindings must be configured"
+assert '"limit": 2, "period": 60' in config and '"limit": 6, "period": 60' in config, "Expected conservative per-location limits"
+
 print("SLOOM365SPORT site and sports Worker checks passed.")
