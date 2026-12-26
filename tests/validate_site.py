@@ -49,7 +49,7 @@ parser = SiteParser()
 parser.feed(html)
 
 required_ids = {
-    "langBtn", "refreshBtn", "clock", "screenMessage", "newsText",
+    "langBtn", "refreshBtn", "mainPlayer", "newsText",
     "leagues", "dayControls", "sourceStatus", "matchesView",
     "matchCards", "standingsView", "scorersView", "highlightsView", "newsSection", "newsCards", "koooraLink", "playerSearchForm", "playerSearchInput", "playerResults", "matchDetailOverlay", "matchDetailBody", "goalToast", "closeMatchDetail",
 }
@@ -62,6 +62,11 @@ assert "Asia/Muscat" in html, "Oman timezone configuration missing"
 assert "sloom365-sport-api.sloom86ss.workers.dev/players" in html, "Player search must call the server-side provider endpoint"
 assert "لا توجد صورة موثقة" in html and "player.photo" in html, "Missing player photos must not be replaced with unrelated images"
 assert "sloom365-sport-api.sloom86ss.workers.dev/news" in html, "News feed endpoint must be connected"
+assert "sloom365-sport-api.sloom86ss.workers.dev/highlights?league=spain-la-liga" in html, "Spanish league highlights must use the ScoreBat server endpoint"
+assert 'id="mainPlayer" class="screen-player"' in html and "16/9" in html, "Main screen must be a clean responsive 16:9 video player"
+assert "display-head" not in html and "screenMessage" not in html and 'id="clock"' not in html, "The main video screen must not contain titles, clock, or match details"
+assert "playScoreBat(video.url" in html and "renderHighlights" in html, "Selecting a Spanish league highlight must load the approved player in the main screen"
+assert "ScoreBat free API token has not been connected" in html, "Missing ScoreBat secret must show a clear setup state"
 assert "https://www.kooora.com/news" in html, "Kooora news link must be present"
 assert "صحيفة عاجل" in html and "loadNews()" in html, "Licensed news feed UI must be connected"
 assert not re.search(r"\b(?:3\s*[-:]\s*2|2\s*[-:]\s*1)\b", html), "Hard-coded sample score detected"
@@ -86,6 +91,11 @@ assert 'env.SPORT_API_ACCESS_TOKEN' not in worker, "Public fixtures route must n
 assert 'X-Sport-Access-Token' not in worker, "Public fixtures route must not require a secret browser header"
 assert 'url.pathname !== "/fixtures"' in worker, "Worker must reject unsupported routes"
 assert 'url.pathname === "/news"' in worker and "parseNews(xml,lang)" in worker, "Worker must expose the RSS news proxy"
+assert 'url.pathname === "/highlights"' in worker and 'env.SCOREBAT_API_TOKEN' in worker, "ScoreBat feed must be proxied with a server-side token"
+assert 'https://www.scorebat.com/football-api/v1/video/free-feed/' in worker, "ScoreBat integration must use the free feed"
+assert 'laLigaPattern.test(match.competition)' in worker, "ScoreBat archive must be filtered to Spain La Liga only"
+assert 'safeScorebatPlayerUrl(video?.url)' in worker and 'www.scorebat.com' in worker, "Only verified ScoreBat player URLs may reach the browser"
+assert 'freshness:"selected_archive_at_least_7_days_old"' in worker, "Free ScoreBat archive freshness limitations must be declared"
 assert "https://ajel.sa/rss.xml" in worker and "https://english.ajel.sa/rss.xml" in worker, "Arabic and English licensed news feeds must be configured"
 assert "NEWS_MAX_AGE_MS = 12 * 60 * 60 * 1000" in worker, "News must exclude items older than 12 hours"
 assert "newsImage(block)" in worker and "safeHttps" in worker, "News image URLs must be extracted and restricted to HTTPS"
