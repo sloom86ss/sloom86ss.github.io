@@ -42,6 +42,49 @@ function withinFixtureWindow(value) {
   return deltaDays >= -MAX_PAST_DAYS && deltaDays <= MAX_FUTURE_DAYS;
 }
 
+
+const NEWS_CACHE_SECONDS = 600;
+const NEWS_MAX_AGE_MS = 12 * 60 * 60 * 1000;
+const AJEL_FEEDS = { ar: "https://ajel.sa/rss.xml", en: "https://english.ajel.sa/rss.xml" };
+function decodeXml(value) {
+  return String(value || "").replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, "$1")
+    .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
+}
+function xmlTag(block, names) {
+  for (const name of names) {
+    const re = new RegExp("<" + name + "(?:\\s+[^>]*)?>([\\s\\S]*?)</" + name + "\\s*>", "i");
+    const match = block.match(re);
+    if (match) return decodeXml(match[1]).trim();
+  }
+  return "";
+}
+function cleanNewsText(value) {
+  return decodeXml(value).replace(/<script[\\s\\S]*?<\\/script>/gi, "").replace(/<style[\\s\\S]*?<\\/style>/gi, "")
+    .replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim().slice(0, 360);
+}
+function safeHttps(value) {
+  try { const u = new URL(value); return u.protocol === "https:" ? u.href : ""; } catch { return ""; }
+}
+function newsImage(block) {
+  const patterns = [/<(?:media:content|media:thumbnail)[^>]*url=["']([^"']+)["'][^>]*>/i, /<enclosure[^>]*url=["']([^"']+)["'][^>]*>/i, /<img[^>]*src=["']([^"']+)["'][^>]*>/i];
+  for (const pattern of patterns) { const m = block.match(pattern); if (m) { const url = safeHttps(m[1]); if (url) return url; } }
+  return "";
+}
+function parseNews(xml, lang) {
+  const items = xml.match(/<item(?:\\s[^>]*)?>[\\s\\S]*?<\\/item>/gi) || [];
+  const now = Date.now();
+  const keywords = lang === "en" ? /\\b(football|soccer|premier league|champions league|world cup|club|match|coach|transfer|player)\\b/i : /(كرة القدم|الدوري|المباراة|مباراة|نادي|المنتخب|مدرب|لاعب|انتقال|كأس العالم|دوري أبطال)/;
+  return items.map(block => {
+    const title = cleanNewsText(xmlTag(block, ["title"]));
+    const link = safeHttps(xmlTag(block, ["link"]));
+    const description = cleanNewsText(xmlTag(block, ["description", "content:encoded"]));
+    const timestamp = Date.parse(xmlTag(block, ["pubDate", "dc:date"]));
+    return { title, description, url: link, image: newsImage(block), published_at: Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : null, timestamp };
+  }).filter(item => item.title && item.url && keywords.test(item.title + " " + item.description) && Number.isFinite(item.timestamp) && now - item.timestamp >= 0 && now - item.timestamp <= NEWS_MAX_AGE_MS)
+    .sort((a,b)=>b.timestamp-a.timestamp).slice(0,12).map(({timestamp,...item})=>item);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -69,6 +112,24 @@ export default {
         provider_configured: Boolean(env.API_FOOTBALL_KEY),
         daily_budget_configured: Boolean(env.DAILY_BUDGET)
       });
+    }
+
+    if (url.pathname === "/news") {
+      const lang = url.searchParams.get("lang") === "en" ? "en" : "ar";
+      const key = new Request(new URL("/news?lang=" + lang, url.origin), { method: "GET" });
+      const cachedNews = await caches.default.match(key);
+      if (cachedNews) return new Response(cachedNews.body, { status: cachedNews.status, headers: cachedNews.headers });
+      let feedResponse;
+      try {
+        feedResponse = await fetch(AJEL_FEEDS[lang], { headers: { "accept": "application/rss+xml, application/xml, text/xml" }, cf: { cacheTtl: NEWS_CACHE_SECONDS, cacheEverything: true } });
+      } catch { return json({ error: "news_feed_unreachable", source: "Ajel News" }, 502); }
+      if (!feedResponse.ok) return json({ error: "news_feed_error", source: "Ajel News" }, 502);
+      const xml = await feedResponse.text();
+      if (!/<rss|<feed/i.test(xml)) return json({ error: "invalid_news_feed", source: "Ajel News" }, 502);
+      const headers = new Headers({ "content-type":"application/json; charset=utf-8", "access-control-allow-origin":ORIGIN, "access-control-allow-methods":"GET, OPTIONS", "access-control-allow-headers":"content-type", "cache-control":"public, max-age=600, s-maxage=600", "vary":"Origin", "x-content-type-options":"nosniff" });
+      const response = new Response(JSON.stringify({ source:"Ajel News", attribution:"Ajel News", items:parseNews(xml,lang) }), { status:200, headers });
+      ctx.waitUntil(caches.default.put(key,response.clone()));
+      return response;
     }
 
     if (url.pathname !== "/fixtures") return json({ error: "not_found" }, 404);
