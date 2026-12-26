@@ -24,7 +24,8 @@ Never put either value in GitHub, browser JavaScript, chat messages, or public c
 - Wrangler config defines a per-client limit of 2 cache-miss requests/minute and a provider guard of 6 cache-miss requests/minute per Cloudflare location. Cached responses bypass these provider-call guards.
 - Browser CORS is restricted to `https://sloom86ss.github.io`. CORS is not authentication and does not stop direct HTTP clients.
 - Rate-limit bindings are approximate and per Cloudflare location; they are not a strict global limit or a strict daily API-Football budget. The static access token is still required, so it must never be embedded in frontend code.
-- The new bindings are configured in `wrangler.jsonc` but are not yet deployed. Keep the route closed to public browser integration until deployment and external verification.
+- A SQLite-backed Durable Object named `DailyBudget` reserves at most 60 provider calls per Muscat calendar day across all requests. The reservation is written before the upstream request, so concurrent requests cannot overspend the configured cap.
+- The Durable Object binding and `v1` SQLite migration are configured in `wrangler.jsonc`; this configuration is not yet deployed. Keep the route closed to public browser integration until deployment and external verification.
 - Do not use SofaScore scraping. Add highlights only from a source and feed that explicitly permit the intended use.
 
 ## Verification status
@@ -32,7 +33,7 @@ Never put either value in GitHub, browser JavaScript, chat messages, or public c
 - Both secret names: confirmed through Cloudflare metadata.
 - `/health` external HTTP response: not yet independently verified from this execution environment.
 - No `/fixtures` request has been sent, so no API-Football quota was consumed.
-- Rate-limit configuration and code checks are committed, but bindings have not been deployed or externally tested.
+- Per-location rate-limit bindings and a 60-call global daily Durable Object budget are committed in source, but none of these bindings or the migration have been deployed or externally tested.
 - Browser integration, mobile QA, a strict daily budget, and live-data accuracy checks remain outstanding.
 
 ## Release gate
