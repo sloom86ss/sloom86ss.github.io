@@ -44,3 +44,10 @@ Keep PR #99 in draft and do not merge or publish until the deployed source and r
 - Attribution is shown as Ajel News with a direct link to each original article. Ajel's published syndication policy permits republishing subject to clear attribution and a direct backlink; review the current policy before any commercial use.
 - Kooora is linked as an external news destination only. Its terms prohibit scraping, copying, framing, and republication without prior written consent; SLOOM365SPORT does not fetch or mirror Kooora articles or images.
 - Images are conditional: the UI displays a photo only if the licensed RSS item actually supplies an HTTPS image. It does not manufacture or hotlink Kooora images.
+
+## Verified player portraits
+- `GET /players?search=<player-name>` searches API-Football from the Worker; the API key stays server-side.
+- The route uses the same shared 60-call daily Durable Object budget and per-client/provider rate limits as fixtures, and caches successful search results for one hour.
+- Only HTTPS portrait URLs on the exact `media.api-sports.io/football/players/<numeric-id>.png` path are returned. Missing portraits stay empty; the page shows a clear no-photo placeholder rather than a generated or unrelated face.
+- The Scorers section currently provides player-name search. This is not a promise that every player in every league has a portrait in the upstream catalogue. Full match-lineup portrait display requires the fixture/lineup UI integration and a verified lineup response.
+- No live player search was run while preparing this change; API quota was not intentionally consumed.
