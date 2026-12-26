@@ -64,7 +64,7 @@ assert "API_FOOTBALL_KEY" not in html and "SCOREBAT_API_TOKEN" not in html, "Pro
 node = shutil.which("node")
 assert node, "Node.js is required in CI to syntax-check the browser JavaScript"
 with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as js:
-    js.write("\\n".join(p.script_parts))
+    js.write("\n".join(p.script_parts))
     js.flush()
     result = subprocess.run([node, "--check", js.name], capture_output=True, text=True)
     assert result.returncode == 0, f"Browser JavaScript syntax error: {result.stderr}"
