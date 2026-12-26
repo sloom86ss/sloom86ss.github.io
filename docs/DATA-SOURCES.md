@@ -22,12 +22,13 @@ This branch is a rebuild foundation, not a live-data release.
 
 1. Keep provider credentials only as Cloudflare Worker secrets.
 2. The GitHub branch contains a hardened Worker source revision with strict ISO date validation, access-token verification before upstream fetch, provider error handling, and response-shape validation. This source revision has not yet been deployed to Cloudflare.
-3. The current Worker still requires a browser-supplied static access token for `/fixtures`. Do not embed `SPORT_API_ACCESS_TOKEN` in the public site. A public browser integration is blocked until a server-side rate limiter and strict daily request budget are deployed and verified.
-4. The 60-second fixture cache reduces repeated requests for the same date, but is not a global daily quota control.
-5. Integrate ScoreBat's free archive feed only if its current terms and token access permit it.
-6. Never show invented scores, scorers, assists, lineups, or standings when a provider returns no data.
-7. Keep GitHub Pages production unchanged until source connectivity, endpoint tests, browser checks, mobile layout, and data accuracy pass.
+3. The Worker source now requires two Cloudflare Rate Limiting bindings before serving fixtures: a per-client cache-miss guard (2/minute) and a provider guard (6/minute) per Cloudflare location. Fixture dates are restricted to the prior 2 days through the next 7 days in Muscat time.
+4. These rate-limit counters are approximate and per location, not a strict account-wide daily budget. The `wrangler.jsonc` binding configuration is committed but has not yet been deployed. The `/fixtures` route still requires `SPORT_API_ACCESS_TOKEN`; do not embed it in the public site. A public browser integration remains blocked until a safe public-access design and strict daily budget are available.
+5. The 60-second fixture cache reduces repeated requests for the same date, but is not a global daily quota control.
+6. Integrate ScoreBat's free archive feed only if its current terms and token access permit it.
+7. Never show invented scores, scorers, assists, lineups, or standings when a provider returns no data.
+8. Keep GitHub Pages production unchanged until source connectivity, endpoint tests, browser checks, mobile layout, and data accuracy pass.
 
 ## Current release gate
 
-PR #99 remains draft. The branch has new Worker authorization/date/payload checks, but the latest commit has no associated CI run yet. The deployed Worker has not passed external health verification or live fixture testing. A global daily budget/rate limiter is not implemented, the public website is not connected to live fixtures, and no visual/mobile or match-accuracy QA has passed. Do not merge or deploy until these release gates pass.
+PR #99 remains draft. The branch has new Worker authorization/date/payload checks, but the latest CI run on the earlier validator fix passed; the rate-limit additions are newer and await CI. The deployed Worker has not passed external health verification or live fixture testing. A strict global daily budget is not implemented; approximate per-location rate guards are configured in source but not deployed, the public website is not connected to live fixtures, and no visual/mobile or match-accuracy QA has passed. Do not merge or deploy until these release gates pass.
