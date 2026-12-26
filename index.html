@@ -249,7 +249,9 @@ function showGoalToast(fixture,events){
  const goalEvents=(events||[]).filter(e=>e.type==='Goal');
  const goal=goalEvents[goalEvents.length-1];
  const home=fixture.teams?.home||{},away=fixture.teams?.away||{};
- const team=goal?.team?.id===home.id?home:away;
+ if(!goal?.player?.name||!goal.team?.id)return;
+ const team=String(goal.team.id)===String(home.id)?home:String(goal.team.id)===String(away.id)?away:null;
+ if(!team)return;
  const box=$('#goalToast');box.replaceChildren();
  const logo=safeTeamLogo(team.logo);
  if(logo){const img=document.createElement('img');img.src=logo;img.alt='';box.append(img);}
