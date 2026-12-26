@@ -1,3 +1,6 @@
+import { DurableObject } from "cloudflare:workers";
+
+const DAILY_PROVIDER_BUDGET = 60;
 const ORIGIN = "https://sloom86ss.github.io";
 const API_BASE = "https://v3.football.api-sports.io";
 const CACHE_SECONDS = 60;
@@ -64,12 +67,13 @@ export default {
         service: "sloom365-sport-api",
         status: "ok",
         provider_configured: Boolean(env.API_FOOTBALL_KEY),
-        access_guard_configured: Boolean(env.SPORT_API_ACCESS_TOKEN)
+        access_guard_configured: Boolean(env.SPORT_API_ACCESS_TOKEN),
+        daily_budget_configured: Boolean(env.DAILY_BUDGET)
       });
     }
 
     if (url.pathname !== "/fixtures") return json({ error: "not_found" }, 404);
-    if (!env.API_FOOTBALL_KEY || !env.SPORT_API_ACCESS_TOKEN || !env.PROVIDER_LIMITER || !env.CLIENT_LIMITER) {
+    if (!env.API_FOOTBALL_KEY || !env.SPORT_API_ACCESS_TOKEN || !env.PROVIDER_LIMITER || !env.CLIENT_LIMITER || !env.DAILY_BUDGET) {
       return json({ error: "service_not_configured" }, 503);
     }
 
@@ -101,6 +105,15 @@ export default {
     ]);
     if (!clientLimit.success || !providerLimit.success) {
       return json({ error: "rate_limited", retry_after_seconds: 60 }, 429, { "retry-after": "60" });
+    }
+
+    // One Durable Object coordinates a strict daily cap for all provider calls.
+    // Reserve before fetching so concurrent requests cannot overspend the budget.
+    const budgetId = env.DAILY_BUDGET.idFromName("api-football-global-daily-budget");
+    const budget = env.DAILY_BUDGET.get(budgetId);
+    const reservation = await budget.reserve(muscatDate(), DAILY_PROVIDER_BUDGET);
+    if (!reservation.allowed) {
+      return json({ error: "daily_provider_budget_exhausted", daily_limit: DAILY_PROVIDER_BUDGET, used: reservation.used, resets_on: reservation.date }, 429, { "retry-after": "3600" });
     }
 
     const upstream = new URL(API_BASE + "/fixtures");
@@ -144,3 +157,14 @@ export default {
     return response;
   }
 };
+
+export class DailyBudget extends DurableObject {
+  async reserve(date, limit) {
+    const key = "provider-calls:" + date;
+    const current = (await this.ctx.storage.get(key)) || 0;
+    if (current >= limit) return { allowed: false, used: current, date };
+    const next = current + 1;
+    await this.ctx.storage.put(key, next);
+    return { allowed: true, used: next, date };
+  }
+}
