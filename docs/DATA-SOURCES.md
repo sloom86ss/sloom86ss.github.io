@@ -7,7 +7,7 @@ This branch is a rebuild foundation, not a live-data release.
 - A separate Cloudflare Worker named `sloom365-sport-api` has been created and deployed.
 - Its workers.dev URL is https://sloom365-sport-api.sloom86ss.workers.dev
 - The workers.dev subdomain is enabled.
-- Cloudflare secret metadata confirms both `API_FOOTBALL_KEY` and `SPORT_API_ACCESS_TOKEN` are configured on this dedicated Worker. Secret values were not read or printed.
+- Cloudflare secret metadata confirms `API_FOOTBALL_KEY` is configured on this dedicated Worker. An older `SPORT_API_ACCESS_TOKEN` secret may remain but is not used by the planned public fixtures route. Secret values were not read or printed.
 - The older `sloom365-live` Worker is separate and must not be repurposed.
 - The deployed Worker exposes a `/health` route intended to reveal configuration booleans only. The external HTTP response could not be independently verified from the available inspection environment.
 - No `/fixtures` call has been made during setup, so no API-Football fixture request has been intentionally consumed by this workflow.
@@ -21,9 +21,9 @@ This branch is a rebuild foundation, not a live-data release.
 ## Safe integration order
 
 1. Keep provider credentials only as Cloudflare Worker secrets.
-2. The GitHub branch contains a hardened Worker source revision with strict ISO date validation, access-token verification before upstream fetch, provider error handling, and response-shape validation. This source revision has not yet been deployed to Cloudflare.
+2. The GitHub branch contains a hardened Worker source revision with strict ISO date validation, public read-only fixtures access, provider error handling, and response-shape validation. This source revision has not yet been deployed to Cloudflare.
 3. The Worker source requires two Cloudflare Rate Limiting bindings before serving fixtures: a per-client cache-miss guard (2/minute) and a provider guard (6/minute) per Cloudflare location. Fixture dates are restricted to the prior 2 days through the next 7 days in Muscat time.
-4. The per-location rate-limit counters are approximate and are not a strict global limit. A separate SQLite-backed Durable Object now enforces a strict global cap of 60 provider reservations per Muscat calendar day using one atomic conditional UPSERT. The `wrangler.jsonc` bindings and migration are committed but have not yet been deployed. Provider failures after reservation still consume one daily slot, intentionally. The `/fixtures` route still requires `SPORT_API_ACCESS_TOKEN`; do not embed it in the public site. A public browser integration remains blocked until a safe public-access design is implemented.
+4. The per-location rate-limit counters are approximate and are not a strict global limit. A separate SQLite-backed Durable Object enforces a strict global cap of 60 provider reservations per Muscat calendar day using one atomic conditional UPSERT. The `wrangler.jsonc` bindings and migration are committed but have not yet been deployed. Provider failures after reservation still consume one daily slot, intentionally. The user approved a public, read-only `/fixtures` route for the static site. This makes direct calls possible, so do not expose the route until the global daily cap is deployed and verified. CORS is a browser policy, not authentication.
 5. The 60-second fixture cache reduces repeated requests for the same date; cache hits do not reserve from the daily provider budget.
 6. Integrate ScoreBat's free archive feed only if its current terms and token access permit it.
 7. Never show invented scores, scorers, assists, lineups, or standings when a provider returns no data.
@@ -31,4 +31,4 @@ This branch is a rebuild foundation, not a live-data release.
 
 ## Current release gate
 
-PR #99 remains draft. The CI run for commit `0b901be` passed, including the site and Worker syntax/structure validator. Subsequent changes make the Durable Object's daily reservation atomic with a conditional SQLite UPSERT and extend the validator to check that behavior; CI for those newest commits is pending. The deployed Worker has not passed external health verification or live fixture testing. The 60-call global daily budget and approximate per-location rate guards are configured in source but not deployed, the public website is not connected to live fixtures, and no visual/mobile or match-accuracy QA has passed. Do not merge or deploy until these release gates pass.
+PR #99 remains draft. The CI run for commit `0b901be` passed, including the site and Worker syntax/structure validator. Subsequent changes make the Durable Object's daily reservation atomic with a conditional SQLite UPSERT and extend the validator to check that behavior; CI for those newest commits is pending. The deployed Worker has not passed external health verification or live fixture testing. The public read-only fixtures route is implemented in source but not deployed; the 60-call global daily budget and approximate per-location rate guards are configured in source but not deployed, the public website is not connected to live fixtures, and no visual/mobile or match-accuracy QA has passed. Do not merge or deploy until these release gates pass.
