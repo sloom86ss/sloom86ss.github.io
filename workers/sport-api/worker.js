@@ -159,12 +159,33 @@ export default {
 };
 
 export class DailyBudget extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    // SQLite-backed Durable Object: create the counter table synchronously.
+    ctx.storage.sql.exec(
+      "CREATE TABLE IF NOT EXISTS provider_daily_usage (date TEXT PRIMARY KEY, used INTEGER NOT NULL CHECK (used >= 0))"
+    );
+  }
+
   async reserve(date, limit) {
-    const key = "provider-calls:" + date;
-    const current = (await this.ctx.storage.get(key)) || 0;
-    if (current >= limit) return { allowed: false, used: current, date };
-    const next = current + 1;
-    await this.ctx.storage.put(key, next);
-    return { allowed: true, used: next, date };
+    // A single conditional UPSERT makes the daily reservation atomic,
+    // including when multiple requests arrive concurrently.
+    const reserved = this.ctx.storage.sql.exec(
+      "INSERT INTO provider_daily_usage (date, used) VALUES (?, 1) " +
+      "ON CONFLICT(date) DO UPDATE SET used = used + 1 WHERE used < ? " +
+      "RETURNING used",
+      date,
+      limit
+    ).toArray();
+
+    if (reserved.length > 0) {
+      return { allowed: true, used: reserved[0].used, date };
+    }
+
+    const current = this.ctx.storage.sql.exec(
+      "SELECT used FROM provider_daily_usage WHERE date = ?",
+      date
+    ).one().used;
+    return { allowed: false, used: current, date };
   }
 }
