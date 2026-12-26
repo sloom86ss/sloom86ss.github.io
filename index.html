@@ -106,7 +106,8 @@ function showView(name){viewNames.forEach(v=>$('#'+v+'View').hidden=v!==name);do
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 let currentStatus='initial',selectedDay=0;
 const statusText={
- initial:['الواجهة جاهزة؛ لم يتم بعد ربط مصدر نتائج آمن على الخادم. لن نعرض مباريات تجريبية على أنها حقيقية.','The interface is ready; no secure server-side results source is connected yet. Demo fixtures will not be presented as real.'],
+ initial:['الواجهة جاهزة؛ ننتظر تحميل بيانات المباريات.','The interface is ready; waiting for match data.'],
+ loaded:['تم تحميل المباريات من المصدر الموثوق.','Fixtures loaded from the trusted provider.'],
  day:['تم اختيار {day}؛ ننتظر موصل المباريات الموثوق.','{day} selected; waiting for the trusted match provider.'],
  refresh:['لا يوجد موصل نتائج خادمي مضبوط في هذا الإصدار.','No server-side results provider is configured in this version.']
 };
@@ -270,6 +271,7 @@ async function openMatchDetails(id){
   const teamNode=(team)=>{const el=document.createElement('div');el.className='detail-team';const logo=safeTeamLogo(team.logo);if(logo){const img=document.createElement('img');img.src=logo;img.alt='';el.append(img);}const name=document.createElement('strong');name.textContent=team.name||'—';el.append(name);return el;};
   const scoreText=document.createElement('strong');scoreText.textContent=(f.goals?.home??'-')+' : '+(f.goals?.away??'-');
   score.append(teamNode(home),scoreText,teamNode(away));body.append(score);
+  const meta=document.createElement('div');meta.className='news-meta';meta.style.textAlign='center';meta.textContent=[f.fixture?.status?.long,f.fixture?.venue?.name,f.fixture?.referee,f.league?.round].filter(Boolean).join(' · ');body.append(meta);
   if(derby){const tag=document.createElement('div');tag.className='derby-tag';tag.textContent='♥ ♥ '+(document.documentElement.lang==='en'?derby[3]:derby[2])+' ♥ ♥';body.append(tag);}
   const addSection=(title,content)=>{const section=document.createElement('section');section.className='detail-section';const h=document.createElement('h4');h.textContent=title;section.append(h);section.append(content);body.append(section);};
   const events=document.createElement('div');events.className='event-list';
@@ -330,7 +332,7 @@ async function loadFixtures(){
    }
   });
   lastScores=nextScores;
-  currentStatus='initial';renderStatus();
+  currentStatus='loaded';renderStatus();
  }catch(error){
   host.replaceChildren();const empty=document.createElement('div');empty.className='empty';empty.textContent=error.message==='daily_provider_budget_exhausted'?'وصلنا إلى الحد المجاني اليومي لطلبات البيانات؛ ستتجدد الحصة غداً.':'تعذر جلب المباريات من المصدر حالياً. لن نعرض نتائج غير مؤكدة.';host.append(empty);
   $('#matchCount').textContent='—';
