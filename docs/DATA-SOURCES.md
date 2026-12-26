@@ -38,3 +38,10 @@ PR #99 remains draft. The CI run for commit `0b901be` passed, including the site
 - The dedicated Worker adds `GET /news?lang=ar|en` for Ajel News RSS. Its published syndication policy allows news aggregation/republishing with clear Ajel attribution and a direct link to the original article. The page labels the source and every card links to the original article.
 - The news proxy filters football-related items, excludes items older than 12 hours, caches for 10 minutes, and returns an image only when an HTTPS image is present in the RSS item. A feed item without a permitted image remains text-only.
 - News RSS fetching is separate from API-Football and does not spend the football fixtures daily budget. It is not yet deployed or externally verified.
+
+## Real player portrait policy
+- The Scorers view now includes a player-name search backed by the server-side API-Football `/players?search=...` endpoint.
+- Portraits are displayed only when the provider returns an HTTPS image from `media.api-sports.io/football/players/<player-id>.png`. Missing images are represented by a neutral text placeholder, never a generated face or another player's photo.
+- Player searches consume the same shared 60-request daily API budget and rate-limit bindings as fixture requests; successful lookups are cached for one hour.
+- This is a verified-source policy, not a guarantee that API-Football has a photo for every player. Full team lineup cards still require a separate lineup integration and QA.
+- No live player query has been issued during implementation.
