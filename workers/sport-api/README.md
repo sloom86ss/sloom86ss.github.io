@@ -51,3 +51,11 @@ Keep PR #99 in draft and do not merge or publish until the deployed source and r
 - Only HTTPS portrait URLs on the exact `media.api-sports.io/football/players/<numeric-id>.png` path are returned. Missing portraits stay empty; the page shows a clear no-photo placeholder rather than a generated or unrelated face.
 - The Scorers section currently provides player-name search. This is not a promise that every player in every league has a portrait in the upstream catalogue. Full match-lineup portrait display requires the fixture/lineup UI integration and a verified lineup response.
 - No live player search was run while preparing this change; API quota was not intentionally consumed.
+
+## Interactive match centre
+- `GET /match?id=<fixture-id>` returns the fixture, match events, and both teams' lineups from API-Football.
+- A detail request uses three provider endpoints (fixture, events, lineups). It reserves all three calls atomically from the same 60-call daily budget before making any upstream request, and applies the provider rate limiter three times.
+- Successful details are cached for 30 seconds. Do not call this route repeatedly for every card; the browser requests it when a user opens a match and when a live score change is detected.
+- The match card UI sorts live matches first, then matches starting within 30 minutes, then other scheduled and completed matches. Cards open a detail overlay with goal scorers, assists, yellow/red cards, substitutions, lineups, and substitutes when the provider has published them.
+- Goal alerts appear for a score increase observed after the page's initial baseline. The alert stays visible for about 10 seconds and shows the scorer/assist if the provider's event feed contains them.
+- Derby labels are based on a curated set of well-known rivalries, not an algorithmic guess based on club location. The list must be reviewed and extended against the actual supported competition list before claiming complete derby coverage.
