@@ -26,7 +26,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;text-align:center;co
 <main class="wrap">
 <section class="hero"><div class="crown">♛</div><h2>سلوم سبورت</h2><p>عالم كرة القدم بين يديك</p></section>
 <section class="display" aria-label="شاشة سلوم"><div class="display-head"><span>شاشة SLOOM</span><span id="clock">توقيت عُمان</span></div><div class="screen"><div><div class="ball">⚽</div><h3>عِش أجواء المباراة</h3><p id="screenMessage">نجهّز لك المباريات والنتائج من مصادر موثوقة. لن نعرض نتيجة أو حدثاً غير متحقق منه.</p></div></div><div class="ticker"><b>آخر الأخبار</b><span id="newsText">سيظهر الشريط الإخباري عند توافر موجز موثوق.</span></div></section>
-<section class="leagues"><div class="section-title"><h3>البطولات</h3><span>الشعارات الرسمية عند توفرها</span></div><div class="league-row" id="leagues"><div class="league"><span class="fallback">🏆</span><span>الدوريات</span></div><div class="league"><span class="fallback">🌍</span><span>عالمية</span></div><div class="league"><span class="fallback">🇪🇺</span><span>أوروبية</span></div><div class="league"><span class="fallback">🌏</span><span>آسيوية</span></div></div></section>
+<section class="leagues"><div class="section-title"><h3>البطولات</h3><span>الشعارات الرسمية عند توفرها</span></div><div class="league-row" id="leagues"><p id="leagueEmpty" class="empty" style="width:100%;padding:18px;margin:0">ستظهر هنا شعارات البطولات الرسمية عند ربط مصدر موثوق لها.</p></div></section>
 <div class="controls"><div class="tabs" role="tablist" aria-label="الأقسام"><button class="tab" role="tab" aria-selected="true" data-view="matches">المباريات</button><button class="tab" role="tab" aria-selected="false" data-view="standings">الترتيب</button><button class="tab" role="tab" aria-selected="false" data-view="scorers">الهدافون</button><button class="tab" role="tab" aria-selected="false" data-view="highlights">الملخصات</button></div><div class="days" id="dayControls"><button class="day" aria-pressed="true" data-day="0">اليوم</button><button class="day" aria-pressed="false" data-day="-1">الأمس</button><button class="day" aria-pressed="false" data-day="1">الغد</button></div></div>
 <div id="sourceStatus" class="status"><strong>حالة البيانات:</strong> الواجهة جاهزة؛ لم يتم بعد ربط مصدر نتائج آمن على الخادم. لن نعرض مباريات تجريبية على أنها حقيقية.</div>
 <section id="matchesView"><div class="section-title"><h3>جدول المباريات</h3><span id="matchCount">بانتظار المصدر</span></div><div class="cards" id="matchCards"><div class="empty">لا توجد بيانات مباريات موثقة حالياً.<br>عند اكتمال الربط ستظهر المباريات المباشرة أولاً، ثم القريبة، ثم القادمة.</div></div></section>
@@ -43,15 +43,28 @@ const $=s=>document.querySelector(s);
 const viewNames=['matches','standings','scorers','highlights'];
 function showView(name){viewNames.forEach(v=>$('#'+v+'View').hidden=v!==name);document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===name;if(b.classList.contains('tab'))b.setAttribute('aria-selected',String(active));if(b.closest('.bottom'))b.classList.toggle('active',active)});$('#dayControls').hidden=name!=='matches'}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-document.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-day]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#sourceStatus').innerHTML='<strong>حالة البيانات:</strong> تم اختيار '+b.textContent+'؛ ننتظر موصل المباريات الموثوق.'}));
-$('#refreshBtn').addEventListener('click',()=>{$('#sourceStatus').innerHTML='<strong>حالة البيانات:</strong> لا يوجد موصل نتائج خادمي مضبوط في هذا الإصدار.'});
+let currentStatus='initial',selectedDay=0;
+const statusText={
+ initial:['الواجهة جاهزة؛ لم يتم بعد ربط مصدر نتائج آمن على الخادم. لن نعرض مباريات تجريبية على أنها حقيقية.','The interface is ready; no secure server-side results source is connected yet. Demo fixtures will not be presented as real.'],
+ day:['تم اختيار {day}؛ ننتظر موصل المباريات الموثوق.','{day} selected; waiting for the trusted match provider.'],
+ refresh:['لا يوجد موصل نتائج خادمي مضبوط في هذا الإصدار.','No server-side results provider is configured in this version.']
+};
+function renderStatus(){
+ const en=document.documentElement.lang==='en';
+ const days=en?{0:'Today',"-1":'Yesterday',"1":'Tomorrow'}:{0:'اليوم',"-1":'الأمس',"1":'الغد'};
+ const strong=document.createElement('strong');strong.textContent=en?'Data status:':'حالة البيانات:';
+ $('#sourceStatus').replaceChildren(strong,document.createTextNode(' '+statusText[currentStatus][en?1:0].replace('{day}',days[selectedDay])));
+}
+document.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{selectedDay=Number(b.dataset.day);document.querySelectorAll('[data-day]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));currentStatus='day';renderStatus()}));
+$('#refreshBtn').addEventListener('click',()=>{currentStatus='refresh';renderStatus()});
+renderStatus();
 const translations={
 'سلوم سبورت · كرة القدم كما تحبها':'SLOOM SPORT · Football the way you love it',
 'تحديث ↻':'Refresh ↻','سلوم سبورت':'SLOOM SPORT','عالم كرة القدم بين يديك':'Football, the way you love it',
 'شاشة SLOOM':'SLOOM DISPLAY','توقيت عُمان':'Oman time','عِش أجواء المباراة':'Live the match experience',
 'نجهّز لك المباريات والنتائج من مصادر موثوقة. لن نعرض نتيجة أو حدثاً غير متحقق منه.':'We are preparing fixtures and results from trusted sources. Unverified scores and events will never be shown.',
 'آخر الأخبار':'Latest news','سيظهر الشريط الإخباري عند توافر موجز موثوق.':'News will appear when a trusted feed is available.',
-'البطولات':'Competitions','الشعارات الرسمية عند توفرها':'Official logos when available',
+'البطولات':'Competitions','الشعارات الرسمية عند توفرها':'Official logos when available','ستظهر هنا شعارات البطولات الرسمية عند ربط مصدر موثوق لها.':'Official competition logos will appear here once a trusted source is connected.',
 'الدوريات':'Leagues','عالمية':'International','أوروبية':'European','آسيوية':'Asian',
 'المباريات':'Matches','الترتيب':'Standings','الهدافون':'Top scorers','الملخصات':'Highlights',
 'اليوم':'Today','الأمس':'Yesterday','الغد':'Tomorrow',
@@ -64,7 +77,7 @@ const translations={
 'أحدث الملخصات':'Latest highlights','جارٍ انتظار تفعيل مصدر الملخصات.':'Waiting for a highlights provider to be enabled.',
 'مصادر البيانات والتحقق':'Data sources and verification',
 'سيتم فصل مسؤولية كل مصدر: نتائج المباريات والإحصائيات من موصل خادمي موثوق، والملخصات من ScoreBat. لا يتم وضع مفاتيح API في المتصفح. لا تُستبدل النتيجة الموثقة بنتيجة متعارضة، ولا تُعرض أسماء الهدافين أو التمريرات الحاسمة إلا عند توفر حدث مؤكد.':'Each source has a separate role: match results and statistics come from a trusted server-side provider, while highlights come from ScoreBat. API keys never go in the browser. Verified results are not overwritten by conflicting data, and scorers or assists appear only when confirmed.',
-'منصة مستقلة لمتابعة كرة القدم':'An independent football coverage platform'
+'منصة مستقلة لمتابعة كرة القدم':'An independent football coverage platform','SLOOM365SPORT · سلوم سبورت':'SLOOM365SPORT · SLOOM SPORT'
 };
 const setLanguage=(english)=>{
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
@@ -80,6 +93,7 @@ const setLanguage=(english)=>{
  document.querySelector('.hero h2').textContent=english?'SLOOM SPORT':'سلوم سبورت';
  document.querySelector('.hero p').textContent=english?'Football, the way you love it':'عالم كرة القدم بين يديك';
  $('#clock').textContent=new Intl.DateTimeFormat(english?'en-GB':'ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(new Date())+(english?' · Oman':' · عُمان');
+ renderStatus();
 };
 $('#langBtn').addEventListener('click',()=>setLanguage(document.documentElement.lang==='ar'));
 const tick=()=>{const d=new Date();$('#clock').textContent=new Intl.DateTimeFormat(document.documentElement.lang==='en'?'en-GB':'ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(d)+(document.documentElement.lang==='en'?' · Oman':' · عُمان')};tick();setInterval(tick,30000);
