@@ -51,7 +51,7 @@ parser.feed(html)
 required_ids = {
     "langBtn", "refreshBtn", "clock", "screenMessage", "newsText",
     "leagues", "dayControls", "sourceStatus", "matchesView",
-    "matchCards", "standingsView", "scorersView", "highlightsView",
+    "matchCards", "standingsView", "scorersView", "highlightsView", "newsSection", "newsCards", "koooraLink",
 }
 missing = sorted(required_ids - parser.ids)
 assert not missing, f"Missing required interface elements: {missing}"
@@ -59,6 +59,9 @@ assert parser.lang == "ar" and parser.direction == "rtl", "Arabic RTL must be th
 assert parser.scripts >= 1, "Expected application script"
 assert {"matches", "standings", "scorers", "highlights"} <= parser.views, "Missing navigation views"
 assert "Asia/Muscat" in html, "Oman timezone configuration missing"
+assert "sloom365-sport-api.sloom86ss.workers.dev/news" in html, "News feed endpoint must be connected"
+assert "https://www.kooora.com/news" in html, "Kooora news link must be present"
+assert "Ajel News" in html and "loadNews()" in html, "Licensed news feed UI must be connected"
 assert not re.search(r"\b(?:3\s*[-:]\s*2|2\s*[-:]\s*1)\b", html), "Hard-coded sample score detected"
 assert not parser.duplicate_ids, f"Duplicate HTML ids: {sorted(parser.duplicate_ids)}"
 assert "API_FOOTBALL_KEY" not in html and "SCOREBAT_API_TOKEN" not in html, "Provider secrets must never be embedded in the public page"
@@ -80,6 +83,10 @@ assert 'env.API_FOOTBALL_KEY' in worker, "Worker must read provider key from a s
 assert 'env.SPORT_API_ACCESS_TOKEN' not in worker, "Public fixtures route must not depend on a browser-inaccessible token"
 assert 'X-Sport-Access-Token' not in worker, "Public fixtures route must not require a secret browser header"
 assert 'url.pathname !== "/fixtures"' in worker, "Worker must reject unsupported routes"
+assert 'url.pathname === "/news"' in worker and "parseNews(xml,lang)" in worker, "Worker must expose the RSS news proxy"
+assert "https://ajel.sa/rss.xml" in worker and "https://english.ajel.sa/rss.xml" in worker, "Arabic and English licensed news feeds must be configured"
+assert "NEWS_MAX_AGE_MS = 12 * 60 * 60 * 1000" in worker, "News must exclude items older than 12 hours"
+assert "newsImage(block)" in worker and "safeHttps" in worker, "News image URLs must be extracted and restricted to HTTPS"
 assert 'Asia/Muscat' in worker, "Worker must request Oman-local fixture times"
 assert 'CACHE_SECONDS = 60' in worker, "Fixture response cache must remain enabled"
 assert "v3.football.api-sports.io" in worker, "Unexpected upstream provider"
