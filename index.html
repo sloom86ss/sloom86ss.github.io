@@ -349,7 +349,6 @@ loadFixtures();setInterval(loadFixtures,60000);
 const HIGHLIGHTS_API='https://sloom365-sport-api.sloom86ss.workers.dev/highlights';
 let highlightItems=[];
 let highlightsRequested=false;
-let activeHighlightFilter='all';
 function highlightCategory(competition){
  const value=String(competition||'').toLowerCase();
  if(/saudi|saudi arabia|\\bksa\\b|roshn|\\bpro league\\b/.test(value))return 'الدوري السعودي';
