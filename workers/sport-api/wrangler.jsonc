@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sloom365-sport-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-27",
+  "workers_dev": true,
+  "ratelimits": [
+    {
+      "name": "CLIENT_LIMITER",
+      "namespace_id": "2026122701",
+      "simple": { "limit": 2, "period": 60 }
+    },
+    {
+      "name": "PROVIDER_LIMITER",
+      "namespace_id": "2026122702",
+      "simple": { "limit": 6, "period": 60 }
+    }
+  ]
+}
