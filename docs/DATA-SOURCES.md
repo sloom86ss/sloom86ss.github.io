@@ -32,3 +32,9 @@ This branch is a rebuild foundation, not a live-data release.
 ## Current release gate
 
 PR #99 remains draft. The CI run for commit `0b901be` passed, including the site and Worker syntax/structure validator. Subsequent changes make the Durable Object's daily reservation atomic with a conditional SQLite UPSERT and extend the validator to check that behavior; CI for those newest commits is pending. The deployed Worker has not passed external health verification or live fixture testing. The public read-only fixtures route is implemented in source but not deployed; the 60-call global daily budget and approximate per-location rate guards are configured in source but not deployed, the public website is not connected to live fixtures, and no visual/mobile or match-accuracy QA has passed. Do not merge or deploy until these release gates pass.
+
+## News and editorial sources
+- The website includes a direct external link to Kooora's football news page: https://www.kooora.com/news. This is link-out only; the site does not scrape or republish Kooora text or images because its published terms restrict automated scraping and republication without permission.
+- The dedicated Worker adds `GET /news?lang=ar|en` for Ajel News RSS. Its published syndication policy allows news aggregation/republishing with clear Ajel attribution and a direct link to the original article. The page labels the source and every card links to the original article.
+- The news proxy filters football-related items, excludes items older than 12 hours, caches for 10 minutes, and returns an image only when an HTTPS image is present in the RSS item. A feed item without a permitted image remains text-only.
+- News RSS fetching is separate from API-Football and does not spend the football fixtures daily budget. It is not yet deployed or externally verified.
