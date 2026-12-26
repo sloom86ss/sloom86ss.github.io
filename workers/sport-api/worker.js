@@ -1,6 +1,8 @@
 const ORIGIN = "https://sloom86ss.github.io";
 const API_BASE = "https://v3.football.api-sports.io";
 const CACHE_SECONDS = 60;
+const MAX_PAST_DAYS = 2;
+const MAX_FUTURE_DAYS = 7;
 
 function json(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
@@ -22,6 +24,19 @@ function validDate(value) {
   if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value || "")) return false;
   const d = new Date(value + "T00:00:00Z");
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
+}
+
+function muscatDate(now = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Muscat", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now);
+  const part = type => parts.find(item => item.type === type)?.value;
+  return part("year") + "-" + part("month") + "-" + part("day");
+}
+
+function withinFixtureWindow(value) {
+  const target = Date.parse(value + "T00:00:00Z");
+  const today = Date.parse(muscatDate() + "T00:00:00Z");
+  const deltaDays = (target - today) / 86400000;
+  return deltaDays >= -MAX_PAST_DAYS && deltaDays <= MAX_FUTURE_DAYS;
 }
 
 export default {
@@ -54,7 +69,7 @@ export default {
     }
 
     if (url.pathname !== "/fixtures") return json({ error: "not_found" }, 404);
-    if (!env.API_FOOTBALL_KEY || !env.SPORT_API_ACCESS_TOKEN) {
+    if (!env.API_FOOTBALL_KEY || !env.SPORT_API_ACCESS_TOKEN || !env.PROVIDER_LIMITER || !env.CLIENT_LIMITER) {
       return json({ error: "service_not_configured" }, 503);
     }
 
@@ -65,6 +80,7 @@ export default {
 
     const date = url.searchParams.get("date") || "";
     if (!validDate(date)) return json({ error: "invalid_date", expected: "YYYY-MM-DD" }, 400);
+    if (!withinFixtureWindow(date)) return json({ error: "date_out_of_range", allowed_past_days: MAX_PAST_DAYS, allowed_future_days: MAX_FUTURE_DAYS }, 400);
 
     const cacheKey = new Request(
       new URL("/fixtures?date=" + encodeURIComponent(date), url.origin),
@@ -73,6 +89,18 @@ export default {
     const cached = await caches.default.match(cacheKey);
     if (cached) {
       return new Response(cached.body, { status: cached.status, headers: cached.headers });
+    }
+
+    // Cache hits do not consume provider quota or rate-limit allowance.
+    // Cloudflare Rate Limiting bindings are approximate and scoped per location;
+    // this is abuse resistance, not a strict account-wide daily quota.
+    const clientKey = request.headers.get("CF-Connecting-IP") || "unknown-client";
+    const [clientLimit, providerLimit] = await Promise.all([
+      env.CLIENT_LIMITER.limit({ key: clientKey }),
+      env.PROVIDER_LIMITER.limit({ key: "api-football-fixtures" })
+    ]);
+    if (!clientLimit.success || !providerLimit.success) {
+      return json({ error: "rate_limited", retry_after_seconds: 60 }, 429, { "retry-after": "60" });
     }
 
     const upstream = new URL(API_BASE + "/fixtures");
