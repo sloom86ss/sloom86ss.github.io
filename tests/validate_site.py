@@ -77,8 +77,8 @@ with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as js:
 
 worker = Path("workers/sport-api/worker.js").read_text(encoding="utf-8")
 assert 'env.API_FOOTBALL_KEY' in worker, "Worker must read provider key from a server-side secret"
-assert 'env.SPORT_API_ACCESS_TOKEN' in worker, "Fixtures route must require the server-side access secret"
-assert 'X-Sport-Access-Token' in worker, "Fixtures route must check the access-token header"
+assert 'env.SPORT_API_ACCESS_TOKEN' not in worker, "Public fixtures route must not depend on a browser-inaccessible token"
+assert 'X-Sport-Access-Token' not in worker, "Public fixtures route must not require a secret browser header"
 assert 'url.pathname !== "/fixtures"' in worker, "Worker must reject unsupported routes"
 assert 'Asia/Muscat' in worker, "Worker must request Oman-local fixture times"
 assert 'CACHE_SECONDS = 60' in worker, "Fixture response cache must remain enabled"
@@ -95,7 +95,7 @@ with tempfile.NamedTemporaryFile("w", suffix=".mjs", encoding="utf-8") as worker
 
 assert 'function validDate(value)' in worker, "Strict fixture date validation is required"
 assert '[0-9]{4}-[0-9]{2}-[0-9]{2}' in worker, "Fixture date validation must match numeric ISO dates"
-assert worker.index('suppliedToken !== env.SPORT_API_ACCESS_TOKEN') < worker.index('await fetch(upstream'), "Provider requests must occur only after access-token validation"
+assert 'if (origin && origin !== ORIGIN)' in worker, "Browser origins outside the official site must be rejected"
 assert 'unexpected_provider_payload' in worker, "Malformed provider payloads must fail closed"
 assert 'provider_unreachable' in worker, "Provider network errors must be handled safely"
 
