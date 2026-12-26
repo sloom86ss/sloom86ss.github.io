@@ -142,21 +142,16 @@ export default {
       const cached = await caches.default.match(cacheKey);
       if (cached) return new Response(cached.body, { status: cached.status, headers: cached.headers });
       const clientKey = request.headers.get("CF-Connecting-IP") || "unknown-client";
-      const [clientLimit, providerLimit] = await Promise.all([
-        env.CLIENT_LIMITER.limit({ key: clientKey }),
-        env.PROVIDER_LIMITER.limit({ key: "api-football-match-details" })
-      ]);
-      if (!clientLimit.success || !providerLimit.success) {
-        return json({ error: "rate_limited", retry_after_seconds: 60 }, 429, { "retry-after": "60" });
+      const clientLimit = await env.CLIENT_LIMITER.limit({ key: clientKey });
+      if (!clientLimit.success) return json({ error: "rate_limited", retry_after_seconds: 60 }, 429, { "retry-after": "60" });
+      for (let i = 0; i < 3; i++) {
+        const providerLimit = await env.PROVIDER_LIMITER.limit({ key: "api-football-match-details" });
+        if (!providerLimit.success) return json({ error: "rate_limited", retry_after_seconds: 60 }, 429, { "retry-after": "60" });
       }
       const budget = env.DAILY_BUDGET.get(env.DAILY_BUDGET.idFromName("api-football-global-daily-budget"));
-      const reservations = [];
-      for (let i = 0; i < 3; i++) {
-        const reservation = await budget.reserve(muscatDate(), DAILY_PROVIDER_BUDGET);
-        if (!reservation.allowed) {
-          return json({ error: "daily_provider_budget_exhausted", daily_limit: DAILY_PROVIDER_BUDGET, used: reservation.used, resets_on: reservation.date }, 429, { "retry-after": "3600" });
-        }
-        reservations.push(reservation);
+      const reservation = await budget.reserve(muscatDate(), DAILY_PROVIDER_BUDGET, 3);
+      if (!reservation.allowed) {
+        return json({ error: "daily_provider_budget_exhausted", daily_limit: DAILY_PROVIDER_BUDGET, used: reservation.used, resets_on: reservation.date }, 429, { "retry-after": "3600" });
       }
       const endpoints = ["/fixtures", "/fixtures/events", "/fixtures/lineups"];
       const urls = endpoints.map(path => {
@@ -327,15 +322,18 @@ export class DailyBudget extends DurableObject {
     );
   }
 
-  async reserve(date, limit) {
-    // A single conditional UPSERT makes the daily reservation atomic,
+  async reserve(date, limit, amount = 1) {
+    // A single conditional UPSERT makes single or batched reservations atomic,
     // including when multiple requests arrive concurrently.
+    const safeAmount = Number.isInteger(amount) && amount > 0 && amount <= limit ? amount : 1;
     const reserved = this.ctx.storage.sql.exec(
-      "INSERT INTO provider_daily_usage (date, used) VALUES (?, 1) " +
-      "ON CONFLICT(date) DO UPDATE SET used = used + 1 WHERE used < ? " +
+      "INSERT INTO provider_daily_usage (date, used) VALUES (?, ?) " +
+      "ON CONFLICT(date) DO UPDATE SET used = used + ? WHERE used <= ? " +
       "RETURNING used",
       date,
-      limit
+      safeAmount,
+      safeAmount,
+      limit - safeAmount
     ).toArray();
 
     if (reserved.length > 0) {
