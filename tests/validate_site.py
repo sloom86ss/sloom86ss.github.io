@@ -77,6 +77,15 @@ assert "function renderStatus()" in html and "statusText" in html, "Dynamic stat
 assert "leagueEmpty" in html, "Official league-logo empty state missing"
 assert not re.search(r"\b(?:3\s*[-:]\s*2|2\s*[-:]\s*1)\b", html), "Hard-coded sample score detected"
 
+
+assert "const SPORT_API='https://sloom365-sport-api.sloom86ss.workers.dev'" in html, "Browser must target the dedicated sports Worker"
+assert "fetch(SPORT_API+'/fixtures?date='+date" in html, "Match cards must load real fixtures from the server-side API"
+assert "function loadFixtures()" in html and "loadFixtures();setInterval(loadFixtures,60000)" in html, "Fixtures must refresh automatically without placeholder results"
+assert "originalDayHandler.forEach" in html and "selectedDay=Number(b.dataset.day)" in html, "Today/yesterday/tomorrow controls must reload the selected Oman-local date"
+assert "$('#refreshBtn').addEventListener('click',()=>loadFixtures())" in html, "Refresh button must reload the real fixture endpoint"
+assert "fetch(SPORT_API+'/match?id='+encodeURIComponent(id)" in html, "Goal notifications must retrieve verified match events from the Worker"
+assert "fetch(NEWS_API+'?lang='+(english?'en':'ar')" in html, "News language toggle must request the matching Arabic or English feed"
+
 node = shutil.which("node")
 assert node, "Node.js is required in CI to syntax-check browser JavaScript"
 with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as js:
