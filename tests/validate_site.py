@@ -51,7 +51,7 @@ parser.feed(html)
 required_ids = {
     "langBtn", "refreshBtn", "clock", "screenMessage", "newsText",
     "leagues", "dayControls", "sourceStatus", "matchesView",
-    "matchCards", "standingsView", "scorersView", "highlightsView", "newsSection", "newsCards", "koooraLink",
+    "matchCards", "standingsView", "scorersView", "highlightsView", "newsSection", "newsCards", "koooraLink", "playerSearchForm", "playerSearchInput", "playerResults",
 }
 missing = sorted(required_ids - parser.ids)
 assert not missing, f"Missing required interface elements: {missing}"
@@ -59,6 +59,8 @@ assert parser.lang == "ar" and parser.direction == "rtl", "Arabic RTL must be th
 assert parser.scripts >= 1, "Expected application script"
 assert {"matches", "standings", "scorers", "highlights"} <= parser.views, "Missing navigation views"
 assert "Asia/Muscat" in html, "Oman timezone configuration missing"
+assert "sloom365-sport-api.sloom86ss.workers.dev/players" in html, "Player search must call the server-side provider endpoint"
+assert "لا توجد صورة موثقة" in html and "player.photo" in html, "Missing player photos must not be replaced with unrelated images"
 assert "sloom365-sport-api.sloom86ss.workers.dev/news" in html, "News feed endpoint must be connected"
 assert "https://www.kooora.com/news" in html, "Kooora news link must be present"
 assert "صحيفة عاجل" in html and "loadNews()" in html, "Licensed news feed UI must be connected"
@@ -87,6 +89,10 @@ assert 'url.pathname === "/news"' in worker and "parseNews(xml,lang)" in worker,
 assert "https://ajel.sa/rss.xml" in worker and "https://english.ajel.sa/rss.xml" in worker, "Arabic and English licensed news feeds must be configured"
 assert "NEWS_MAX_AGE_MS = 12 * 60 * 60 * 1000" in worker, "News must exclude items older than 12 hours"
 assert "newsImage(block)" in worker and "safeHttps" in worker, "News image URLs must be extracted and restricted to HTTPS"
+assert 'url.pathname === "/players"' in worker and 'API_BASE + "/players"' in worker, "Worker must provide real player lookup"
+assert "media.api-sports.io" in worker and "photo_policy" in worker, "Player portraits must come only from the official provider image host"
+assert "DAILY_PROVIDER_BUDGET" in worker and "PROVIDER_LIMITER.limit" in worker, "Player lookups must share provider quota and rate limits"
+assert "verified_provider_photo_only" in worker, "Player response must declare verified-photo-only policy"
 assert 'Asia/Muscat' in worker, "Worker must request Oman-local fixture times"
 assert 'CACHE_SECONDS = 60' in worker, "Fixture response cache must remain enabled"
 assert "v3.football.api-sports.io" in worker, "Unexpected upstream provider"
