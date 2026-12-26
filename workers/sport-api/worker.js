@@ -47,7 +47,7 @@ const NEWS_CACHE_SECONDS = 600;
 const NEWS_MAX_AGE_MS = 12 * 60 * 60 * 1000;
 const AJEL_FEEDS = { ar: "https://ajel.sa/rss.xml", en: "https://english.ajel.sa/rss.xml" };
 function decodeXml(value) {
-  return String(value || "").replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, "$1")
+  return String(value || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
     .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
     .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
 }
@@ -60,7 +60,7 @@ function xmlTag(block, names) {
   return "";
 }
 function cleanNewsText(value) {
-  return decodeXml(value).replace(/<script[\\s\\S]*?<\\/script>/gi, "").replace(/<style[\\s\\S]*?<\\/style>/gi, "")
+  return decodeXml(value).replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "")
     .replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim().slice(0, 360);
 }
 function safeHttps(value) {
@@ -72,9 +72,9 @@ function newsImage(block) {
   return "";
 }
 function parseNews(xml, lang) {
-  const items = xml.match(/<item(?:\\s[^>]*)?>[\\s\\S]*?<\\/item>/gi) || [];
+  const items = xml.match(/<item(?:\s[^>]*)?>[\s\S]*?<\/item>/gi) || [];
   const now = Date.now();
-  const keywords = lang === "en" ? /\\b(football|soccer|premier league|champions league|world cup|club|match|coach|transfer|player)\\b/i : /(كرة القدم|الدوري|المباراة|مباراة|نادي|المنتخب|مدرب|لاعب|انتقال|كأس العالم|دوري أبطال)/;
+  const keywords = lang === "en" ? /\b(football|soccer|premier league|champions league|world cup|club|match|coach|transfer|player)\b/i : /(كرة القدم|الدوري|المباراة|مباراة|نادي|المنتخب|مدرب|لاعب|انتقال|كأس العالم|دوري أبطال)/;
   return items.map(block => {
     const title = cleanNewsText(xmlTag(block, ["title"]));
     const link = safeHttps(xmlTag(block, ["link"]));
