@@ -132,6 +132,61 @@ export default {
       return response;
     }
 
+    if (url.pathname === "/match") {
+      const fixtureId = (url.searchParams.get("id") || "").trim();
+      if (!/^[0-9]{1,12}$/.test(fixtureId)) return json({ error: "invalid_fixture_id" }, 400);
+      if (!env.API_FOOTBALL_KEY || !env.PROVIDER_LIMITER || !env.CLIENT_LIMITER || !env.DAILY_BUDGET) {
+        return json({ error: "service_not_configured" }, 503);
+      }
+      const cacheKey = new Request(new URL("/match?id=" + fixtureId, url.origin), { method: "GET" });
+      const cached = await caches.default.match(cacheKey);
+      if (cached) return new Response(cached.body, { status: cached.status, headers: cached.headers });
+      const clientKey = request.headers.get("CF-Connecting-IP") || "unknown-client";
+      const [clientLimit, providerLimit] = await Promise.all([
+        env.CLIENT_LIMITER.limit({ key: clientKey }),
+        env.PROVIDER_LIMITER.limit({ key: "api-football-match-details" })
+      ]);
+      if (!clientLimit.success || !providerLimit.success) {
+        return json({ error: "rate_limited", retry_after_seconds: 60 }, 429, { "retry-after": "60" });
+      }
+      const budget = env.DAILY_BUDGET.get(env.DAILY_BUDGET.idFromName("api-football-global-daily-budget"));
+      const reservations = [];
+      for (let i = 0; i < 3; i++) {
+        const reservation = await budget.reserve(muscatDate(), DAILY_PROVIDER_BUDGET);
+        if (!reservation.allowed) {
+          return json({ error: "daily_provider_budget_exhausted", daily_limit: DAILY_PROVIDER_BUDGET, used: reservation.used, resets_on: reservation.date }, 429, { "retry-after": "3600" });
+        }
+        reservations.push(reservation);
+      }
+      const endpoints = ["/fixtures", "/fixtures/events", "/fixtures/lineups"];
+      const urls = endpoints.map(path => {
+        const u = new URL(API_BASE + path);
+        u.searchParams.set("fixture", fixtureId);
+        if (path === "/fixtures") u.searchParams.set("timezone", "Asia/Muscat");
+        return u;
+      });
+      let responses;
+      try {
+        responses = await Promise.all(urls.map(u => fetch(u, { headers: { "x-apisports-key": env.API_FOOTBALL_KEY } })));
+      } catch { return json({ error: "provider_unreachable" }, 502); }
+      if (responses.some(response => !response.ok)) return json({ error: "provider_error", provider_status: responses.find(response => !response.ok).status }, 502);
+      let payloads;
+      try { payloads = await Promise.all(responses.map(response => response.json())); }
+      catch { return json({ error: "invalid_provider_response" }, 502); }
+      if (payloads.some(payload => !payload || !Array.isArray(payload.response))) return json({ error: "unexpected_provider_payload" }, 502);
+      if (!payloads[0].response.length) return json({ error: "fixture_not_found" }, 404);
+      const result = {
+        source: "API-Football",
+        fixture: payloads[0].response[0],
+        events: payloads[1].response,
+        lineups: payloads[2].response
+      };
+      const headers = new Headers({ "content-type":"application/json; charset=utf-8", "access-control-allow-origin":ORIGIN, "access-control-allow-methods":"GET, OPTIONS", "access-control-allow-headers":"content-type", "cache-control":"public, max-age=30, s-maxage=30", "vary":"Origin", "x-content-type-options":"nosniff" });
+      const response = new Response(JSON.stringify(result), { status:200, headers });
+      ctx.waitUntil(caches.default.put(cacheKey, response.clone()));
+      return response;
+    }
+
     if (url.pathname === "/players") {
       const search = (url.searchParams.get("search") || "").trim();
       if (search.length < 2 || search.length > 60 || /[<>]/.test(search)) {
