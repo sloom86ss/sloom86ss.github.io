@@ -51,7 +51,7 @@ parser.feed(html)
 required_ids = {
     "langBtn", "refreshBtn", "clock", "screenMessage", "newsText",
     "leagues", "dayControls", "sourceStatus", "matchesView",
-    "matchCards", "standingsView", "scorersView", "highlightsView", "newsSection", "newsCards", "koooraLink", "playerSearchForm", "playerSearchInput", "playerResults",
+    "matchCards", "standingsView", "scorersView", "highlightsView", "newsSection", "newsCards", "koooraLink", "playerSearchForm", "playerSearchInput", "playerResults", "matchDetailOverlay", "matchDetailBody", "goalToast", "closeMatchDetail",
 }
 missing = sorted(required_ids - parser.ids)
 assert not missing, f"Missing required interface elements: {missing}"
@@ -93,6 +93,14 @@ assert 'url.pathname === "/players"' in worker and 'API_BASE + "/players"' in wo
 assert "media.api-sports.io" in worker and "photo_policy" in worker, "Player portraits must come only from the official provider image host"
 assert "DAILY_PROVIDER_BUDGET" in worker and "PROVIDER_LIMITER.limit" in worker, "Player lookups must share provider quota and rate limits"
 assert "verified_provider_photo_only" in worker, "Player response must declare verified-photo-only policy"
+assert 'url.pathname === "/match"' in worker, "Worker must provide match detail endpoint"
+assert '"/fixtures/events"' in worker and '"/fixtures/lineups"' in worker, "Match details must include events and lineups"
+assert 'budget.reserve(muscatDate(), DAILY_PROVIDER_BUDGET, 3)' in worker, "Three match detail upstream requests must be reserved atomically"
+assert "safeAmount" in worker and "limit - safeAmount" in worker, "Batched daily quota reservation must be atomic"
+assert "DERBY_PAIRS" in html and "derby-hearts" in html, "Known rivalry matches must be marked with hearts"
+assert "goalToast" in html and "showGoalToast" in html, "Score changes must support goal popups"
+assert "assist?.name" in html and "ev.type==='Card'" in html, "Match details must show goal assists and cards"
+assert "openMatchDetails" in html and "data.events" in html and "data.lineups" in html, "Match cards must open event and lineup details"
 assert 'Asia/Muscat' in worker, "Worker must request Oman-local fixture times"
 assert 'CACHE_SECONDS = 60' in worker, "Fixture response cache must remain enabled"
 assert "v3.football.api-sports.io" in worker, "Unexpected upstream provider"
@@ -117,7 +125,7 @@ assert "DAILY_PROVIDER_BUDGET = 60" in worker and "class DailyBudget" in worker,
 assert "api-football-global-daily-budget" in worker, "Daily budget must use one global coordination object"
 assert "daily_provider_budget_exhausted" in worker, "Daily provider budget must fail closed"
 assert "CREATE TABLE IF NOT EXISTS provider_daily_usage" in worker, "Daily budget SQLite table must be initialized"
-assert "ON CONFLICT(date) DO UPDATE SET used = used + 1 WHERE used < ?" in worker, "Daily budget reservation must use an atomic conditional UPSERT"
+assert "ON CONFLICT(date) DO UPDATE SET used = used + ?" in worker and "WHERE used <= ?" in worker, "Daily budget reservation must use an atomic conditional UPSERT"
 assert "ctx.storage.sql.exec" in worker, "Daily budget must use SQLite-backed Durable Object storage"
 assert "await this.ctx.storage.get" not in worker and "await this.ctx.storage.put" not in worker, "Daily budget must not use a split asynchronous read/write counter"
 assert worker.index("budget.reserve") < worker.index("await fetch(upstream"), "Daily budget reservation must happen before provider fetch"
