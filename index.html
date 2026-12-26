@@ -179,6 +179,21 @@ const DERBY_PAIRS=[
  ['galatasaray','fenerbahce','ديربي إسطنبول','Istanbul Derby'],
  ['boca juniors','river plate','السوبر كلاسيكو','Superclásico'],
  ['flamengo','fluminense','فلا-فلو','Fla-Flu'],
+ ['liverpool','manchester united','ديربي الشمال الغربي','North West Derby'],
+ ['chelsea','fulham','ديربي غرب لندن','West London Derby'],
+ ['sevilla','real betis','ديربي الأندلس','Seville Derby'],
+ ['athletic club','real sociedad','ديربي الباسك','Basque Derby'],
+ ['paris saint germain','marseille','لو كلاسيك','Le Classique'],
+ ['bayern munich','borussia dortmund','دير كلاسيكر','Der Klassiker'],
+ ['borussia dortmund','schalke 04','ديربي الرور','Revierderby'],
+ ['benfica','sporting cp','ديربي لشبونة','Lisbon Derby'],
+ ['ajax','feyenoord','دي كلاسيكر','De Klassieker'],
+ ['olympiacos','panathinaikos','ديربي الأعداء الأبديين','Derby of the Eternal Rivals'],
+ ['genoa','sampdoria','ديربي ديلا لانتيرنا','Derby della Lanterna'],
+ ['inter','juventus','ديربي إيطاليا','Derby d’Italia'],
+ ['corinthians','palmeiras','ديربي باوليستا','Derby Paulista'],
+ ['gremio','internacional','غرينال','Grenal Derby'],
+ ['al ittihad','al ahli','ديربي جدة','Jeddah Derby'],
  ['al hilal','al nassr','ديربي الرياض','Riyadh Derby'],
  ['al ahli','al ittihad','ديربي جدة','Jeddah Derby']
 ];
@@ -306,7 +321,8 @@ async function loadFixtures(){
   fixtures.forEach(item=>{
    const f=item.fixture||{},id=String(f.id||''),score=(item.goals?.home??'-')+':'+(item.goals?.away??'-');
    if(id&&liveStatuses.has(f.status?.short)){
-    if(lastScores.has(id)&&lastScores.get(id)!==score&&!shownGoals.has(id+'|'+score)){
+    const previous=lastScores.get(id);const oldTotal=previous?previous.split(':').reduce((sum,value)=>sum+(Number(value)||0),0):-1;const newTotal=score.split(':').reduce((sum,value)=>sum+(Number(value)||0),0);
+    if(lastScores.has(id)&&newTotal>oldTotal&&!shownGoals.has(id+'|'+score)){
      shownGoals.add(id+'|'+score);
      fetch(SPORT_API+'/match?id='+encodeURIComponent(id),{headers:{'accept':'application/json'}}).then(r=>r.ok?r.json():null).then(detail=>{if(detail?.fixture)showGoalToast(detail.fixture,detail.events);}).catch(()=>{});
     }
