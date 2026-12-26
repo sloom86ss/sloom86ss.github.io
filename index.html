@@ -17,6 +17,20 @@ header{padding:16px 0 10px;border-bottom:1px solid var(--line);background:#08080
 .status{border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:12px 0;background:#101010;color:#d7cfbc;font-size:12px;line-height:1.8}.status strong{color:var(--gold2)}.status.error{border-color:#70452c}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.match{background:linear-gradient(145deg,#151515,#0d0d0d);border:1px solid #3b321f;border-radius:15px;padding:14px;min-width:0}.match-top{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-bottom:13px}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}.team{display:grid;justify-items:center;gap:7px;font-size:12px;font-weight:700}.team img{width:38px;height:38px;object-fit:contain}.team .badge{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--gold);font-size:18px}.score{font-size:20px;font-weight:900;color:var(--gold2);direction:ltr}.match-foot{border-top:1px solid #302918;margin-top:13px;padding-top:10px;display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.empty{grid-column:1/-1;text-align:center;padding:35px 15px;border:1px dashed #554728;border-radius:15px;color:var(--muted);font-size:13px;line-height:2}
 .panel{margin:22px 0;border:1px solid var(--line);border-radius:16px;padding:15px;background:#0e0e0e}.panel h3{color:var(--gold2);font-size:15px;margin:0 0 10px}.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.video{border:1px solid var(--line);border-radius:12px;padding:12px;background:#151515}.video a{color:var(--gold2);text-decoration:none;font-size:13px}.video p{font-size:11px;color:var(--muted);line-height:1.7}
 footer{border-top:1px solid var(--line);padding:22px 0 90px;text-align:center;color:var(--muted);font-size:11px}.bottom{position:fixed;bottom:0;inset-inline:0;z-index:15;background:#090909f2;border-top:1px solid var(--line);backdrop-filter:blur(14px);display:flex;justify-content:center;gap:4px;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))}.bottom button{flex:1;max-width:170px;background:none;border:0;color:#a99f89;padding:7px 3px;font-size:10px}.bottom button span{display:block;font-size:18px;margin-bottom:3px}.bottom button.active{color:var(--gold2)}
+
+.news-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.news-tools a{display:inline-block;border:1px solid #806a31;border-radius:10px;padding:8px 12px;color:var(--gold2);text-decoration:none;font-size:11px;background:#15120b}
+.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.news-card{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#121212;min-width:0}
+.news-card img{display:block;width:100%;height:145px;object-fit:cover;background:#090909}
+.news-card .news-copy{padding:11px}
+.news-card h4{font-size:13px;line-height:1.65;margin:0 0 7px;color:var(--gold2)}
+.news-card p{font-size:11px;line-height:1.7;color:#b9b09e;margin:0 0 9px}
+.news-card a{color:#e5ca7b;font-size:11px;text-decoration:none}
+.news-meta{font-size:10px;color:#918873;margin-bottom:7px}
+@media(max-width:700px){.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.news-card img{height:110px}}
+@media(max-width:420px){.news-grid{grid-template-columns:1fr}.news-card img{height:165px}}
+
 [hidden]{display:none!important}
 @media(max-width:640px){.wrap{width:calc(100% - 22px)}header{padding-top:10px}.crest{width:42px;height:42px}.brand h1{font-size:15px}.hero{padding:22px 0 14px}.screen{min-height:165px}.cards,.video-grid{grid-template-columns:1fr}.controls{align-items:stretch}.days{width:100%}.days button{flex:1}.tab{padding:8px 10px}.match{padding:13px}}
 </style>
@@ -26,6 +40,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 90px;text-align:center;co
 <main class="wrap">
 <section class="hero"><div class="crown">♛</div><h2>سلوم سبورت</h2><p>عالم كرة القدم بين يديك</p></section>
 <section class="display" aria-label="شاشة سلوم"><div class="display-head"><span>شاشة SLOOM</span><span id="clock">توقيت عُمان</span></div><div class="screen"><div><div class="ball">⚽</div><h3>عِش أجواء المباراة</h3><p id="screenMessage">نجهّز لك المباريات والنتائج من مصادر موثوقة. لن نعرض نتيجة أو حدثاً غير متحقق منه.</p></div></div><div class="ticker"><b>آخر الأخبار</b><span id="newsText">سيظهر الشريط الإخباري عند توافر موجز موثوق.</span></div></section>
+<section class="panel" id="newsSection"><div class="section-title"><h3 id="newsHeading">أخبار كرة القدم</h3><div class="news-tools"><a href="https://www.kooora.com/news" target="_blank" rel="noopener noreferrer" id="koooraLink">أخبار كووورة ↗</a><span id="newsSourceLabel">المصدر: صحيفة عاجل</span></div></div><div id="newsCards" class="news-grid"><div class="empty">جارٍ تحميل الأخبار المسموح بعرضها…</div></div></section>
 <section class="leagues"><div class="section-title"><h3>البطولات</h3><span>الشعارات الرسمية عند توفرها</span></div><div class="league-row" id="leagues"><p id="leagueEmpty" class="empty" style="width:100%;padding:18px;margin:0">ستظهر هنا شعارات البطولات الرسمية عند ربط مصدر موثوق لها.</p></div></section>
 <div class="controls"><div class="tabs" role="tablist" aria-label="الأقسام"><button class="tab" role="tab" aria-selected="true" data-view="matches">المباريات</button><button class="tab" role="tab" aria-selected="false" data-view="standings">الترتيب</button><button class="tab" role="tab" aria-selected="false" data-view="scorers">الهدافون</button><button class="tab" role="tab" aria-selected="false" data-view="highlights">الملخصات</button></div><div class="days" id="dayControls"><button class="day" aria-pressed="true" data-day="0">اليوم</button><button class="day" aria-pressed="false" data-day="-1">الأمس</button><button class="day" aria-pressed="false" data-day="1">الغد</button></div></div>
 <div id="sourceStatus" class="status"><strong>حالة البيانات:</strong> الواجهة جاهزة؛ لم يتم بعد ربط مصدر نتائج آمن على الخادم. لن نعرض مباريات تجريبية على أنها حقيقية.</div>
@@ -94,8 +109,40 @@ const setLanguage=(english)=>{
  document.querySelector('.hero p').textContent=english?'Football, the way you love it':'عالم كرة القدم بين يديك';
  $('#clock').textContent=new Intl.DateTimeFormat(english?'en-GB':'ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(new Date())+(english?' · Oman':' · عُمان');
  renderStatus();
+ loadNews();
 };
 $('#langBtn').addEventListener('click',()=>setLanguage(document.documentElement.lang==='ar'));
+
+const NEWS_API='https://sloom365-sport-api.sloom86ss.workers.dev/news';
+function renderNews(items,english){
+ const host=$('#newsCards');host.replaceChildren();
+ if(!Array.isArray(items)||!items.length){const empty=document.createElement('div');empty.className='empty';empty.textContent=english?'No recent football news is available from the feed.':'لا توجد أخبار كرة قدم حديثة في الموجز حالياً.';host.append(empty);$('#newsText').textContent=english?'No recent headlines.':'لا توجد عناوين حديثة.';return;}
+ items.slice(0,9).forEach(item=>{
+  const card=document.createElement('article');card.className='news-card';
+  if(item.image){const img=document.createElement('img');img.src=item.image;img.alt=item.title||'';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();card.append(img);}
+  const copy=document.createElement('div');copy.className='news-copy';
+  const meta=document.createElement('div');meta.className='news-meta';meta.textContent=item.published_at?new Intl.DateTimeFormat(english?'en-GB':'ar-OM',{timeZone:'Asia/Muscat',dateStyle:'medium',timeStyle:'short'}).format(new Date(item.published_at)):'';
+  const title=document.createElement('h4');title.textContent=item.title||'';
+  const desc=document.createElement('p');desc.textContent=item.description||'';
+  const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=english?'Read original article ↗':'اقرأ الخبر الأصلي ↗';
+  copy.append(meta,title,desc,link);card.append(copy);host.append(card);
+ });
+ $('#newsText').textContent=items[0].title||'';
+}
+async function loadNews(){
+ const english=document.documentElement.lang==='en';
+ const host=$('#newsCards');if(!host)return;
+ try{
+  const response=await fetch(NEWS_API+'?lang='+(english?'en':'ar'),{headers:{'accept':'application/json'}});
+  if(!response.ok)throw new Error('news unavailable');
+  const data=await response.json();renderNews(data.items,english);
+ }catch{
+  host.replaceChildren();const empty=document.createElement('div');empty.className='empty';empty.textContent=english?'News feed is temporarily unavailable. Open Kooora for the latest headlines.':'تعذر تحميل موجز الأخبار مؤقتاً. يمكنك فتح أخبار كووورة مباشرة.';host.append(empty);
+  $('#newsText').textContent=english?'News feed temporarily unavailable.':'موجز الأخبار غير متاح مؤقتاً.';
+ }
+}
+loadNews();setInterval(loadNews,600000);
+
 const tick=()=>{const d=new Date();$('#clock').textContent=new Intl.DateTimeFormat(document.documentElement.lang==='en'?'en-GB':'ar-OM',{timeZone:'Asia/Muscat',hour:'2-digit',minute:'2-digit'}).format(d)+(document.documentElement.lang==='en'?' · Oman':' · عُمان')};tick();setInterval(tick,30000);
 showView('matches');
 })();
